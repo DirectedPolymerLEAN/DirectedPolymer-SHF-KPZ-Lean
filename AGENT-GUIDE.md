@@ -13,7 +13,7 @@ Resolve cite_this_result.bibliography and pages from the guide root. Resolve dep
 
 [Numbered index](numbers.html) · [Numbers and exact names](numbers.json) · [Library BibTeX](citations/library.bib)
 
-Give the library reference in the form [DP, Theorem 12.1]. Match the complete number as a string, including the kind when supplied. Use the exact Lean name in code. Distinguish references to DP from those to the manuscript and the literature. If the source is unclear, ask which the reader means.
+Give the library reference in the form [DP, Theorem 12.1]. Match the complete number as a string, including the kind when supplied. Use the exact Lean name in code. Distinguish library numbers from labels in the cited papers. If the source is unclear, ask which the reader means.
 
 [Dependency maps](maps.html) · [All 518 names and links](dependencies.json)
 
@@ -21,7 +21,7 @@ Each result record links to an individual map with type and body references, lat
 
 Reader’s guide · 518 declarations · Lean 4.35.0 · Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`
 
-[Search](index.html) · [Mathematical titles and names](INDEX.md) · [Catalogue](catalogue.json) · [Path Overlap](companion.md) · [Examples](examples.html)
+[Search](index.html) · [Mathematical titles and names](INDEX.md) · [Catalogue](catalogue.json) · [Examples](examples.html)
 
 ## Search by the question
 
@@ -29,13 +29,13 @@ Try a few words such as “power bounds”, “phase transition”, “interval 
 
 ## Keep assumptions with the conclusion
 
-Read the assumptions and conclusion together. For a Path Overlap reference such as Theorem 1.2, consult the companion table. For a bibliographic reference, search by author or arXiv identifier.
+Read the assumptions and conclusion together. For a theorem in a paper, check the paper’s title and edition before using its numbering. For a bibliographic reference, search by author or arXiv identifier.
 
 ## Check the model
 
 Read the setting, assumptions and scope together. Check endpoints, the first weighted time, moment conditions, measurability and the order of quantifiers in the exact declaration. A comparison in the literature may have narrower hypotheses.
 
-## Use the manuscript notation
+## Use the library notation
 
 Write σ(β)² for the variance of a normalized weight and G for the expected number of positive-time meetings. Write their product as σ(β)² G. In the Lean rate theorems χ is the variance. In the walk calculation it is an arbitrary reward t. Keep original identifiers when quoting code.
 
@@ -54,11 +54,11 @@ When authorized, check the exact application under the consuming project’s pin
 
 ## Read structured records
 
-Use catalogue.json to find titles, search terms and exact names. Follow the relative paths under pages. For a short answer quote reading_with_assumptions. Check the setting, scope, quantifiers and exact declaration before applying a result. Companion names have a separate file, companion.json.
+Use catalogue.json to find titles, search terms and exact names. Follow the relative paths under pages. For a short answer quote reading_with_assumptions. Check the setting, scope, quantifiers and exact declaration before applying a result.
 
 ## Read the verification status
 
-The installation check on 25 December 2026 covered all 518 library names with the 201 companion names in both import orders, in module mode and in ordinary files. Each of the 194 imports was tested separately in module mode for the names listed in the guide. The declared types, definition bodies and axiom sets matched the recorded versions. The kernel replay covered both projects. The 31 earlier examples were tested on the 295-entry version. Check your own application with its exact hypotheses.
+The installation check on 25 December 2026 covered all 518 library names in module mode and in ordinary files. Each of the 194 imports was tested separately in module mode for the names listed in the guide. The declared types, definition bodies and axiom sets matched the recorded versions. The kernel replay covered all library modules. The 31 earlier examples were tested on the 295-entry version. Check your own application with its exact hypotheses.
 
 ## Which names should I use?
 
@@ -236,7 +236,7 @@ Check the assumptions before combining results.
 
 A journal or book link identifies the publication. Use the edition named beside each passage for its page or theorem number. An indirect reference reports an attribution by another author. Follow the named account to check its scope. Use the Sources link on a search result to see the comparison. Search by full title, author list, DOI or arXiv identifier. A preprint search lists entries citing the work first. “Topic comparison only” means that the paper appears in the wider discussion of the topic.
 
-For a numbered result in the literature, include the authors. Try Birkner and Sun Proposition A.1 or Comets and Yoshida (2.4). A number alone searches the library. Prefix a manuscript reference with Path Overlap. With the result JSON, join attribution.citations[].work to works in bibliography.json. Read version, locator, scope and version_note together. For an indirect reference look up via in the same entry. Never transfer a preprint locator to the published edition.
+For a numbered result in the literature, include the authors. Try Birkner and Sun Proposition A.1 or Comets and Yoshida (2.4). A number alone searches the library. With the result JSON, join attribution.citations[].work to works in bibliography.json. Read version, locator, scope and version_note together. For an indirect reference look up via in the same entry. Never transfer a preprint locator to the published edition.
 
 ## Attribution
 

@@ -10,7 +10,6 @@
     "version": "0.1.0"
   },
   "paths": "All result paths are relative to this catalogue. Read setting, assumptions, qualifications, status and exact declaration together. Import paths are selected routes tested individually in module mode.",
-  "companion": "companion.json",
   "topics": [
     {
       "title": "Paths and partition functions",

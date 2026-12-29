@@ -109,7 +109,7 @@ These references concern the topic. See the comparison above for this theorem.
 
 **Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang**. Full-path overlap and the order of its mean. Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (1.13), pp. 3 and 5, and (3.13)–(3.16), pp. 13–14. Comparison with the accompanying manuscript. The paper gives qualitative convergence. The quantitative bounds in the strict second-moment regime use an additional stopping and restart argument in the library.
 
-[Path Overlap companion](../companion.md) · Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026.
+[Source correspondence for Li, Sun, Wei and Zhang](https://github.com/DirectedPolymerLEAN/Full-Path-Overlap-Lean/blob/bb41dbbb1671d633566e24dde70b240b85026c6a/docs/PAPER.md) · Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026.
 
 ## Proof idea
 

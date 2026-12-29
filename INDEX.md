@@ -21,7 +21,7 @@ Each result record links to an individual map with type and body references, lat
 
 Reader’s guide · Source checks of 25 December 2026 · 518 entries · Lean 4.35.0
 
-[Agent guide](AGENT-GUIDE.md) · [Search by title](index.html) · [Examples](examples.html) · [Catalogue](catalogue.json) · [Path Overlap](companion.md)
+[Agent guide](AGENT-GUIDE.md) · [Search by title](index.html) · [Examples](examples.html) · [Catalogue](catalogue.json)
 
 Start with mathematical titles. Filenames use exact Lean names. Each topic index lists imports, lookup commands and links to individual Markdown pages and structured records.
 

@@ -252,6 +252,16 @@ header.dp-head{display:block;padding:0;margin:0;border:none;background:#172f50;c
  .dp-head .dp-brand svg.dp-logo{width:50px}
 }
 @media(max-width:374px){.dp-head .dp-brand svg.dp-logo{width:42px}}
+</style><meta name="description" content="Find a directed polymer result, read its assumptions and import its Lean declaration into a project using Lean 4.35.0."><link rel="canonical" href="https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/getting-started.html"><meta property="og:title" content="Getting started · Directed Polymer, SHF and KPZ"><meta property="og:description" content="Find a directed polymer result, read its assumptions and import its Lean declaration into a project using Lean 4.35.0."><meta property="og:type" content="website"><meta property="og:site_name" content="Directed Polymer, SHF and KPZ"><meta property="og:url" content="https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/getting-started.html"><meta property="og:image" content="https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/social/library.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Directed Polymer, SHF and KPZ · A mathematical library in Lean"><meta name="twitter:card" content="summary_large_image"><style>.connections{background:#eff4f9;border-bottom:1px solid #cfdde9;color:#183d65}
+.connections>div{display:flex;align-items:center;justify-content:flex-end;gap:0 1.75rem;flex-wrap:wrap;width:min(1110px,90%);margin:auto}
+.connections a,.connections a:visited{font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:normal;color:#204974;text-decoration:none;border:0;padding:10px 0;background:none}
+.connections a:hover,.connections a:focus,.connections [aria-current]{color:#102f58;text-decoration:underline;text-underline-offset:4px}
+.connections a[href^="https"]::after{content:" ↗";font-size:12px}
+a.release-doi{overflow-wrap:anywhere}
+@media(max-width:600px){.connections>div{width:94%;justify-content:space-evenly;gap:0 .6rem}.connections a,.connections a:visited{font-size:13px;padding:12px 0}}
+@media print{.connections{display:none}}
+/* Leave room for the final equals sign beside the brace of a cases display. */
+@media(min-width:601px){.equation.cases{column-gap:1.45em}}
 </style></head>
 <body><a class="dp-skip" href="#main">Skip to main content</a>
 <header class="dp-head"><div class="dp-bar" role="navigation" aria-label="Main">
@@ -279,7 +289,7 @@ header.dp-head{display:block;padding:0;margin:0;border:none;background:#172f50;c
 </svg><span>Directed Polymer, SHF and KPZ</span></a>
 <div class="dp-group"><a href="index.html">Home</a><a href="about.html">About the library</a><a href="getting-started.html" aria-current="page">Getting started</a><a href="index.html#topics">Topics</a><a href="numbers.html">Numbered index</a></div>
 <div class="dp-meta"><a class="dp-jump" aria-label="Search the library" href="index.html#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a><span class="dp-edition">v0.1.0</span></div>
-</div></header><main id="main" tabindex="-1">
+</div></header><div class="connections"><div role="navigation" aria-label="Library links"><a href="cite.html">Cite the library</a><a href="https://github.com/DirectedPolymerLEAN/DirectedPolymer-SHF-KPZ-Lean">GitHub</a></div></div><main id="main" tabindex="-1">
     <div class="frame article"><div class="opening"><p class="eyebrow">Reader’s guide</p><h1>Getting started</h1>
     <p class="lead">When are the second moments of the normalized partition function uniformly bounded over all durations? We use Theorem 4.1 to illustrate how to find, apply and cite a result.</p></div>
     <div class="columns start"><aside><nav class="contents" aria-label="On this page"><p class="eyebrow">On this page</p>
@@ -306,17 +316,17 @@ header.dp-head{display:block;padding:0;margin:0;border:none;background:#172f50;c
 #check DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion</code></pre><span role="status"></span></div>
     <p>To apply the theorem, open the <a href="results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html#example-1">worked example</a>. The theorem has four conclusions. If <code>h</code> is a proof of their conjunction, <code>h.2.2.2</code> selects the equivalence above.</p>
     <p>Use the import given on the result page. The guide lists only 12 of its 518 entries under <code>import DirectedPolymer</code>. This edition uses Lean 4.35.0.</p>
-    <p>The 194 recommended and alternative imports were checked separately in Lean’s module mode. The library and the companion were also checked together in both module and ordinary files.</p>
+    <p>The 194 recommended and alternative imports were checked separately in Lean’s module mode. The library was also checked in both module and ordinary files.</p>
     <a href="examples.html">Browse all 31 worked examples <span aria-hidden="true" class="arr">→</span></a></section>
     <section id="assistant"><h2>Ask an AI assistant</h2>
     <p>Share only material you have permission to disclose. Describe your model, including the increment law and your assumptions on the disorder. To check an application of the theorem in Lean, the assistant also needs access to a Lean project with the library installed.</p>
     <div class="copybox"><div><span>Prompt</span><button type="button" data-copy="prompt" hidden>Copy prompt</button></div><pre id="prompt" tabindex="0"><code>Find Theorem 4.1 in the library “Directed Polymer, SHF and KPZ”. State the assumptions and the equivalence in mathematical terms. Explain what stays fixed, what varies and how meetings are counted. Compare these assumptions with my model and flag anything I still need to prove. Give the recommended import and exact Lean name. If you run Lean, report the command and its result.</code></pre><span role="status"></span></div>
     <p>The <a href="guide.html">agent guide</a> explains how to search the <a href="catalogue.json">structured catalogue</a>, compare statements and use dependency maps. Ask the assistant for a link to the numbered theorem page so you can check the answer yourself.</p></section>
     <section id="cite"><h2>Cite the theorem</h2>
-    <p>For the formal statement, write <strong>[DP, Theorem 4.1]</strong> in the text and cite <em>Directed Polymer, SHF and KPZ</em> and the version you used in the bibliography. Use the <a href="results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html#cite">citation on the theorem page</a> for the exact reference. The DOI for library version 0.1.0 is 10.5281/zenodo.25719403.</p>
+    <p>For the formal statement, write <strong>[DP, Theorem 4.1]</strong> in the text and cite <em>Directed Polymer, SHF and KPZ</em> and the version you used in the bibliography. Use the <a href="results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html#cite">citation on the theorem page</a> for the exact reference. The DOI for library version 0.1.0 is <a href="https://doi.org/10.5281/zenodo.25719403" class="release-doi">10.5281/zenodo.25719403</a>.</p>
     <p>Give separate credit for the mathematical result. For each <a href="results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html#sources">cited source</a>, check which implication the authors prove and what assumptions they make about the walk.</p>
     <a class="primary" href="index.html#search">Find another result <span aria-hidden="true" class="arr">→</span></a></section>
-    </article></div></div></main><div class="dp-end"><div class="dp-links" role="navigation" aria-label="Further reading"><a href="numbers.html">Numbered index</a><a href="examples.html">31 worked examples</a><a href="comparisons.html">Literature comparisons</a><a href="maps.html">Dependency maps</a><a href="sources.html">Sources</a><a href="guide.html">Agent guide</a><a href="companion.html">Path Overlap</a><a href="licensing.html">Licensing and artwork</a></div><div class="dp-version"><span>Directed Polymer, SHF and KPZ · Version 0.1.0</span><a href="#main">Back to top ↑</a></div></div>
+    </article></div></div></main><div class="dp-end"><div class="dp-links" role="navigation" aria-label="Further reading"><a href="numbers.html">Numbered index</a><a href="examples.html">31 worked examples</a><a href="comparisons.html">Literature comparisons</a><a href="maps.html">Dependency maps</a><a href="sources.html">Sources</a><a href="guide.html">Agent guide</a><a href="licensing.html">Licensing and artwork</a></div><div class="dp-version"><span>Directed Polymer, SHF and KPZ · Version 0.1.0</span><a href="#main">Back to top ↑</a></div></div>
 <script>
     for(const btn of document.querySelectorAll('[data-copy]')){
      btn.hidden=false;
