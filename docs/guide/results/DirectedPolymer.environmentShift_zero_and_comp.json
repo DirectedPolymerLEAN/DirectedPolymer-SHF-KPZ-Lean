@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.environmentShift_zero_and_comp",
+  "kind": "theorem",
+  "title": "Composition of environment shifts",
+  "group": "Translations of the field",
+  "search_terms": [
+    "Translations of the field",
+    "Theorem 3.14",
+    "[DP, Theorem 3.14]",
+    "Composing shifts",
+    "Composition of environment shifts"
+  ],
+  "recommended_import": "DirectedPolymer.DisorderPhases",
+  "lookup": "import DirectedPolymer.DisorderPhases\n#check DirectedPolymer.environmentShift_zero_and_comp",
+  "statement": "The zero shift acts as the identity and successive shifts add.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "Weak disorder means an almost surely positive finite limit from time zero at the indicated site. Strong disorder means the limit is zero almost surely."
+  ],
+  "assumptions": "A shift moves time forward by a nonnegative integer and translates space by a lattice vector. The deterministic identities use fixed fields.",
+  "qualifications": [
+    "Preservation of the joint law uses independence, a common distribution and coordinate measurability."
+  ],
+  "declaration": "theorem environmentShift_zero_and_comp : (\n∀ {d : ℕ+} (ω : ℕ+ × LatticeSite d → ℝ),\n  environmentShift 0 0 ω = ω ∧\n  ∀ (m n : ℕ) (x y : LatticeSite d),\n    environmentShift m x (environmentShift n y ω) = environmentShift (m + n) (x + y) ω\n)",
+  "examples": [],
+  "proof_idea": "Evaluate both fields at one time and site. A zero shift leaves both coordinates fixed, and two successive translations add their time and space displacements.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The martingale and phase arguments use the library’s real version and Mathlib convergence theory.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "aaab3dc95016f1d95204ad243d11d7fb86a65fea2ce2b0c3d0c7f3584828fc75",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "6ead0f0390a36f22c28f2eb25416e0fd95e669c40b88187a7384e75e52572353"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.environmentShift_zero_and_comp.md",
+    "html": "results/DirectedPolymer.environmentShift_zero_and_comp.html",
+    "json": "results/DirectedPolymer.environmentShift_zero_and_comp.json"
+  },
+  "topic": "Martingales and disorder phases",
+  "related": [
+    "DirectedPolymer.disorderFiltration",
+    "DirectedPolymer.disorderPhases_iff_canonical",
+    "DirectedPolymer.disorderPhases_environmentShift",
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.partitionFunctions_environmentShift"
+  ],
+  "available_imports": [
+    "DirectedPolymer.DisorderPhases"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.DisorderPhases.EnvironmentShiftLaws",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "aaab3dc95016f1d95204ad243d11d7fb86a65fea2ce2b0c3d0c7f3584828fc75",
+    "relationship": "The phase conventions are classical. Shifting both the field and the start identifies partition functions path by path. Invariance in distribution then uses identical independent coordinates.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Disorder phases",
+        "version": "journal",
+        "locator": "(1.6)–(1.7) and the following paragraph, p. 707",
+        "scope": "For the normalized martingale the authors use the time tail to obtain the zero-one law and define the two phases. The shift identities, general increment law and separate limit or integrability statements here need their own arguments.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.6)–(1.7) and the paragraph following them, p. 3"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751 and Proposition 3.1, p. 1751",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "A shift moves time forward by a nonnegative integer and translates space by a lattice vector. The deterministic identities use fixed fields. The zero shift acts as the identity and successive shifts add.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.environmentShift_zero_and_comp.html",
+    "json": "../maps/DirectedPolymer.environmentShift_zero_and_comp.json",
+    "md": "../maps/DirectedPolymer.environmentShift_zero_and_comp.md"
+  },
+  "number": "3.14",
+  "reference": "Theorem 3.14",
+  "topic_number": 3,
+  "ordinal": 14,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.environmentShift_zero_and_comp.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.environmentShift_zero_and_comp",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "3.14",
+    "title": "Composition of environment shifts",
+    "reference": "Theorem 3.14",
+    "citation": "[DP, Theorem 3.14]",
+    "citation_latex": "\\cite[Theorem~3.14]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "3.14",
+    "reference": "Theorem 3.14",
+    "lean_name": "DirectedPolymer.environmentShift_zero_and_comp",
+    "title": "Composition of environment shifts",
+    "topic": "Martingales and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.environmentShift_zero_and_comp.md",
+      "html": "results/DirectedPolymer.environmentShift_zero_and_comp.html",
+      "json": "results/DirectedPolymer.environmentShift_zero_and_comp.json"
+    },
+    "recommended_import": "DirectedPolymer.DisorderPhases",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Translation of the paths and invariance of the field law under shifts explain the reduction to a common starting point.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "11",
+        "role": "Disorder phases",
+        "version": "journal",
+        "locator": "(1.6)–(1.7) and the following paragraph, p. 707",
+        "scope": "For the normalized martingale the authors use the time tail to obtain the zero-one law and define the two phases. The shift identities, general increment law and separate limit or integrability statements here need their own arguments.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.6)–(1.7) and the paragraph following them, p. 3"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751 and Proposition 3.1, p. 1751",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "The phase conventions are classical. Shifting both the field and the start identifies partition functions path by path. Invariance in distribution then uses identical independent coordinates.",
+    "featured": false,
+    "search_filters": []
+  }
+}

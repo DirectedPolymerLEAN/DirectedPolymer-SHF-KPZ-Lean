@@ -1,0 +1,174 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge",
+  "kind": "theorem",
+  "title": "Expected log of the normalized partition function after removing one layer",
+  "group": "Removing and restoring a layer",
+  "search_terms": [
+    "Removing and restoring a layer",
+    "overlap and layer removal",
+    "B3",
+    "Theorem 14.11",
+    "[DP, Theorem 14.11]",
+    "The expected logarithm after removing a layer",
+    "Expected log partition function after removing one layer",
+    "Expected log of the normalized partition function after removing one layer"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3",
+  "lookup": "import DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3\n#check DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge",
+  "statement": "For m < k ≤ n, assume E|ω| and E[exp(βω)] are finite. Removing layer k from the normalized partition function from (m,x) to n gives an integrable logarithm whose expectation is at least the expected log of the normalized partition function from (m,x) to n − 1.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use integrable disorder, an admissible β and a time strictly after the initial time and no later than the terminal time.",
+  "qualifications": [
+    "The comparison is for the expectation of the logarithm."
+  ],
+  "declaration": "theorem expected_log_partitionFunction_without_time_layer_ge : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (m n : ℕ) (k : ℕ+) (hmk : m < (k : ℕ)) (hkn : (k : ℕ) ≤ n),\n  let hmn := hmk.le.trans hkn\n  let hPrev := Nat.le_sub_one_of_lt (hmk.trans_le hkn)\n  let W : ∀ l : ℕ, m ≤ l → Ω → ℝ≥0∞ := fun l h η =>\n    normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η) m l h x\n  let U : Ω → ℝ≥0∞ := fun η =>\n    pointToPlanePartitionFunction p\n      (weightWithoutTimeLayer (normalizedGibbsFactor ν β hExp (fun j => ω j η)) k)\n      m n hmn x\n  (∀ᵐ η ∂P, 0 < U η ∧ U η < ∞) ∧\n  Integrable (fun η => Real.log (U η).toReal) P ∧\n  Integrable (fun η => Real.log (W (n - 1) hPrev η).toReal) P ∧\n  (∫ η, Real.log (W (n - 1) hPrev η).toReal ∂P) ≤ ∫ η, Real.log (U η).toReal ∂P\n)",
+  "examples": [],
+  "proof_idea": "Condition the path sum on the increment at the deleted layer. For each possible increment, omit that step and translate the subsequent layers. Each shorter partition function has the original law for the shorter duration. Apply concavity of the logarithm to the mixture.",
+  "construction": null,
+  "comparison": "Manuscript comparison",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "work": "Full-path overlap and removal of a time layer",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Section 3.2, Lemmas 3.3 and 3.5 and Remark 3.4, pp. 12–15",
+      "scope": "The paper removes a time layer and compares the overlap before and after restoration. The library extends the temperature range and gives a separate reweighting inequality for dependent weights.",
+      "review": "Comparison with the accompanying manuscript",
+      "references": [],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library and the Path Overlap companion share the layer and reweighting calculations. The library covers countable probability vectors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "6e6c35e11da378c3ef25a8424d628c7a90d7a7d49fdda9c2d46c66c5da0f09c9",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5008eead04dfcfeda085486d6902cb258499dab1ece39cbb5d13c98de29b64bc"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.md",
+    "html": "results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.html",
+    "json": "results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.json"
+  },
+  "topic": "Delocalization and removal of a layer",
+  "related": [
+    "DirectedPolymer.polymerVisitProbability_without_terminal_layer_eq_predictiveEndpointProbability",
+    "DirectedPolymer.expected_overlap_after_reweighting_ge",
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "6e6c35e11da378c3ef25a8424d628c7a90d7a7d49fdda9c2d46c66c5da0f09c9",
+    "relationship": "The Path Overlap manuscript motivates removing one layer. The ratio after restoring the layer is a weighted mean. At the terminal time the law before restoration is the predictive endpoint law.",
+    "citations": [],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, (3.15), p. 13. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Lemma 3.3, (3.15), p. 13",
+      "relationship": "Direct extension",
+      "reading": "The paper credits Junk’s Corollary 1 for the comparison. Condition on the omitted increment, translate later layers and apply Jensen’s inequality. The library allows general increments and integrable disorder at an admissible inverse temperature.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use integrable disorder, an admissible β and a time strictly after the initial time and no later than the terminal time. For m < k ≤ n, assume E|ω| and E[exp(βω)] are finite. Removing layer k from the normalized partition function from (m,x) to n gives an integrable logarithm whose expectation is at least the expected log of the normalized partition function from (m,x) to n − 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.html",
+    "json": "../maps/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.json",
+    "md": "../maps/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.md"
+  },
+  "number": "14.11",
+  "reference": "Theorem 14.11",
+  "topic_number": 14,
+  "ordinal": 11,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "14.11",
+    "title": "Expected log of the normalized partition function after removing one layer",
+    "reference": "Theorem 14.11",
+    "citation": "[DP, Theorem 14.11]",
+    "citation_latex": "\\cite[Theorem~14.11]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "14.11",
+    "reference": "Theorem 14.11",
+    "lean_name": "DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge",
+    "title": "Expected log of the normalized partition function after removing one layer",
+    "topic": "Delocalization and removal of a layer",
+    "pages": {
+      "md": "results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.md",
+      "html": "results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.html",
+      "json": "results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3",
+    "categories": [
+      "manuscript"
+    ],
+    "summary": "The paper credits Junk’s Corollary 1 for the comparison. Condition on the omitted increment, translate later layers and apply Jensen’s inequality. The library allows general increments and integrable disorder at an admissible inverse temperature.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [],
+    "relationship": "The Path Overlap manuscript motivates removing one layer. The ratio after restoring the layer is a weighted mean. At the terminal time the law before restoration is the predictive endpoint law.",
+    "featured": false,
+    "search_filters": [],
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, (3.15), p. 13. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Lemma 3.3, (3.15), p. 13",
+      "relationship": "Direct extension",
+      "reading": "The paper credits Junk’s Corollary 1 for the comparison. Condition on the omitted increment, translate later layers and apply Jensen’s inequality. The library allows general increments and integrable disorder at an admissible inverse temperature.",
+      "posted_version": null
+    }
+  }
+}

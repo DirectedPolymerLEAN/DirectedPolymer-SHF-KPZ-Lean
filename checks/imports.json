@@ -1,0 +1,1441 @@
+{
+  "DirectedPolymer": [
+    "DirectedPolymer.LatticeSite",
+    "DirectedPolymer.PathIncrements",
+    "DirectedPolymer.gibbsFactor",
+    "DirectedPolymer.pathPosition",
+    "DirectedPolymer.pathWeight",
+    "DirectedPolymer.pointToPlanePartitionFunction",
+    "DirectedPolymer.pointToPlanePartitionFunction_eq_tsum",
+    "DirectedPolymer.pointToPlanePartitionFunction_pos",
+    "DirectedPolymer.pointToPointPartitionFunction",
+    "DirectedPolymer.polymerMeasure",
+    "DirectedPolymer.referencePathProbability",
+    "DirectedPolymer.unnormalizedPolymerWeight"
+  ],
+  "DirectedPolymer.AlmostSureInvariance": [
+    "DirectedPolymer.IsBrownianMotionLaw",
+    "DirectedPolymer.abs_weightedPathExpectation_sub_mean_le",
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.ae_polymerExpectation_sub_referenceWalk_of_summable",
+    "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation",
+    "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation",
+    "DirectedPolymer.disorderTiltTotalVariationDistance",
+    "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_tendsto",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_tendsto_of_referenceWalk",
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability_consistent",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability_chapmanKolmogorov",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum",
+    "DirectedPolymer.integrable_weightedPathExpectation_and_integral",
+    "DirectedPolymer.integral_mul_ge_of_monotone_infinitePi",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart",
+    "DirectedPolymer.normalizedPointToPlane_mean_abs_error_le_of_second_moment",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerExpectation",
+    "DirectedPolymer.polymerExpectation_future_increments_uniform",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_tendsto",
+    "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_mean_sup",
+    "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform",
+    "DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.polymerPrefixProbability",
+    "DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio",
+    "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp",
+    "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.referenceWalkCovariance",
+    "DirectedPolymer.referenceWalkCovariance_posSemidef_and_variance",
+    "DirectedPolymer.referenceWalkIncrementLaw",
+    "DirectedPolymer.rescaledWalkPath",
+    "DirectedPolymer.rescaledWalkPath_finiteDimensional_tendsto",
+    "DirectedPolymer.rescaledWalkPath_isTightMeasureSet",
+    "DirectedPolymer.rescaledWalkPath_tendstoInDistribution",
+    "DirectedPolymer.simpleSymmetricStepDistribution_referenceWalkCovariance",
+    "DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.simpleSymmetric_ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.simpleSymmetric_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution",
+    "DirectedPolymer.truncatedCollisionGreenFunction",
+    "DirectedPolymer.truncatedCollisionGreenFunction_identities",
+    "DirectedPolymer.weightedPathExpectation",
+    "DirectedPolymer.weightedPathExpectation_increment_mono",
+    "DirectedPolymer.weightedPathExpectation_maximal_ineq",
+    "DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder"
+  ],
+  "DirectedPolymer.CoarseGraining": [
+    "DirectedPolymer.fractional_moment_bound_of_coarse_graining",
+    "DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction"
+  ],
+  "DirectedPolymer.CollisionSecondMoments": [
+    "DirectedPolymer.normalizedDisorderWeightVariance",
+    "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_bound_and_weakDisorder",
+    "DirectedPolymer.pathCollisionLocalTime",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "DirectedPolymer.referenceWalkCollisionProbability",
+    "DirectedPolymer.referenceWalkCollisionProbability_eq_tsum_transitionProbability_sq",
+    "DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one"
+  ],
+  "DirectedPolymer.CriticalInverseTemperature": [
+    "DirectedPolymer.criticalInverseTemperature",
+    "DirectedPolymer.disorderPhases_iff_canonical",
+    "DirectedPolymer.lintegral_min_normalizedPointToPlanePartitionFunction_le_of_inverseTemperature_le",
+    "DirectedPolymer.strongDisorder_iff_tendsto_lintegral_min_one_zero",
+    "DirectedPolymer.strongDisorder_of_criticalInverseTemperature_lt",
+    "DirectedPolymer.strongDisorder_of_inverseTemperature_le",
+    "DirectedPolymer.weakDisorder_of_inverseTemperature_le",
+    "DirectedPolymer.weakDisorder_of_lt_criticalInverseTemperature",
+    "DirectedPolymer.weakDisorder_zero"
+  ],
+  "DirectedPolymer.DisorderPhases": [
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.WeakDisorder",
+    "DirectedPolymer.disorderPhases_environmentShift",
+    "DirectedPolymer.disorderPhases_iff_lowerLimit",
+    "DirectedPolymer.disorderPhases_iff_uniformIntegrable",
+    "DirectedPolymer.disorder_zero_one_law",
+    "DirectedPolymer.environmentShift",
+    "DirectedPolymer.environmentShift_preserves_iid_law",
+    "DirectedPolymer.environmentShift_zero_and_comp",
+    "DirectedPolymer.normalizedPartitionFunctions_environmentShift",
+    "DirectedPolymer.partitionFunctions_environmentShift"
+  ],
+  "DirectedPolymer.Donsker": [
+    "DirectedPolymer.IsBrownianMotionLaw",
+    "DirectedPolymer.abs_weightedPathExpectation_sub_mean_le",
+    "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation",
+    "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation",
+    "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_tendsto",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_tendsto_of_referenceWalk",
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability_consistent",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability_chapmanKolmogorov",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum",
+    "DirectedPolymer.integrable_weightedPathExpectation_and_integral",
+    "DirectedPolymer.integral_mul_ge_of_monotone_infinitePi",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart",
+    "DirectedPolymer.polymerExpectation",
+    "DirectedPolymer.polymerExpectation_future_increments_uniform",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_tendsto",
+    "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform",
+    "DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk",
+    "DirectedPolymer.polymerPrefixProbability",
+    "DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio",
+    "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+    "DirectedPolymer.referenceWalkCovariance",
+    "DirectedPolymer.referenceWalkCovariance_posSemidef_and_variance",
+    "DirectedPolymer.referenceWalkIncrementLaw",
+    "DirectedPolymer.rescaledWalkPath",
+    "DirectedPolymer.rescaledWalkPath_finiteDimensional_tendsto",
+    "DirectedPolymer.rescaledWalkPath_isTightMeasureSet",
+    "DirectedPolymer.rescaledWalkPath_tendstoInDistribution",
+    "DirectedPolymer.simpleSymmetricStepDistribution_referenceWalkCovariance",
+    "DirectedPolymer.simpleSymmetric_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution",
+    "DirectedPolymer.weightedPathExpectation",
+    "DirectedPolymer.weightedPathExpectation_increment_mono",
+    "DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder"
+  ],
+  "DirectedPolymer.EndpointOverlapAndWeakDisorder": [
+    "DirectedPolymer.neg_log_normalizedPointToPlane_eventually_comparable_to_predictiveEndpointOverlap",
+    "DirectedPolymer.predictiveEndpointOverlap_comparison_with_endpointOverlap",
+    "DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap",
+    "DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae"
+  ],
+  "DirectedPolymer.EnvironmentTilts": [
+    "DirectedPolymer.exists_uniform_finite_environment_tilt_cost_bound",
+    "DirectedPolymer.finiteEnvironmentTiltDensity",
+    "DirectedPolymer.finite_environment_tilt_eq_withDensity_and_isProbabilityMeasure",
+    "DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt",
+    "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_and_integral_eq_one",
+    "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq",
+    "DirectedPolymer.integrable_rpow_and_integral_rpow_le_finite_environment_tilt"
+  ],
+  "DirectedPolymer.FiniteVolume": [
+    "DirectedPolymer.pointToPlanePartitionFunction_ne_top_of_finite_support",
+    "DirectedPolymer.pointToPointPartitionFunction_ne_top_of_finite_support",
+    "DirectedPolymer.simpleSymmetricStepDistribution"
+  ],
+  "DirectedPolymer.FiniteVolume.Identities": [
+    "DirectedPolymer.pointToPlanePartitionFunction_concatenation",
+    "DirectedPolymer.pointToPlanePartitionFunction_zero_duration",
+    "DirectedPolymer.pointToPointPartitionFunction_concatenation",
+    "DirectedPolymer.pointToPointPartitionFunction_zero_duration",
+    "DirectedPolymer.polymerMeasure_endpoint_probability"
+  ],
+  "DirectedPolymer.FiniteVolume.Overlaps": [
+    "DirectedPolymer.conditionalOverlap",
+    "DirectedPolymer.conditionalOverlap_and_expectedIntervalOverlap_bounds",
+    "DirectedPolymer.conditionalOverlap_eq_polymer_expectation_of_path_overlap",
+    "DirectedPolymer.expectedIntervalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths",
+    "DirectedPolymer.polymerVisitProbability",
+    "DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio",
+    "DirectedPolymer.polymerVisitProbability_normalization_and_bounds",
+    "DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap"
+  ],
+  "DirectedPolymer.FractionalMoments": [
+    "DirectedPolymer.integrable_rpow_and_integral_rpow_le",
+    "DirectedPolymer.integrable_rpow_and_integral_rpow_le_change_of_measure",
+    "DirectedPolymer.le_div_one_sub_of_finite_block_recursion",
+    "DirectedPolymer.le_div_one_sub_tsum_of_renewal_convolution_inequality",
+    "DirectedPolymer.rpow_sum_abs_le_sum_rpow_abs",
+    "DirectedPolymer.rpow_tsum_le_tsum_rpow"
+  ],
+  "DirectedPolymer.FreeEnergy": [
+    "DirectedPolymer.exists_unique_normalized_free_energy_ae_L1_limit",
+    "DirectedPolymer.exists_unique_normalized_free_energy_limit",
+    "DirectedPolymer.expected_log_normalizedPointToPlanePartitionFunction_superadditive",
+    "DirectedPolymer.normalizedFiniteFreeEnergy",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_bounds",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_ae_pos_finite_and_integrable_log",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionMomentSum",
+    "DirectedPolymer.normalized_free_energy_neg_of_endpoint_fractional_moment_sum_lt_one"
+  ],
+  "DirectedPolymer.FreeEnergy.Limits": [
+    "DirectedPolymer.normalizedFiniteFreeEnergy_eq_of_iid_laws",
+    "DirectedPolymer.normalizedFreeEnergy",
+    "DirectedPolymer.normalizedFreeEnergy_ae_L1_limit",
+    "DirectedPolymer.normalizedFreeEnergy_characterization",
+    "DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le",
+    "DirectedPolymer.normalizedFreeEnergy_zero",
+    "DirectedPolymer.original_expected_log_partition_function_tendsto"
+  ],
+  "DirectedPolymer.FreeEnergyAndL2": [
+    "DirectedPolymer.criticalInverseTemperatures_pos_of_three_le_supportAffineDimension",
+    "DirectedPolymer.finiteFreeEnergy_convex",
+    "DirectedPolymer.freeEnergy_continuous_and_tendstoUniformly",
+    "DirectedPolymer.freeEnergy_convex",
+    "DirectedPolymer.l2CriticalInverseTemperature",
+    "DirectedPolymer.l2CriticalInverseTemperature_endpoint",
+    "DirectedPolymer.l2CriticalInverseTemperature_eq_sSup_of_bounded_second_moments",
+    "DirectedPolymer.l2CriticalInverseTemperature_le_criticalInverseTemperature",
+    "DirectedPolymer.l2CriticalInverseTemperature_pos_iff",
+    "DirectedPolymer.normalizedDisorderWeightVariance_mono_and_strictMono_of_finite",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_sub_bounds",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature",
+    "DirectedPolymer.normalizedFreeEnergy_sub_bounds",
+    "DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt",
+    "DirectedPolymer.variance_mul_collisionGreenFunction_lt_one_of_lt_l2CriticalInverseTemperature"
+  ],
+  "DirectedPolymer.Frozen.CriticalInverseTemperature.C1": [
+    "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature"
+  ],
+  "DirectedPolymer.Frozen.CriticalInverseTemperature.C2": [
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_lt_criticalInverseTemperature"
+  ],
+  "DirectedPolymer.Frozen.DisorderMoments.M13_1": [
+    "DirectedPolymer.normalizedDisorderWeight_real_moment"
+  ],
+  "DirectedPolymer.Frozen.DisorderMoments.M13_2": [
+    "DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment"
+  ],
+  "DirectedPolymer.Frozen.DisorderMoments.M13_3": [
+    "DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp"
+  ],
+  "DirectedPolymer.Frozen.DisorderMoments.M13_4": [
+    "DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq"
+  ],
+  "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A5": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap"
+  ],
+  "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B1": [
+    "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le"
+  ],
+  "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B2": [
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder"
+  ],
+  "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B3": [
+    "DirectedPolymer.tendsto_expected_sup_single_time_overlap_zero_of_weakDisorder"
+  ],
+  "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B4": [
+    "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_weakDisorder"
+  ],
+  "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B5": [
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder"
+  ],
+  "DirectedPolymer.Frozen.EntropyCriteria.A3": [
+    "DirectedPolymer.disorderMassAtEssentialSupremum",
+    "DirectedPolymer.referenceWalkIncrementEntropy",
+    "DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one"
+  ],
+  "DirectedPolymer.Frozen.EntropyCriteria.B4": [
+    "DirectedPolymer.disorderMassAtEssentialSupremum",
+    "DirectedPolymer.referenceWalkIncrementEntropy",
+    "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv"
+  ],
+  "DirectedPolymer.Frozen.FirstCrossings.A1": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing",
+    "DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlane_first_crossing_decomposition",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing"
+  ],
+  "DirectedPolymer.Frozen.FirstCrossings.A2": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing",
+    "DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlane_first_crossing_identity_and_probability_le",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing"
+  ],
+  "DirectedPolymer.Frozen.FirstCrossings.A3": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.disorderPhases_iff_first_crossing_mean",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing",
+    "DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing"
+  ],
+  "DirectedPolymer.Frozen.FullPathOverlapSecondMomentRegime.C1": [
+    "DirectedPolymer.neg_expected_log_normalizedPointToPlane_le_of_variance_mul_green_lt_one"
+  ],
+  "DirectedPolymer.Frozen.FullPathOverlapSecondMomentRegime.C2": [
+    "DirectedPolymer.expected_full_path_overlap_two_sided_of_variance_mul_green_lt_one"
+  ],
+  "DirectedPolymer.Frozen.FullPathOverlapSecondMomentRegime.C3": [
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds"
+  ],
+  "DirectedPolymer.Frozen.GaussianConvexity.G1": [
+    "Critical2DKPZ.IsEhrhardType",
+    "DirectedPolymer.isEhrhardType_map_of_convex_gaussian"
+  ],
+  "DirectedPolymer.Frozen.GaussianConvexity.G2": [
+    "Critical2DKPZ.IsEhrhardType",
+    "DirectedPolymer.isEhrhardType_iff_exists_monotone_convex"
+  ],
+  "DirectedPolymer.Frozen.GaussianConvexity.G3": [
+    "Critical2DKPZ.IsEhrhardType",
+    "DirectedPolymer.isEhrhardType_of_tendsto"
+  ],
+  "DirectedPolymer.Frozen.GaussianConvexity.G4": [
+    "Critical2DKPZ.IsEhrhardType",
+    "DirectedPolymer.integrable_exp_mul_of_isEhrhardType"
+  ],
+  "DirectedPolymer.Frozen.GaussianConvexity.M1": [
+    "Critical2DKPZ.IsEhrhardType",
+    "DirectedPolymer.isEhrhardType_normalized_moment_bounds"
+  ],
+  "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.B": [
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian"
+  ],
+  "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.C": [
+    "DirectedPolymer.neg_normalizedFiniteFreeEnergy_eq_integral_overlap_gaussian"
+  ],
+  "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.D": [
+    "DirectedPolymer.tendsto_expected_full_path_overlap_of_differentiable_gaussian"
+  ],
+  "DirectedPolymer.Frozen.GaussianPartitionFunction.P3": [
+    "Critical2DKPZ.IsEhrhardType",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian"
+  ],
+  "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricCriticalMoment": [
+    "DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one"
+  ],
+  "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricStrongDisorderCondition": [
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder"
+  ],
+  "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricWeakDisorder": [
+    "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one"
+  ],
+  "DirectedPolymer.Frozen.HigherMoments.WeakDisorderCriterion": [
+    "DirectedPolymer.weakDisorder_of_uniform_rpow_moment_bound"
+  ],
+  "DirectedPolymer.Frozen.InfiniteVolume.B1": [
+    "DirectedPolymer.ae_tendsto_expected_collision_count_infiniteVolume",
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.polymerPrefixProbability"
+  ],
+  "DirectedPolymer.Frozen.InfiniteVolume.C1": [
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.polymerPrefixProbability",
+    "DirectedPolymer.weighted_expected_collision_count_tail_iSup"
+  ],
+  "DirectedPolymer.Frozen.InfiniteVolume.C2": [
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.polymerPrefixProbability",
+    "DirectedPolymer.weighted_expected_collision_count_infiniteVolume"
+  ],
+  "DirectedPolymer.Frozen.InfiniteVolume.C3": [
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.measure_iSup_expected_collision_count_tail_ge_le",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.polymerPrefixProbability"
+  ],
+  "DirectedPolymer.Frozen.InfiniteVolume.C4": [
+    "DirectedPolymer.ae_tendsto_iSup_expected_collision_count_tail_zero",
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.polymerPrefixProbability"
+  ],
+  "DirectedPolymer.Frozen.InfiniteVolume.C5": [
+    "DirectedPolymer.ae_tendsto_polymerVisitProbability_sum_squared_error_zero",
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom",
+    "DirectedPolymer.polymerPrefixProbability"
+  ],
+  "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C1": [
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C2": [
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le_explicit"
+  ],
+  "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C3": [
+    "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A1": [
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2": [
+    "DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A3": [
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A4": [
+    "DirectedPolymer.normalizedPointToPlane_covariance",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A5": [
+    "DirectedPolymer.normalizedPointToPlane_covariance_limit_and_error",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A6": [
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A7": [
+    "DirectedPolymer.normalizedPointToPlane_averaged_mixed_second_moment",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1": [
+    "DirectedPolymer.exists_positive_collision_tilt_iff",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B2": [
+    "DirectedPolymer.normalizedPointToPlane_weighted_collision_exponential_moment_iSup",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3": [
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B4": [
+    "DirectedPolymer.expected_full_path_overlap_le_of_log_moment",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5": [
+    "DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B6": [
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.polymer_collision_exponential_moment_and_full_path_overlap_gaussian",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.Frozen.NegativeMoments.A3": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.condExp_convex_ratio_le",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw_eq_map_and_mean",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment",
+    "DirectedPolymer.valueAtFirstCrossing"
+  ],
+  "DirectedPolymer.Frozen.NegativeMoments.B1": [
+    "DirectedPolymer.normalizedPointToPlane_negative_moment_limit_and_supremum"
+  ],
+  "DirectedPolymer.Frozen.NegativeMoments.B2": [
+    "DirectedPolymer.measure_inf_normalizedPointToPlane_le"
+  ],
+  "DirectedPolymer.Frozen.NegativeMoments.B3": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing",
+    "DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing"
+  ],
+  "DirectedPolymer.Frozen.NegativeMoments.B4": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing",
+    "DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing"
+  ],
+  "DirectedPolymer.Frozen.NegativeMomentsAndCollisions.A4": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.condExp_convex_ratio_le",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw_eq_map_and_mean",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing",
+    "DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound"
+  ],
+  "DirectedPolymer.Frozen.NegativeMomentsAndCollisions.C1": [
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.uniform_exponential_moment_collisions_and_full_path_overlap"
+  ],
+  "DirectedPolymer.Frozen.NegativeMomentsAndCollisions.C2": [
+    "DirectedPolymer.measure_exists_full_path_overlap_ge_log_add_le"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndDowncrossing.A1": [
+    "DirectedPolymer.ae_tendsto_expected_collision_count_of_variance_mul_green_lt_one"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndDowncrossing.A2": [
+    "DirectedPolymer.ae_iSup_expected_collision_count_lt_top_of_variance_mul_green_lt_one"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndDowncrossing.A3": [
+    "DirectedPolymer.measure_iSup_expected_collision_count_ge_le"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndDowncrossing.A4": [
+    "DirectedPolymer.tendsto_expected_collision_count_Lp_of_variance_mul_green_lt_one"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.A1": [
+    "DirectedPolymer.expected_full_path_overlap_sq_le_neg_normalizedFiniteFreeEnergy_gaussian"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.A2": [
+    "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.A3": [
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B1": [
+    "DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B2": [
+    "DirectedPolymer.polymerVisitProbability_without_terminal_layer_eq_predictiveEndpointProbability"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3": [
+    "DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B4": [
+    "DirectedPolymer.expected_overlap_after_reweighting_ge"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B5": [
+    "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B6": [
+    "DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc"
+  ],
+  "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B7": [
+    "DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc"
+  ],
+  "DirectedPolymer.Frozen.PathTiltAndSingleCell.BlockRestriction": [
+    "DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt"
+  ],
+  "DirectedPolymer.Frozen.PathTiltAndSingleCell.EventCriterion": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell"
+  ],
+  "DirectedPolymer.Frozen.PathTiltAndSingleCell.GoodPaths": [
+    "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths"
+  ],
+  "DirectedPolymer.Frozen.PathTiltAndSingleCell.HalfMomentCriterion": [
+    "DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event"
+  ],
+  "DirectedPolymer.Frozen.PathTiltAndSingleCell.PathAverage": [
+    "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_eq_tsum_pathTiltedDisorderMeasure"
+  ],
+  "DirectedPolymer.Frozen.PathTiltAndSingleCell.WeightedCriterion": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell"
+  ],
+  "DirectedPolymer.Frozen.PolymerChaos.PC4_1": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.pathArrivalSites",
+    "DirectedPolymer.randomSet_partitionFunction_chaos",
+    "DirectedPolymer.referenceWalkVisitWeight",
+    "DirectedPolymer.referenceWalkVisitWeight_support_and_bound",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.Frozen.PolymerChaos.PC4_2": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.pathArrivalSites",
+    "DirectedPolymer.randomSet_partitionFunction_chaos",
+    "DirectedPolymer.referenceWalkVisitWeight",
+    "DirectedPolymer.referenceWalkVisitWeight_eq_prod_transition",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.Frozen.PolymerChaos.PC4_3": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments",
+    "DirectedPolymer.pathArrivalSites",
+    "DirectedPolymer.randomSet_partitionFunction_chaos",
+    "DirectedPolymer.referenceWalkVisitWeight",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.Frozen.PolymerChaos.PC4_4": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.pathArrivalSites",
+    "DirectedPolymer.randomSet_partitionFunction_chaos",
+    "DirectedPolymer.referenceWalkVisitWeight",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.Frozen.PolymerChaos.PC6_3": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment",
+    "DirectedPolymer.pathArrivalSites",
+    "DirectedPolymer.randomSet_partitionFunction_chaos",
+    "DirectedPolymer.referenceWalkVisitWeight",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.A1": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.convexOrder_iff_integral_posPart_le",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.A2": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.convexOrder_iff_integral_min_ge_of_nonneg",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.A3": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.convexOrder_condExp",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.A4": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.ConvexOrder.integral_le_of_convexOn_Ioi",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.A5": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.ConvexOrder.lintegral_rpow_le_of_nonneg",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.A6": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.ConvexOrder.lintegral_rpow_ge_of_nonneg",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.B1": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw_eq_map_and_mean",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.B2": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.convexOrder_of_inverseTemperature_le",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.B3": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.convexOrder_of_normalizedDisorderWeight",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.B4": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.convexOrder_of_convolution",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.B5": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.disorderPhases_of_convexOrder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.B6": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.normalizedFreeEnergy_le_of_convexOrder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.C6": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder"
+  ],
+  "DirectedPolymer.Frozen.PolymerComparisons.C7": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC1_1": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.integral_chaosMonomial_mul"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC1_2": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC1_3": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC1_4": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC1_5": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC1_6": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC2_1": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC2_2": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC2_3": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC2_4": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC3_1": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC3_2": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.Frozen.PolynomialChaos.PC3_3": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.randomSet_partitionFunction_chaos"
+  ],
+  "DirectedPolymer.Frozen.RecurrentCollisions.A2": [
+    "DirectedPolymer.disorderTiltTotalVariationDistance",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+    "DirectedPolymer.truncatedCollisionGreenFunction",
+    "DirectedPolymer.truncatedCollisionGreenFunction_identities"
+  ],
+  "DirectedPolymer.Frozen.RecurrentCollisions.A3": [
+    "DirectedPolymer.criticalInverseTemperature_eq_zero_iff_l2CriticalInverseTemperature_eq_zero",
+    "DirectedPolymer.disorderTiltTotalVariationDistance",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.truncatedCollisionGreenFunction",
+    "DirectedPolymer.truncatedCollisionGreenFunction_identities"
+  ],
+  "DirectedPolymer.Frozen.RecurrentCollisions.A4": [
+    "DirectedPolymer.criticalInverseTemperatures_eq_zero_iff_collisionGreenFunction_eq_top",
+    "DirectedPolymer.disorderTiltTotalVariationDistance",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.truncatedCollisionGreenFunction",
+    "DirectedPolymer.truncatedCollisionGreenFunction_identities"
+  ],
+  "DirectedPolymer.Frozen.RenewalMoments.M5_2": [
+    "DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.ExceedanceProbability": [
+    "DirectedPolymer.probability_blockPartitionFunctionExceedanceEvent_le"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.FractionalMomentBound": [
+    "DirectedPolymer.integral_rpow_normalizedPointToPlanePartitionFunction_le_of_block_tail"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.FractionalMomentDecay": [
+    "DirectedPolymer.tendsto_mul_integral_rpow_of_logarithmic_short_block_tail"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.NegativeFreeEnergy": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.SimpleSymmetricSquareRoot": [
+    "DirectedPolymer.exists_small_sqrt_moment_simpleSymmetric_of_logarithmic_short_block_tail"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.SizeBiasedComplement": [
+    "DirectedPolymer.sizeBiasedDisorderMeasure_compl_blockPartitionFunctionExceedanceEvent_le"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.SizeBiasedTail": [
+    "DirectedPolymer.mul_probability_lt_normalizedPointToPlanePartitionFunction_le_sizeBiasedDisorderMeasure"
+  ],
+  "DirectedPolymer.Frozen.ShortBlockTails.WeightedMeasureLowerBound": [
+    "DirectedPolymer.mul_measure_le_withDensity_of_le_on"
+  ],
+  "DirectedPolymer.Frozen.StoppedMoments.B3": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing"
+  ],
+  "DirectedPolymer.Frozen.StoppedMoments.C3": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.condExp_convex_ratio_le",
+    "DirectedPolymer.firstCrossingTime",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw_eq_map_and_mean",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "DirectedPolymer.valueAtFirstCrossing",
+    "DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound",
+    "DirectedPolymer.weakDisorder_iff_lintegral_iSup_lt_top"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.A1": [
+    "DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.A2": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.A3": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart_pow",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.A4": [
+    "DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.B4": [
+    "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.B5": [
+    "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.B6": [
+    "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.B7": [
+    "DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.C1": [
+    "DirectedPolymer.logarithmic_short_block_tail_of_strongDisorder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.C2": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.C3": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.strongDisorder_iff_normalizedFreeEnergy_neg_of_l2CriticalInverseTemperature_lt",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.C4": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.C5": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.truncatedCollisionGreenFunction",
+    "DirectedPolymer.weakDisorder_at_criticalInverseTemperature_of_l2CriticalInverseTemperature_lt"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.C6": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.StrongDisorderGap.C7": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "DirectedPolymer.simpleSymmetric_weakDisorder_at_criticalInverseTemperature",
+    "DirectedPolymer.truncatedCollisionGreenFunction"
+  ],
+  "DirectedPolymer.Frozen.TransitionAveragedMoments.M1": [
+    "DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.IsEhrhardType": [
+    "Critical2DKPZ.IsEhrhardType"
+  ],
+  "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio": [
+    "Critical2DKPZ.logMGFRatio"
+  ],
+  "DirectedPolymer.L2AndConcentration": [
+    "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_eq_normalized",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_tendsto_L2_of_variance_mul_green_lt_one"
+  ],
+  "DirectedPolymer.LocalizationAndBridges": [
+    "DirectedPolymer.conditionalOverlap_sq_le_expectedIntervalOverlap",
+    "DirectedPolymer.exists_mem_support_expectedIntervalOverlap_le_conditionalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap",
+    "DirectedPolymer.expected_overlap_bounds_for_path_law",
+    "DirectedPolymer.pathSegmentIncrements",
+    "DirectedPolymer.pathSegmentIncrements_given_exterior",
+    "DirectedPolymer.pointToPointPartitionFunction_pos_iff",
+    "DirectedPolymer.pointToPointPolymerMeasure",
+    "DirectedPolymer.pointToPointPolymerMeasure_apply",
+    "DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions",
+    "DirectedPolymer.pointToPointPolymerMeasure_position",
+    "DirectedPolymer.polymerMeasure_filter_endpoint_eq_pointToPointPolymerMeasure",
+    "DirectedPolymer.polymerMeasure_filter_two_positions",
+    "DirectedPolymer.polymerMeasure_two_positions"
+  ],
+  "DirectedPolymer.MartingaleLimits": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_ae_tendsto_lowerLimit",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_fractional_moments_tendsto",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_strong_disorder_consequences",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_uniformIntegrable_iff"
+  ],
+  "DirectedPolymer.MeanSquareConvergenceRate": [
+    "DirectedPolymer.normalizedPointToPlane_mean_square_error_two_sided_of_memLp",
+    "DirectedPolymer.normalizedPointToPlane_tendsto_mean_square_error_div_collision_tail",
+    "DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail"
+  ],
+  "DirectedPolymer.MixedSecondMomentsAndOverlap.D1": [
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.MixedSecondMomentsAndOverlap.D2": [
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites"
+  ],
+  "DirectedPolymer.MixedSecondMomentsAndOverlap.D3": [
+    "DirectedPolymer.pathCollisionLocalTimeFromSites"
+  ],
+  "DirectedPolymer.MixedSecondMomentsAndOverlap.D4": [
+    "DirectedPolymer.polymerPairExpectation"
+  ],
+  "DirectedPolymer.OverlapAndLayerRemoval": [
+    "DirectedPolymer.weightWithoutTimeLayer"
+  ],
+  "DirectedPolymer.PolymerAndWalkIdentities": [
+    "DirectedPolymer.backwardPolymerTransitionProbability",
+    "DirectedPolymer.backwardPolymerTransitionProbability_chapmanKolmogorov",
+    "DirectedPolymer.backwardPolymerTransitionProbability_one_step",
+    "DirectedPolymer.forwardPolymerTransitionProbability",
+    "DirectedPolymer.forwardPolymerTransitionProbability_chapmanKolmogorov",
+    "DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio",
+    "DirectedPolymer.forwardPolymerTransitionProbability_one_step",
+    "DirectedPolymer.hasDerivAt_log_partitionFunction_update_site",
+    "DirectedPolymer.hasDerivAt_polymerExpectation_update_site",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_iff_exp_mul_meeting_probability",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability",
+    "DirectedPolymer.partitionFunctionWithTerminalCondition",
+    "DirectedPolymer.partitionFunction_mul_site_weight",
+    "DirectedPolymer.polymerExpectation_mul_site_weight",
+    "DirectedPolymer.polymerMeasureWithTerminalCondition",
+    "DirectedPolymer.polymerMeasure_future_given_past",
+    "DirectedPolymer.polymerMeasure_past_given_future",
+    "DirectedPolymer.polymerVisitProbability_update_site_from_zero",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_meeting_probability_div",
+    "DirectedPolymer.referenceWalkFirstReturnProbability",
+    "DirectedPolymer.referenceWalkFirstReturnProbability_differenceStepDistribution",
+    "DirectedPolymer.referenceWalkMeetingProbability",
+    "DirectedPolymer.referenceWalkMeetingProbability_eq_difference_return_probability",
+    "DirectedPolymer.referenceWalkMeetingProbability_simpleSymmetric_eq_return_probability",
+    "DirectedPolymer.referenceWalkReturnProbability",
+    "DirectedPolymer.referenceWalk_first_return_renewal",
+    "DirectedPolymer.referenceWalk_total_collisions_geometric",
+    "DirectedPolymer.sum_sq_deriv_log_partitionFunction_eq_sum_sq_visit",
+    "DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap",
+    "DirectedPolymer.tendsto_referenceWalk_collision_probabilities"
+  ],
+  "DirectedPolymer.PolymerChaos.PathArrivalSites": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.pathArrivalSites",
+    "DirectedPolymer.randomSet_partitionFunction_chaos",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos.resample",
+    "DirectedPolymer.HasPolynomialChaos.restrict",
+    "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "DirectedPolymer.chaosMonomial",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.pathArrivalSites",
+    "DirectedPolymer.randomSet_partitionFunction_chaos",
+    "DirectedPolymer.referenceWalkVisitWeight",
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter"
+  ],
+  "DirectedPolymer.PolynomialChaos.ChaosMonomial": [
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.PolynomialChaos.HasPolynomialChaos": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.chaosMonomial"
+  ],
+  "DirectedPolymer.PredictiveOverlapAndSecondMoments": [
+    "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc",
+    "DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_eq_top_of_weakDisorder",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_ratio_eq_predictive_weighted_mean",
+    "DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_uniform_small_beta_and_weakDisorder",
+    "DirectedPolymer.predictiveEndpointOverlap",
+    "DirectedPolymer.predictiveEndpointProbability",
+    "DirectedPolymer.predictiveEndpointProbability_normalization_and_overlap_bounds",
+    "DirectedPolymer.weightedMean_log_expectation_and_second_moment_le",
+    "DirectedPolymer.weightedMean_neg_log_expectation_ge"
+  ],
+  "DirectedPolymer.RandomEnvironment": [
+    "DirectedPolymer.annealedFreeEnergy",
+    "DirectedPolymer.disorderFiltration",
+    "DirectedPolymer.exists_real_martingale_version_normalizedPointToPlanePartitionFunction",
+    "DirectedPolymer.normalizedDisorderWeight",
+    "DirectedPolymer.normalizedDisorderWeight_mean_one",
+    "DirectedPolymer.normalizedGibbsFactor",
+    "DirectedPolymer.normalizedPartitionFunctions_eq_partitionFunctions_with_normalized_weights",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_first_moment",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property",
+    "DirectedPolymer.normalizedPointToPointPartitionFunction",
+    "DirectedPolymer.normalizedPointToPointPartitionFunction_first_moment",
+    "DirectedPolymer.referenceWalkTransitionProbability"
+  ],
+  "DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent": [
+    "DirectedPolymer.blockPartitionFunctionExceedanceEvent"
+  ],
+  "DirectedPolymer.RandomEnvironment.HasLogarithmicShortBlockTail": [
+    "DirectedPolymer.HasLogarithmicShortBlockTail"
+  ],
+  "DirectedPolymer.ReferenceWalk.Estimates": [
+    "DirectedPolymer.differenceStepDistribution",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_lt_top",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_pos",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_simpleSymmetric_lt_top",
+    "DirectedPolymer.referenceWalkCollisionProbability_eq_difference_return_probability",
+    "DirectedPolymer.referenceWalkCollisionProbability_eq_return_probability_of_symmetric",
+    "DirectedPolymer.referenceWalkCollisionProbability_first_moment_summable",
+    "DirectedPolymer.referenceWalkCollisionProbability_rpow_summable",
+    "DirectedPolymer.referenceWalkCollisionProbability_simpleSymmetric_eq_return_probability",
+    "DirectedPolymer.referenceWalkCollisionProbability_simpleSymmetric_first_moment_summable",
+    "DirectedPolymer.referenceWalkCollisionProbability_simpleSymmetric_rpow_summable",
+    "DirectedPolymer.referenceWalkTransitionProbability_concatenation",
+    "DirectedPolymer.referenceWalkTransitionProbability_simpleSymmetric_upper",
+    "DirectedPolymer.referenceWalkTransitionProbability_upper",
+    "DirectedPolymer.stepDistributionSupportAffineDimension",
+    "DirectedPolymer.stepDistributionSupportAffineDimension_simpleSymmetric"
+  ],
+  "DirectedPolymer.ReferenceWalkExtensions": [
+    "DirectedPolymer.referenceWalkCollisionProbability_two_sided_of_memLp",
+    "DirectedPolymer.referenceWalkTransitionProbability_gaussian_upper",
+    "DirectedPolymer.referenceWalk_maximal_displacement_le_of_subgaussian"
+  ],
+  "DirectedPolymer.Renewal": [
+    "DirectedPolymer.renewalKernelConvolution",
+    "DirectedPolymer.renewalKernelConvolution_exp_tilt"
+  ],
+  "DirectedPolymer.Renewal.BasicEstimates": [
+    "DirectedPolymer.exponentiallyTiltedRenewalKernel",
+    "DirectedPolymer.exponentiallyTiltedRenewalKernel_nonneg_summable_and_tsum",
+    "DirectedPolymer.renewalKernelConvolution_mono",
+    "DirectedPolymer.renewalKernelConvolution_nonneg",
+    "DirectedPolymer.renewalKernelConvolution_summable_and_tsum",
+    "DirectedPolymer.renewalMassFunction",
+    "DirectedPolymer.renewalMassFunction_nonneg_and_le_one",
+    "DirectedPolymer.renewalMassFunction_summable_and_tsum_of_tsum_lt_one",
+    "DirectedPolymer.summable_and_pos_exponentiallyTiltedRenewalWeights_of_nonpos"
+  ],
+  "DirectedPolymer.Renewal.Counts": [
+    "DirectedPolymer.renewalCount",
+    "DirectedPolymer.renewalCountLaplaceTransform",
+    "DirectedPolymer.renewalCountLaplaceTransform_antitone_horizon",
+    "DirectedPolymer.renewalCountLaplaceTransform_antitone_penalty",
+    "DirectedPolymer.renewalCountLaplaceTransform_eq_first_gap",
+    "DirectedPolymer.renewalCountLaplaceTransform_initial_values",
+    "DirectedPolymer.renewalCountLaplaceTransform_le_exp_add_truncated_gap_mean",
+    "DirectedPolymer.renewalCountLaplaceTransform_le_of_finite_gap_moment",
+    "DirectedPolymer.renewalCountLaplaceTransform_le_of_survival_le",
+    "DirectedPolymer.renewalCountLaplaceTransform_pos_and_le_one",
+    "DirectedPolymer.renewalCount_le_horizon",
+    "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics",
+    "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_quadratic_gap_bound"
+  ],
+  "DirectedPolymer.Renewal.Equations": [
+    "DirectedPolymer.le_of_renewal_convolution_inequalities",
+    "DirectedPolymer.renewalMassFunction_eq_sum_first_gap",
+    "DirectedPolymer.renewalMassFunction_eq_sum_last_gap",
+    "DirectedPolymer.renewalMassFunction_mono",
+    "DirectedPolymer.renewalMassFunction_self",
+    "DirectedPolymer.sum_range_le_of_renewal_convolution_inequality",
+    "DirectedPolymer.summable_and_tsum_le_of_renewal_convolution_inequality"
+  ],
+  "DirectedPolymer.SharpSecondMoments": [
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup"
+  ],
+  "DirectedPolymer.SizeBiasedDisorder": [
+    "DirectedPolymer.integrable_sizeBiasedDisorderMeasure_iff",
+    "DirectedPolymer.integral_rpow_normalizedPointToPlanePartitionFunction_le_of_sizeBiasedDisorderMeasure_event",
+    "DirectedPolymer.integral_sizeBiasedDisorderMeasure",
+    "DirectedPolymer.lintegral_rpow_le_of_withDensity_event",
+    "DirectedPolymer.lintegral_sizeBiasedDisorderMeasure",
+    "DirectedPolymer.sizeBiasedDisorderMeasure",
+    "DirectedPolymer.sizeBiasedDisorderMeasure_self",
+    "DirectedPolymer.sizeBiasedDisorderMeasure_spec"
+  ],
+  "DirectedPolymer.SizeBiasedPathDisorder": [
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure",
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure_map_snd",
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure_spec"
+  ],
+  "DirectedPolymer.Spine": [
+    "DirectedPolymer.iIndepFun_and_identDistrib_partitionFunction_along_spine",
+    "DirectedPolymer.iIndepFun_and_identDistrib_spineBlock",
+    "DirectedPolymer.pathTiltedDisorderMeasure",
+    "DirectedPolymer.pathTiltedDisorderMeasure_spec",
+    "DirectedPolymer.probability_all_partitionFunctions_along_spine_le",
+    "DirectedPolymer.probability_no_success_eq_prod",
+    "DirectedPolymer.probability_no_success_le_exp_neg_sum",
+    "DirectedPolymer.probability_no_success_le_pow_and_exp",
+    "DirectedPolymer.probability_some_target_missed_by_independent_samples",
+    "DirectedPolymer.probability_some_target_missed_le_card_mul_exp",
+    "DirectedPolymer.sizeBiasedDisorderMeasure_spine_representation",
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure_apply_singleton_prod",
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure_spine_representation",
+    "DirectedPolymer.spineBlock",
+    "DirectedPolymer.spineEnvironment",
+    "DirectedPolymer.spineSites"
+  ],
+  "DirectedPolymer.TiltedBlocksAndDisorder": [
+    "DirectedPolymer.iIndepFun_of_disjoint_coordinate_sets",
+    "DirectedPolymer.identDistrib_block_pathTiltedDisorderMeasure",
+    "DirectedPolymer.identDistrib_restrict_finite_environment_tilt",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder",
+    "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg"
+  ],
+  "DirectedPolymer.WalkBounds": [
+    "DirectedPolymer.coarseLatticeCell",
+    "DirectedPolymer.kolmogorov_maximal_inequality",
+    "DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail",
+    "DirectedPolymer.referenceWalk_displacement_le",
+    "DirectedPolymer.referenceWalk_displacement_le_of_subgaussian",
+    "DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le",
+    "DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le_exp",
+    "DirectedPolymer.referenceWalk_maximal_displacement_le",
+    "DirectedPolymer.referenceWalk_maximal_displacement_simpleSymmetric_le",
+    "DirectedPolymer.referenceWalk_probability_coarseLatticeCell_le",
+    "DirectedPolymer.simpleSymmetricStepDistribution_hasSubgaussianMGF",
+    "DirectedPolymer.simpleSymmetricStepDistribution_mean_and_second_moment"
+  ],
+  "DirectedPolymer.WeightedCollisionSummability": [
+    "DirectedPolymer.referenceWalkCollisionProbability_rpow_summable_iff_of_memLp"
+  ]
+}

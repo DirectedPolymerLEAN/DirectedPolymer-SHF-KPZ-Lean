@@ -1,0 +1,225 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one",
+  "kind": "theorem",
+  "title": "Supremum of the mean squared deviation of Wₙ from one",
+  "group": "The criterion and its consequences",
+  "search_terms": [
+    "distance from one",
+    "largest mean square",
+    "uniform mean square deviation from one",
+    "supremum",
+    "normalized partition function",
+    "deviation from one",
+    "The criterion and its consequences",
+    "Theorem 4.17",
+    "[DP, Theorem 4.17]",
+    "Largest mean square deviation from one",
+    "Supremum of the mean squared deviation of Wₙ from one"
+  ],
+  "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+  "lookup": "import DirectedPolymer.PredictiveOverlapAndSecondMoments\n#check DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one",
+  "statement": "Fix m, x and assume σ(β)² G < 1. supₙ E[(Wₙ − 1)²] = σ(β)² G/(1 − σ(β)² G).",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite.",
+    "Starting at time m and site x, Wₙ is the walk average of the product of normalized weights Y at the next n arrivals, with free endpoint. The initial site carries no weight. Mₙ = E[Wₙ²] averages over the field."
+  ],
+  "assumptions": "Fix m, x and assume σ(β)² G < 1.",
+  "qualifications": [
+    "The supremum is over durations after taking expectations. The result gives the same value for all starts."
+  ],
+  "declaration": "theorem normalizedPointToPlane_iSup_mean_square_deviation_from_one : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d)\n  (hSmall : normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p < 1),\n  let W : ℕ → Ω → ℝ≥0∞ := fun k η =>\n    normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) m (m + k) (Nat.le_add_right m k) x\n  let r := normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p\n  (⨆ k : ℕ, ∫⁻ η, ENNReal.ofReal (((W k η).toReal - 1) ^ 2) ∂P) = r / (1 - r)\n)",
+  "examples": [],
+  "proof_idea": "Use E[Wₙ] = 1 to subtract one from the exact second-moment supremum.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines earlier formalizations of martingales, sharp second moments and weak disorder.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "eeb85b09358311d97f6217350b73f6749d0fea6ce6e3ffee67d05a0a7d2d551f",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "b11814dc7a7cf225f518ea8e5eb56cdd4f4168794be3884613ed1bd7fdaa41fc"
+  },
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_uniform_small_beta_and_weakDisorder",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PredictiveOverlapAndSecondMoments.B4",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "eeb85b09358311d97f6217350b73f6749d0fea6ce6e3ffee67d05a0a7d2d551f",
+    "relationship": "Subtracting one from each second moment gives the mean square deviation from the mean. The finite-time moments are nondecreasing.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "8",
+        "role": "Martingale comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses the strict second-moment condition for simple symmetric walk. Bounded second moments imply convergence in mean square. Statements about the limit outside that range require a separate argument.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "17",
+        "role": "Consequence of the simple walk formula",
+        "version": "preprint",
+        "locator": "pp. 2–3 and 17 · (2), condition (L2), (39) and the line after (39)",
+        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. The mean is one. Subtract one from the second moment after (39) and use monotonicity and convergence in mean square to obtain the supremum. This is a deduction from the simple walk calculation.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Fix m, x and assume σ(β)² G < 1. supₙ E[(Wₙ − 1)²] = σ(β)² G/(1 − σ(β)² G).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.md"
+  },
+  "number": "4.17",
+  "reference": "Theorem 4.17",
+  "topic_number": 4,
+  "ordinal": 17,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.17",
+    "title": "Supremum of the mean squared deviation of Wₙ from one",
+    "reference": "Theorem 4.17",
+    "citation": "[DP, Theorem 4.17]",
+    "citation_latex": "\\cite[Theorem~4.17]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.17",
+    "reference": "Theorem 4.17",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one",
+    "title": "Supremum of the mean squared deviation of Wₙ from one",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one.json"
+    },
+    "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Subtract one from each second moment and use monotonicity in the duration.",
+    "status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "8",
+        "role": "Martingale comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses the strict second-moment condition for simple symmetric walk. Bounded second moments imply convergence in mean square. Statements about the limit outside that range require a separate argument.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "17",
+        "role": "Consequence of the simple walk formula",
+        "version": "preprint",
+        "locator": "pp. 2–3 and 17 · (2), condition (L2), (39) and the line after (39)",
+        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. The mean is one. Subtract one from the second moment after (39) and use monotonicity and convergence in mean square to obtain the supremum. This is a deduction from the simple walk calculation.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      }
+    ],
+    "relationship": "Subtracting one from each second moment gives the mean square deviation from the mean. The finite-time moments are nondecreasing.",
+    "featured": false,
+    "search_filters": []
+  }
+}

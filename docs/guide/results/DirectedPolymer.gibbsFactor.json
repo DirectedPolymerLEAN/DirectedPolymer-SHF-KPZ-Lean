@@ -1,0 +1,180 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.gibbsFactor",
+  "kind": "definition",
+  "title": "Gibbs weight at a single site",
+  "group": "Gibbs weights and finite support",
+  "search_terms": [
+    "Gibbs weights and finite support",
+    "Definition 1.14",
+    "[DP, Definition 1.14]",
+    "Exponential weights in a fixed environment",
+    "Gibbs weight at a single site"
+  ],
+  "recommended_import": "DirectedPolymer",
+  "lookup": "import DirectedPolymer\n#check DirectedPolymer.gibbsFactor",
+  "statement": "At a site z and positive time k, the Gibbs factor is exp(βω(k,z)). Any real inverse temperature β and real disorder values give finite strictly positive weights.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "A Gibbs factor uses a real field. The two finiteness results require a step distribution of finite support, without any integrability assumption on the environment.",
+  "qualifications": [
+    "Finite support is sufficient for these finiteness results. The positivity statement for the free endpoint uses a weaker assumption."
+  ],
+  "declaration": "noncomputable def gibbsFactor {d : ℕ+} (β : ℝ)\n    (ω : ℕ+ × LatticeSite d → ℝ) : ℕ+ × LatticeSite d → {r : ℝ // 0 < r} :=\n  fun j => ⟨Real.exp (β * ω j), Real.exp_pos _⟩",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "E. Bates",
+      "work": "Localization of directed polymers with general reference walk",
+      "location": "Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11",
+      "scope": "Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Localization of directed polymers with general reference walk",
+          "url": "https://doi.org/10.1214/18-ejp158",
+          "work_id": "1"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The finite-path construction uses Mathlib probability mass functions and extended nonnegative sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "4270e83a3aa7769a92d7a8b97be511366a27daf865a5e5a5988cac3da79df0b2",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5ac1f7bd1f86b1b201542357ace4f955919b647b9b369caac4935fe3c7a5d73e"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.gibbsFactor.md",
+    "html": "results/DirectedPolymer.gibbsFactor.html",
+    "json": "results/DirectedPolymer.gibbsFactor.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.pointToPlanePartitionFunction_pos",
+    "DirectedPolymer.polymerMeasure_endpoint_probability",
+    "DirectedPolymer.annealedFreeEnergy",
+    "DirectedPolymer.simpleSymmetricStepDistribution"
+  ],
+  "available_imports": [
+    "DirectedPolymer"
+  ],
+  "defining_module": "DirectedPolymer.Foundations.GibbsFactor",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "4270e83a3aa7769a92d7a8b97be511366a27daf865a5e5a5988cac3da79df0b2",
+    "relationship": "Comets and Yoshida give the familiar simple walk model. The exponential representation and its finite-duration bounds here should be read with the stated assumptions on the step law and the field.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "1",
+        "role": "Path and weight convention",
+        "version": "journal",
+        "locator": "§1.1, (1.1), p. 2, and the partition function on p. 3",
+        "scope": "Bates weights arrivals from time one through the terminal time with exponential factors at positive inverse temperature. The starting site carries no weight. His partition function sums over the endpoint. The library also treats general positive site weights and arbitrary starting times.",
+        "version_note": "The model starts on p. 2 in both versions. The journal continues the definitions on p. 3.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§1.1, (1.1) and the definitions following it, p. 2",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equations (1.3), (2.5) and (3.2), pp. 2, 8 and 11. The Gibbs factor in the one-site calculation is unnormalized. The normalized weight in Section 3 includes the annealed correction and requires admissibility.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.3), (2.5) and (3.2), pp. 2, 8 and 11",
+      "relationship": "Convention",
+      "reading": "The Gibbs factor in the one-site calculation is unnormalized. The normalized weight in Section 3 includes the annealed correction and requires admissibility.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "A Gibbs factor uses a real field. The two finiteness results require a step distribution of finite support, without any integrability assumption on the environment. At a site z and positive time k, the Gibbs factor is exp(βω(k,z)). Any real inverse temperature β and real disorder values give finite strictly positive weights.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.gibbsFactor.html",
+    "json": "../maps/DirectedPolymer.gibbsFactor.json",
+    "md": "../maps/DirectedPolymer.gibbsFactor.md"
+  },
+  "number": "1.14",
+  "reference": "Definition 1.14",
+  "topic_number": 1,
+  "ordinal": 14,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.gibbsFactor.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.gibbsFactor",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.14",
+    "title": "Gibbs weight at a single site",
+    "reference": "Definition 1.14",
+    "citation": "[DP, Definition 1.14]",
+    "citation_latex": "\\cite[Definition~1.14]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

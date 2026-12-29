@@ -1,0 +1,192 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+  "kind": "theorem",
+  "title": "Recurrent collisions imply strong disorder for nonconstant disorder and admissible β ≠ 0",
+  "group": "Recurrence of collisions",
+  "search_terms": [
+    "Recurrence of collisions",
+    "recurrent collisions",
+    "A2",
+    "collision recurrence strong disorder",
+    "strong disorder criterion",
+    "divergent meetings",
+    "divergence of the collision Green function",
+    "infinite expected meetings",
+    "recurrent meetings",
+    "Theorem 10.1",
+    "[DP, Theorem 10.1]",
+    "Recurrent collisions imply strong disorder",
+    "Recurrent collisions imply strong disorder for nonconstant disorder and β ≠ 0"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.RecurrentCollisions.A2",
+  "lookup": "import DirectedPolymer.Frozen.RecurrentCollisions.A2\n#check DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+  "statement": "For recurrent collisions, nonconstant ν and any admissible β ≠ 0, strong disorder holds from every starting site at time zero. The normalized partition function tends to zero almost surely.",
+  "setting": [
+    "β₂ is the threshold for bounded second moments. β_c is the threshold for weak disorder. Their definitions concern nonnegative inverse temperatures. G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "The disorder is nonconstant, β is admissible and nonzero, and G is infinite.",
+  "qualifications": [
+    "A statement about a threshold is distinct from one at a specified inverse temperature.",
+    "The fixed-temperature implication includes negative admissible β. No positive moment of the step length is imposed.",
+    "The fixed-parameter, threshold and recurrence statements have distinct hypotheses."
+  ],
+  "declaration": "theorem strongDisorder_of_collisionGreenFunction_eq_top : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (_hν : ¬ ∃ c : ℝ, ∀ᵐ r ∂ν, r = c) (_hβ : β ≠ 0)\n  (_hG : referenceWalkCollisionGreenFunction p = ∞) (x : LatticeSite d),\n  StrongDisorder p ν β hExp P ω x\n)",
+  "examples": [],
+  "proof_idea": "The fractional moment estimate uses the indicator that a normalized weight exceeds one to distinguish the original and size-biased laws. When the collision sum diverges, the expected square root of the partition function tends to zero. This bounds the mean of the partition function truncated at one from above, giving strong disorder.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Junk and Lacoin",
+      "work": "Recurrent collisions and the critical point",
+      "location": "Junk and Lacoin, (9), p. 93, Theorem 2.9, p. 94, and §6, starting on p. 109",
+      "scope": "Theorem 2.9 assumes (9) and treats the implication between zero critical values. The fixed-temperature result and quantitative fractional moment bound use an additional argument with a bounded statistic.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The local calculation combines collision estimates, exponential bounds for bounded variables and the library’s phase criteria.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "f82971c3044eed82aa1823cc480248f333cf921ff1cb42628a793883fabfbb7a",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "b7bd91e857b186eaae1f03165257048ab225b940a9096d603f1c695d922574da"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.md",
+    "html": "results/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.html",
+    "json": "results/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.json"
+  },
+  "topic": "Collision and entropy criteria",
+  "related": [
+    "DirectedPolymer.criticalInverseTemperatures_eq_zero_iff_collisionGreenFunction_eq_top",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp",
+    "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+    "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one",
+    "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+    "DirectedPolymer.criticalInverseTemperature_eq_zero_iff_l2CriticalInverseTemperature_eq_zero",
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.RecurrentCollisions.A2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.RecurrentCollisions.A2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "f82971c3044eed82aa1823cc480248f333cf921ff1cb42628a793883fabfbb7a",
+    "relationship": "Junk and Lacoin, Theorem 2.9, compare two critical values. The library instead treats a fixed admissible nonzero parameter, including negative values. The proof uses the indicator of the event that a normalized weight exceeds one and estimates a fractional moment using a bounded statistic.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
+        "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The disorder is nonconstant, β is admissible and nonzero, and G is infinite. For recurrent collisions, nonconstant ν and any admissible β ≠ 0, strong disorder holds from every starting site at time zero. The normalized partition function tends to zero almost surely.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+        "what": "To infer negative free energy, check the additional moment and strict collision assumptions"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.html",
+    "json": "../maps/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.json",
+    "md": "../maps/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.md"
+  },
+  "number": "10.1",
+  "reference": "Theorem 10.1",
+  "topic_number": 10,
+  "ordinal": 1,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "10.1",
+    "title": "Recurrent collisions imply strong disorder for nonconstant disorder and admissible β ≠ 0",
+    "reference": "Theorem 10.1",
+    "citation": "[DP, Theorem 10.1]",
+    "citation_latex": "\\cite[Theorem~10.1]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "10.1",
+    "reference": "Theorem 10.1",
+    "lean_name": "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+    "title": "Recurrent collisions imply strong disorder for nonconstant disorder and admissible β ≠ 0",
+    "topic": "Collision and entropy criteria",
+    "pages": {
+      "md": "results/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.md",
+      "html": "results/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.html",
+      "json": "results/DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.RecurrentCollisions.A2",
+    "categories": [
+      "different"
+    ],
+    "summary": "Theorem 2.9 of Junk and Lacoin concerns critical values. Here the assertion is at a fixed admissible nonzero parameter, which may also be negative.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
+        "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Junk and Lacoin, Theorem 2.9, compare two critical values. The library instead treats a fixed admissible nonzero parameter, including negative values. The proof uses the indicator of the event that a normalized weight exceeds one and estimates a fractional moment using a bounded statistic.",
+    "featured": false,
+    "search_filters": []
+  }
+}

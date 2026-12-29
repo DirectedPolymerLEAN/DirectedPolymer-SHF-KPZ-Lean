@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths",
+  "kind": "theorem",
+  "title": "Separating good and exceptional paths under a tilt",
+  "group": "A tilt along a path",
+  "search_terms": [
+    "A tilt along a path",
+    "path tilt and single cell",
+    "GoodPaths",
+    "Theorem 19.6",
+    "[DP, Theorem 19.6]",
+    "Separating good and exceptional paths under a tilt"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.GoodPaths",
+  "lookup": "import DirectedPolymer.Frozen.PathTiltAndSingleCell.GoodPaths\n#check DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths",
+  "statement": "Suppose a nonnegative function is bounded almost surely by M and its integral under the tilt along every path in a set G is at most δ. Its integral against the normalized partition function is at most δ times the reference probability of G plus M times that of its complement.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use independent coordinates of common law ν and admissible β. The nonnegative function is almost everywhere measurable, with the stated almost sure upper bound and integral bound along every good path.",
+  "qualifications": [
+    "The tilted sites are the arrivals along the path. The bias for a free endpoint averages over the walk."
+  ],
+  "declaration": "theorem lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d)\n  (g : Ω → ℝ≥0∞) (hg : AEMeasurable g P)\n  (G : Set (PathIncrements d (n - m))) (M δ : ℝ≥0∞)\n  (hM : ∀ᵐ η ∂P, g η ≤ M)\n  (hGood : ∀ a ∈ G,\n    (∫⁻ η, g η ∂(pathTiltedDisorderMeasure ν β hExp P ω m n hmn x a)) ≤ δ),\n  let μ := Measure.pi (fun _ : Fin (n - m) => p.toMeasure)\n  (∫⁻ η, g η * normalizedPointToPlanePartitionFunction p ν β hExp\n    (fun j => ω j η) m n hmn x ∂P) ≤ δ * μ G + M * μ Gᶜ\n)",
+  "examples": [],
+  "proof_idea": "Write the weighted integral as an average over reference paths of the integrals under their respective path tilts. Use the sharper estimate on the chosen set of paths and the almost sure bound on its complement, since each tilted measure is absolutely continuous.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk and Lacoin",
+      "work": "Change of measure on a starting cell",
+      "location": "Lacoin, (4.41)–(4.48), pp. 488–489 · Junk and Lacoin, Lemma 3.2, p. 96",
+      "scope": "The existence of one event for all starting sites in a cell is a hypothesis. No specific successful event is asserted.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        },
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proof uses library results on product measures, tilts and fractional moments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "8625729e306576164ecff8640e21159267e11b772e42c13617beaa08fb6e99ff",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "34b29438258b7cff867348539c4c16e725598d0003c9e61042dfdd4b59ed99e0"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.md",
+    "html": "results/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.html",
+    "json": "results/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PathTiltAndSingleCell.GoodPaths"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PathTiltAndSingleCell.GoodPaths",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8625729e306576164ecff8640e21159267e11b772e42c13617beaa08fb6e99ff",
+    "relationship": "Compare coarse graining in Lacoin and size bias in Junk and Lacoin. The library separates the pathwise tilt from restriction to one block. The sufficient criterion requires a bound uniform over the specified starting sites.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Separating paths",
+        "version": "journal",
+        "locator": "(4.48)–(4.49), p. 489, (4.50), p. 490, and (4.62)–(4.64), p. 491",
+        "scope": "The library assumes a bound under each path tilt on a chosen set and a common bound outside it. It does not construct the set. Controlling the maximum displacement along the path is stronger than controlling only the final displacement.",
+        "version_note": "For confinement through the block, use the maximum over times as in (4.50).",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.48)–(4.50), p. 18, and (4.62)–(4.64), pp. 19–20",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use independent coordinates of common law ν and admissible β. The nonnegative function is almost everywhere measurable, with the stated almost sure upper bound and integral bound along every good path. Suppose a nonnegative function is bounded almost surely by M and its integral under the tilt along every path in a set G is at most δ. Its integral against the normalized partition function is at most δ times the reference probability of G plus M times that of its complement.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.html",
+    "json": "../maps/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.json",
+    "md": "../maps/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.md"
+  },
+  "number": "19.6",
+  "reference": "Theorem 19.6",
+  "topic_number": 19,
+  "ordinal": 6,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.6",
+    "title": "Separating good and exceptional paths under a tilt",
+    "reference": "Theorem 19.6",
+    "citation": "[DP, Theorem 19.6]",
+    "citation_latex": "\\cite[Theorem~19.6]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.6",
+    "reference": "Theorem 19.6",
+    "lean_name": "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths",
+    "title": "Separating good and exceptional paths under a tilt",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.md",
+      "html": "results/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.html",
+      "json": "results/DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.GoodPaths",
+    "categories": [
+      "method"
+    ],
+    "summary": "These steps separate a pathwise tilt, restriction to a block and control of the exceptional paths. A cell estimate must cover the specified starting sites.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "15",
+        "role": "Separating paths",
+        "version": "journal",
+        "locator": "(4.48)–(4.49), p. 489, (4.50), p. 490, and (4.62)–(4.64), p. 491",
+        "scope": "The library assumes a bound under each path tilt on a chosen set and a common bound outside it. It does not construct the set. Controlling the maximum displacement along the path is stronger than controlling only the final displacement.",
+        "version_note": "For confinement through the block, use the maximum over times as in (4.50).",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.48)–(4.50), p. 18, and (4.62)–(4.64), pp. 19–20",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare coarse graining in Lacoin and size bias in Junk and Lacoin. The library separates the pathwise tilt from restriction to one block. The sufficient criterion requires a bound uniform over the specified starting sites.",
+    "featured": false,
+    "search_filters": []
+  }
+}

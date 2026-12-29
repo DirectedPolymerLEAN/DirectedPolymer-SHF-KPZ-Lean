@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Directed Polymer, SHF and KPZ"
+type: software
+license: Apache-2.0
+doi: "10.5281/zenodo.25719403"
+version: "0.1.0"
+message: >-
+  Cite Directed Polymer, SHF and KPZ, version 0.1.0. For a particular result,
+  include its numbered reference, for example [DP, Theorem 4.1].
+  Cite the original mathematical sources separately.
+authors:
+  - name: "The Directed Polymer, SHF and KPZ project"
+abstract: >-
+  A Lean 4 library of definitions and proved results for directed polymers,
+  including partition functions, disorder, martingales, renewal estimates, overlaps,
+  moment criteria, invariance principles and polynomial chaos.
+references:
+  - type: conference-paper
+    title: "The Lean Mathematical Library"
+    year: 2020
+    doi: 10.1145/3372885.3373824
+    authors:
+      - name: "The mathlib Community"
+repository-code: "https://github.com/DirectedPolymerLEAN/DirectedPolymer-SHF-KPZ-Lean"
+url: "https://github.com/DirectedPolymerLEAN/DirectedPolymer-SHF-KPZ-Lean/releases/tag/v0.1.0"

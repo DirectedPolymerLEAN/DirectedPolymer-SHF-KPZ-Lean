@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell",
+  "kind": "theorem",
+  "title": "Weighted criterion for negative free energy on one starting cell",
+  "group": "A tilt along a path",
+  "search_terms": [
+    "A tilt along a path",
+    "path tilt and single cell",
+    "WeightedCriterion",
+    "Theorem 19.7",
+    "[DP, Theorem 19.7]",
+    "A weighted criterion on one starting cell",
+    "Weighted criterion for negative free energy on one starting cell"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.WeightedCriterion",
+  "lookup": "import DirectedPolymer.Frozen.PathTiltAndSingleCell.WeightedCriterion\n#check DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell",
+  "statement": "Assume integrable disorder at an admissible inverse temperature. The duration is positive and at most the square of the cell side length. There is a positive threshold depending only on the dimension, the subgaussian bound, θ and C. Take a single strictly positive measurable weight whose moment of order −θ/(1 − θ) is at most C. If the expected product of this weight and the normalized partition function is at most the threshold for every start in the cell containing the origin, the normalized free energy is at most log(1/2) divided by θn, hence strictly negative.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Fix dimension d and a common bound c > 0 on the subgaussian parameter of each step coordinate itself, before any centering. Fix 0 < θ < 1. Fix C > 0 as the bound on the negative moment of the auxiliary weight. Use integrable disorder, admissible β and a positive duration at most the square of the cell side length.",
+  "qualifications": [
+    "One choice must work over all starts in the specified cell. These implications do not construct an event or a weight."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell : (\n∀ (d : ℕ+) (c : ℝ≥0) (hc : 0 < c) (θ C : ℝ)\n  (hθ : 0 < θ) (hθ1 : θ < 1) (hC : 0 < C),\n  ∃ δ : ℝ, 0 < δ ∧\n    ∀ (p : PMF (LatticeSite d))\n      (hSub : ∀ b : Fin d.val,\n        HasSubgaussianMGF (fun z : LatticeSite d => (z b : ℝ)) c p.toMeasure)\n      (ν : Measure ℝ) [IsProbabilityMeasure ν]\n      (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n      (hAbs : Integrable (fun r : ℝ => |r|) ν)\n      (l n : ℕ+) (hn : n.val ≤ l.val ^ 2)\n      (g : ((ℕ+ × LatticeSite d) → ℝ) → ℝ)\n      (hMeas : Measurable g) (hPos : ∀ η, 0 < g η),\n      let P := Measure.infinitePi (fun _ : ℕ+ × LatticeSite d => ν)\n      (∫⁻ η, (ENNReal.ofReal (g η)) ^ (-θ / (1 - θ)) ∂P) ≤ ENNReal.ofReal C →\n      (∀ x ∈ coarseLatticeCell l 0,\n        (∫⁻ η, ENNReal.ofReal (g η) *\n          normalizedPointToPlanePartitionFunction p ν β hExp η\n            0 n.val (Nat.zero_le _) x ∂P) ≤ ENNReal.ofReal δ) →\n      normalizedFreeEnergy p ν β hExp hAbs ≤ Real.log (1 / 2) / (θ * (n.val : ℝ)) ∧\n        normalizedFreeEnergy p ν β hExp hAbs < 0\n)",
+  "examples": [],
+  "proof_idea": "Translate the weight for the cell containing the origin to every other cell. Translation preserves the environment law and carries the starting sites into the original cell. Both moment bounds therefore hold with the same constants in each cell. Apply the block criterion.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk and Lacoin",
+      "work": "Change of measure on a starting cell",
+      "location": "Lacoin, (4.41)–(4.48), pp. 488–489 · Junk and Lacoin, Lemma 3.2, p. 96",
+      "scope": "The existence of one event for all starting sites in a cell is a hypothesis. No specific successful event is asserted.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        },
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proof uses library results on product measures, tilts and fractional moments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "759ce062efe78ab7fb3721e2cdd34cb0347b08749b866292cdbeeb708521cf68",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "7ab31be9e1c6566fe6edd26698bfcf249eb886e70c9c3416cb1d21f9f2f10a21"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PathTiltAndSingleCell.WeightedCriterion"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PathTiltAndSingleCell.WeightedCriterion",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "759ce062efe78ab7fb3721e2cdd34cb0347b08749b866292cdbeeb708521cf68",
+    "relationship": "Compare coarse graining in Lacoin and size bias in Junk and Lacoin. The library separates the pathwise tilt from restriction to one block. The sufficient criterion requires a bound uniform over the specified starting sites.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Single starting cell",
+        "version": "journal",
+        "locator": "(4.36)–(4.41), p. 488, and (4.42)–(4.48), p. 489",
+        "scope": "In (4.48) the same function works uniformly for all starts in the reference cell. The library uses translation to handle every cell and gives an explicit negative bound conditional on the stated weighted estimate.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.36)–(4.48), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix dimension d and a common bound c > 0 on the subgaussian parameter of each step coordinate itself, before any centering. Fix 0 < θ < 1. Fix C > 0 as the bound on the negative moment of the auxiliary weight. Use integrable disorder, admissible β and a positive duration at most the square of the cell side length. Assume integrable disorder at an admissible inverse temperature. The duration is positive and at most the square of the cell side length. There is a positive threshold depending only on the dimension, the subgaussian bound, θ and C. Take a single strictly positive measurable weight whose moment of order −θ/(1 − θ) is at most C. If the expected product of this weight and the normalized partition function is at most the threshold for every start in the cell containing the origin, the normalized free energy is at most log(1/2) divided by θn, hence strictly negative.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.md"
+  },
+  "number": "19.7",
+  "reference": "Theorem 19.7",
+  "topic_number": 19,
+  "ordinal": 7,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.7",
+    "title": "Weighted criterion for negative free energy on one starting cell",
+    "reference": "Theorem 19.7",
+    "citation": "[DP, Theorem 19.7]",
+    "citation_latex": "\\cite[Theorem~19.7]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.7",
+    "reference": "Theorem 19.7",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell",
+    "title": "Weighted criterion for negative free energy on one starting cell",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.WeightedCriterion",
+    "categories": [
+      "method"
+    ],
+    "summary": "These steps separate a pathwise tilt, restriction to a block and control of the exceptional paths. A cell estimate must cover the specified starting sites.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "15",
+        "role": "Single starting cell",
+        "version": "journal",
+        "locator": "(4.36)–(4.41), p. 488, and (4.42)–(4.48), p. 489",
+        "scope": "In (4.48) the same function works uniformly for all starts in the reference cell. The library uses translation to handle every cell and gives an explicit negative bound conditional on the stated weighted estimate.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.36)–(4.48), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare coarse graining in Lacoin and size bias in Junk and Lacoin. The library separates the pathwise tilt from restriction to one block. The sufficient criterion requires a bound uniform over the specified starting sites.",
+    "featured": false,
+    "search_filters": []
+  }
+}

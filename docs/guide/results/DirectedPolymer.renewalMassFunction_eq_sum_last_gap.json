@@ -1,0 +1,204 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.renewalMassFunction_eq_sum_last_gap",
+  "kind": "theorem",
+  "title": "Renewal equation at the last gap",
+  "group": "Renewal equations and inequalities",
+  "search_terms": [
+    "renewal equation",
+    "total mass",
+    "empty sequence",
+    "Renewal equations and inequalities",
+    "Theorem 9.27",
+    "[DP, Theorem 9.27]",
+    "Splitting at the last gap",
+    "Renewal equation at the last gap"
+  ],
+  "recommended_import": "DirectedPolymer.Renewal.Equations",
+  "lookup": "import DirectedPolymer.Renewal.Equations\n#check DirectedPolymer.renewalMassFunction_eq_sum_last_gap",
+  "statement": "For m < n, split at the last gap. Evaluate the final gap weight at the time of the preceding renewal.",
+  "setting": [
+    "A positive gap r takes the starting time m to m + r. Homogeneous weights depend only on r. Renewal mass includes the empty sequence at zero elapsed time."
+  ],
+  "assumptions": "For the renewal mass use positive gaps and m ≤ n. In a homogeneous convolution inequality, the value at j is compared with earlier values weighted by q at gaps from 1 through j.",
+  "qualifications": [
+    "Comparison needs nonnegative convolution weights. The final summability bound also uses nonnegative sequences and a strictly defective kernel."
+  ],
+  "declaration": "theorem renewalMassFunction_eq_sum_last_gap : (\n∀ (K : ℕ → ℕ+ → ℝ) (m n : ℕ) (hmn : m ≤ n), m < n →\n  renewalMassFunction K m n hmn =\n    ∑ j : Fin (n - m),\n      renewalMassFunction K m (m + j.val) (by omega) *\n        K (m + j.val) ⟨n - (m + j.val), by have := j.isLt; omega⟩\n)",
+  "examples": [],
+  "proof_idea": "Use the first-gap identity on shorter intervals and regroup the finite sums by the last renewal before the endpoint. The final gap weight must be evaluated at that renewal time because the kernel can depend on its starting time.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. P. Lalley",
+      "work": "Renewal Theory",
+      "location": "University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "scope": "The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "S. P. Lalley",
+          "title": "Renewal Theory",
+          "url": "https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6",
+          "work_id": "22"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses the earlier convolution identities. The finite partial-sum argument for summability adapts an earlier companion proof.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "657d91e94f4b3715cac1a6e4df160de4006aad3f275790aa6d829e9c518b661a",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "6ae7028ff6d189ec75f1dfbaf06202ff7033e69789cdcf92893f17a648e42e9e"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.md",
+    "html": "results/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.html",
+    "json": "results/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.json"
+  },
+  "topic": "Renewal equations and second moments",
+  "related": [
+    "DirectedPolymer.le_div_one_sub_tsum_of_renewal_convolution_inequality",
+    "DirectedPolymer.renewalMassFunction",
+    "DirectedPolymer.renewalMassFunction_summable_and_tsum_of_tsum_lt_one",
+    "DirectedPolymer.renewalMassFunction_eq_sum_first_gap",
+    "DirectedPolymer.renewalMassFunction_mono"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Renewal.Equations"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.RenewalEquations.LastGap",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "657d91e94f4b3715cac1a6e4df160de4006aad3f275790aa6d829e9c518b661a",
+    "relationship": "Split the gap sequence at the first or the last gap. The empty sequence contributes one at the starting time. Comparison follows by multiplying nonnegative factors or by induction over strictly earlier times.",
+    "citations": [
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+        "scope": "The paper uses a renewal estimate in a pinning model. The present renewal argument permits time-dependent weights with the stated bounds. The paper provides context for this application.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "For the renewal mass use positive gaps and m ≤ n. In a homogeneous convolution inequality, the value at j is compared with earlier values weighted by q at gaps from 1 through j. For m < n, split at the last gap. Evaluate the final gap weight at the time of the preceding renewal.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.html",
+    "json": "../maps/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.json",
+    "md": "../maps/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.md"
+  },
+  "number": "9.27",
+  "reference": "Theorem 9.27",
+  "topic_number": 9,
+  "ordinal": 27,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.renewalMassFunction_eq_sum_last_gap",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "9.27",
+    "title": "Renewal equation at the last gap",
+    "reference": "Theorem 9.27",
+    "citation": "[DP, Theorem 9.27]",
+    "citation_latex": "\\cite[Theorem~9.27]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "9.27",
+    "reference": "Theorem 9.27",
+    "lean_name": "DirectedPolymer.renewalMassFunction_eq_sum_last_gap",
+    "title": "Renewal equation at the last gap",
+    "topic": "Renewal equations and second moments",
+    "pages": {
+      "md": "results/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.md",
+      "html": "results/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.html",
+      "json": "results/DirectedPolymer.renewalMassFunction_eq_sum_last_gap.json"
+    },
+    "recommended_import": "DirectedPolymer.Renewal.Equations",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Splitting at a first or last gap gives the renewal equations. Nonnegative products and induction give the comparisons.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+        "scope": "The paper uses a renewal estimate in a pinning model. The present renewal argument permits time-dependent weights with the stated bounds. The paper provides context for this application.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "relationship": "Split the gap sequence at the first or the last gap. The empty sequence contributes one at the starting time. Comparison follows by multiplying nonnegative factors or by induction over strictly earlier times.",
+    "featured": false,
+    "search_filters": []
+  }
+}

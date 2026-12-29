@@ -1,0 +1,226 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.sum_range_le_of_renewal_convolution_inequality",
+  "kind": "theorem",
+  "title": "Bound on partial sums of a renewal inequality",
+  "group": "Renewal equations and inequalities",
+  "search_terms": [
+    "Renewal equations and inequalities",
+    "Theorem 9.30",
+    "[DP, Theorem 9.30]",
+    "Bound on partial sums of a renewal inequality"
+  ],
+  "recommended_import": "DirectedPolymer.Renewal.Equations",
+  "lookup": "import DirectedPolymer.Renewal.Equations\n#check DirectedPolymer.sum_range_le_of_renewal_convolution_inequality",
+  "statement": "Under the renewal inequality with nonnegative terms, summable forcing and summable gap weights of total mass less than one, every partial sum is bounded by the total forcing divided by one minus that mass.",
+  "setting": [
+    "A positive gap r takes the starting time m to m + r. Homogeneous weights depend only on r. Renewal mass includes the empty sequence at zero elapsed time."
+  ],
+  "assumptions": "For the renewal mass use positive gaps and m ≤ n. In a homogeneous convolution inequality, the value at j is compared with earlier values weighted by q at gaps from 1 through j.",
+  "qualifications": [
+    "Comparison needs nonnegative convolution weights. The final summability bound also uses nonnegative sequences and a strictly defective kernel."
+  ],
+  "declaration": "theorem sum_range_le_of_renewal_convolution_inequality : (\n∀ (a b : ℕ → ℝ) (q : ℕ+ → ℝ),\n  (∀ n, 0 ≤ a n) → (∀ n, 0 ≤ b n) → (∀ r, 0 ≤ q r) →\n  Summable b → Summable q → (∑' r : ℕ+, q r) < 1 →\n  (∀ n, a n ≤ b n +\n    ∑ j : Fin n, q ⟨j.val + 1, Nat.succ_pos j.val⟩ * a (n - (j.val + 1))) →\n  ∀ M : ℕ, (∑ n ∈ Finset.range M, a n) ≤\n    (∑' n : ℕ, b n) / (1 - ∑' r : ℕ+, q r)\n)",
+  "examples": [],
+  "proof_idea": "Sum the inequality up to a fixed horizon. Bound the convolution contribution by the total gap mass times the same partial sum. Move this term to the left and use that the total gap mass is strictly less than one.",
+  "construction": null,
+  "comparison": "Deduction · Manuscript comparison",
+  "literature": [
+    {
+      "authors": "S. P. Lalley",
+      "work": "Renewal Theory",
+      "location": "University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "scope": "The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "S. P. Lalley",
+          "title": "Renewal Theory",
+          "url": "https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6",
+          "work_id": "22"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses the earlier convolution identities. The finite partial-sum argument for summability adapts an earlier companion proof.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "6db1c2585c4abf03cf14bc4b5666a9da2323644b468655741eb8f3e64b8f4072",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "790a76d914fe78bbe59688090796c260e3bcde60c674f5d0569ad340c6ef5351"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.md",
+    "html": "results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.html",
+    "json": "results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.json"
+  },
+  "topic": "Renewal equations and second moments",
+  "related": [
+    "DirectedPolymer.le_div_one_sub_tsum_of_renewal_convolution_inequality",
+    "DirectedPolymer.renewalMassFunction",
+    "DirectedPolymer.renewalMassFunction_summable_and_tsum_of_tsum_lt_one",
+    "DirectedPolymer.le_of_renewal_convolution_inequalities",
+    "DirectedPolymer.summable_and_tsum_le_of_renewal_convolution_inequality"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Renewal.Equations"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.RenewalEquations.PartialSums",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "6db1c2585c4abf03cf14bc4b5666a9da2323644b468655741eb8f3e64b8f4072",
+    "relationship": "The first-gap and last-gap decompositions are the relevant renewal arguments. Dependence on the start and defective kernels require the explicit inequalities in the library. The transform comparison alone does not give them.",
+    "citations": [
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+        "scope": "The paper uses a renewal estimate in a pinning model. The present renewal argument permits time-dependent weights with the stated bounds. The paper provides context for this application.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). The paper cites a pinning argument at the second-moment boundary. The finite partial-sum estimate for a renewal inequality is an auxiliary result of the formalization.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
+      "relationship": "Supporting argument only",
+      "reading": "The paper cites a pinning argument at the second-moment boundary. The finite partial-sum estimate for a renewal inequality is an auxiliary result of the formalization.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "For the renewal mass use positive gaps and m ≤ n. In a homogeneous convolution inequality, the value at j is compared with earlier values weighted by q at gaps from 1 through j. Under the renewal inequality with nonnegative terms, summable forcing and summable gap weights of total mass less than one, every partial sum is bounded by the total forcing divided by one minus that mass.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.html",
+    "json": "../maps/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.json",
+    "md": "../maps/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.md"
+  },
+  "number": "9.30",
+  "reference": "Theorem 9.30",
+  "topic_number": 9,
+  "ordinal": 30,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.sum_range_le_of_renewal_convolution_inequality",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "9.30",
+    "title": "Bound on partial sums of a renewal inequality",
+    "reference": "Theorem 9.30",
+    "citation": "[DP, Theorem 9.30]",
+    "citation_latex": "\\cite[Theorem~9.30]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "9.30",
+    "reference": "Theorem 9.30",
+    "lean_name": "DirectedPolymer.sum_range_le_of_renewal_convolution_inequality",
+    "title": "Bound on partial sums of a renewal inequality",
+    "topic": "Renewal equations and second moments",
+    "pages": {
+      "md": "results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.md",
+      "html": "results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.html",
+      "json": "results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.json"
+    },
+    "recommended_import": "DirectedPolymer.Renewal.Equations",
+    "categories": [
+      "deduction",
+      "manuscript"
+    ],
+    "summary": "First-gap and last-gap decompositions yield bounds for the renewal inequalities with the indicated dependence on the starting time.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+        "scope": "The paper uses a renewal estimate in a pinning model. The present renewal argument permits time-dependent weights with the stated bounds. The paper provides context for this application.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "relationship": "The first-gap and last-gap decompositions are the relevant renewal arguments. Dependence on the start and defective kernels require the explicit inequalities in the library. The transform comparison alone does not give them.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
+      "relationship": "Supporting argument only",
+      "reading": "The paper cites a pinning argument at the second-moment boundary. The finite partial-sum estimate for a renewal inequality is an auxiliary result of the formalization.",
+      "posted_version": null
+    }
+  }
+}

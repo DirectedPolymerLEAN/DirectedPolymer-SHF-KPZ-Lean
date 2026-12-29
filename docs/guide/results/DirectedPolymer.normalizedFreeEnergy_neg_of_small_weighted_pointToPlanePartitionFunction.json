@@ -1,0 +1,239 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction",
+  "kind": "theorem",
+  "title": "Weighted block criterion for negative normalized free energy",
+  "group": "A block argument for negative free energy",
+  "search_terms": [
+    "negative free energy",
+    "very strong disorder",
+    "coarse graining",
+    "blocks",
+    "A block argument for negative free energy",
+    "Theorem 7.6",
+    "[DP, Theorem 7.6]",
+    "A sufficient weighted estimate for negative free energy",
+    "Weighted block estimate for negative free energy",
+    "Weighted block criterion for negative normalized free energy"
+  ],
+  "recommended_import": "DirectedPolymer.CoarseGraining",
+  "lookup": "import DirectedPolymer.CoarseGraining\n#check DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction",
+  "statement": "Assume integrable disorder and an admissible inverse temperature. Fix the dimension, a common positive subgaussian parameter for the step coordinates, 0 < θ < 1 and a positive bound on the moments of order −θ/(1 − θ) of the weights. One positive threshold works for every admissible model and every block length n at most the square of the cell side length. If the expected weighted normalized partition function is at most this threshold for every start in every cell, the normalized free energy is at most log(1/2) divided by θn.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂."
+  ],
+  "assumptions": "Use admissible β and a positive integer duration. For the conclusions about free energy assume integrable disorder. The cell iteration uses measurable positive weights in the product environment and a positive factor q.",
+  "qualifications": [
+    "The iteration controls moments at multiples of the chosen duration. The criterion using distant cells requires the indicated uniform control and strictly positive weights."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction : (\n∀ (d : ℕ+) (c : ℝ≥0) (hc : 0 < c) (θ C : ℝ)\n  (hθ : 0 < θ) (hθ1 : θ < 1) (hC : 0 < C),\n  ∃ δ : ℝ, 0 < δ ∧\n    ∀ (p : PMF (LatticeSite d))\n      (hSub : ∀ b : Fin d.val,\n        HasSubgaussianMGF (fun z : LatticeSite d => (z b : ℝ)) c p.toMeasure)\n      (ν : Measure ℝ) [IsProbabilityMeasure ν]\n      (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n      (hAbs : Integrable (fun r : ℝ => |r|) ν)\n      (l n : ℕ+) (hn : n.val ≤ l.val ^ 2)\n      (g : LatticeSite d → ((ℕ+ × LatticeSite d) → ℝ) → ℝ)\n      (hMeas : ∀ i, Measurable (g i))\n      (hPos : ∀ i η, 0 < g i η),\n      let P := Measure.infinitePi (fun _ : ℕ+ × LatticeSite d => ν)\n      (∀ i, (∫⁻ η, (ENNReal.ofReal (g i η)) ^ (-θ / (1 - θ)) ∂P) ≤\n        ENNReal.ofReal C) →\n      (∀ i, ∀ x ∈ coarseLatticeCell l i,\n        (∫⁻ η, ENNReal.ofReal (g i η) *\n          normalizedPointToPlanePartitionFunction p ν β hExp η\n            0 n.val (Nat.zero_le _) x ∂P) ≤ ENNReal.ofReal δ) →\n      normalizedFreeEnergy p ν β hExp hAbs ≤ Real.log (1 / 2) / (θ * (n.val : ℝ)) ∧\n        normalizedFreeEnergy p ν β hExp hAbs < 0\n)",
+  "examples": [],
+  "proof_idea": "Truncate the weights at one to retain control of their negative moments. Combine the assumed small weighted mean for nearby cells with subgaussian bounds for distant cells. Choose the threshold so each block reduces the fractional moment bound by a factor of one half, then apply the free energy estimate.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proofs use earlier results on paths, fractional moments, changes of measure and sums in Mathlib. The short-block deduction uses the library’s construction along a distinguished path.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "f53257f101936b0e0585093982bbf579a39115fb143c9efeeeaf278a3a8ffabd",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "8c25e581ad8d59bba8d443d48fe9040742481b5d85e2a5e11b40f473ededb54d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail",
+    "DirectedPolymer.normalized_free_energy_neg_of_endpoint_fractional_moment_sum_lt_one",
+    "DirectedPolymer.integrable_rpow_and_integral_rpow_le_change_of_measure",
+    "DirectedPolymer.fractional_moment_bound_of_coarse_graining"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CoarseGraining"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CoarseGraining.SmallWeightedPartitionFunction",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "f53257f101936b0e0585093982bbf579a39115fb143c9efeeeaf278a3a8ffabd",
+    "relationship": "Compare the endpoint decomposition of Comets and Vargas and the fractional-moment argument of Lacoin. Subadditivity of a power below one and Hölder’s inequality handle the path sum and change of law. The free-energy conclusion needs decay over blocks.",
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "15",
+        "role": "Uniform estimate on a cell",
+        "version": "journal",
+        "locator": "(3.13)–(3.15), p. 480, (4.23)–(4.24), p. 486, and (4.46)–(4.48), p. 489",
+        "scope": "Separate nearby destinations from the tail. Count the nearby cells for the chosen norm. The library takes one threshold for fixed dimension, subgaussian parameter, fractional power and cost bound, before choosing a model, side length or duration. The hypothesis must hold throughout every starting cell.",
+        "version_note": "For the maximum norm, the exact number of planar integer labels strictly within an integer radius R is (2R − 1)². Only finiteness at fixed radius is needed here.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(3.13)–(3.15), p. 10, (4.23)–(4.24), p. 15, and (4.46)–(4.48), p. 18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "72",
+        "version": "journal",
+        "role": "Earlier copolymer argument",
+        "locator": "§3, (3.8)–(3.9), p. 536, (3.13)–(3.15), p. 537, and (3.22)–(3.23), p. 538",
+        "scope": "Toninelli groups contributions by blocks in a random copolymer model and applies Hölder’s inequality after selecting blocks. Lacoin explicitly credits this inspiration on p. 478, citing [25]. The directed polymer argument uses cells for the spatial positions at successive block boundaries."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use admissible β and a positive integer duration. For the conclusions about free energy assume integrable disorder. The cell iteration uses measurable positive weights in the product environment and a positive factor q. Assume integrable disorder and an admissible inverse temperature. Fix the dimension, a common positive subgaussian parameter for the step coordinates, 0 < θ < 1 and a positive bound on the moments of order −θ/(1 − θ) of the weights. One positive threshold works for every admissible model and every block length n at most the square of the cell side length. If the expected weighted normalized partition function is at most this threshold for every start in every cell, the normalized free energy is at most log(1/2) divided by θn.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.md"
+  },
+  "number": "7.6",
+  "reference": "Theorem 7.6",
+  "topic_number": 7,
+  "ordinal": 6,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.6",
+    "title": "Weighted block criterion for negative normalized free energy",
+    "reference": "Theorem 7.6",
+    "citation": "[DP, Theorem 7.6]",
+    "citation_latex": "\\cite[Theorem~7.6]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "7.6",
+    "reference": "Theorem 7.6",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction",
+    "title": "Weighted block criterion for negative normalized free energy",
+    "topic": "Changes of measure and coarse graining",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.json"
+    },
+    "recommended_import": "DirectedPolymer.CoarseGraining",
+    "categories": [
+      "method"
+    ],
+    "summary": "The decomposition over cells separates the fractional moment iteration from the estimate needed on a single block.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "15",
+        "role": "Uniform estimate on a cell",
+        "version": "journal",
+        "locator": "(3.13)–(3.15), p. 480, (4.23)–(4.24), p. 486, and (4.46)–(4.48), p. 489",
+        "scope": "Separate nearby destinations from the tail. Count the nearby cells for the chosen norm. The library takes one threshold for fixed dimension, subgaussian parameter, fractional power and cost bound, before choosing a model, side length or duration. The hypothesis must hold throughout every starting cell.",
+        "version_note": "For the maximum norm, the exact number of planar integer labels strictly within an integer radius R is (2R − 1)². Only finiteness at fixed radius is needed here.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(3.13)–(3.15), p. 10, (4.23)–(4.24), p. 15, and (4.46)–(4.48), p. 18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "72",
+        "version": "journal",
+        "role": "Earlier copolymer argument",
+        "locator": "§3, (3.8)–(3.9), p. 536, (3.13)–(3.15), p. 537, and (3.22)–(3.23), p. 538",
+        "scope": "Toninelli groups contributions by blocks in a random copolymer model and applies Hölder’s inequality after selecting blocks. Lacoin explicitly credits this inspiration on p. 478, citing [25]. The directed polymer argument uses cells for the spatial positions at successive block boundaries."
+      }
+    ],
+    "relationship": "Compare the endpoint decomposition of Comets and Vargas and the fractional-moment argument of Lacoin. Subadditivity of a power below one and Hölder’s inequality handle the path sum and change of law. The free-energy conclusion needs decay over blocks.",
+    "featured": false,
+    "search_filters": []
+  }
+}

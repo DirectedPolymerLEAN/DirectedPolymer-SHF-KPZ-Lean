@@ -1,0 +1,244 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
+  "kind": "theorem",
+  "title": "Negative normalized free energy implies strong disorder",
+  "group": "Using the sign of free energy",
+  "search_terms": [
+    "quenched free energy",
+    "normalized free energy",
+    "strong disorder",
+    "vanishing limit",
+    "negative free energy",
+    "very strong disorder",
+    "Using the sign of free energy",
+    "Theorem 7.3",
+    "[DP, Theorem 7.3]",
+    "Negative normalized free energy implies strong disorder"
+  ],
+  "recommended_import": "DirectedPolymer.TiltedBlocksAndDisorder",
+  "lookup": "import DirectedPolymer.TiltedBlocksAndDisorder\n#check DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
+  "statement": "For integrable disorder and an admissible parameter β, strictly negative normalized free energy implies strong disorder at every fixed starting site.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂."
+  ],
+  "assumptions": "Take an independent environment with integrable common law and a finite exponential moment at the real β in question.",
+  "qualifications": [
+    "These implications leave open what follows from zero normalized free energy alone."
+  ],
+  "declaration": "theorem strongDisorder_of_normalizedFreeEnergy_neg : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (hIndep : iIndepFun ω P) (x : LatticeSite d),\n  normalizedFreeEnergy p ν β hExp hAbs < 0 →\n    StrongDisorder p ν β hExp P ω x\n)",
+  "examples": [
+    {
+      "title": "Pass from negative free energy to strong disorder",
+      "explanation": "Supply the common-law proofs before independence in this theorem. The hypothesis on free energy is strict. At zero this application gives no conclusion.",
+      "imports": [
+        "DirectedPolymer.TiltedBlocksAndDisorder"
+      ],
+      "code": "import DirectedPolymer.TiltedBlocksAndDisorder\n\nopen MeasureTheory ProbabilityTheory DirectedPolymer\n\nexample {d : ℕ+} {Ω : Type} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n    (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n    (he : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n    (ha : Integrable (fun r : ℝ => |r|) ν)\n    (P : Measure Ω) [IsProbabilityMeasure P] (ω : ℕ+ × LatticeSite d → Ω → ℝ)\n    (hi : iIndepFun ω P) (hl : ∀ j, IdentDistrib (ω j) id P ν) (x : LatticeSite d)\n    (hneg : normalizedFreeEnergy p ν β he ha < 0) :\n    StrongDisorder p ν β he P ω x := by\n  exact strongDisorder_of_normalizedFreeEnergy_neg p ν β he ha P ω hl hi x hneg\n"
+    }
+  ],
+  "proof_idea": "Weak disorder would force the normalized free energy to vanish, contradicting strict negativity. The zero-one law leaves strong disorder as the only possibility.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "E. Bates",
+      "work": "Localization of directed polymers with general reference walk",
+      "location": "Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11",
+      "scope": "Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Localization of directed polymers with general reference walk",
+          "url": "https://doi.org/10.1214/18-ejp158",
+          "work_id": "1"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses finite tilts, product measures, independent blocks and earlier free-energy estimates. The source notes distinguish the companion arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "5cc0a8932bc50058593031d7c679270655a7383f297e77f5e841a4b523571469",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "010136902134dee8c8eaabe5695ea4d1413d6ec0bd361d921108074810288f24"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.md",
+    "html": "results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.html",
+    "json": "results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_strong_disorder_consequences",
+    "DirectedPolymer.normalizedFreeEnergy",
+    "DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap",
+    "DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound",
+    "DirectedPolymer.disorderPhases_iff_uniformIntegrable",
+    "DirectedPolymer.normalizedFreeEnergy_characterization",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder"
+  ],
+  "available_imports": [
+    "DirectedPolymer.TiltedBlocksAndDisorder"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.TiltedBlocksAndDisorder.NegativeFreeEnergyStrongDisorder",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "5cc0a8932bc50058593031d7c679270655a7383f297e77f5e841a4b523571469",
+    "relationship": "A positive martingale limit has zero logarithmic growth per unit time. Combine this with the established free-energy limit to obtain the phase implication in the stated direction.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "1",
+        "role": "Free energy comparison",
+        "version": "journal",
+        "locator": "§1.1, p. 3, §2.1, Proposition 2.1, p. 9, and §2.2, Proposition 2.4, p. 11",
+        "scope": "The comparison concerns the sign after subtracting the annealed value. The library relates the limiting expected log to a positive martingale limit with its own integrability argument. These implications do not identify the phase thresholds.",
+        "version_note": "Proposition 2.4 is on p. 11 in print. The argument begins on p. 10 of the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§2.1, Proposition 2.1, and §2.2, Proposition 2.4, pp. 7–9",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Take an independent environment with integrable common law and a finite exponential moment at the real β in question. For integrable disorder and an admissible parameter β, strictly negative normalized free energy implies strong disorder at every fixed starting site.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+        "what": "For the other direction, check the step moment and the strict collision bound"
+      },
+      {
+        "lean_name": "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg",
+        "what": "Equivalence for simple symmetric walk at nonnegative inverse temperature"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.html",
+    "json": "../maps/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.json",
+    "md": "../maps/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.md"
+  },
+  "number": "7.3",
+  "reference": "Theorem 7.3",
+  "topic_number": 7,
+  "ordinal": 3,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.3",
+    "title": "Negative normalized free energy implies strong disorder",
+    "reference": "Theorem 7.3",
+    "citation": "[DP, Theorem 7.3]",
+    "citation_latex": "\\cite[Theorem~7.3]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "7.3",
+    "reference": "Theorem 7.3",
+    "lean_name": "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
+    "title": "Negative normalized free energy implies strong disorder",
+    "topic": "Changes of measure and coarse graining",
+    "pages": {
+      "md": "results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.md",
+      "html": "results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.html",
+      "json": "results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.json"
+    },
+    "recommended_import": "DirectedPolymer.TiltedBlocksAndDisorder",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Positive limiting weight forces zero logarithmic growth per step. The free energy limit then gives the stated phase implication.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "1",
+        "role": "Free energy comparison",
+        "version": "journal",
+        "locator": "§1.1, p. 3, §2.1, Proposition 2.1, p. 9, and §2.2, Proposition 2.4, p. 11",
+        "scope": "The comparison concerns the sign after subtracting the annealed value. The library relates the limiting expected log to a positive martingale limit with its own integrability argument. These implications do not identify the phase thresholds.",
+        "version_note": "Proposition 2.4 is on p. 11 in print. The argument begins on p. 10 of the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§2.1, Proposition 2.1, and §2.2, Proposition 2.4, pp. 7–9",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      }
+    ],
+    "relationship": "A positive martingale limit has zero logarithmic growth per unit time. Combine this with the established free-energy limit to obtain the phase implication in the stated direction.",
+    "featured": false,
+    "search_filters": []
+  }
+}

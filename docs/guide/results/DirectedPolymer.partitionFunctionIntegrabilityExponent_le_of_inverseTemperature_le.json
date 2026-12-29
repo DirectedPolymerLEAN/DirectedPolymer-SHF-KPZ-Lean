@@ -1,0 +1,230 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le",
+  "kind": "theorem",
+  "title": "Integrability exponent as a function of inverse temperature",
+  "group": "Consequences at large times",
+  "search_terms": [
+    "Consequences at large times",
+    "polymer comparisons",
+    "C7",
+    "Theorem 11.19",
+    "[DP, Theorem 11.19]",
+    "How the integrability exponent depends on inverse temperature",
+    "Integrability exponent as a function of inverse temperature"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.C7",
+  "lookup": "import DirectedPolymer.Frozen.PolymerComparisons.C7\n#check DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le",
+  "statement": "Compare two nonnegative inverse temperatures in increasing order. Fix both the step law and the disorder law. Finiteness of the exponential moment at the larger inverse temperature implies finiteness at the smaller one. The integrability exponent is nonincreasing in nonnegative inverse temperature.",
+  "setting": [
+    "The inverse temperature varies. The two partition function laws being compared are defined on their respective canonical product environments."
+  ],
+  "assumptions": "Compare two nonnegative inverse temperatures in increasing order. Fix both the step law and the disorder law. Finiteness of the exponential moment at the larger inverse temperature implies finiteness at the smaller one.",
+  "qualifications": [
+    "The supremum over orders defining the exponent uses uniform bounds over all finite durations. Its endpoint need not satisfy such a bound."
+  ],
+  "declaration": "theorem partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le : (\n∀ {d : ℕ+}\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β₁ β₂ : ℝ) (h₁ : 0 ≤ β₁) (h₁₂ : β₁ ≤ β₂)\n  (hExp₂ : Integrable (fun r : ℝ => Real.exp (β₂ * r)) ν),\n  let hExp₁ := integrable_exp_mul_of_nonneg_of_le (X := id) hExp₂ h₁ h₁₂\n  partitionFunctionIntegrabilityExponent p ν β₂ hExp₂ ≤\n    partitionFunctionIntegrabilityExponent p ν β₁ hExp₁\n)",
+  "examples": [],
+  "proof_idea": "The exponential moment at the larger inverse temperature also gives the one at the smaller nonnegative inverse temperature. At every duration the law of the normalized partition function increases in convex order as the inverse temperature increases. The comparison of integrability exponents reverses this order.",
+  "construction": null,
+  "comparison": "Corresponding formulation",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk (2020, 2022)",
+      "work": "Convex order and comparison of polymer laws",
+      "location": "Lacoin, §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 · Junk (2020), Theorem 1 and Corollary 1, p. 99, and Corollary 2, p. 101 · Junk (2022), Theorem 1.1(i), p. 1089, and (8), p. 1091",
+      "scope": "Lacoin compares site weights. Junk compares walks by adding an independent walk. These are different ways to order partition functions. The criterion for an all-time maximum has separate hypotheses.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "The localization transition for the directed polymer in a random environment is smooth",
+          "url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+          "work_id": "30"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "Comparison of partition functions in a space–time random environment",
+          "url": "https://doi.org/10.1007/s10955-020-02566-4",
+          "work_id": "31"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments",
+          "url": "https://doi.org/10.1007/s00220-021-04259-9",
+          "work_id": "32"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The implementation combines Mathlib convexity with local partition function and conditional expectation arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "654402e409e05973244fb52a3a8253267f5528464516217f0e34f64f05b69ce4",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "3b4331c0aff65f30008a954907998cced5805e6514e0ace7fe8363dc9e1afdab"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.md",
+    "html": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.html",
+    "json": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.json"
+  },
+  "topic": "Convex order and disorder phases",
+  "related": [
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder",
+    "DirectedPolymer.convexOrder_iff_integral_posPart_le",
+    "DirectedPolymer.convexOrder_of_inverseTemperature_le",
+    "DirectedPolymer.disorderPhases_of_convexOrder"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerComparisons.C7"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerComparisons.C7",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "654402e409e05973244fb52a3a8253267f5528464516217f0e34f64f05b69ce4",
+    "relationship": "Junk and Lacoin state monotonicity after (2.6) and credit Comets and Yoshida, Lemma 3.3. The library compares powers by convex order and then takes suprema. The infimum convention gives the same threshold.",
+    "citations": [
+      {
+        "work": "33",
+        "role": "Integrability exponent",
+        "version": "journal",
+        "locator": "(2.3), p. 3, and (2.6) with the following paragraph, p. 4",
+        "scope": "For monotonicity the paper cites Comets and Yoshida, Lemma 3.3. It assumes finite exponential moments at all nonnegative parameters. For two fixed nonnegative inverse temperatures the library only requires finiteness at the larger one, with the walk and disorder laws fixed.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 2405.04335v3",
+        "earlier_locator": "(2.3) and (2.6) with the following paragraph, p. 3",
+        "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.3, p. 1754 and proof of Theorem 3.2, p. 1755",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "67",
+        "role": "Definition of the integrability exponent",
+        "version": "journal",
+        "locator": "(4), p. 559",
+        "scope": "The cited equation defines the exponent. The comparison between two temperatures uses an additional convex order argument with the walk and disorder laws fixed.",
+        "version_note": "Equation (4) has the same definition in both editions. The subsequent discussion of positive moments is separate.",
+        "earlier_version": "arXiv 2202.02907v3",
+        "earlier_locator": "(4), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2202.02907v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Compare two nonnegative inverse temperatures in increasing order. Fix both the step law and the disorder law. Finiteness of the exponential moment at the larger inverse temperature implies finiteness at the smaller one. The integrability exponent is nonincreasing in nonnegative inverse temperature.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.html",
+    "json": "../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.json",
+    "md": "../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.md"
+  },
+  "number": "11.19",
+  "reference": "Theorem 11.19",
+  "topic_number": 11,
+  "ordinal": 19,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "11.19",
+    "title": "Integrability exponent as a function of inverse temperature",
+    "reference": "Theorem 11.19",
+    "citation": "[DP, Theorem 11.19]",
+    "citation_latex": "\\cite[Theorem~11.19]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "11.19",
+    "reference": "Theorem 11.19",
+    "lean_name": "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le",
+    "title": "Integrability exponent as a function of inverse temperature",
+    "topic": "Convex order and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.md",
+      "html": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.html",
+      "json": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.C7",
+    "categories": [
+      "formulation"
+    ],
+    "summary": "Junk and Lacoin state the monotonicity and credit Comets and Yoshida. The library compares each power by convex order before passing to the exponent.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "33",
+        "role": "Integrability exponent",
+        "version": "journal",
+        "locator": "(2.3), p. 3, and (2.6) with the following paragraph, p. 4",
+        "scope": "For monotonicity the paper cites Comets and Yoshida, Lemma 3.3. It assumes finite exponential moments at all nonnegative parameters. For two fixed nonnegative inverse temperatures the library only requires finiteness at the larger one, with the walk and disorder laws fixed.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 2405.04335v3",
+        "earlier_locator": "(2.3) and (2.6) with the following paragraph, p. 3",
+        "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.3, p. 1754 and proof of Theorem 3.2, p. 1755",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "67",
+        "role": "Definition of the integrability exponent",
+        "version": "journal",
+        "locator": "(4), p. 559",
+        "scope": "The cited equation defines the exponent. The comparison between two temperatures uses an additional convex order argument with the walk and disorder laws fixed.",
+        "version_note": "Equation (4) has the same definition in both editions. The subsequent discussion of positive moments is separate.",
+        "earlier_version": "arXiv 2202.02907v3",
+        "earlier_locator": "(4), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2202.02907v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Junk and Lacoin state monotonicity after (2.6) and credit Comets and Yoshida, Lemma 3.3. The library compares powers by convex order and then takes suprema. The infimum convention gives the same threshold.",
+    "featured": false,
+    "search_filters": []
+  }
+}

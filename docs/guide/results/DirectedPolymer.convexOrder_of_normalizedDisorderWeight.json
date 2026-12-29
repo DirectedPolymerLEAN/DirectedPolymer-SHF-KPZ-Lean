@@ -1,0 +1,220 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.convexOrder_of_normalizedDisorderWeight",
+  "kind": "theorem",
+  "title": "Convex order from normalized site weights to normalized partition functions",
+  "group": "Polymer laws at finite times",
+  "search_terms": [
+    "Polymer laws at finite times",
+    "polymer comparisons",
+    "B3",
+    "Theorem 11.12",
+    "[DP, Theorem 11.12]",
+    "Comparing normalized site weights",
+    "Convex order of partition functions from the order of site weights",
+    "Convex order from normalized site weights to normalized partition functions"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.B3",
+  "lookup": "import DirectedPolymer.Frozen.PolymerComparisons.B3\n#check DirectedPolymer.convexOrder_of_normalizedDisorderWeight",
+  "statement": "For a fixed increment law, convex order of the two normalized site weight laws implies the same convex order of the two normalized partition function laws at each duration.",
+  "setting": [
+    "A smaller law in convex order has smaller or equal expectation for every admissible convex function. The two means agree.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use independent site disorder and admissible temperatures for each of the models being compared.",
+  "qualifications": [
+    "The comparisons are between distributions at a common fixed duration and do not require a coupling of the two environments.",
+    "Compare Lacoin, Lemma 5.1, with the normalized site laws used here."
+  ],
+  "declaration": "theorem convexOrder_of_normalizedDisorderWeight : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν₁ ν₂ : Measure ℝ) [IsProbabilityMeasure ν₁] [IsProbabilityMeasure ν₂]\n  (β₁ β₂ : ℝ)\n  (hExp₁ : Integrable (fun r : ℝ => Real.exp (β₁ * r)) ν₁)\n  (hExp₂ : Integrable (fun r : ℝ => Real.exp (β₂ * r)) ν₂)\n  (h : ConvexOrder (ν₁.map (fun r => (normalizedDisorderWeight ν₁ β₁ hExp₁ r).val))\n    (ν₂.map (fun r => (normalizedDisorderWeight ν₂ β₂ hExp₂ r).val))) (N : ℕ),\n  ConvexOrder (normalizedPointToPlanePartitionFunctionLaw p ν₁ β₁ hExp₁ N)\n    (normalizedPointToPlanePartitionFunctionLaw p ν₂ β₂ hExp₂ N)\n)",
+  "examples": [],
+  "proof_idea": "First restrict the path sum to finitely many paths. With the other weights fixed it is affine in each site weight. Compare the truncated sums one weight at a time using convex order, then pass to all paths by monotone convergence. Both full sums have mean one.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk (2020, 2022)",
+      "work": "Convex order and comparison of polymer laws",
+      "location": "Lacoin, §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 · Junk (2020), Theorem 1 and Corollary 1, p. 99, and Corollary 2, p. 101 · Junk (2022), Theorem 1.1(i), p. 1089, and (8), p. 1091",
+      "scope": "Lacoin compares site weights. Junk compares walks by adding an independent walk. These are different ways to order partition functions. The criterion for an all-time maximum has separate hypotheses.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "The localization transition for the directed polymer in a random environment is smooth",
+          "url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+          "work_id": "30"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "Comparison of partition functions in a space–time random environment",
+          "url": "https://doi.org/10.1007/s10955-020-02566-4",
+          "work_id": "31"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments",
+          "url": "https://doi.org/10.1007/s00220-021-04259-9",
+          "work_id": "32"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The implementation combines Mathlib convexity with local partition function and conditional expectation arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "0c3fa9f095727326274bba9094b0e529dbb3661b209356a5ca3c0fbdc62a5a3d",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "edea46041438916cb3aa8e2d26b609129e748a283058bce71086880539ace6e2"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.md",
+    "html": "results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.html",
+    "json": "results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.json"
+  },
+  "topic": "Convex order and disorder phases",
+  "related": [
+    "DirectedPolymer.convexOrder_of_inverseTemperature_le",
+    "DirectedPolymer.convexOrder_of_convolution",
+    "DirectedPolymer.disorderPhases_of_convexOrder",
+    "DirectedPolymer.normalizedFreeEnergy_le_of_convexOrder",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder",
+    "DirectedPolymer.convexOrder_iff_integral_posPart_le",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerComparisons.B3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerComparisons.B3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "0c3fa9f095727326274bba9094b0e529dbb3661b209356a5ca3c0fbdc62a5a3d",
+    "relationship": "Replace independent site weights while keeping the walk law fixed. The partition function is affine in each separate weight, so a convex function gives a convex function of that coordinate. The convolution comparison changes the walk law instead.",
+    "citations": [
+      {
+        "work": "30",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+        "scope": "Lacoin compares integrable laws with the same mean by expectations of the excess above each threshold. Lemma 5.1 compares independent pairs for functions convex in each coordinate. Lemma 5.2 orders normalized site weights and finite partition functions as the nonnegative inverse temperature increases.",
+        "version_note": "The equations were renumbered. The lemma numbers agree.",
+        "read_url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+        "earlier_locator": "§5.2, (30)–(31) and Lemmas 5.1–5.2, pp. 16–17",
+        "earlier_version": "arXiv 2505.13382v2",
+        "earlier_url": "https://arxiv.org/pdf/2505.13382v2"
+      },
+      {
+        "work": "31",
+        "role": "Comparison of walk laws",
+        "version": "journal",
+        "locator": "Definitions 3–4, p. 98, Theorem 1 and Corollary 1, p. 99, §4.1 and Corollary 2, (4.3), pp. 100–101",
+        "scope": "Junk changes the walk law by convolution while keeping the weight law fixed. Here the walk law is fixed and the site weights are ordered. For that step compare the separate convexity argument of Lacoin, Lemma 5.1, and the application in Lemma 5.2.",
+        "version_note": "Theorem 3.1 and Corollaries 3.2 and 4.2 became Theorem 1 and Corollaries 1 and 2. In §4.1 the published site variable is the nonnegative weight itself. The preprint adds one to the site variable.",
+        "earlier_version": "arXiv 1811.03684v1",
+        "earlier_locator": "Theorem 3.1 and Corollary 3.2, pp. 5–6, §4.1 and Corollary 4.2, (4.3), pp. 6–7",
+        "earlier_url": "https://arxiv.org/pdf/1811.03684v1",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use independent site disorder and admissible temperatures for each of the models being compared. For a fixed increment law, convex order of the two normalized site weight laws implies the same convex order of the two normalized partition function laws at each duration.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.html",
+    "json": "../maps/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.json",
+    "md": "../maps/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.md"
+  },
+  "number": "11.12",
+  "reference": "Theorem 11.12",
+  "topic_number": 11,
+  "ordinal": 12,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.convexOrder_of_normalizedDisorderWeight",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "11.12",
+    "title": "Convex order from normalized site weights to normalized partition functions",
+    "reference": "Theorem 11.12",
+    "citation": "[DP, Theorem 11.12]",
+    "citation_latex": "\\cite[Theorem~11.12]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "11.12",
+    "reference": "Theorem 11.12",
+    "lean_name": "DirectedPolymer.convexOrder_of_normalizedDisorderWeight",
+    "title": "Convex order from normalized site weights to normalized partition functions",
+    "topic": "Convex order and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.md",
+      "html": "results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.html",
+      "json": "results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.B3",
+    "categories": [
+      "method"
+    ],
+    "summary": "Hold the walk fixed and compare site weights one at a time. The partition function is affine in each weight separately.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "30",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+        "scope": "Lacoin compares integrable laws with the same mean by expectations of the excess above each threshold. Lemma 5.1 compares independent pairs for functions convex in each coordinate. Lemma 5.2 orders normalized site weights and finite partition functions as the nonnegative inverse temperature increases.",
+        "version_note": "The equations were renumbered. The lemma numbers agree.",
+        "read_url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+        "earlier_locator": "§5.2, (30)–(31) and Lemmas 5.1–5.2, pp. 16–17",
+        "earlier_version": "arXiv 2505.13382v2",
+        "earlier_url": "https://arxiv.org/pdf/2505.13382v2"
+      },
+      {
+        "work": "31",
+        "role": "Comparison of walk laws",
+        "version": "journal",
+        "locator": "Definitions 3–4, p. 98, Theorem 1 and Corollary 1, p. 99, §4.1 and Corollary 2, (4.3), pp. 100–101",
+        "scope": "Junk changes the walk law by convolution while keeping the weight law fixed. Here the walk law is fixed and the site weights are ordered. For that step compare the separate convexity argument of Lacoin, Lemma 5.1, and the application in Lemma 5.2.",
+        "version_note": "Theorem 3.1 and Corollaries 3.2 and 4.2 became Theorem 1 and Corollaries 1 and 2. In §4.1 the published site variable is the nonnegative weight itself. The preprint adds one to the site variable.",
+        "earlier_version": "arXiv 1811.03684v1",
+        "earlier_locator": "Theorem 3.1 and Corollary 3.2, pp. 5–6, §4.1 and Corollary 4.2, (4.3), pp. 6–7",
+        "earlier_url": "https://arxiv.org/pdf/1811.03684v1",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Replace independent site weights while keeping the walk law fixed. The partition function is affine in each separate weight, so a convex function gives a convex function of that coordinate. The convolution comparison changes the walk law instead.",
+    "featured": false,
+    "search_filters": []
+  }
+}

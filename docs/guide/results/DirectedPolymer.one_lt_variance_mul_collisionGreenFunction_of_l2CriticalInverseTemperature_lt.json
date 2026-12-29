@@ -1,0 +1,210 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt",
+  "kind": "theorem",
+  "title": "Reverse collision bound above the second-moment threshold",
+  "group": "Comparing the two critical inverse temperatures",
+  "search_terms": [
+    "beta 2",
+    "beta_2",
+    "second moment threshold",
+    "Comparing the two critical inverse temperatures",
+    "Theorem 5.42",
+    "[DP, Theorem 5.42]",
+    "The reverse strict bound above the threshold",
+    "Reverse collision bound above the second-moment threshold"
+  ],
+  "recommended_import": "DirectedPolymer.FreeEnergyAndL2",
+  "lookup": "import DirectedPolymer.FreeEnergyAndL2\n#check DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt",
+  "statement": "At every admissible real β strictly above β₂, the product σ(β)² G is strictly greater than one. This includes an infinite product.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂.",
+    "For two independent copies of the reference walk, rⱼ is the probability of a meeting at time j. G sums rⱼ over j ≥ 1 and excludes time zero. The variance of Y is σ(β)²."
+  ],
+  "assumptions": "The variance σ(β)² may be infinite. The second-moment and weak-disorder thresholds β₂ and β_(c) refer to nonnegative inverse temperatures. G counts meetings after time zero.",
+  "qualifications": [
+    "The hypotheses concern a strict inequality between inverse temperatures. They do not describe equality."
+  ],
+  "declaration": "theorem one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt : (\n∀ {d : ℕ+}\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hgt : l2CriticalInverseTemperature p ν < ENNReal.ofReal β),\n  1 < normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p\n)",
+  "examples": [],
+  "proof_idea": "A product at most one would place this admissible parameter in the set defining the second-moment threshold. Its supremum cannot be strictly smaller than a member of that set.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proofs combine the library’s phase, second-moment and free-energy results. The source notes record the earlier companion arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "22d840b3854a32ac92ecceea1b243af1ba5b2cf01e4a004aa70165e6a8be3955",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "a817296c604c941df0f7df473ce75b098e3765a068c392f481b388b9890cc4e3"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.md",
+    "html": "results/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.html",
+    "json": "results/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.l2CriticalInverseTemperature_endpoint",
+    "DirectedPolymer.criticalInverseTemperature",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "DirectedPolymer.l2CriticalInverseTemperature",
+    "DirectedPolymer.variance_mul_collisionGreenFunction_lt_one_of_lt_l2CriticalInverseTemperature",
+    "DirectedPolymer.l2CriticalInverseTemperature_eq_sSup_of_bounded_second_moments"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FreeEnergyAndL2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FreeEnergyAndL2.B3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "22d840b3854a32ac92ecceea1b243af1ba5b2cf01e4a004aa70165e6a8be3955",
+    "relationship": "An admissible parameter above the supremum cannot satisfy the defining non-strict inequality. An infinite product is allowed.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94",
+        "scope": "Junk and Lacoin use all exponential moments and normalize the variance in (2)–(3). Their definition (4) uses a non-strict inequality. The weaker assumption (9) concerns Theorem 2.9. An admissible parameter above the supremum cannot satisfy the defining non-strict inequality. An infinite product is allowed.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem A, (1.4), p. 1748, and Theorem 3.2(a), (3.9)–(3.11), pp. 1753–1754",
+        "scope": "Comets and Yoshida treat simple symmetric walk. Their weak-disorder threshold and the sufficient second-moment criterion play different roles. The behavior at the boundary of a finite exponential moment domain requires a separate argument.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The variance σ(β)² may be infinite. The second-moment and weak-disorder thresholds β₂ and β_(c) refer to nonnegative inverse temperatures. G counts meetings after time zero. At every admissible real β strictly above β₂, the product σ(β)² G is strictly greater than one. This includes an infinite product.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.html",
+    "json": "../maps/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.json",
+    "md": "../maps/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.md"
+  },
+  "number": "5.42",
+  "reference": "Theorem 5.42",
+  "topic_number": 5,
+  "ordinal": 42,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.42",
+    "title": "Reverse collision bound above the second-moment threshold",
+    "reference": "Theorem 5.42",
+    "citation": "[DP, Theorem 5.42]",
+    "citation_latex": "\\cite[Theorem~5.42]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.42",
+    "reference": "Theorem 5.42",
+    "lean_name": "DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt",
+    "title": "Reverse collision bound above the second-moment threshold",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.md",
+      "html": "results/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.html",
+      "json": "results/DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt.json"
+    },
+    "recommended_import": "DirectedPolymer.FreeEnergyAndL2",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "The non-strict inequality defining the threshold requires care at an endpoint of the exponential moment domain. The strict condition below the threshold has the same supremum.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94",
+        "scope": "Junk and Lacoin use all exponential moments and normalize the variance in (2)–(3). Their definition (4) uses a non-strict inequality. The weaker assumption (9) concerns Theorem 2.9. An admissible parameter above the supremum cannot satisfy the defining non-strict inequality. An infinite product is allowed.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem A, (1.4), p. 1748, and Theorem 3.2(a), (3.9)–(3.11), pp. 1753–1754",
+        "scope": "Comets and Yoshida treat simple symmetric walk. Their weak-disorder threshold and the sufficient second-moment criterion play different roles. The behavior at the boundary of a finite exponential moment domain requires a separate argument.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "An admissible parameter above the supremum cannot satisfy the defining non-strict inequality. An infinite product is allowed.",
+    "featured": false,
+    "search_filters": []
+  }
+}

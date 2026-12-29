@@ -1,0 +1,400 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+  "kind": "theorem",
+  "title": "Almost sure Brownian limit of infinite-volume polymer laws for simple symmetric walk",
+  "group": "Almost sure Brownian limits",
+  "search_terms": [
+    "Almost sure Brownian limits",
+    "almost sure invariance",
+    "C5",
+    "strict second moment condition",
+    "quenched functional central limit theorem",
+    "Theorem 17.39",
+    "[DP, Theorem 17.39]",
+    "Almost sure Brownian limit for infinite simple symmetric polymers"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+  "statement": "Use simple symmetric increments under the strict second-moment condition. Fix an infinite-volume polymer law with the prescribed probabilities of finite initial segments. Almost surely, for every bounded continuous function on path space, its expectation under the infinite-volume polymer law on the rescaled paths converges to its Brownian expectation as n tends to infinity. The covariance of the Brownian motion per unit time is the identity matrix divided by the dimension.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "Observe the first n steps. Subtract the mean displacement, interpolate linearly and divide by √n. The topology on continuous paths on [0,1] is uniform convergence."
+  ],
+  "assumptions": "For simple symmetric walk the coordinate moments are automatic. Use independent copies of the disorder at admissible β and assume σ(β)² G < 1.",
+  "qualifications": [
+    "The strict product condition also covers zero weight variance. The displayed implication is sufficient for the conclusion.",
+    "An infinite-volume law must be measurable in the environment and have the prescribed initial segment probabilities almost surely.",
+    "For the rate, finite coordinate second moments are assumptions on the walk. The variance condition concerns the site weights.",
+    "The almost sure conclusion adds a quantitative step to the usual convergence in probability.",
+    "Fix a measurable kernel of probability measures on increment sequences with the prescribed probabilities of finite initial segments almost surely."
+  ],
+  "declaration": "theorem simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment : (\n∀ {d : ℕ+}\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  let p := simpleSymmetricStepDistribution d\n  normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p < 1 →\n  ∀ (μ : ProbabilityMeasure C(Set.Icc (0 : ℝ) 1, Fin d.val → ℝ))\n    (hμ : IsBrownianMotionLaw ((d.val : ℝ)⁻¹ • (1 : Matrix (Fin d.val) (Fin d.val) ℝ)) μ)\n    (κ : Kernel Ω (ℕ → LatticeSite d)) [IsMarkovKernel κ]\n    (hκ : ∀ᵐ η ∂P, ∀ (n : ℕ) (a : PathIncrements d (n - 0)),\n      κ η {b | ∀ i : Fin (n - 0), b i.val = a i} =\n        infiniteVolumePolymerPrefixProbability p ν β hExp (fun j => ω j η)\n          0 n (Nat.zero_le _) x a),\n    ∀ᵐ η ∂P, ∀ f : (C(Set.Icc (0 : ℝ) 1, Fin (d : ℕ) → ℝ)) →ᵇ ℝ,\n      Tendsto (fun n => ∫ b, f (rescaledWalkPath 0 (fun j => Real.sqrt j) n b) ∂κ η)\n        atTop (𝓝 (∫ y, f y ∂(μ : Measure _)))\n)",
+  "examples": [],
+  "proof_idea": "Use the almost sure infinite-volume result with simple symmetric steps. Their mean is zero and their coordinates are bounded. The one-step covariance calculation identifies the covariance per unit time of the limiting Brownian motion.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida · Lacoin · Comets and Liu",
+      "work": "Diffusivity, maximal estimates and rates",
+      "location": "Comets and Yoshida, Theorem A, p. 1748, and Theorem 5.1, p. 1759 · Lacoin, Lemma 2.1, p. 4 · Comets and Liu, Proposition 2.1, p. 317",
+      "scope": "Comets and Yoshida give a collective historical account of the almost sure limit under the strict second-moment condition in Theorem A. Their Theorem 5.1 gives convergence in probability for each fixed bounded continuous function under weak disorder. The almost sure arguments here need additional estimates or summability.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The reference walk argument adapts scalar tightness and block estimates from ATLAS (Meta Platforms, Inc. and affiliates, with AutoformBot credit). The proof of positive association used for the polymer transfer credits Ahmed Bou-Rabee and the formal-math contributors, via Lattice-Probability and Critical2DKPZ. The argument using a countable family of functions also adapts Mathlib’s Portmanteau proofs by Kalle Kytölä. Four adaptations retain a separate notice. The polymer transfer is local.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "ca46c535c887acea0bd297ceb12a3d3f2271fc95dac887b2f643c75512c578ef",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5823927e5ff1243c1d3c5b25e216f283507ec3a6f1889e0e52953d0b244b6465"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md",
+    "html": "results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.html",
+    "json": "results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.simpleSymmetric_polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+    "DirectedPolymer.IsBrownianMotionLaw",
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.simpleSymmetricStepDistribution_referenceWalkCovariance"
+  ],
+  "available_imports": [
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.AlmostSureInvariance.C5",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "ca46c535c887acea0bd297ceb12a3d3f2271fc95dac887b2f643c75512c578ef",
+    "relationship": "Fix one admissible infinite-volume kernel before removing an exceptional null set. The simple symmetric specialization has zero drift and covariance I/d.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Historical account",
+        "version": "journal",
+        "locator": "Theorem A and (1.4), p. 1748",
+        "scope": "An almost sure functional limit in the simple walk second-moment region is recorded here. The authors cite several earlier contributions together. This broad account cannot assign each part to each paper.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=3"
+      },
+      {
+        "work": "52",
+        "role": "Earlier displacement result",
+        "version": "journal",
+        "locator": "Theorem 1, (1.6), p. 610",
+        "scope": "In dimension greater than two with small symmetric Bernoulli perturbations the mean square displacement is asymptotically diffusive almost surely. This alone does not give convergence of the path laws.",
+        "read_url": "https://uva.theopenscholar.com/files/john-imbrie/files/diffusiondirected.pdf#page=2"
+      },
+      {
+        "work": "48",
+        "role": "Earlier displacement result",
+        "version": "journal",
+        "locator": "Theorem 1, pp. 279–280, and Remark 2, p. 288",
+        "scope": "Theorem 1 concerns squared displacement. Remark 2 mentions Wiener process behavior and refers to Albeverio and Zhou. It does not specify uniformity over later terminal times or a limit theorem for a fixed infinite-volume polymer law."
+      },
+      {
+        "work": "51",
+        "role": "Endpoint comparison",
+        "version": "journal",
+        "locator": "Theorem 4, p. 177, together with (1), p. 175",
+        "scope": "The function depends on the endpoint displacement. This result alone does not compare laws on continuous paths.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf#page=5"
+      },
+      {
+        "work": "49",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "p. 1748, (1.3) and Theorem A, (1.4)–(1.5), and [5], p. 1769",
+        "scope": "Comets and Yoshida credit Bolthausen individually for the dichotomy. Theorem A groups four papers on the simple walk. That collective citation cannot establish individual priority for an infinite-volume law for simple walk.",
+        "via": "3"
+      },
+      {
+        "work": "50",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "Discussion after (1.8), p. 707, and bibliography, p. 722",
+        "scope": "Comets, Shiga and Yoshida attribute an almost sure invariance principle to Albeverio and Zhou. Their description alone does not establish an infinite-volume law for simple walk.",
+        "via": "11"
+      },
+      {
+        "work": "3",
+        "role": "Published path limit",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.3) and Remark 5.1, p. 1759",
+        "scope": "For the simple symmetric walk in dimension at least three, with positive β and all exponential moments, weak disorder gives convergence in probability over the environment for each fixed bounded continuous function under the infinite-volume polymer measure. Boundedness gives convergence in mean. The same numbering was checked in arXiv math/0411223v2, p. 13.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=14"
+      },
+      {
+        "work": "43",
+        "role": "Mode of convergence",
+        "version": "journal",
+        "locator": "Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4",
+        "scope": "Lacoin obtains convergence in probability and then almost sure convergence along a subsequence. The full-sequence assertions here require an additional rate or summability argument. The transfer method alone gives no such rate.",
+        "version_note": "Both versions give the almost sure conclusion along a subsequence.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Theorem 1.1 and §1.3, p. 2, and Lemma 2.1, p. 3"
+      },
+      {
+        "work": "8",
+        "role": "Rate comparison",
+        "version": "journal",
+        "locator": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+        "scope": "The squared error estimate is for simple symmetric walk under a stronger restriction. This comparison concerns the partition function. The maximal estimates and the path limits use separate arguments.",
+        "version_note": "The stronger hypothesis of Proposition 2.1 appears in both editions.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "Proposition 2.1, (18)–(19), p. 6"
+      },
+      {
+        "work": "44",
+        "role": "Reference walk",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "The attribution through Einmahl concerns only the reference walk. For simple symmetric steps, fix a kernel with the prescribed prefixes. The almost sure conclusion for all bounded continuous functions uses the strict second-moment condition and a polymer argument.",
+        "via": "44"
+      },
+      {
+        "work": "11",
+        "version": "journal",
+        "role": "Historical account",
+        "locator": "Discussion after (1.8), p. 707, and references on p. 722",
+        "scope": "The authors distinguish Imbrie and Spencer and Bolthausen on mean square displacement from Albeverio and Zhou on the almost sure invariance principle.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Discussion after (1.8), p. 3"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "earlier questions": "Check the original theorems of Bolthausen, Albeverio and Zhou, and Donsker. The journal comparisons with Lacoin and with Comets and Liu have been checked."
+    },
+    "origin": "Comets and Yoshida attribute the earlier simple walk result to several authors. The original results differ in what they control.",
+    "direct_source": "The library uses its own rate estimate and a maximal inequality, followed by a countable family of functions. The cited asymptotic for simple walk is background.",
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "For simple symmetric walk the coordinate moments are automatic. Use independent copies of the disorder at admissible β and assume σ(β)² G < 1. Use simple symmetric increments under the strict second-moment condition. Fix an infinite-volume polymer law with the prescribed probabilities of finite initial segments. Almost surely, for every bounded continuous function on path space, its expectation under the infinite-volume polymer law on the rescaled paths converges to its Brownian expectation as n tends to infinity. The covariance of the Brownian motion per unit time is the identity matrix divided by the dimension.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.html",
+    "json": "../maps/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.json",
+    "md": "../maps/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md"
+  },
+  "number": "17.39",
+  "reference": "Theorem 17.39",
+  "topic_number": 17,
+  "ordinal": 39,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.39",
+    "title": "Almost sure Brownian limit of infinite-volume polymer laws for simple symmetric walk",
+    "reference": "Theorem 17.39",
+    "citation": "[DP, Theorem 17.39]",
+    "citation_latex": "\\cite[Theorem~17.39]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.39",
+    "reference": "Theorem 17.39",
+    "lean_name": "DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "title": "Almost sure Brownian limit of infinite-volume polymer laws for simple symmetric walk",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md",
+      "html": "results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.html",
+      "json": "results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.json"
+    },
+    "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+    "categories": [
+      "different"
+    ],
+    "summary": "Fix the infinite-volume kernel before discarding an exceptional null set. The almost sure result uses the stated second-moment condition.",
+    "status": "open",
+    "questions": {
+      "earlier questions": "Check the original theorems of Bolthausen, Albeverio and Zhou, and Donsker. The journal comparisons with Lacoin and with Comets and Liu have been checked."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "Historical account",
+        "version": "journal",
+        "locator": "Theorem A and (1.4), p. 1748",
+        "scope": "An almost sure functional limit in the simple walk second-moment region is recorded here. The authors cite several earlier contributions together. This broad account cannot assign each part to each paper.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=3"
+      },
+      {
+        "work": "52",
+        "role": "Earlier displacement result",
+        "version": "journal",
+        "locator": "Theorem 1, (1.6), p. 610",
+        "scope": "In dimension greater than two with small symmetric Bernoulli perturbations the mean square displacement is asymptotically diffusive almost surely. This alone does not give convergence of the path laws.",
+        "read_url": "https://uva.theopenscholar.com/files/john-imbrie/files/diffusiondirected.pdf#page=2"
+      },
+      {
+        "work": "48",
+        "role": "Earlier displacement result",
+        "version": "journal",
+        "locator": "Theorem 1, pp. 279–280, and Remark 2, p. 288",
+        "scope": "Theorem 1 concerns squared displacement. Remark 2 mentions Wiener process behavior and refers to Albeverio and Zhou. It does not specify uniformity over later terminal times or a limit theorem for a fixed infinite-volume polymer law."
+      },
+      {
+        "work": "51",
+        "role": "Endpoint comparison",
+        "version": "journal",
+        "locator": "Theorem 4, p. 177, together with (1), p. 175",
+        "scope": "The function depends on the endpoint displacement. This result alone does not compare laws on continuous paths.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf#page=5"
+      },
+      {
+        "work": "49",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "p. 1748, (1.3) and Theorem A, (1.4)–(1.5), and [5], p. 1769",
+        "scope": "Comets and Yoshida credit Bolthausen individually for the dichotomy. Theorem A groups four papers on the simple walk. That collective citation cannot establish individual priority for an infinite-volume law for simple walk.",
+        "via": "3"
+      },
+      {
+        "work": "50",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "Discussion after (1.8), p. 707, and bibliography, p. 722",
+        "scope": "Comets, Shiga and Yoshida attribute an almost sure invariance principle to Albeverio and Zhou. Their description alone does not establish an infinite-volume law for simple walk.",
+        "via": "11"
+      },
+      {
+        "work": "3",
+        "role": "Published path limit",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.3) and Remark 5.1, p. 1759",
+        "scope": "For the simple symmetric walk in dimension at least three, with positive β and all exponential moments, weak disorder gives convergence in probability over the environment for each fixed bounded continuous function under the infinite-volume polymer measure. Boundedness gives convergence in mean. The same numbering was checked in arXiv math/0411223v2, p. 13.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=14"
+      },
+      {
+        "work": "43",
+        "role": "Mode of convergence",
+        "version": "journal",
+        "locator": "Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4",
+        "scope": "Lacoin obtains convergence in probability and then almost sure convergence along a subsequence. The full-sequence assertions here require an additional rate or summability argument. The transfer method alone gives no such rate.",
+        "version_note": "Both versions give the almost sure conclusion along a subsequence.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Theorem 1.1 and §1.3, p. 2, and Lemma 2.1, p. 3"
+      },
+      {
+        "work": "8",
+        "role": "Rate comparison",
+        "version": "journal",
+        "locator": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+        "scope": "The squared error estimate is for simple symmetric walk under a stronger restriction. This comparison concerns the partition function. The maximal estimates and the path limits use separate arguments.",
+        "version_note": "The stronger hypothesis of Proposition 2.1 appears in both editions.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "Proposition 2.1, (18)–(19), p. 6"
+      },
+      {
+        "work": "44",
+        "role": "Reference walk",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "The attribution through Einmahl concerns only the reference walk. For simple symmetric steps, fix a kernel with the prescribed prefixes. The almost sure conclusion for all bounded continuous functions uses the strict second-moment condition and a polymer argument.",
+        "via": "44"
+      },
+      {
+        "work": "11",
+        "version": "journal",
+        "role": "Historical account",
+        "locator": "Discussion after (1.8), p. 707, and references on p. 722",
+        "scope": "The authors distinguish Imbrie and Spencer and Bolthausen on mean square displacement from Albeverio and Zhou on the almost sure invariance principle.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Discussion after (1.8), p. 3"
+      }
+    ],
+    "relationship": "Fix one admissible infinite-volume kernel before removing an exceptional null set. The simple symmetric specialization has zero drift and covariance I/d.",
+    "featured": false,
+    "search_filters": []
+  }
+}

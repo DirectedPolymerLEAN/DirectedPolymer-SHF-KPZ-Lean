@@ -1,0 +1,4133 @@
+{
+  "Critical2DKPZ.IsEhrhardType": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.IsEhrhardType"
+  },
+  "Critical2DKPZ.logMGFRatio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio"
+  },
+  "DirectedPolymer.ConvexOrder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A3"
+  },
+  "DirectedPolymer.ConvexOrder.integral_le_of_convexOn_Ioi": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A4"
+  },
+  "DirectedPolymer.ConvexOrder.lintegral_rpow_ge_of_nonneg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A6"
+  },
+  "DirectedPolymer.ConvexOrder.lintegral_rpow_le_of_nonneg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A5"
+  },
+  "DirectedPolymer.HasLogarithmicShortBlockTail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment.HasLogarithmicShortBlockTail"
+  },
+  "DirectedPolymer.HasPolynomialChaos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolynomialChaos.HasPolynomialChaos"
+  },
+  "DirectedPolymer.HasPolynomialChaos.ae_eq_iff": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_5"
+  },
+  "DirectedPolymer.HasPolynomialChaos.condExp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC2_2"
+  },
+  "DirectedPolymer.HasPolynomialChaos.exists_homogeneous": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC2_3"
+  },
+  "DirectedPolymer.HasPolynomialChaos.integral_mul": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_4"
+  },
+  "DirectedPolymer.HasPolynomialChaos.moments": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_3"
+  },
+  "DirectedPolymer.HasPolynomialChaos.resample": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC2_4"
+  },
+  "DirectedPolymer.HasPolynomialChaos.restrict": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC2_1"
+  },
+  "DirectedPolymer.HasPolynomialChaos.tendsto_powerset": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_6"
+  },
+  "DirectedPolymer.IsBrownianMotionLaw": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.LatticeSite": {
+    "axioms": [],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.PathIncrements": {
+    "axioms": [],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.StrongDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.WeakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.abs_weightedPathExpectation_sub_mean_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.ae_iSup_expected_collision_count_lt_top_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndDowncrossing.A2"
+  },
+  "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_rate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.ae_polymerExpectation_sub_referenceWalk_of_summable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.ae_tendsto_expected_collision_count_infiniteVolume": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.InfiniteVolume.B1"
+  },
+  "DirectedPolymer.ae_tendsto_expected_collision_count_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndDowncrossing.A1"
+  },
+  "DirectedPolymer.ae_tendsto_iSup_expected_collision_count_tail_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.InfiniteVolume.C4"
+  },
+  "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.ae_tendsto_polymerVisitProbability_sum_squared_error_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.InfiniteVolume.C5"
+  },
+  "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.annealedFreeEnergy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.B7"
+  },
+  "DirectedPolymer.backwardPolymerTransitionProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.backwardPolymerTransitionProbability_chapmanKolmogorov": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.backwardPolymerTransitionProbability_one_step": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.blockPartitionFunctionExceedanceEvent": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent"
+  },
+  "DirectedPolymer.chaosMonomial": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolynomialChaos.ChaosMonomial"
+  },
+  "DirectedPolymer.coarseLatticeCell": {
+    "axioms": [],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.condExp_convex_ratio_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMoments.A3"
+  },
+  "DirectedPolymer.conditionalOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.conditionalOverlap_and_expectedIntervalOverlap_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.conditionalOverlap_eq_polymer_expectation_of_path_overlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.conditionalOverlap_sq_le_expectedIntervalOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.convexOrder_condExp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A3"
+  },
+  "DirectedPolymer.convexOrder_iff_integral_min_ge_of_nonneg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A2"
+  },
+  "DirectedPolymer.convexOrder_iff_integral_posPart_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A1"
+  },
+  "DirectedPolymer.convexOrder_of_convolution": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.B4"
+  },
+  "DirectedPolymer.convexOrder_of_inverseTemperature_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.B2"
+  },
+  "DirectedPolymer.convexOrder_of_normalizedDisorderWeight": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.B3"
+  },
+  "DirectedPolymer.criticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.criticalInverseTemperature_eq_zero_iff_l2CriticalInverseTemperature_eq_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.RecurrentCollisions.A3"
+  },
+  "DirectedPolymer.criticalInverseTemperatures_eq_zero_iff_collisionGreenFunction_eq_top": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.RecurrentCollisions.A4"
+  },
+  "DirectedPolymer.criticalInverseTemperatures_pos_of_three_le_supportAffineDimension": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.differenceStepDistribution": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.disorderFiltration": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.disorderMassAtEssentialSupremum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EntropyCriteria.A3"
+  },
+  "DirectedPolymer.disorderPhases_environmentShift": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.disorderPhases_iff_canonical": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.disorderPhases_iff_first_crossing_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FirstCrossings.A3"
+  },
+  "DirectedPolymer.disorderPhases_iff_lowerLimit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.disorderPhases_iff_uniformIntegrable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.disorderPhases_of_convexOrder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.B5"
+  },
+  "DirectedPolymer.disorderTiltTotalVariationDistance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.disorder_zero_one_law": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.environmentShift": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.environmentShift_preserves_iid_law": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.environmentShift_zero_and_comp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.exists_hasPolynomialChaos_iff": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_2"
+  },
+  "DirectedPolymer.exists_infiniteVolumePolymerMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.exists_mem_support_expectedIntervalOverlap_le_conditionalOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.exists_positive_collision_tilt_iff": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1"
+  },
+  "DirectedPolymer.exists_real_martingale_version_normalizedPointToPlanePartitionFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.exists_small_sqrt_moment_simpleSymmetric_of_logarithmic_short_block_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.SimpleSymmetricSquareRoot"
+  },
+  "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FullPathOverlapSecondMomentRegime.C3"
+  },
+  "DirectedPolymer.exists_uniform_finite_environment_tilt_cost_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EnvironmentTilts"
+  },
+  "DirectedPolymer.exists_unique_normalized_free_energy_ae_L1_limit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.exists_unique_normalized_free_energy_limit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.expectedIntervalOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5"
+  },
+  "DirectedPolymer.expected_full_path_overlap_le_of_log_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B4"
+  },
+  "DirectedPolymer.expected_full_path_overlap_sq_le_neg_normalizedFiniteFreeEnergy_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.A1"
+  },
+  "DirectedPolymer.expected_full_path_overlap_two_sided_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FullPathOverlapSecondMomentRegime.C2"
+  },
+  "DirectedPolymer.expected_log_normalizedPointToPlanePartitionFunction_superadditive": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B6"
+  },
+  "DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3"
+  },
+  "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.B5"
+  },
+  "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.B4"
+  },
+  "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.B6"
+  },
+  "DirectedPolymer.expected_overlap_after_reweighting_ge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B4"
+  },
+  "DirectedPolymer.expected_overlap_bounds_for_path_law": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.exponentiallyTiltedRenewalKernel": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.exponentiallyTiltedRenewalKernel_nonneg_summable_and_tsum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.finiteEnvironmentTiltDensity": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EnvironmentTilts"
+  },
+  "DirectedPolymer.finiteFreeEnergy_convex": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.finite_environment_tilt_eq_withDensity_and_isProbabilityMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EnvironmentTilts"
+  },
+  "DirectedPolymer.firstCrossingTime": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StoppedMoments.B3"
+  },
+  "DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FirstCrossings.A1"
+  },
+  "DirectedPolymer.forwardPolymerTransitionProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.forwardPolymerTransitionProbability_chapmanKolmogorov": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.forwardPolymerTransitionProbability_one_step": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.fractional_moment_bound_of_coarse_graining": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CoarseGraining"
+  },
+  "DirectedPolymer.freeEnergy_continuous_and_tendstoUniformly": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.freeEnergy_convex": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.gibbsFactor": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.hasDerivAt_log_partitionFunction_update_site": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.B"
+  },
+  "DirectedPolymer.hasDerivAt_polymerExpectation_update_site": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC3_1"
+  },
+  "DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EnvironmentTilts"
+  },
+  "DirectedPolymer.iIndepFun_and_identDistrib_partitionFunction_along_spine": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.iIndepFun_and_identDistrib_spineBlock": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.iIndepFun_of_disjoint_coordinate_sets": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.TiltedBlocksAndDisorder"
+  },
+  "DirectedPolymer.identDistrib_block_pathTiltedDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.TiltedBlocksAndDisorder"
+  },
+  "DirectedPolymer.identDistrib_restrict_finite_environment_tilt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.TiltedBlocksAndDisorder"
+  },
+  "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_tendsto": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.infiniteVolumePolymerExpectation_tendsto_of_referenceWalk": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.infiniteVolumePolymerPrefixProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.infiniteVolumePolymerPrefixProbability_consistent": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.infiniteVolumePolymerTransitionProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.infiniteVolumePolymerTransitionProbability_chapmanKolmogorov": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.integrable_exp_mul_of_isEhrhardType": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianConvexity.G4"
+  },
+  "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_and_integral_eq_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EnvironmentTilts"
+  },
+  "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EnvironmentTilts"
+  },
+  "DirectedPolymer.integrable_rpow_and_integral_rpow_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FractionalMoments"
+  },
+  "DirectedPolymer.integrable_rpow_and_integral_rpow_le_change_of_measure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FractionalMoments"
+  },
+  "DirectedPolymer.integrable_rpow_and_integral_rpow_le_finite_environment_tilt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EnvironmentTilts"
+  },
+  "DirectedPolymer.integrable_sizeBiasedDisorderMeasure_iff": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.integrable_weightedPathExpectation_and_integral": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.integral_chaosMonomial_mul": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_1"
+  },
+  "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.L2AndConcentration"
+  },
+  "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C3"
+  },
+  "DirectedPolymer.integral_mul_ge_of_monotone_infinitePi": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B1"
+  },
+  "DirectedPolymer.integral_rpow_normalizedPointToPlanePartitionFunction_le_of_block_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.FractionalMomentBound"
+  },
+  "DirectedPolymer.integral_rpow_normalizedPointToPlanePartitionFunction_le_of_sizeBiasedDisorderMeasure_event": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.integral_sizeBiasedDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.isEhrhardType_iff_exists_monotone_convex": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianConvexity.G2"
+  },
+  "DirectedPolymer.isEhrhardType_map_of_convex_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianConvexity.G1"
+  },
+  "DirectedPolymer.isEhrhardType_normalized_moment_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianConvexity.M1"
+  },
+  "DirectedPolymer.isEhrhardType_of_tendsto": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianConvexity.G3"
+  },
+  "DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FirstCrossings.A1"
+  },
+  "DirectedPolymer.kolmogorov_maximal_inequality": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.l2CriticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.l2CriticalInverseTemperature_endpoint": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.l2CriticalInverseTemperature_eq_sSup_of_bounded_second_moments": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.l2CriticalInverseTemperature_le_criticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.l2CriticalInverseTemperature_pos_iff": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.le_div_one_sub_of_finite_block_recursion": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FractionalMoments"
+  },
+  "DirectedPolymer.le_div_one_sub_tsum_of_renewal_convolution_inequality": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FractionalMoments"
+  },
+  "DirectedPolymer.le_of_renewal_convolution_inequalities": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Equations"
+  },
+  "DirectedPolymer.lintegral_min_normalizedPointToPlanePartitionFunction_le_of_inverseTemperature_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_eq_tsum_pathTiltedDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.PathAverage"
+  },
+  "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.GoodPaths"
+  },
+  "DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.BlockRestriction"
+  },
+  "DirectedPolymer.lintegral_rpow_le_of_withDensity_event": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.lintegral_sizeBiasedDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.log_pointToPlanePartitionFunction_centered_eq_normalized": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.L2AndConcentration"
+  },
+  "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.L2AndConcentration"
+  },
+  "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C1"
+  },
+  "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.L2AndConcentration"
+  },
+  "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le_explicit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C2"
+  },
+  "DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.A4"
+  },
+  "DirectedPolymer.logarithmic_short_block_tail_of_strongDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.C1"
+  },
+  "DirectedPolymer.measure_exists_full_path_overlap_ge_log_add_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMomentsAndCollisions.C2"
+  },
+  "DirectedPolymer.measure_iSup_expected_collision_count_ge_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndDowncrossing.A3"
+  },
+  "DirectedPolymer.measure_iSup_expected_collision_count_tail_ge_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.InfiniteVolume.C3"
+  },
+  "DirectedPolymer.measure_inf_normalizedPointToPlane_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMoments.B2"
+  },
+  "DirectedPolymer.mul_measure_le_withDensity_of_le_on": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.WeightedMeasureLowerBound"
+  },
+  "DirectedPolymer.mul_probability_lt_normalizedPointToPlanePartitionFunction_le_sizeBiasedDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.SizeBiasedTail"
+  },
+  "DirectedPolymer.neg_expected_log_normalizedPointToPlane_le_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FullPathOverlapSecondMomentRegime.C1"
+  },
+  "DirectedPolymer.neg_log_normalizedPointToPlane_eventually_comparable_to_predictiveEndpointOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EndpointOverlapAndWeakDisorder"
+  },
+  "DirectedPolymer.neg_normalizedFiniteFreeEnergy_eq_integral_overlap_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.C"
+  },
+  "DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B7"
+  },
+  "DirectedPolymer.normalizedDisorderWeight": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedDisorderWeightVariance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.normalizedDisorderWeightVariance_mono_and_strictMono_of_finite": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.DisorderMoments.M13_4"
+  },
+  "DirectedPolymer.normalizedDisorderWeight_mean_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.DisorderMoments.M13_2"
+  },
+  "DirectedPolymer.normalizedDisorderWeight_real_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.DisorderMoments.M13_1"
+  },
+  "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerChaos.PC4_3"
+  },
+  "DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.DisorderMoments.M13_3"
+  },
+  "DirectedPolymer.normalizedFiniteFreeEnergy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.normalizedFiniteFreeEnergy_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.normalizedFiniteFreeEnergy_eq_of_iid_laws": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy.Limits"
+  },
+  "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedFiniteFreeEnergy_sub_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.normalizedFreeEnergy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy.Limits"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_ae_L1_limit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy.Limits"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_characterization": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy.Limits"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.TiltedBlocksAndDisorder"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.HalfMomentCriterion"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_le_of_convexOrder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.B6"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CoarseGraining"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy.Limits"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.C4"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A5"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.NegativeFreeEnergy"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.EventCriterion"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CoarseGraining"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.WeightedCriterion"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.C2"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_sub_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.normalizedFreeEnergy_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy.Limits"
+  },
+  "DirectedPolymer.normalizedGibbsFactor": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.A1"
+  },
+  "DirectedPolymer.normalizedPartitionFunctions_environmentShift": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.normalizedPartitionFunctions_eq_partitionFunctions_with_normalized_weights": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A3"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw_eq_map_and_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.B1"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MartingaleLimits"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.A1"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_ae_pos_finite_and_integrable_log": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_ae_tendsto_lowerLimit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MartingaleLimits"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianPartitionFunction.P3"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.L2AndConcentration"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_first_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_fractional_moments_tendsto": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MartingaleLimits"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.L2AndConcentration"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_strong_disorder_consequences": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MartingaleLimits"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_tendsto_L2_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.L2AndConcentration"
+  },
+  "DirectedPolymer.normalizedPointToPlanePartitionFunction_uniformIntegrable_iff": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MartingaleLimits"
+  },
+  "DirectedPolymer.normalizedPointToPlane_averaged_mixed_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A7"
+  },
+  "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  },
+  "DirectedPolymer.normalizedPointToPlane_covariance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A4"
+  },
+  "DirectedPolymer.normalizedPointToPlane_covariance_limit_and_error": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A5"
+  },
+  "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A6"
+  },
+  "DirectedPolymer.normalizedPointToPlane_first_crossing_decomposition": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FirstCrossings.A1"
+  },
+  "DirectedPolymer.normalizedPointToPlane_first_crossing_identity_and_probability_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.FirstCrossings.A2"
+  },
+  "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerChaos.PC4_4"
+  },
+  "DirectedPolymer.normalizedPointToPlane_iSup_mean_square_deviation_from_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_limit_second_moment_eq_top_of_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMoments.B3"
+  },
+  "DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMoments.B4"
+  },
+  "DirectedPolymer.normalizedPointToPlane_mean_abs_error_le_of_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.normalizedPointToPlane_mean_square_error_two_sided_of_memLp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MeanSquareConvergenceRate"
+  },
+  "DirectedPolymer.normalizedPointToPlane_mixed_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A3"
+  },
+  "DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StoppedMoments.B3"
+  },
+  "DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2"
+  },
+  "DirectedPolymer.normalizedPointToPlane_negative_moment_limit_and_supremum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMoments.B1"
+  },
+  "DirectedPolymer.normalizedPointToPlane_ratio_eq_predictive_weighted_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_second_moment_bound_and_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_second_moment_iff_exp_mul_meeting_probability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SharpSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.RenewalMoments.M5_2"
+  },
+  "DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_tendsto_mean_square_error_div_collision_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MeanSquareConvergenceRate"
+  },
+  "DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.TransitionAveragedMoments.M1"
+  },
+  "DirectedPolymer.normalizedPointToPlane_uniform_small_beta_and_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.normalizedPointToPlane_weighted_collision_exponential_moment_iSup": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B2"
+  },
+  "DirectedPolymer.normalizedPointToPointPartitionFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalizedPointToPointPartitionFunctionMomentSum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.A1"
+  },
+  "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.A2"
+  },
+  "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart_pow": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.A3"
+  },
+  "DirectedPolymer.normalizedPointToPointPartitionFunction_first_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.normalized_free_energy_neg_of_endpoint_fractional_moment_sum_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy"
+  },
+  "DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.original_expected_log_partition_function_tendsto": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergy.Limits"
+  },
+  "DirectedPolymer.partitionFunctionIntegrabilityExponent": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.A3"
+  },
+  "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.C6"
+  },
+  "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerComparisons.C7"
+  },
+  "DirectedPolymer.partitionFunctionWithTerminalCondition": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.partitionFunction_mul_site_weight": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B1"
+  },
+  "DirectedPolymer.partitionFunctions_environmentShift": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.DisorderPhases"
+  },
+  "DirectedPolymer.pathArrivalSites": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerChaos.PathArrivalSites"
+  },
+  "DirectedPolymer.pathCollisionLocalTime": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.pathCollisionLocalTimeFromSites": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.pathPosition": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.pathSegmentIncrements": {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.pathSegmentIncrements_given_exterior": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.pathTiltedDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.pathTiltedDisorderMeasure_spec": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.pathWeight": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.pointToPlanePartitionFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.pointToPlanePartitionFunction_concatenation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Identities"
+  },
+  "DirectedPolymer.pointToPlanePartitionFunction_eq_tsum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.pointToPlanePartitionFunction_ne_top_of_finite_support": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume"
+  },
+  "DirectedPolymer.pointToPlanePartitionFunction_pos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.pointToPlanePartitionFunction_zero_duration": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Identities"
+  },
+  "DirectedPolymer.pointToPointPartitionFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.pointToPointPartitionFunction_concatenation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Identities"
+  },
+  "DirectedPolymer.pointToPointPartitionFunction_ne_top_of_finite_support": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume"
+  },
+  "DirectedPolymer.pointToPointPartitionFunction_pos_iff": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.pointToPointPartitionFunction_zero_duration": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Identities"
+  },
+  "DirectedPolymer.pointToPointPolymerMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.pointToPointPolymerMeasure_apply": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.pointToPointPolymerMeasure_position": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.polymerExpectation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerExpectation_future_increments_uniform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerExpectation_mul_site_weight": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.polymerExpectation_rescaledWalkPath_tendsto": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_mean_sup": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.polymerMeasureWithTerminalCondition": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.polymerMeasure_endpoint_probability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Identities"
+  },
+  "DirectedPolymer.polymerMeasure_filter_endpoint_eq_pointToPointPolymerMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.polymerMeasure_filter_two_positions": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.polymerMeasure_future_given_past": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.polymerMeasure_past_given_future": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.polymerMeasure_two_positions": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.LocalizationAndBridges"
+  },
+  "DirectedPolymer.polymerPairExpectation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.polymerPrefixProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.polymerVisitProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.polymerVisitProbability_normalization_and_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.polymerVisitProbability_update_site_from_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.polymerVisitProbability_without_terminal_layer_eq_predictiveEndpointProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B2"
+  },
+  "DirectedPolymer.polymer_collision_exponential_moment_and_full_path_overlap_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B6"
+  },
+  "DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3"
+  },
+  "DirectedPolymer.predictiveEndpointOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.predictiveEndpointOverlap_comparison_with_endpointOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EndpointOverlapAndWeakDisorder"
+  },
+  "DirectedPolymer.predictiveEndpointProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.predictiveEndpointProbability_normalization_and_overlap_bounds": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.probability_all_partitionFunctions_along_spine_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.probability_blockPartitionFunctionExceedanceEvent_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.ExceedanceProbability"
+  },
+  "DirectedPolymer.probability_no_success_eq_prod": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.probability_no_success_le_exp_neg_sum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.probability_no_success_le_pow_and_exp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.probability_some_target_missed_by_independent_samples": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.probability_some_target_missed_le_card_mul_exp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.randomSet_partitionFunction_chaos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC3_3"
+  },
+  "DirectedPolymer.referencePathProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.referenceWalkCollisionGreenFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_meeting_probability_div": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.referenceWalkCollisionGreenFunction_lt_top": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionGreenFunction_pos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionGreenFunction_simpleSymmetric_lt_top": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbabilityFromSites": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_eq_difference_return_probability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_eq_return_probability_of_symmetric": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_eq_tsum_transitionProbability_sq": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_first_moment_summable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_rpow_summable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_rpow_summable_iff_of_memLp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WeightedCollisionSummability"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_simpleSymmetric_eq_return_probability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_simpleSymmetric_first_moment_summable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_simpleSymmetric_rpow_summable": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkCollisionProbability_two_sided_of_memLp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalkExtensions"
+  },
+  "DirectedPolymer.referenceWalkCovariance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.referenceWalkCovariance_posSemidef_and_variance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.referenceWalkFirstReturnProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalkFirstReturnProbability_differenceStepDistribution": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalkIncrementEntropy": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EntropyCriteria.A3"
+  },
+  "DirectedPolymer.referenceWalkIncrementLaw": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.referenceWalkMeetingProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalkMeetingProbability_eq_difference_return_probability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalkMeetingProbability_simpleSymmetric_eq_return_probability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalkReturnProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalkTransitionProbability": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.RandomEnvironment"
+  },
+  "DirectedPolymer.referenceWalkTransitionProbability_concatenation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkTransitionProbability_gaussian_upper": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalkExtensions"
+  },
+  "DirectedPolymer.referenceWalkTransitionProbability_simpleSymmetric_upper": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkTransitionProbability_upper": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.referenceWalkVisitWeight": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight"
+  },
+  "DirectedPolymer.referenceWalkVisitWeight_eq_prod_transition": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerChaos.PC4_2"
+  },
+  "DirectedPolymer.referenceWalkVisitWeight_support_and_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolymerChaos.PC4_1"
+  },
+  "DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CollisionSecondMoments"
+  },
+  "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SharpSecondMoments"
+  },
+  "DirectedPolymer.referenceWalk_displacement_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_displacement_le_of_subgaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le_exp": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_first_return_renewal": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.referenceWalk_maximal_displacement_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_maximal_displacement_le_of_subgaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalkExtensions"
+  },
+  "DirectedPolymer.referenceWalk_maximal_displacement_simpleSymmetric_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_probability_coarseLatticeCell_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.referenceWalk_total_collisions_geometric": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.renewalCount": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_antitone_horizon": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_antitone_penalty": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_eq_first_gap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_initial_values": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_le_exp_add_truncated_gap_mean": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_le_of_finite_gap_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_le_of_survival_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCountLaplaceTransform_pos_and_le_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalCount_le_horizon": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.renewalKernelConvolution": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal"
+  },
+  "DirectedPolymer.renewalKernelConvolution_exp_tilt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal"
+  },
+  "DirectedPolymer.renewalKernelConvolution_mono": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.renewalKernelConvolution_nonneg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.renewalKernelConvolution_summable_and_tsum": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.renewalMassFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.renewalMassFunction_eq_sum_first_gap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Equations"
+  },
+  "DirectedPolymer.renewalMassFunction_eq_sum_last_gap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Equations"
+  },
+  "DirectedPolymer.renewalMassFunction_mono": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Equations"
+  },
+  "DirectedPolymer.renewalMassFunction_nonneg_and_le_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.renewalMassFunction_self": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Equations"
+  },
+  "DirectedPolymer.renewalMassFunction_summable_and_tsum_of_tsum_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.rescaledWalkPath": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.rescaledWalkPath_finiteDimensional_tendsto": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.rescaledWalkPath_isTightMeasureSet": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.rescaledWalkPath_tendstoInDistribution": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.rpow_sum_abs_le_sum_rpow_abs": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FractionalMoments"
+  },
+  "DirectedPolymer.rpow_tsum_le_tsum_rpow": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FractionalMoments"
+  },
+  "DirectedPolymer.simpleSymmetricStepDistribution": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume"
+  },
+  "DirectedPolymer.simpleSymmetricStepDistribution_hasSubgaussianMGF": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.simpleSymmetricStepDistribution_mean_and_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.WalkBounds"
+  },
+  "DirectedPolymer.simpleSymmetricStepDistribution_referenceWalkCovariance": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.simpleSymmetric_ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.simpleSymmetric_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricStrongDisorderCondition"
+  },
+  "DirectedPolymer.simpleSymmetric_polymerExpectation_rescaledWalkPath_brownian_limit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.C6"
+  },
+  "DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricCriticalMoment"
+  },
+  "DirectedPolymer.simpleSymmetric_weakDisorder_at_criticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.C7"
+  },
+  "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricWeakDisorder"
+  },
+  "DirectedPolymer.sizeBiasedDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.sizeBiasedDisorderMeasure_compl_blockPartitionFunctionExceedanceEvent_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.SizeBiasedComplement"
+  },
+  "DirectedPolymer.sizeBiasedDisorderMeasure_self": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.sizeBiasedDisorderMeasure_spec": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedDisorder"
+  },
+  "DirectedPolymer.sizeBiasedDisorderMeasure_spine_representation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.sizeBiasedPathDisorderMeasure": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedPathDisorder"
+  },
+  "DirectedPolymer.sizeBiasedPathDisorderMeasure_apply_singleton_prod": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.sizeBiasedPathDisorderMeasure_map_snd": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedPathDisorder"
+  },
+  "DirectedPolymer.sizeBiasedPathDisorderMeasure_spec": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.SizeBiasedPathDisorder"
+  },
+  "DirectedPolymer.sizeBiasedPathDisorderMeasure_spine_representation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.spineBlock": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.spineEnvironment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.spineSites": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Spine"
+  },
+  "DirectedPolymer.stepDistributionSupportAffineDimension": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.stepDistributionSupportAffineDimension_simpleSymmetric": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.ReferenceWalk.Estimates"
+  },
+  "DirectedPolymer.strongDisorder_iff_normalizedFreeEnergy_neg_of_l2CriticalInverseTemperature_lt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.C3"
+  },
+  "DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EndpointOverlapAndWeakDisorder"
+  },
+  "DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EntropyCriteria.A3"
+  },
+  "DirectedPolymer.strongDisorder_iff_tendsto_lintegral_min_one_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.RecurrentCollisions.A2"
+  },
+  "DirectedPolymer.strongDisorder_of_criticalInverseTemperature_lt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EntropyCriteria.B4"
+  },
+  "DirectedPolymer.strongDisorder_of_inverseTemperature_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.TiltedBlocksAndDisorder"
+  },
+  "DirectedPolymer.sum_inclusion_mul_eq_sum_inter": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.PolynomialChaos.PC3_2"
+  },
+  "DirectedPolymer.sum_range_le_of_renewal_convolution_inequality": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Equations"
+  },
+  "DirectedPolymer.sum_sq_deriv_log_partitionFunction_eq_sum_sq_visit": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.summable_and_pos_exponentiallyTiltedRenewalWeights_of_nonpos": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.BasicEstimates"
+  },
+  "DirectedPolymer.summable_and_tsum_le_of_renewal_convolution_inequality": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Equations"
+  },
+  "DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.EndpointOverlapAndWeakDisorder"
+  },
+  "DirectedPolymer.tendsto_expected_collision_count_Lp_of_variance_mul_green_lt_one": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndDowncrossing.A4"
+  },
+  "DirectedPolymer.tendsto_expected_full_path_overlap_of_differentiable_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.D"
+  },
+  "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.CriticalInverseTemperature.C1"
+  },
+  "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.A2"
+  },
+  "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B4"
+  },
+  "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_lt_criticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.CriticalInverseTemperature.C2"
+  },
+  "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.A3"
+  },
+  "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B5"
+  },
+  "DirectedPolymer.tendsto_expected_sup_single_time_overlap_zero_of_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B3"
+  },
+  "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B2"
+  },
+  "DirectedPolymer.tendsto_mul_integral_rpow_of_logarithmic_short_block_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.ShortBlockTails.FractionalMomentDecay"
+  },
+  "DirectedPolymer.tendsto_referenceWalk_collision_probabilities": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PolymerAndWalkIdentities"
+  },
+  "DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.MeanSquareConvergenceRate"
+  },
+  "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_quadratic_gap_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Renewal.Counts"
+  },
+  "DirectedPolymer.truncatedCollisionGreenFunction": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.truncatedCollisionGreenFunction_identities": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FiniteVolume.Overlaps"
+  },
+  "DirectedPolymer.uniform_exponential_moment_collisions_and_full_path_overlap": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMomentsAndCollisions.C1"
+  },
+  "DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMoments.A3"
+  },
+  "DirectedPolymer.unnormalizedPolymerWeight": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer"
+  },
+  "DirectedPolymer.valueAtFirstCrossing": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StoppedMoments.B3"
+  },
+  "DirectedPolymer.variance_mul_collisionGreenFunction_lt_one_of_lt_l2CriticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.FreeEnergyAndL2"
+  },
+  "DirectedPolymer.weakDisorder_at_criticalInverseTemperature_of_l2CriticalInverseTemperature_lt": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StrongDisorderGap.C5"
+  },
+  "DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StoppedMoments.C3"
+  },
+  "DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.NegativeMomentsAndCollisions.A4"
+  },
+  "DirectedPolymer.weakDisorder_iff_lintegral_iSup_lt_top": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.StoppedMoments.C3"
+  },
+  "DirectedPolymer.weakDisorder_of_inverseTemperature_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.weakDisorder_of_lt_criticalInverseTemperature": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.weakDisorder_of_uniform_rpow_moment_bound": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.HigherMoments.WeakDisorderCriterion"
+  },
+  "DirectedPolymer.weakDisorder_zero": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.CriticalInverseTemperature"
+  },
+  "DirectedPolymer.weightWithoutTimeLayer": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.OverlapAndLayerRemoval"
+  },
+  "DirectedPolymer.weightedMean_log_expectation_and_second_moment_le": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.weightedMean_neg_log_expectation_ge": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  },
+  "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B5"
+  },
+  "DirectedPolymer.weightedPathExpectation": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.weightedPathExpectation_increment_mono": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.weightedPathExpectation_maximal_ineq": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.AlmostSureInvariance"
+  },
+  "DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Donsker"
+  },
+  "DirectedPolymer.weighted_expected_collision_count_infiniteVolume": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.InfiniteVolume.C2"
+  },
+  "DirectedPolymer.weighted_expected_collision_count_tail_iSup": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "import": "DirectedPolymer.Frozen.InfiniteVolume.C1"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds",
+  "kind": "theorem",
+  "title": "Almost everywhere measurability and mean bounds for suprema of normalized partition functions",
+  "group": "Suprema of point-to-point partition functions and the restart argument",
+  "search_terms": [
+    "Suprema of point-to-point partition functions and the restart argument",
+    "strong disorder gap",
+    "A1",
+    "point-to-point supremum",
+    "comparison of endpoint maxima",
+    "Theorem 19.18",
+    "[DP, Theorem 19.18]",
+    "Comparison and measurability of finite-horizon maxima",
+    "Expected partition function suprema and almost everywhere measurability"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+  "lookup": "import DirectedPolymer.Frozen.StrongDisorderGap.A1\n#check DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds",
+  "statement": "Both suprema are almost everywhere measurable. At horizon L the expected point-to-point supremum is at least one and at most the expected point-to-plane supremum, which is at most L + 1.",
+  "setting": [
+    "The point-to-plane supremum ranges over durations up to the cutoff. For the point-to-point supremum, also vary the endpoint. Both use normalized partition functions. Both include duration zero.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.",
+  "qualifications": [
+    "For restarting the strict threshold is important. The starting time and starting site are deterministic."
+  ],
+  "declaration": "theorem normalizedPartitionFunctionSuprema_first_moment_bounds : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m L : ℕ) (x : LatticeSite d),\n  let M := fun η => normalizedPointToPlanePartitionFunctionSupremum p ν β hExp (fun j => ω j η) m L x\n  let Mpt := fun η => normalizedPointToPointPartitionFunctionSupremum p ν β hExp (fun j => ω j η) m L x\n  AEMeasurable M P ∧ AEMeasurable Mpt P ∧\n  1 ≤ (∫⁻ η, Mpt η ∂P) ∧ (∫⁻ η, Mpt η ∂P) ≤ (∫⁻ η, M η ∂P) ∧\n  (∫⁻ η, M η ∂P) ≤ (L : ℝ≥0∞) + 1\n)",
+  "examples": [],
+  "proof_idea": "Take countable suprema of measurable versions. The empty path supplies the lower bound. At any duration each fixed-endpoint mass is at most the free-endpoint mass. Bound the maximum of the latter over durations by their sum and use mean one at each duration.",
+  "construction": null,
+  "comparison": "Manuscript comparison · Related argument",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin",
+      "work": "Endpoint maxima and the strong-disorder threshold",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106",
+      "scope": "For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library adapts Path Overlap proofs for the martingale, truncation, restart and maximum estimates. Retain the companion and upstream credits.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "aca11d4e39f49cb9b29e05a4e7df512219614f81713765d82ec45b8f9a209a33",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "e939f36c80eb5046073fb70b660aa686054fbb90bcf8d79bc78fbaf8506bf53a"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.md",
+    "html": "results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.html",
+    "json": "results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform",
+    "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison",
+    "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.StrongDisorderGap.A1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "aca11d4e39f49cb9b29e05a4e7df512219614f81713765d82ec45b8f9a209a33",
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equations (1.5) and (A.3), pp. 2 and 29.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.5) and (A.3), pp. 2 and 29",
+      "relationship": "Auxiliary estimates",
+      "reading": "Both suprema include the value one at duration zero. The sum of the expected normalized masses over all durations gives the elementary upper bound used in the library.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Both suprema are almost everywhere measurable. At horizon L the expected point-to-point supremum is at least one and at most the expected point-to-plane supremum, which is at most L + 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.html",
+    "json": "../maps/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.json",
+    "md": "../maps/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.md"
+  },
+  "number": "19.18",
+  "reference": "Theorem 19.18",
+  "topic_number": 19,
+  "ordinal": 18,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.18",
+    "title": "Almost everywhere measurability and mean bounds for suprema of normalized partition functions",
+    "reference": "Theorem 19.18",
+    "citation": "[DP, Theorem 19.18]",
+    "citation_latex": "\\cite[Theorem~19.18]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.18",
+    "reference": "Theorem 19.18",
+    "lean_name": "DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds",
+    "title": "Almost everywhere measurability and mean bounds for suprema of normalized partition functions",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.md",
+      "html": "results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.html",
+      "json": "results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+    "categories": [
+      "manuscript",
+      "method"
+    ],
+    "summary": "Both suprema include the value one at duration zero. The sum of the expected normalized masses over all durations gives the elementary upper bound used in the library.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.5) and (A.3), pp. 2 and 29",
+      "relationship": "Auxiliary estimates",
+      "reading": "Both suprema include the value one at duration zero. The sum of the expected normalized masses over all durations gives the elementary upper bound used in the library.",
+      "posted_version": null
+    }
+  }
+}

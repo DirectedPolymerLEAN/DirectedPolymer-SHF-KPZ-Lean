@@ -1,0 +1,247 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions",
+  "kind": "theorem",
+  "title": "Conditional independence of three bridge segments",
+  "group": "Conditioning and bridges",
+  "search_terms": [
+    "bridge",
+    "pinned endpoint",
+    "conditioning",
+    "Conditioning and bridges",
+    "Theorem 6.17",
+    "[DP, Theorem 6.17]",
+    "Three segments inside a bridge",
+    "Conditional independence of three bridge segments"
+  ],
+  "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+  "lookup": "import DirectedPolymer.LocalizationAndBridges\n#check DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions",
+  "statement": "Given two positions in a bridge, the three successive segments have the product of the corresponding bridge laws. The conditioning event must have positive probability.",
+  "setting": [
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."
+  ],
+  "assumptions": "Keep fixed positive weights and ordered times. For each path probability use the positive finite normalizer for that terminal condition. Conditioning requires a positive-probability event.",
+  "qualifications": [
+    "The endpoint mass of a bridge may be finite when the unrestricted sum is infinite. A site of zero reference probability remains unreachable."
+  ],
+  "declaration": "theorem pointToPointPolymerMeasure_filter_two_positions : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m n : ℕ) (hmn : m ≤ n) (x v : LatticeSite d)\n    (hPos : 0 < pointToPointPartitionFunction p w m n hmn x v)\n    (hFinite : pointToPointPartitionFunction p w m n hmn x v ≠ ∞)\n    (s u : ℕ) (hms : m ≤ s) (hsu : s ≤ u) (hun : u ≤ n)\n    (y z : LatticeSite d),\n  let μ := pointToPointPolymerMeasure p w m n hmn x v hPos hFinite\n  let E : Set (PathIncrements d (n - m)) := {a |\n    pathPosition m n x a ⟨s, hms, hsu.trans hun⟩ = y ∧\n    pathPosition m n x a ⟨u, hms.trans hsu, hun⟩ = z}\n  ∀ h : ∃ a ∈ E, a ∈ μ.support,\n    ∃ (hp₁ : 0 < pointToPointPartitionFunction p w m s hms x y)\n      (hf₁ : pointToPointPartitionFunction p w m s hms x y ≠ ∞)\n      (hp₂ : 0 < pointToPointPartitionFunction p w s u hsu y z)\n      (hf₂ : pointToPointPartitionFunction p w s u hsu y z ≠ ∞)\n      (hp₃ : 0 < pointToPointPartitionFunction p w u n hun z v)\n      (hf₃ : pointToPointPartitionFunction p w u n hun z v ≠ ∞),\n      ∀ (a : PathIncrements d (s - m)) (b : PathIncrements d (u - s))\n        (c : PathIncrements d (n - u)),\n        PMF.map (fun q =>\n          (pathSegmentIncrements m n m s le_rfl hms (hsu.trans hun) q,\n           pathSegmentIncrements m n s u hms hsu hun q,\n           pathSegmentIncrements m n u n (hms.trans hsu) hun le_rfl q))\n          (μ.filter E h) (a,b,c) =\n          pointToPointPolymerMeasure p w m s hms x y hp₁ hf₁ a *\n          pointToPointPolymerMeasure p w s u hsu y z hp₂ hf₂ b *\n          pointToPointPolymerMeasure p w u n hun z v hp₃ hf₃ c\n)",
+  "examples": [],
+  "proof_idea": "The terminal site is fixed as well as the two intermediate positions. The restricted mass factors into three fixed-endpoint weights. Normalizing each factor separately gives the product of the three bridge laws.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "C. Janjigian and F. Rassoul-Agha",
+      "work": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+      "location": "Journal article · §2, (2.1)–(2.3), p. 674",
+      "scope": "Compare the bridge and the backward transition ratio for up-right paths. Their geometry determines the allowed increments. The library keeps the step probabilities explicit and proves conditional identities for countable path laws with free or prescribed endpoints. This comparison concerns the finite path construction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Christopher Janjigian, Firas Rassoul-Agha",
+          "title": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+          "url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+          "work_id": "4"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These definitions and proofs extend the library’s finite-volume path construction and visit identities.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "bfba1e1fd980daa94ae45735ac4eee1660dea66b10dec9ea5c01aca0372b4698",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "0831b79eaa81b6c58cf61c45ad64be4fc51dce01ec5d86ade2cb1404b0ee585b"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.md",
+    "html": "results/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.html",
+    "json": "results/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.json"
+  },
+  "topic": "Visits and overlap",
+  "related": [
+    "DirectedPolymer.pointToPointPartitionFunction_concatenation",
+    "DirectedPolymer.polymerMeasure_future_given_past",
+    "DirectedPolymer.polymerMeasure_past_given_future",
+    "DirectedPolymer.polymerMeasure_filter_two_positions",
+    "DirectedPolymer.pathSegmentIncrements_given_exterior"
+  ],
+  "available_imports": [
+    "DirectedPolymer.LocalizationAndBridges"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.LocalizationAndBridges.B7",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "bfba1e1fd980daa94ae45735ac4eee1660dea66b10dec9ea5c01aca0372b4698",
+    "relationship": "Compare the backward Markov description and its telescoping proof for up-right polymers. The library cuts the path at one or two times and identifies the bridge on the middle segment, with the stated restrictions on the conditioning event.",
+    "citations": [
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      },
+      {
+        "work": "4",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, (2.1)–(2.3), p. 674",
+        "scope": "The up-right paths weight each arrival, including the last. In the backward transition the weight is at the current site. The library includes the reference step probabilities explicitly.",
+        "version_note": "The published display (2.3) specifies the backward transition.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+        "earlier_locator": "(2.1)–(2.2) and backward Markov description, pp. 2–3",
+        "earlier_version": "arXiv 1812.08864v2",
+        "earlier_url": "https://arxiv.org/pdf/1812.08864v2"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Keep fixed positive weights and ordered times. For each path probability use the positive finite normalizer for that terminal condition. Conditioning requires a positive-probability event. Given two positions in a bridge, the three successive segments have the product of the corresponding bridge laws. The conditioning event must have positive probability.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.html",
+    "json": "../maps/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.json",
+    "md": "../maps/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.md"
+  },
+  "number": "6.17",
+  "reference": "Theorem 6.17",
+  "topic_number": 6,
+  "ordinal": 17,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "6.17",
+    "title": "Conditional independence of three bridge segments",
+    "reference": "Theorem 6.17",
+    "citation": "[DP, Theorem 6.17]",
+    "citation_latex": "\\cite[Theorem~6.17]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "6.17",
+    "reference": "Theorem 6.17",
+    "lean_name": "DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions",
+    "title": "Conditional independence of three bridge segments",
+    "topic": "Visits and overlap",
+    "pages": {
+      "md": "results/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.md",
+      "html": "results/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.html",
+      "json": "results/DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions.json"
+    },
+    "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The bridge formulas use arrival weights and condition only on events of positive probability. With fixed endpoints the change from departure weights cancels, as in the comparison with the up-right model.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      },
+      {
+        "work": "4",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, (2.1)–(2.3), p. 674",
+        "scope": "The up-right paths weight each arrival, including the last. In the backward transition the weight is at the current site. The library includes the reference step probabilities explicitly.",
+        "version_note": "The published display (2.3) specifies the backward transition.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+        "earlier_locator": "(2.1)–(2.2) and backward Markov description, pp. 2–3",
+        "earlier_version": "arXiv 1812.08864v2",
+        "earlier_url": "https://arxiv.org/pdf/1812.08864v2"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "relationship": "Compare the backward Markov description and its telescoping proof for up-right polymers. The library cuts the path at one or two times and identifies the bridge on the middle segment, with the stated restrictions on the conditioning event.",
+    "featured": false,
+    "search_filters": []
+  }
+}

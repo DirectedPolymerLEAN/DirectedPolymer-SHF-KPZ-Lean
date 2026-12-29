@@ -1,0 +1,201 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+  "kind": "theorem",
+  "title": "Derivative of normalized finite-volume free energy in Gaussian disorder",
+  "group": "Free energy and overlap for Gaussian disorder",
+  "search_terms": [
+    "Free energy and overlap for Gaussian disorder",
+    "free energy and overlap for Gaussian disorder",
+    "B",
+    "Theorem 15.2",
+    "[DP, Theorem 15.2]",
+    "Differentiating the normalized free energy for Gaussian disorder",
+    "Derivative of normalized finite-volume free energy in Gaussian disorder"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.B",
+  "lookup": "import DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.B\n#check DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+  "statement": "At fixed N ≥ 1 with Gaussian disorder of variance v ≥ 0, the mean full-path overlap is continuous in β. The derivative of normalized finite-volume free energy is −vβ times this mean, for every real β. Almost surely the partition function is finite simultaneously for all β.",
+  "setting": [
+    "The independent site variables have a common Gaussian distribution. The parameter v is its variance.",
+    "For two independent paths under the polymer law in the same environment, R_(N,k) is the probability of a meeting at time k with terminal time N. It is the sum of squared visit probabilities. R_N is its average over times 1 through N.",
+    "F is the normalized free energy. A subscript indicates the finite horizon. The outer expectation averages over disorder."
+  ],
+  "assumptions": "Fix the walk and starting site. The Gaussian disorder may have zero variance. The inverse temperature may be any real number.",
+  "qualifications": [
+    "The free energy is normalized by the annealed partition function. The overlap in the formulas is averaged over disorder."
+  ],
+  "declaration": "theorem hasDerivAt_normalizedFiniteFreeEnergy_gaussian : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (μ : ℝ) (v : ℝ≥0)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P (gaussianReal μ v))\n  (x : LatticeSite d) (N : ℕ+),\n  let ν := gaussianReal μ v\n  let hAbs : Integrable (fun r : ℝ => |r|) ν :=\n    ((memLp_id_gaussianReal (μ := μ) (v := v) 1).integrable (by simp)).abs\n  let F : ℝ → ℝ := fun β => normalizedFiniteFreeEnergy p ν β\n    (integrable_exp_mul_gaussianReal β) hAbs P ω hLaw hIndep x N\n  let R : ℝ → Ω → ℝ := fun β η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 N (Nat.zero_le _) x ≠ ∞ then\n      expectedIntervalOverlap p w 0 N (Nat.zero_le _) x h\n        1 N (Nat.zero_le _) N.property le_rfl\n    else 0\n  (∀ᵐ η ∂P, ∀ β : ℝ,\n    pointToPlanePartitionFunction p (gibbsFactor β (fun j => ω j η))\n      0 N (Nat.zero_le _) x ≠ ∞) ∧\n  (∀ β : ℝ, Integrable (R β) P) ∧\n  Continuous (fun β : ℝ => ∫ η, R β η ∂P) ∧\n  ∀ β : ℝ, HasDerivAt F (-(v : ℝ) * β * (∫ η, R β η ∂P)) β\n)",
+  "examples": [],
+  "proof_idea": "Differentiate the expected log partition function at fixed duration. Gaussian integration by parts converts the contribution of each visited site into a term involving its visit probability and its square. Subtracting the derivative of the normalization leaves the squared probabilities, whose time average is the overlap.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Carmona and Hu · Bates and Chatterjee",
+      "work": "Free energy and overlap for Gaussian disorder",
+      "location": "Carmona and Hu (2002), Lemma 7.1, p. 454 · Bates and Chatterjee, journal, Corollary 3.10, (3.13), p. 2772",
+      "scope": "Carmona and Hu keep the terminal time fixed and count meetings at all positive times through that horizon. For simple symmetric walk, standard Gaussian disorder and positive inverse temperature, subtract the derivative of the annealed term from their formula to obtain the normalized derivative. The more general model, integration and the limit at differentiability points require further arguments.",
+      "review": "Comparison of derivative identities for Gaussian disorder",
+      "references": [
+        {
+          "authors": "Philippe Carmona, Yueyun Hu",
+          "title": "On the partition function of a directed polymer in a Gaussian random environment",
+          "url": "https://link.springer.com/article/10.1007/s004400200213",
+          "work_id": "37"
+        },
+        {
+          "authors": "Erik Bates, Sourav Chatterjee",
+          "title": "Localization in Gaussian disordered systems at low temperature",
+          "url": "https://par.nsf.gov/servlets/purl/10223283#page=18",
+          "work_id": "41"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses Gaussian smoothing and convexity arguments from Scott Armstrong’s Critical2DKPZ as well as local overlap identities.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "f1655b3c176f6c414c8fce0e6d0ad6db8a88a6e2d2ad16efb4fdb3748b11e328",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "e468b91af98f0f04deb6bec384b50c7039ba4d1110642b35f6366461f00f353b"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.md",
+    "html": "results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.html",
+    "json": "results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.neg_normalizedFiniteFreeEnergy_eq_integral_overlap_gaussian",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.B"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.B",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "f1655b3c176f6c414c8fce0e6d0ad6db8a88a6e2d2ad16efb4fdb3748b11e328",
+    "relationship": "Carmona and Hu give the finite-volume derivative calculation for Gaussian disorder. Account for the variance of the Gaussian disorder and subtraction of the annealed term. Convergence of the mean overlap uses differentiability of the limit at the specified nonzero parameter.",
+    "citations": [
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 7.1, p. 454",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "41",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Corollary 3.10, (3.13), p. 2772, proof pp. 2772–2773",
+        "scope": "This is a limiting identity. For the finite derivative compare Carmona and Hu. Integrating that derivative is a further step.",
+        "version_note": "The derivative formula moved from (3.17) to (3.13). The published (3.17) concerns fluctuations.",
+        "read_url": "https://par.nsf.gov/servlets/purl/10223283#page=18",
+        "earlier_locator": "Corollary 3.10, (3.17), p. 24",
+        "earlier_version": "arXiv 1906.05502v4",
+        "earlier_url": "https://arxiv.org/pdf/1906.05502v4"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix the walk and starting site. The Gaussian disorder may have zero variance. The inverse temperature may be any real number. At fixed N ≥ 1 with Gaussian disorder of variance v ≥ 0, the mean full-path overlap is continuous in β. The derivative of normalized finite-volume free energy is −vβ times this mean, for every real β. Almost surely the partition function is finite simultaneously for all β.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.html",
+    "json": "../maps/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.json",
+    "md": "../maps/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.md"
+  },
+  "number": "15.2",
+  "reference": "Theorem 15.2",
+  "topic_number": 15,
+  "ordinal": 2,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.2",
+    "title": "Derivative of normalized finite-volume free energy in Gaussian disorder",
+    "reference": "Theorem 15.2",
+    "citation": "[DP, Theorem 15.2]",
+    "citation_latex": "\\cite[Theorem~15.2]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.2",
+    "reference": "Theorem 15.2",
+    "lean_name": "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "title": "Derivative of normalized finite-volume free energy in Gaussian disorder",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.md",
+      "html": "results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.html",
+      "json": "results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.GaussianFreeEnergyOverlap.B",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The derivative formula accounts for the Gaussian variance and the subtracted annealed term. Integration from zero gives the corresponding formula for the free energy.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 7.1, p. 454",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "41",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Corollary 3.10, (3.13), p. 2772, proof pp. 2772–2773",
+        "scope": "This is a limiting identity. For the finite derivative compare Carmona and Hu. Integrating that derivative is a further step.",
+        "version_note": "The derivative formula moved from (3.17) to (3.13). The published (3.17) concerns fluctuations.",
+        "read_url": "https://par.nsf.gov/servlets/purl/10223283#page=18",
+        "earlier_locator": "Corollary 3.10, (3.17), p. 24",
+        "earlier_version": "arXiv 1906.05502v4",
+        "earlier_url": "https://arxiv.org/pdf/1906.05502v4"
+      }
+    ],
+    "relationship": "Carmona and Hu give the finite-volume derivative calculation for Gaussian disorder. Account for the variance of the Gaussian disorder and subtraction of the annealed term. Convergence of the mean overlap uses differentiability of the limit at the specified nonzero parameter.",
+    "featured": false,
+    "search_filters": []
+  }
+}

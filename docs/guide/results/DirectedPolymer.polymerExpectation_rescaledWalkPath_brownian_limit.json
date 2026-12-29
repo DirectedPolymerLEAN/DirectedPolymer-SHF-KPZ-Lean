@@ -1,0 +1,300 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+  "kind": "theorem",
+  "title": "Finite-volume invariance principle in mean under weak disorder",
+  "group": "Brownian limits in weak disorder",
+  "search_terms": [
+    "Brownian limits in weak disorder",
+    "donsker",
+    "C1",
+    "weak disorder invariance principle",
+    "quenched functional central limit theorem",
+    "diffusivity",
+    "Donsker finite volume",
+    "Donsker",
+    "quenched CLT",
+    "functional CLT",
+    "quenched central limit theorem",
+    "Theorem 17.1",
+    "[DP, Theorem 17.1]",
+    "Brownian limit for finite-volume polymer measures in weak disorder",
+    "Finite-volume invariance principle in weak disorder",
+    "Finite-volume invariance principle in mean under weak disorder"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+  "statement": "Under weak disorder and finite coordinate second moments of the walk, fix a bounded continuous function of the centered rescaled path. Its expectation under the finite-volume polymer law approaches its expectation under Brownian motion with the covariance of one step per unit time. The mean absolute error over the disorder tends to zero uniformly over deterministic terminal times N ≥ n. On the diagonal N = n there is also convergence in probability.",
+  "setting": [
+    "Observe the first n steps. Subtract the mean displacement, interpolate linearly and divide by √n. The topology on continuous paths on [0,1] is uniform convergence.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Each coordinate of one step has finite second moment. No invertibility of its covariance matrix is required.",
+  "qualifications": [
+    "The statements concern each fixed bounded continuous function. This theorem gives no almost sure conclusion on a common event for all such functions."
+  ],
+  "declaration": "theorem polymerExpectation_rescaledWalkPath_brownian_limit : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (h₂ : ∀ i : Fin d.val, MemLp (fun z : LatticeSite d => (z i : ℝ)) 2 p.toMeasure)\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (hWeak : WeakDisorder p ν β hExp P ω x),\n  let w := fun η j => (normalizedGibbsFactor ν β hExp (fun l => ω l η) j).val\n  let c := fun i : Fin d.val => ∫ z : LatticeSite d, (z i : ℝ) ∂p.toMeasure\n  ∀ (μ : ProbabilityMeasure C(Set.Icc (0 : ℝ) 1, Fin d.val → ℝ))\n    (hμ : IsBrownianMotionLaw (referenceWalkCovariance p h₂) μ)\n    (f : (C(Set.Icc (0 : ℝ) 1, Fin (d : ℕ) → ℝ)) →ᵇ ℝ),\n    let Y := fun n N η => polymerExpectation p (w η) x N (fun b => f (rescaledWalkPath c (fun j => Real.sqrt j) n b))\n    (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ N : ℕ, n ≤ N →\n      Integrable (Y n N) P ∧ (∫ η, |Y n N η - (∫ y, f y ∂(μ : Measure _))| ∂P) < ε) ∧\n    TendstoInMeasure P (fun n => Y n n) atTop (fun _ => ∫ y, f y ∂(μ : Measure _))\n)",
+  "examples": [],
+  "proof_idea": "Apply the reference walk invariance principle to the centered interpolated path. Replacing a fixed number of initial increments has vanishing effect after diffusive rescaling. The weak-disorder comparison then controls the mean absolute error for each bounded continuous function, uniformly over deterministic terminal times at least as large as the observation length.",
+  "construction": null,
+  "comparison": "Uniformity · Different setting",
+  "literature": [
+    {
+      "authors": "Einmahl · Comets and Yoshida · Lacoin",
+      "work": "Donsker’s theorem and polymer diffusivity",
+      "location": "Einmahl, §1, pp. 5–6 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3) and Remark 5.1, p. 1759 · Lacoin, Theorem 1.1, p. 2",
+      "scope": "Einmahl describes the reference walk limit. The polymer result of Comets and Yoshida concerns simple random walk in dimension at least three under weak disorder. For a fixed bounded continuous function, it gives convergence in probability over the environment, both at terminal time n and in infinite volume.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Uwe Einmahl",
+          "title": "A new strong invariance principle for sums of independent random vectors",
+          "url": "https://www.mathnet.ru/eng/znsl3149",
+          "work_id": "44"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The reference walk argument adapts scalar tightness and block estimates from ATLAS (Meta Platforms, Inc. and affiliates, with AutoformBot credit). The proof of positive association used for the polymer transfer credits Ahmed Bou-Rabee and the formal-math contributors, via Lattice-Probability and Critical2DKPZ. Four adaptations retain a separate notice. The polymer transfer is local.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "e8977f6bb77d7d118c3a3a86a406f6bd0083cedb35cf82f657c479d4afa125ef",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "249691eef6c3f5c1e2d45c0d82aa371defbca10dfe6dc87528b968ec85fe32e6"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.md",
+    "html": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.html",
+    "json": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.WeakDisorder",
+    "DirectedPolymer.IsBrownianMotionLaw",
+    "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.Donsker.C1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "e8977f6bb77d7d118c3a3a86a406f6bd0083cedb35cf82f657c479d4afa125ef",
+    "relationship": "Here n steps are observed while the deterministic terminal time N may be any integer at least n. The supremum is taken after averaging each error over the environment. The walk may have drift and singular covariance.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Published path limit",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "For the simple symmetric walk in dimension at least three, with positive β and all exponential moments, weak disorder gives convergence in probability over the environment for each fixed bounded continuous function when the observed length is also the terminal time. Boundedness gives convergence in mean. The same numbering was checked in arXiv math/0411223v2, p. 13.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=14"
+      },
+      {
+        "work": "43",
+        "role": "Finite path limit",
+        "version": "journal",
+        "locator": "Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
+        "scope": "For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 addresses a finite polymer horizon. Any assertion for all longer horizons requires a further argument.",
+        "version_note": "The journal numbers equations by section. The path topology is unchanged.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Theorem 1.1, (1), p. 2, and Lemma 2.1, (3), p. 3"
+      },
+      {
+        "work": "44",
+        "role": "Reference walk",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "The attribution through Einmahl concerns only the reference walk. For a fixed bounded continuous function on path space, the polymer argument controls the mean absolute error, uniformly over deterministic terminal times N ≥ n. On the diagonal it also gives convergence in probability.",
+        "via": "44"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "earlier questions": "Check the original theorem of Donsker. The vector version in Einmahl and the published comparison with Lacoin have been checked."
+    },
+    "origin": "Comets and Yoshida give the weak-disorder polymer limit. Donsker’s theorem concerns the underlying walk.",
+    "direct_source": "Use the library’s walk limit and the transfer argument following Lacoin. Apply the transfer estimate to bounded continuous functions on path space.",
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Each coordinate of one step has finite second moment. No invertibility of its covariance matrix is required. Under weak disorder and finite coordinate second moments of the walk, fix a bounded continuous function of the centered rescaled path. Its expectation under the finite-volume polymer law approaches its expectation under Brownian motion with the covariance of one step per unit time. The mean absolute error over the disorder tends to zero uniformly over deterministic terminal times N ≥ n. On the diagonal N = n there is also convergence in probability.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+        "what": "For a fixed function on path space, take the supremum over terminal times before averaging over the disorder"
+      },
+      {
+        "lean_name": "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+        "what": "Almost sure convergence with a polynomial rate assumption"
+      },
+      {
+        "lean_name": "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+        "what": "Almost sure convergence under the strict second-moment condition"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.html",
+    "json": "../maps/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.json",
+    "md": "../maps/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.md"
+  },
+  "number": "17.1",
+  "reference": "Theorem 17.1",
+  "topic_number": 17,
+  "ordinal": 1,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-17.1.bib",
+    "number": "17.1",
+    "title": "Finite-volume invariance principle in mean under weak disorder",
+    "reference": "Theorem 17.1",
+    "citation": "[DP, Theorem 17.1]",
+    "citation_latex": "\\cite[Theorem~17.1]{DirectedPolymer010}",
+    "prose": "For the centered walk under weak disorder with finite coordinate second moments we use convergence in mean uniform over later deterministic horizons [DP, Theorem 17.1]. Compare Lacoin (2025, Theorem 1.1).",
+    "latex": "For the centered walk under weak disorder with finite coordinate second moments we use convergence in mean uniform over later deterministic horizons~\\cite[Theorem~17.1]{DirectedPolymer010}. Compare Lacoin~\\cite[Theorem 1.1]{Lacoin2025}.",
+    "article_bibtex": "@article{Lacoin2025,\n  author = {Hubert Lacoin},\n  title = {{A short proof of diffusivity for the directed polymers in the weak disorder phase}},\n  journal = {Electronic Communications in Probability},\n  volume = {30},\n  year = {2025},\n  pages = {1--6},\n  note = {Paper 42},\n  doi = {10.1214/25-ecp693}\n}",
+    "theorem_citation": "[DP, Theorem 17.1]",
+    "theorem_latex": "\\cite[Theorem~17.1]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "43",
+    "authors": "Lacoin (2025)",
+    "locator": "Theorem 1.1",
+    "category": "Uniformity",
+    "published_url": "https://doi.org/10.1214/25-ecp693",
+    "title": "Uniformity",
+    "comparison": "Lacoin gives convergence in probability at the finite polymer horizon for simple symmetric walk, conditioning on survival in his setting. Here under weak disorder and finite coordinate second moments one may center the walk by its drift. For each fixed bounded continuous function the mean absolute error tends to zero uniformly over all deterministic horizons at least as large as the observation time.",
+    "source_scope": "For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 addresses a finite polymer horizon. Any assertion for all longer horizons requires a further argument.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "17.1",
+    "reference": "Theorem 17.1",
+    "lean_name": "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "title": "Finite-volume invariance principle in mean under weak disorder",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.md",
+      "html": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.html",
+      "json": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "uniformity",
+      "setting"
+    ],
+    "summary": "Under weak disorder and finite coordinate second moments the walk may have drift and singular covariance. For each fixed bounded continuous function, first average the absolute error over disorder, then take the supremum over later horizons.",
+    "status": "open",
+    "questions": {
+      "earlier questions": "Check the original theorem of Donsker. The vector version in Einmahl and the published comparison with Lacoin have been checked."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "Published path limit",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "For the simple symmetric walk in dimension at least three, with positive β and all exponential moments, weak disorder gives convergence in probability over the environment for each fixed bounded continuous function when the observed length is also the terminal time. Boundedness gives convergence in mean. The same numbering was checked in arXiv math/0411223v2, p. 13.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=14"
+      },
+      {
+        "work": "43",
+        "role": "Finite path limit",
+        "version": "journal",
+        "locator": "Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
+        "scope": "For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 addresses a finite polymer horizon. Any assertion for all longer horizons requires a further argument.",
+        "version_note": "The journal numbers equations by section. The path topology is unchanged.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Theorem 1.1, (1), p. 2, and Lemma 2.1, (3), p. 3"
+      },
+      {
+        "work": "44",
+        "role": "Reference walk",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "The attribution through Einmahl concerns only the reference walk. For a fixed bounded continuous function on path space, the polymer argument controls the mean absolute error, uniformly over deterministic terminal times N ≥ n. On the diagonal it also gives convergence in probability.",
+        "via": "44"
+      }
+    ],
+    "relationship": "Here n steps are observed while the deterministic terminal time N may be any integer at least n. The supremum is taken after averaging each error over the environment. The walk may have drift and singular covariance.",
+    "featured": true,
+    "search_filters": [
+      "later"
+    ],
+    "work": "43",
+    "locator": "Theorem 1.1",
+    "authors": "Lacoin (2025)",
+    "comparison": "Lacoin gives convergence in probability at the finite polymer horizon for simple symmetric walk, conditioning on survival in his setting. Here under weak disorder and finite coordinate second moments one may center the walk by its drift. For each fixed bounded continuous function the mean absolute error tends to zero uniformly over all deterministic horizons at least as large as the observation time.",
+    "bibliography": "citations/theorem-17.1.bib"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.exists_hasPolynomialChaos_iff",
+  "kind": "theorem",
+  "title": "Weighted square-summability criterion for polynomial chaos",
+  "group": "Expansions and orthogonality",
+  "search_terms": [
+    "Expansions and orthogonality",
+    "polynomial chaos",
+    "PC1_2",
+    "Theorem 18.6",
+    "[DP, Theorem 18.6]",
+    "Existence from a square-summable family of coefficients",
+    "Existence of polynomial chaos from square-summable coefficients",
+    "Weighted square-summability criterion for polynomial chaos"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_2",
+  "lookup": "import DirectedPolymer.Frozen.PolynomialChaos.PC1_2\n#check DirectedPolymer.exists_hasPolynomialChaos_iff",
+  "statement": "For independent centered square-integrable variables an expansion exists exactly when the sum over A of ψ(A)² times the product of the site variances in A is finite.",
+  "setting": [
+    "A monomial is a product over a finite set of coordinates. Degree is the cardinality of that set. The empty product is one."
+  ],
+  "assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site.",
+  "qualifications": [
+    "The series converges in mean square. A coordinate with variance zero can prevent uniqueness of its coefficient."
+  ],
+  "declaration": "theorem exists_hasPolynomialChaos_iff : (\n∀ {ι : Type uι} {Ω : Type uΩ} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P] (ξ : ι → Ω → ℝ)\n  (hi : iIndepFun ξ P) (h₂ : ∀ i, MemLp (ξ i) 2 P)\n  (h₀ : ∀ i, ∫ η, ξ i η ∂P = 0) (ψ : Finset ι → ℝ),\n  (∃ X, HasPolynomialChaos P ξ ψ X) ↔\n    Summable (fun A => (ψ A) ^ 2 * (∏ i ∈ A, ∫ η, (ξ i η) ^ 2 ∂P))\n)",
+  "examples": [],
+  "proof_idea": "View the terms as orthogonal vectors in the space of square-integrable random variables. Their squared norms are the squared coefficients times the variance products. The criterion for summability of an orthogonal family gives both directions.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini",
+      "work": "Polynomial chaos and orthogonal expansions",
+      "location": "Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4",
+      "scope": "Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=12",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini",
+          "title": "Gaussian limits for subcritical chaos",
+          "url": "https://doi.org/10.1214/22-ejp798",
+          "work_id": "46"
+        },
+        {
+          "authors": "Francesco Caravenna, Anna Donadini",
+          "title": "Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow",
+          "url": "https://arxiv.org/pdf/2507.10379v2#page=16",
+          "work_id": "47"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The general expansion, projections and resampling use the library’s countable product and mean-square arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "73e9abad957e9a702bffb189b48e23a682a8166b51b1f44bed994b7820364dff",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "ac974d0ec25b2dc31e5bfe9eb7adf804095c614ae9cd1b02772cf28cfdb4db76"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.exists_hasPolynomialChaos_iff.md",
+    "html": "results/DirectedPolymer.exists_hasPolynomialChaos_iff.html",
+    "json": "results/DirectedPolymer.exists_hasPolynomialChaos_iff.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.integral_chaosMonomial_mul",
+    "DirectedPolymer.HasPolynomialChaos.moments",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_2",
+    "DirectedPolymer.PolymerChaos.PathArrivalSites",
+    "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_3",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_2",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolynomialChaos.PC1_2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "73e9abad957e9a702bffb189b48e23a682a8166b51b1f44bed994b7820364dff",
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Orthogonality and moments",
+        "version": "journal",
+        "locator": "§2.1, (2.1), p. 2, and (2.3)–(2.5), p. 3",
+        "scope": "The paper assumes square summability of the coefficients for unit variances. The library proves both directions for independent centered square-integrable coordinates. Each squared coefficient is weighted by the product of its site variances.",
+        "version_note": "The moment identity is (2.5) in both versions. Uniform integrability of the squares in (2.2) concerns the asymptotic setting.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.1) and (2.3)–(2.5), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site. For independent centered square-integrable variables an expansion exists exactly when the sum over A of ψ(A)² times the product of the site variances in A is finite.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.exists_hasPolynomialChaos_iff.html",
+    "json": "../maps/DirectedPolymer.exists_hasPolynomialChaos_iff.json",
+    "md": "../maps/DirectedPolymer.exists_hasPolynomialChaos_iff.md"
+  },
+  "number": "18.6",
+  "reference": "Theorem 18.6",
+  "topic_number": 18,
+  "ordinal": 6,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.exists_hasPolynomialChaos_iff.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.6",
+    "title": "Weighted square-summability criterion for polynomial chaos",
+    "reference": "Theorem 18.6",
+    "citation": "[DP, Theorem 18.6]",
+    "citation_latex": "\\cite[Theorem~18.6]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.6",
+    "reference": "Theorem 18.6",
+    "lean_name": "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "title": "Weighted square-summability criterion for polynomial chaos",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.exists_hasPolynomialChaos_iff.md",
+      "html": "results/DirectedPolymer.exists_hasPolynomialChaos_iff.html",
+      "json": "results/DirectedPolymer.exists_hasPolynomialChaos_iff.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_2",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Orthogonality and moments",
+        "version": "journal",
+        "locator": "§2.1, (2.1), p. 2, and (2.3)–(2.5), p. 3",
+        "scope": "The paper assumes square summability of the coefficients for unit variances. The library proves both directions for independent centered square-integrable coordinates. Each squared coefficient is weighted by the product of its site variances.",
+        "version_note": "The moment identity is (2.5) in both versions. Uniform integrability of the squares in (2.2) concerns the asymptotic setting.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.1) and (2.3)–(2.5), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "featured": false,
+    "search_filters": []
+  }
+}

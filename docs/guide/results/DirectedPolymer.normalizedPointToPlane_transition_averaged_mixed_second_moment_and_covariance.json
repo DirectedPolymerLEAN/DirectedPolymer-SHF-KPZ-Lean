@@ -1,0 +1,204 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance",
+  "kind": "theorem",
+  "title": "Transition-averaged mixed second moments and covariance",
+  "group": "Long times and spatial averages",
+  "search_terms": [
+    "Long times and spatial averages",
+    "transition averaged moments",
+    "M1",
+    "Theorem 13.14",
+    "[DP, Theorem 13.14]",
+    "Transition-averaged mixed second moments and covariance"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.TransitionAveragedMoments.M1",
+  "lookup": "import DirectedPolymer.Frozen.TransitionAveragedMoments.M1\n#check DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance",
+  "statement": "Run each reference walk from its own starting site up to its cutoff, then average the remaining partition function over the walk position there. The mixed moment of these two averages is one plus the sum, over max(s,t) < r ≤ n, of σ(β)² q_r(x,y) b_(n−r). If σ(β)² is finite or every meeting probability in the sum is zero, the product is integrable and the covariance of the two averages is the stated sum.",
+  "setting": [
+    "The variance of the normalized site weight is σ(β)². The probability that independent reference walks started at x and y meet at time r is q_r(x,y). The single-start second moment over k steps is b_k."
+  ],
+  "assumptions": "Use independent disorder with common law ν and an admissible β. Fix starting sites x and y, cutoffs s and t and a common terminal time n with s ≤ n and t ≤ n.",
+  "qualifications": [
+    "The mixed moment formula uses extended nonnegative integrals and allows infinite variance. The additional condition applies to the real covariance conclusion."
+  ],
+  "declaration": "theorem normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (s t n : ℕ) (hs : s ≤ n) (ht : t ≤ n) (x y : LatticeSite d),\n  let χ := normalizedDisorderWeightVariance ν β hExp\n  let b : ℕ → ℝ≥0∞ := fun j =>\n    ∫⁻ η, (normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun i => ω i η) 0 j (Nat.zero_le j) 0) ^ 2 ∂P\n  let W := fun (k : ℕ) (hk : k ≤ n) (z : LatticeSite d) (η : Ω) =>\n    ∑' v : LatticeSite d, referenceWalkTransitionProbability p 0 k (Nat.zero_le k) z v *\n      normalizedPointToPlanePartitionFunction p ν β hExp (fun i => ω i η) k n hk v\n  let I := Finset.Icc (max s t + 1) n\n  let q := referenceWalkCollisionProbabilityFromSites p x y\n  let C := χ * ∑ r ∈ I, q r * b (n - r)\n  let X := fun η => (W s hs x η).toReal\n  let Y := fun η => (W t ht y η).toReal\n  (∫⁻ η, W s hs x η * W t ht y η ∂P) = 1 + C ∧\n    ((χ < ⊤ ∨ ∀ r ∈ I, q r = 0) →\n      C < ⊤ ∧ Integrable (fun η => X η * Y η) P ∧ cov[X, Y; P] = C.toReal)\n)",
+  "examples": [],
+  "proof_idea": "Average over the reference walk positions at the cutoffs. Only times after both cutoffs can contribute a common disorder weight. Expand the product of collision factors and group the nonconstant terms by the earliest selected time. The walks must meet then but may also have met earlier. This gives the ordinary meeting probability from the original sites times the variance of one normalized weight and the second moment for the time left. When the sum is finite, subtract the product of the two unit means to obtain the covariance.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Berger and coauthors · Caravenna, Sun and Zygouras",
+      "work": "Transition averaging and spatial variance",
+      "location": "Berger and coauthors, arXiv 2610.31614v1, (1.3), p. 3, (2.5), p. 10, and (4.2), p. 19 · Caravenna, Sun and Zygouras, (2.1), (2.6) and (2.8), p. 398, and (3.2)–(3.3), p. 402",
+      "scope": "Caravenna, Sun and Zygouras compute a variance with the same starting profile twice and omit the terminal disorder layer. Berger and coauthors already allow two starting sites at a common cutoff and include that layer. The library permits unequal cutoffs, general lattice increments and a general admissible disorder law.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=19",
+          "work_id": "24"
+        },
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "On the Moments of the (2+1)-Dimensional Directed Polymer and Stochastic Heat Equation in the Critical Window",
+          "url": "https://doi.org/10.1007/s00220-019-03527-z",
+          "work_id": "36"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The local proof uses retained spatial identities and the earlier specialized proof precedents credited to Scott Armstrong.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "c6016beeb2dc65afc0d2eccab6bf24339338c53a69de769fd4f3e61d3ab9e7dc",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c8f8f713ac0192085477b1255c1d8cd55b1cb42491676635938fcd2b0172e2ec"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.json"
+  },
+  "topic": "Spatial covariance and meetings of two paths",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.normalizedPointToPlane_covariance_limit_and_error",
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly",
+    "DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums",
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds",
+    "DirectedPolymer.normalizedPointToPlane_covariance"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.TransitionAveragedMoments.M1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.TransitionAveragedMoments.M1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "c6016beeb2dc65afc0d2eccab6bf24339338c53a69de769fd4f3e61d3ab9e7dc",
+    "relationship": "Suppose the first cutoff is no later than the second, interchanging the walks if necessary. Condition on the disorder after the second cutoff through the common terminal time. The normalized weights between the cutoffs have conditional mean one along each path. Averaging them out lets the first walk run freely through the second cutoff. Only times strictly after that cutoff contribute to the covariance.",
+    "citations": [
+      {
+        "work": "24",
+        "role": "Covariance for two starting sites",
+        "version": "preprint",
+        "locator": "(1.3), p. 3, (2.5), p. 10, and the display before (4.2) and (4.2), p. 19",
+        "scope": "The terminal arrival carries a weight. The authors first take two deterministic starting distributions and then give the covariance for two sites with a common cutoff. Lemma 7.6 estimates a single-site second moment separately."
+      },
+      {
+        "work": "36",
+        "role": "Variance of the spatial average",
+        "version": "journal",
+        "locator": "(2.1), (2.6) and (2.8), p. 398, (2.12), p. 399, and (3.2)–(3.3), p. 402",
+        "scope": "The variance uses one starting profile twice. The terminal disorder layer is omitted. In comparing the sums, match the last weighted time in each model. For the mixed second moment add the product of the two means to the covariance.",
+        "version_note": "Both versions omit the terminal disorder layer. The library includes the last arrival. Compare the last weighted times before identifying the sums.",
+        "earlier_version": "arXiv 1808.03586v2",
+        "earlier_locator": "(2.1) and (2.6), p. 12, (2.8) and (2.12), p. 13, and (3.2)–(3.3), p. 16",
+        "earlier_url": "https://arxiv.org/pdf/1808.03586v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use independent disorder with common law ν and an admissible β. Fix starting sites x and y, cutoffs s and t and a common terminal time n with s ≤ n and t ≤ n. Run each reference walk from its own starting site up to its cutoff, then average the remaining partition function over the walk position there. The mixed moment of these two averages is one plus the sum, over max(s,t) < r ≤ n, of σ(β)² q_r(x,y) b_(n−r). If σ(β)² is finite or every meeting probability in the sum is zero, the product is integrable and the covariance of the two averages is the stated sum.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.md"
+  },
+  "number": "13.14",
+  "reference": "Theorem 13.14",
+  "topic_number": 13,
+  "ordinal": 14,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "13.14",
+    "title": "Transition-averaged mixed second moments and covariance",
+    "reference": "Theorem 13.14",
+    "citation": "[DP, Theorem 13.14]",
+    "citation_latex": "\\cite[Theorem~13.14]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "13.14",
+    "reference": "Theorem 13.14",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance",
+    "title": "Transition-averaged mixed second moments and covariance",
+    "topic": "Spatial covariance and meetings of two paths",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.TransitionAveragedMoments.M1",
+    "categories": [
+      "setting"
+    ],
+    "summary": "Caravenna, Sun and Zygouras compute a variance with one starting profile and omit the terminal layer. Berger and coauthors already allow two starting sites at a common cutoff and include the terminal layer. The library allows unequal cutoffs, general lattice increments and a general admissible disorder law.",
+    "status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "citations": [
+      {
+        "work": "24",
+        "role": "Covariance for two starting sites",
+        "version": "preprint",
+        "locator": "(1.3), p. 3, (2.5), p. 10, and the display before (4.2) and (4.2), p. 19",
+        "scope": "The terminal arrival carries a weight. The authors first take two deterministic starting distributions and then give the covariance for two sites with a common cutoff. Lemma 7.6 estimates a single-site second moment separately."
+      },
+      {
+        "work": "36",
+        "role": "Variance of the spatial average",
+        "version": "journal",
+        "locator": "(2.1), (2.6) and (2.8), p. 398, (2.12), p. 399, and (3.2)–(3.3), p. 402",
+        "scope": "The variance uses one starting profile twice. The terminal disorder layer is omitted. In comparing the sums, match the last weighted time in each model. For the mixed second moment add the product of the two means to the covariance.",
+        "version_note": "Both versions omit the terminal disorder layer. The library includes the last arrival. Compare the last weighted times before identifying the sums.",
+        "earlier_version": "arXiv 1808.03586v2",
+        "earlier_locator": "(2.1) and (2.6), p. 12, (2.8) and (2.12), p. 13, and (3.2)–(3.3), p. 16",
+        "earlier_url": "https://arxiv.org/pdf/1808.03586v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Suppose the first cutoff is no later than the second, interchanging the walks if necessary. Condition on the disorder after the second cutoff through the common terminal time. The normalized weights between the cutoffs have conditional mean one along each path. Averaging them out lets the first walk run freely through the second cutoff. Only times strictly after that cutoff contribute to the covariance.",
+    "featured": false,
+    "search_filters": []
+  }
+}

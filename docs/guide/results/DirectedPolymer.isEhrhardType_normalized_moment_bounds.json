@@ -1,0 +1,251 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.isEhrhardType_normalized_moment_bounds",
+  "kind": "theorem",
+  "title": "Moments of exponentially normalized laws of Ehrhard type",
+  "group": "Convex functions of Gaussian variables",
+  "search_terms": [
+    "Convex functions of Gaussian variables",
+    "gaussian convexity",
+    "M1",
+    "Theorem 15.12",
+    "[DP, Theorem 15.12]",
+    "Moment bounds after exponential normalization",
+    "Moments of exponentially normalized laws of Ehrhard type"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.M1",
+  "lookup": "import DirectedPolymer.Frozen.GaussianConvexity.M1\n#check DirectedPolymer.isEhrhardType_normalized_moment_bounds",
+  "statement": "If X has a law of Ehrhard type and E[exp(X)] = 1, then X is square integrable and Var(X) ≤ −2E[X]. For every q ≥ 0, log E[exp(−qX)] ≤ −qE[X] + q² Var(X)/2. If M = E[exp(2X)] is finite, then −2E[X] ≤ log M and E[exp(−qX)] ≤ M^(q(q+1)/2).",
+  "setting": [
+    "A law of Ehrhard type is described by its distribution function relative to the standard normal distribution, with point masses allowed."
+  ],
+  "assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement.",
+  "qualifications": [
+    "Check the moment normalization separately. These results concern the law of a real variable and do not require a polymer."
+  ],
+  "declaration": "theorem isEhrhardType_normalized_moment_bounds : (\n∀ (ν : Measure ℝ), IsEhrhardType ν →\n  (∫ x, Real.exp x ∂ν) = 1 →\n  Integrable (fun x => x ^ 2) ν ∧\n  Var[id; ν] ≤ -2 * (∫ x, x ∂ν) ∧\n  (∀ q : ℝ, 0 ≤ q → Real.log (∫ x, Real.exp (-q * x) ∂ν) ≤\n    -q * (∫ x, x ∂ν) + q ^ 2 / 2 * Var[id; ν]) ∧\n  (Integrable (fun x => Real.exp (2 * x)) ν →\n    -(∫ x, x ∂ν) ≤ Real.log (∫ x, Real.exp (2 * x) ∂ν) / 2 ∧\n    ∀ q : ℝ, 0 ≤ q → (∫ x, Real.exp (-q * x) ∂ν) ≤\n      (∫ x, Real.exp (2 * x) ∂ν) ^ (q * (q + 1) / 2))\n)",
+  "examples": [],
+  "proof_idea": "The negative exponential moments and the normalization at one give square integrability. Use the ratio in Definition 8.1, dividing the log moment generating function by its argument and taking the mean at zero. The ratio is convex and its slope at zero is half the variance. At one the ratio vanishes, so the tangent inequality bounds the variance. At a negative argument, multiplying the same inequality by the argument reverses it and gives the upper bound on the log moment generating function. When the exponential moment at two is finite, convexity at zero, one and two also bounds the negative mean, yielding the last estimate.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Berger and coauthors · Chen · Liu and Xie · Fernández-Unzueta, Melbourne and Palafox-Castillo",
+      "work": "Convex functions of Gaussian vectors and Ehrhard’s inequality",
+      "location": "2610.31614v1, §§3.1–3.3 · Chen, Theorem 1, p. 195, and Theorem 2, part 1, (1), p. 196 · Liu and Xie, §§2–3 · Fernández-Unzueta, Melbourne and Palafox-Castillo, 2510.06676v1, for the distribution function comparison",
+      "scope": "Check the convention for point masses and the interval of finite exponential moments. For the centered bound on the negative half-line, Chen assumes square integrability of a convex function of a Gaussian vector. The remaining bounds use the library’s hypotheses on the law.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=16",
+          "work_id": "24"
+        },
+        {
+          "authors": "Wei-Kuo Chen",
+          "title": "A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses",
+          "url": "https://doi.org/10.1214/24-aihp1527",
+          "work_id": "25"
+        },
+        {
+          "authors": "Ziyang Liu, Zuodi Xie",
+          "title": "Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC",
+          "url": "https://arxiv.org/pdf/2609.12820v1#page=15",
+          "work_id": "39"
+        },
+        {
+          "authors": "Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo",
+          "title": "On Convex Functions of Gaussian Variables",
+          "url": "https://arxiv.org/pdf/2510.06676v1",
+          "work_id": "40"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Scott Armstrong’s Critical2DKPZ implementation supplies the Gaussian convexity proofs. The library adapted imports and provided interfaces. The underlying notices and inherited credits remain applicable.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "ef51526fdc4ba1fe4650159232a2c0ebee38a9bb4f7f4ef111a8e67fd81ac831",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "b2c16076884b5cf29bed6f6bfa6879eecb9d1fee88426f3fbb72d208b514d433"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.md",
+    "html": "results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.html",
+    "json": "results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian",
+    "DirectedPolymer.polymer_collision_exponential_moment_and_full_path_overlap_gaussian",
+    "DirectedPolymer.integrable_exp_mul_of_isEhrhardType",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.GaussianConvexity.M1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GaussianConvexity.M1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "ef51526fdc4ba1fe4650159232a2c0ebee38a9bb4f7f4ef111a8e67fd81ac831",
+    "relationship": "Chen gives the centered estimate for a square-integrable convex function of a standard Gaussian vector. Berger and coauthors give all four inequalities under their hypotheses and discuss the extension to laws of Ehrhard type. Liu and Xie give the bound on the mean and the negative moment bound. Their notation for the normalized exponential differs from ours.",
+    "citations": [
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 3.2, (3.2)–(3.5) and Remark 3.7, pp. 16–18",
+        "scope": "Lemma 3.2 gives all four inequalities under the hypotheses of Theorem 3.1, including finite positive exponential moments of all orders. Remark 3.7 discusses the extension to laws of Ehrhard type. The last two inequalities here require only the second moment of the exponential in addition to the assumptions for the first two."
+      },
+      {
+        "work": "25",
+        "role": "One-sided Gaussian moment bound",
+        "version": "journal",
+        "locator": "Theorem 1, p. 195, and Theorem 2, part 1, (1), p. 196",
+        "scope": "For a square-integrable convex function of a standard Gaussian vector, (1) bounds the centered logarithmic moment at every nonpositive parameter. Setting the parameter to minus q gives the centered estimate here. The library treats laws of Ehrhard type and derives further inequalities from normalization at one and, when finite, the moment at two.",
+        "version_note": "Both versions distinguish the assumption of all positive exponential moments in Theorem 1 from square integrability in Theorem 2.",
+        "earlier_version": "arXiv 2311.08351v2",
+        "earlier_locator": "Theorem 1, pp. 1–2, and Theorem 2, part 1, (1), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2311.08351v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Theorem 2.10, (2.9) and part (1), p. 16 in v1 and p. 17 in v2",
+        "scope": "Liu and Xie use M for the normalized exponential itself. Here M denotes its second moment. For the bound on the mean, take positive order two in (2.9). For the negative moment bound, use part (1) at a strictly negative order. At order zero both sides are one. Their definition excludes constants. In the constant case allowed here, normalization forces X to be zero almost surely.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      },
+      {
+        "work": "60",
+        "role": "Background on Gaussian convexity",
+        "version": "preprint",
+        "locator": "(1), p. 1, and §4, pp. 7–13, especially (13)",
+        "scope": "The interpolation argument concerns the underlying Gaussian inequality. Here the law already satisfies the distributional assumption. The moment estimates use normalization at one and, for the last bounds, a finite exponential moment at two.",
+        "version_note": "Locations in arXiv 1605.07233v1. The threshold in (8) and the approximation before (13) refer only to this preprint. The published chapter has not been compared."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version.",
+      "edition comparison": "Compare the threshold in (8) and the approximation before (13) with the published chapter."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement. If X has a law of Ehrhard type and E[exp(X)] = 1, then X is square integrable and Var(X) ≤ −2E[X]. For every q ≥ 0, log E[exp(−qX)] ≤ −qE[X] + q² Var(X)/2. If M = E[exp(2X)] is finite, then −2E[X] ≤ log M and E[exp(−qX)] ≤ M^(q(q+1)/2).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.isEhrhardType_normalized_moment_bounds.html",
+    "json": "../maps/DirectedPolymer.isEhrhardType_normalized_moment_bounds.json",
+    "md": "../maps/DirectedPolymer.isEhrhardType_normalized_moment_bounds.md"
+  },
+  "number": "15.12",
+  "reference": "Theorem 15.12",
+  "topic_number": 15,
+  "ordinal": 12,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.isEhrhardType_normalized_moment_bounds",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.12",
+    "title": "Moments of exponentially normalized laws of Ehrhard type",
+    "reference": "Theorem 15.12",
+    "citation": "[DP, Theorem 15.12]",
+    "citation_latex": "\\cite[Theorem~15.12]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.12",
+    "reference": "Theorem 15.12",
+    "lean_name": "DirectedPolymer.isEhrhardType_normalized_moment_bounds",
+    "title": "Moments of exponentially normalized laws of Ehrhard type",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.md",
+      "html": "results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.html",
+      "json": "results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.M1",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "For a law of Ehrhard type, normalization alone gives square integrability, the variance bound and the centered estimate at nonpositive parameters. The last two bounds also require a finite second moment of the normalized exponential. Liu and Xie give these last two bounds.",
+    "status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version.",
+      "edition comparison": "Compare the threshold in (8) and the approximation before (13) with the published chapter."
+    },
+    "citations": [
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 3.2, (3.2)–(3.5) and Remark 3.7, pp. 16–18",
+        "scope": "Lemma 3.2 gives all four inequalities under the hypotheses of Theorem 3.1, including finite positive exponential moments of all orders. Remark 3.7 discusses the extension to laws of Ehrhard type. The last two inequalities here require only the second moment of the exponential in addition to the assumptions for the first two."
+      },
+      {
+        "work": "25",
+        "role": "One-sided Gaussian moment bound",
+        "version": "journal",
+        "locator": "Theorem 1, p. 195, and Theorem 2, part 1, (1), p. 196",
+        "scope": "For a square-integrable convex function of a standard Gaussian vector, (1) bounds the centered logarithmic moment at every nonpositive parameter. Setting the parameter to minus q gives the centered estimate here. The library treats laws of Ehrhard type and derives further inequalities from normalization at one and, when finite, the moment at two.",
+        "version_note": "Both versions distinguish the assumption of all positive exponential moments in Theorem 1 from square integrability in Theorem 2.",
+        "earlier_version": "arXiv 2311.08351v2",
+        "earlier_locator": "Theorem 1, pp. 1–2, and Theorem 2, part 1, (1), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2311.08351v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Theorem 2.10, (2.9) and part (1), p. 16 in v1 and p. 17 in v2",
+        "scope": "Liu and Xie use M for the normalized exponential itself. Here M denotes its second moment. For the bound on the mean, take positive order two in (2.9). For the negative moment bound, use part (1) at a strictly negative order. At order zero both sides are one. Their definition excludes constants. In the constant case allowed here, normalization forces X to be zero almost surely.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      },
+      {
+        "work": "60",
+        "role": "Background on Gaussian convexity",
+        "version": "preprint",
+        "locator": "(1), p. 1, and §4, pp. 7–13, especially (13)",
+        "scope": "The interpolation argument concerns the underlying Gaussian inequality. Here the law already satisfies the distributional assumption. The moment estimates use normalization at one and, for the last bounds, a finite exponential moment at two.",
+        "version_note": "Locations in arXiv 1605.07233v1. The threshold in (8) and the approximation before (13) refer only to this preprint. The published chapter has not been compared."
+      }
+    ],
+    "relationship": "Chen gives the centered estimate for a square-integrable convex function of a standard Gaussian vector. Berger and coauthors give all four inequalities under their hypotheses and discuss the extension to laws of Ehrhard type. Liu and Xie give the bound on the mean and the negative moment bound. Their notation for the normalized exponential differs from ours.",
+    "featured": false,
+    "search_filters": []
+  }
+}

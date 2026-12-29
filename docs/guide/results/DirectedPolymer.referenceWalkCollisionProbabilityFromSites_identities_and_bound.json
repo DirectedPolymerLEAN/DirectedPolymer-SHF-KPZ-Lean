@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+  "kind": "theorem",
+  "title": "Meeting probability via the transition law of the difference walk",
+  "group": "Meeting probabilities and mixed second moments",
+  "search_terms": [
+    "Meeting probabilities and mixed second moments",
+    "mixed second moments and overlap",
+    "A1",
+    "Theorem 13.8",
+    "[DP, Theorem 13.8]",
+    "Meeting probabilities for different starting sites",
+    "Meeting probability via the transition law of the difference walk"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+  "statement": "The meeting probability q_k(x,y) is the probability that the difference walk reaches y − x in k steps. It is at most q_k(0,0), with equality if x = y. For symmetric steps it is the 2k-step probability of going from x to y. For equal starts the Green function is G and, for equal durations, the count agrees with the earlier collision local time.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step.",
+    "The meeting probability at step k from x and y is written q_k(x,y). The second moment at duration k for a single start is b_k.",
+    "L counts meetings of the two walks after time zero up to the shorter terminal time."
+  ],
+  "assumptions": "Use two independent copies of the same walk with the starting sites specified in the formula.",
+  "qualifications": [
+    "The time-zero meeting probability is defined separately. Accumulated collision counts in the library start at positive times."
+  ],
+  "declaration": "theorem referenceWalkCollisionProbabilityFromSites_identities_and_bound : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (x y : LatticeSite d) (k : ℕ),\n  let q := referenceWalkCollisionProbabilityFromSites p\n  q x y k = referenceWalkTransitionProbability (differenceStepDistribution p)\n    0 k (Nat.zero_le k) 0 (y - x) ∧\n  ((∀ z, p (-z) = p z) →\n    q x y k = referenceWalkTransitionProbability p 0 (2 * k) (Nat.zero_le _) x y) ∧\n  q x y k ≤ referenceWalkCollisionProbability p k ∧\n  q x x k = referenceWalkCollisionProbability p k ∧\n  referenceWalkCollisionGreenFunctionFromSites p x x = referenceWalkCollisionGreenFunction p ∧\n  (∀ a b : PathIncrements d k, pathCollisionLocalTimeFromSites x x a b =\n    pathCollisionLocalTime k a b)\n)",
+  "examples": [],
+  "proof_idea": "Express a meeting as a prescribed displacement of the difference walk. Twice the product of two endpoint probabilities is at most the sum of their squares. Sum over sites and use translation invariance to identify both sums of squares with the meeting probability for equal starts. For symmetric steps reflection preserves the step law, giving the transition over twice the duration.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Comets and Liu",
+      "work": "Two walks and spatial covariance",
+      "location": "Comets and Liu, journal, (4)–(5) and Proposition 2.1",
+      "scope": "Check the initial weight. Here meetings are counted strictly after the start. Unequal durations, spatial averaging and the tilted estimates require additional calculations.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its fixed-path averages, difference walk identities and renewal formulas.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "3c9ee652da09d38156667af15767fa33dd85952e87c49b21895a480a50e7bd08",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "8b5738731f80d0abef3fd9c009abb273c73128dd69e76c4766b8b8275a756e96"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.md",
+    "html": "results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.html",
+    "json": "results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.json"
+  },
+  "topic": "Spatial covariance and meetings of two paths",
+  "related": [
+    "DirectedPolymer.polymerPairExpectation",
+    "DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral",
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly",
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A1",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A2",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A3",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A3",
+    "DirectedPolymer.AlmostSureInvariance",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B7",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C3",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C7"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "3c9ee652da09d38156667af15767fa33dd85952e87c49b21895a480a50e7bd08",
+    "relationship": "Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Spatial comparison",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+        "scope": "Their spatial formula concerns the limiting covariance for simple symmetric walk under the assumptions of Proposition 2.1. At distinct starting sites the two independent initial weights have mean one. At the same site the common weight changes the second moment. Unequal durations and uniform error estimates require further steps.",
+        "version_note": "For covariance compare (17) in both versions. Equations (18)–(19) concern the mean squared error.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use two independent copies of the same walk with the starting sites specified in the formula. The meeting probability q_k(x,y) is the probability that the difference walk reaches y − x in k steps. It is at most q_k(0,0), with equality if x = y. For symmetric steps it is the 2k-step probability of going from x to y. For equal starts the Green function is G and, for equal durations, the count agrees with the earlier collision local time.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.html",
+    "json": "../maps/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.json",
+    "md": "../maps/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.md"
+  },
+  "number": "13.8",
+  "reference": "Theorem 13.8",
+  "topic_number": 13,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "13.8",
+    "title": "Meeting probability via the transition law of the difference walk",
+    "reference": "Theorem 13.8",
+    "citation": "[DP, Theorem 13.8]",
+    "citation_latex": "\\cite[Theorem~13.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "13.8",
+    "reference": "Theorem 13.8",
+    "lean_name": "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "title": "Meeting probability via the transition law of the difference walk",
+    "topic": "Spatial covariance and meetings of two paths",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.md",
+      "html": "results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.html",
+      "json": "results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound.json"
+    },
+    "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+    "categories": [
+      "method"
+    ],
+    "summary": "The two-walk calculation compares positions through their difference and averages over the common disorder at simultaneous visits.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "8",
+        "role": "Spatial comparison",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+        "scope": "Their spatial formula concerns the limiting covariance for simple symmetric walk under the assumptions of Proposition 2.1. At distinct starting sites the two independent initial weights have mean one. At the same site the common weight changes the second moment. Unequal durations and uniform error estimates require further steps.",
+        "version_note": "For covariance compare (17) in both versions. Equations (18)–(19) concern the mean squared error.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "relationship": "Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.",
+    "featured": false,
+    "search_filters": []
+  }
+}

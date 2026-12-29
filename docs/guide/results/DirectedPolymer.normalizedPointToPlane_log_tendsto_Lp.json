@@ -1,0 +1,210 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp",
+  "kind": "theorem",
+  "title": "Almost sure and Lᵖ convergence of log Wₙ for every p > 0",
+  "group": "Logarithms of the partition function",
+  "search_terms": [
+    "Logarithms of the partition function",
+    "negative moments",
+    "B4",
+    "Theorem 12.15",
+    "[DP, Theorem 12.15]",
+    "Convergence of log partition functions in mean power",
+    "Convergence of log partition functions in Lᵖ for every p > 0",
+    "Almost sure and Lᵖ convergence of log Wₙ for every p > 0"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.NegativeMoments.B4",
+  "lookup": "import DirectedPolymer.Frozen.NegativeMoments.B4\n#check DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp",
+  "statement": "Suppose W∞ has a finite negative moment. As n tends to infinity, log Wₙ converges to log W∞ almost surely and in Lᵖ for every p > 0.",
+  "setting": [
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Require a finite negative moment of W∞.",
+  "qualifications": [
+    "The logarithmic moment may have any positive order, independently of the negative moment assumed for the limit of the normalized partition function."
+  ],
+  "declaration": "theorem normalizedPointToPlane_log_tendsto_Lp : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν) (x : LatticeSite d)\n  (r : ℝ) (hr : 0 < r) (q : ℝ) (hq : 0 < q),\n  let W := fun n : ℕ => fun ζ => normalizedPointToPlanePartitionFunction p ν β hExp\n    (fun j => ω j ζ) 0 n (Nat.zero_le n) x\n  let Wlim := fun ζ => normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp\n    (fun j => ω j ζ) x\n  let logW := fun n ζ => Real.log (W n ζ).toReal\n  let logWlim := fun ζ => Real.log (Wlim ζ).toReal\n  (∫⁻ ζ, (Wlim ζ) ^ (-r) ∂P) < ∞ →\n    (∀ n, MemLp (logW n) (ENNReal.ofReal q) P) ∧\n    MemLp logWlim (ENNReal.ofReal q) P ∧\n    (∀ᵐ ζ ∂P, Tendsto (fun n => logW n ζ) atTop (𝓝 (logWlim ζ))) ∧\n    Tendsto (fun n => eLpNorm (logW n - logWlim) (ENNReal.ofReal q) P) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "The finite negative moment makes the limiting partition function positive almost surely. Continuity of the logarithm gives almost sure convergence. For each positive order the corresponding power of the supremum of the absolute logarithms is integrable and also bounds the power of the absolute limiting logarithm. Dominated convergence therefore makes the mean of that power of the absolute difference tend to zero.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Junk · Fukushima and Junk",
+      "work": "Stopping and negative moments",
+      "location": "Junk, Theorem 1.1(iii), p. 1090, Theorem 2.1(iv), pp. 1091–1092, and proof p. 1095 · Fukushima and Junk, Theorem 2.1 and Remark 2.3, p. 2",
+      "scope": "Theorem 2.1 of Fukushima and Junk concerns positive powers. Remark 2.3 suggests how to obtain some negative moment. The library’s fixed-order criterion uses the actual value at the first downward crossing. Separate arguments give the maximal and limit formulas.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk",
+          "title": "New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments",
+          "url": "https://doi.org/10.1007/s00220-021-04259-9",
+          "work_id": "32"
+        },
+        {
+          "authors": "Ryoki Fukushima, Stefan Junk",
+          "title": "Moment characterization of the weak disorder phase for directed polymers in a class of unbounded environments",
+          "url": "https://doi.org/10.1214/23-ecp545",
+          "work_id": "34"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses its bound for the maximal absolute logarithm and dominated convergence.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "9cd301572f9f2f7cecabdb960c44f75c76c3180460a387178346a5d869157ccf",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "101f104d90503afa6fa59331ddc89dfafd10a851c9b02e592bd7d53e03ff0408"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.json"
+  },
+  "topic": "Crossings and moments in weak disorder",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top",
+    "DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound",
+    "DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound",
+    "DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.NegativeMoments.B4"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.NegativeMoments.B4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "9cd301572f9f2f7cecabdb960c44f75c76c3180460a387178346a5d869157ccf",
+    "relationship": "Junk proves a negative moment estimate for disorder bounded below. Fukushima and Junk discuss a condition on the negative tail. The limit, maximal inequality and logarithmic estimates here use separate martingale arguments.",
+    "citations": [
+      {
+        "work": "32",
+        "role": "Negative moment comparison",
+        "version": "journal",
+        "locator": "Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095",
+        "scope": "The library combines almost sure convergence with the maximal logarithmic bound to obtain convergence in Lᵖ for every finite p > 0. This conclusion needs only one negative moment of the limit.",
+        "version_note": "The negative moment implication moves from (ii) to (iii) in Theorem 1.1. The martingale version remains Theorem 2.1(iv).",
+        "earlier_version": "arXiv 2105.03107v1",
+        "earlier_locator": "Theorem 1.1(ii), (6), p. 3, Theorem 2.1(iv), (8), (13)–(14), p. 4, and proof p. 6",
+        "earlier_url": "https://arxiv.org/pdf/2105.03107v1",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "34",
+        "role": "Negative tail comparison",
+        "version": "journal",
+        "locator": "(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2, and Lemma 3.1(i), p. 3",
+        "scope": "The remark concerns existence of a negative moment. For the limit of logarithms the library uses a finite negative moment of the limit, almost sure convergence and integrable domination for each positive power.",
+        "version_note": "In (2.1) the journal uses twice the inverse temperature in both exponents. The preprint uses the inverse temperature itself. Remark 2.3 remains a suggestion about the negative tail.",
+        "earlier_version": "arXiv 2303.01918v1",
+        "earlier_locator": "(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2303.01918v1",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Require a finite negative moment of W∞. Suppose W∞ has a finite negative moment. As n tends to infinity, log Wₙ converges to log W∞ almost surely and in Lᵖ for every p > 0.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.md"
+  },
+  "number": "12.15",
+  "reference": "Theorem 12.15",
+  "topic_number": 12,
+  "ordinal": 15,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "12.15",
+    "title": "Almost sure and Lᵖ convergence of log Wₙ for every p > 0",
+    "reference": "Theorem 12.15",
+    "citation": "[DP, Theorem 12.15]",
+    "citation_latex": "\\cite[Theorem~12.15]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "12.15",
+    "reference": "Theorem 12.15",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp",
+    "title": "Almost sure and Lᵖ convergence of log Wₙ for every p > 0",
+    "topic": "Crossings and moments in weak disorder",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.NegativeMoments.B4",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "One finite negative moment of the limit suffices for the logarithmic estimate at every positive order. The order for the logarithm is unrestricted by the negative order.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "32",
+        "role": "Negative moment comparison",
+        "version": "journal",
+        "locator": "Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095",
+        "scope": "The library combines almost sure convergence with the maximal logarithmic bound to obtain convergence in Lᵖ for every finite p > 0. This conclusion needs only one negative moment of the limit.",
+        "version_note": "The negative moment implication moves from (ii) to (iii) in Theorem 1.1. The martingale version remains Theorem 2.1(iv).",
+        "earlier_version": "arXiv 2105.03107v1",
+        "earlier_locator": "Theorem 1.1(ii), (6), p. 3, Theorem 2.1(iv), (8), (13)–(14), p. 4, and proof p. 6",
+        "earlier_url": "https://arxiv.org/pdf/2105.03107v1",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "34",
+        "role": "Negative tail comparison",
+        "version": "journal",
+        "locator": "(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2, and Lemma 3.1(i), p. 3",
+        "scope": "The remark concerns existence of a negative moment. For the limit of logarithms the library uses a finite negative moment of the limit, almost sure convergence and integrable domination for each positive power.",
+        "version_note": "In (2.1) the journal uses twice the inverse temperature in both exponents. The preprint uses the inverse temperature itself. Remark 2.3 remains a suggestion about the negative tail.",
+        "earlier_version": "arXiv 2303.01918v1",
+        "earlier_locator": "(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2303.01918v1",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Junk proves a negative moment estimate for disorder bounded below. Fukushima and Junk discuss a condition on the negative tail. The limit, maximal inequality and logarithmic estimates here use separate martingale arguments.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,16 @@
+module
+
+public import DirectedPolymer.LocalizationAndBridges.D1
+public import DirectedPolymer.LocalizationAndBridges.D2
+public import DirectedPolymer.Frozen.LocalizationAndBridges.L0
+public import DirectedPolymer.Frozen.LocalizationAndBridges.L1
+public import DirectedPolymer.Frozen.LocalizationAndBridges.L2
+public import DirectedPolymer.Frozen.LocalizationAndBridges.L3
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B1
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B2
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B3
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B4
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B5
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B6
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B7
+public import DirectedPolymer.Frozen.LocalizationAndBridges.B8

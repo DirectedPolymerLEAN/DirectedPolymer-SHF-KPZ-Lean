@@ -1,0 +1,269 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature",
+  "kind": "theorem",
+  "title": "Vanishing mean overlap below the critical inverse temperature",
+  "group": "Visit probabilities and overlap",
+  "search_terms": [
+    "Visit probabilities and overlap",
+    "critical inverse temperature",
+    "C1",
+    "delocalization",
+    "delocalisation",
+    "Theorem 14.7",
+    "[DP, Theorem 14.7]",
+    "Vanishing mean overlap below the critical inverse temperature"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.CriticalInverseTemperature.C1",
+  "lookup": "import DirectedPolymer.Frozen.CriticalInverseTemperature.C1\n#check DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature",
+  "statement": "Fix nonconstant disorder, a starting site and 0 < β < β_c. The conditional expected fraction of meetings of two independent paths over times 1 through N is integrable. Its disorder expectation tends to zero as N grows. Almost surely the partition functions are finite at all positive terminal times.",
+  "setting": [
+    "β₂ is the threshold for bounded second moments. β_c is the threshold for weak disorder. Their definitions concern nonnegative inverse temperatures.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "For two independent paths under the polymer law in the same environment, R_(N,k) is the probability of a meeting at time k with terminal time N. It is the sum of squared visit probabilities. R_N is its average over times 1 through N.",
+    "The inverse temperature is restricted to the nonnegative branch in the definition of the critical parameters."
+  ],
+  "assumptions": "Use a nonconstant disorder law and a positive β strictly below β_c. The walk law and start are fixed. Admissibility follows from being below the critical inverse temperature.",
+  "qualifications": [
+    "Use a common terminal time for every meeting probability. Take the disorder expectation before passing to the limit."
+  ],
+  "declaration": "theorem tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (hν : ¬ ∃ c : ℝ, ∀ᵐ r ∂ν, r = c)\n  (β : ℝ) (hβ : 0 < β) (hlt : ENNReal.ofReal β < criticalInverseTemperature p ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  let M : ℕ+ → Ω → ℝ := fun N ζ =>\n    let w := gibbsFactor β (fun j => ω j ζ)\n    if h : pointToPlanePartitionFunction p w 0 N (Nat.zero_le _) x ≠ ∞ then\n      expectedIntervalOverlap p w 0 N (Nat.zero_le _) x h\n        1 N (Nat.zero_le _) N.property le_rfl\n    else 0\n  (∀ᵐ ζ ∂P, ∀ N : ℕ+,\n    pointToPlanePartitionFunction p (gibbsFactor β (fun j => ω j ζ))\n      0 N (Nat.zero_le _) x ≠ ∞) ∧\n  (∀ N : ℕ+, Integrable (M N) P) ∧\n  Tendsto (fun N : ℕ+ => ∫ ζ, M N ζ ∂P) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "Below the critical point the parameter is admissible and weak disorder holds. Since the inverse temperature is positive, the nonconstant disorder gives nonconstant normalized weights. Apply the full-path estimate in weak disorder.",
+  "construction": null,
+  "comparison": "Deduction · Manuscript comparison",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida",
+      "work": "Weak disorder and the critical parameter",
+      "location": "Comets and Yoshida, Theorem 3.2(a), (3.11) and Lemma 3.3, pp. 1753–1754",
+      "scope": "The statements about long intervals use the separate delocalization estimate. They are consequences in the phase specified here.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "Carmona and Hu · Comets, Shiga and Yoshida · Comets",
+      "work": "Endpoint overlap and disorder",
+      "location": "Carmona and Hu (2002), p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 · Comets, Shiga and Yoshida, Theorem 2.1 and Corollary 2.2, pp. 708–709 · math/0603390v1, Theorem 6.2 and Corollary 6.3, pp. 16–17",
+      "scope": "For simple symmetric walk and standard Gaussian disorder at positive inverse temperature, Carmona and Hu characterize weak disorder by almost sure summability of the weighted endpoint overlaps. Each term uses its own terminal time. Comets, Shiga and Yoshida use the predictive endpoint before applying the current weights. Comets defines localization by a positive lower limit of averages of the largest predictive mass. The predictive overlap lies between the square of that mass and the mass itself. Weighted endpoints and uniform estimates over later horizons require separate arguments.",
+      "review": "Comparison of endpoint conventions",
+      "references": [
+        {
+          "authors": "Philippe Carmona, Yueyun Hu",
+          "title": "On the partition function of a directed polymer in a Gaussian random environment",
+          "url": "https://link.springer.com/article/10.1007/s004400200213",
+          "work_id": "37"
+        },
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        },
+        {
+          "authors": "Francis Comets",
+          "title": "Weak disorder for low dimensional polymers: The model of stable laws",
+          "url": "https://arxiv.org/pdf/math/0603390v1#page=16",
+          "work_id": "21"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses its phase comparison and visit estimates, with earlier arguments from the Path Overlap formalization.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "b6481b17ba42e695cb90791ffbc3bbf9a12f3cc07fa5339cfca57427cc18ba4e",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "86bccae1dd3cf302930dbb8bc3f408b702b77812ac76e10f62286ef23b2b6840"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.md",
+    "html": "results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.html",
+    "json": "results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.json"
+  },
+  "topic": "Delocalization and removal of a layer",
+  "related": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap",
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_lt_criticalInverseTemperature",
+    "DirectedPolymer.weakDisorder_of_lt_criticalInverseTemperature"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.CriticalInverseTemperature.C1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CriticalInverseTemperature.C1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "b6481b17ba42e695cb90791ffbc3bbf9a12f3cc07fa5339cfca57427cc18ba4e",
+    "relationship": "The overlap at one time is at most the largest visit probability. Average this estimate over times. For intervals of a fixed positive fraction of the horizon, divide the whole-path bound by that fraction. The below-critical applications use the phase criterion.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Earlier overlap criterion",
+        "version": "journal",
+        "locator": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+        "scope": "These concern the sum of predictive overlaps. A visit at a given time can also depend on future weights. Uniformity over longer terminal times, full paths and long subintervals requires further estimates.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1 and Corollary 1.2, pp. 4–5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equations (1.7) and (1.13), pp. 3 and 5. For nonconstant disorder and a fixed positive inverse temperature below the critical value, weak disorder and nonconstant normalized weights give the limit in the library.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.7) and (1.13), pp. 3 and 5",
+      "relationship": "Phase specialization",
+      "reading": "For nonconstant disorder and a fixed positive inverse temperature below the critical value, weak disorder and nonconstant normalized weights give the limit in the library.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use a nonconstant disorder law and a positive β strictly below β_c. The walk law and start are fixed. Admissibility follows from being below the critical inverse temperature. Fix nonconstant disorder, a starting site and 0 < β < β_c. The conditional expected fraction of meetings of two independent paths over times 1 through N is integrable. Its disorder expectation tends to zero as N grows. Almost surely the partition functions are finite at all positive terminal times.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.html",
+    "json": "../maps/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.json",
+    "md": "../maps/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.md"
+  },
+  "number": "14.7",
+  "reference": "Theorem 14.7",
+  "topic_number": 14,
+  "ordinal": 7,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "14.7",
+    "title": "Vanishing mean overlap below the critical inverse temperature",
+    "reference": "Theorem 14.7",
+    "citation": "[DP, Theorem 14.7]",
+    "citation_latex": "\\cite[Theorem~14.7]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "14.7",
+    "reference": "Theorem 14.7",
+    "lean_name": "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature",
+    "title": "Vanishing mean overlap below the critical inverse temperature",
+    "topic": "Delocalization and removal of a layer",
+    "pages": {
+      "md": "results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.md",
+      "html": "results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.html",
+      "json": "results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.CriticalInverseTemperature.C1",
+    "categories": [
+      "deduction",
+      "manuscript"
+    ],
+    "summary": "Average the visit probability estimate over time. For macroscopic intervals the reciprocal of the minimum relative length bounds the loss. Below criticality use the phase criterion.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "11",
+        "role": "Earlier overlap criterion",
+        "version": "journal",
+        "locator": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+        "scope": "These concern the sum of predictive overlaps. A visit at a given time can also depend on future weights. Uniformity over longer terminal times, full paths and long subintervals requires further estimates.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1 and Corollary 1.2, pp. 4–5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "The overlap at one time is at most the largest visit probability. Average this estimate over times. For intervals of a fixed positive fraction of the horizon, divide the whole-path bound by that fraction. The below-critical applications use the phase criterion.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.7) and (1.13), pp. 3 and 5",
+      "relationship": "Phase specialization",
+      "reading": "For nonconstant disorder and a fixed positive inverse temperature below the critical value, weak disorder and nonconstant normalized weights give the limit in the library.",
+      "posted_version": null
+    }
+  }
+}

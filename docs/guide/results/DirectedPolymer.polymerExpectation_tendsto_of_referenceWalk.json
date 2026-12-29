@@ -1,0 +1,214 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk",
+  "kind": "theorem",
+  "title": "Transfer of convergence in law from the walk to finite-volume polymer measures",
+  "group": "Transferring a limit law from the reference walk",
+  "search_terms": [
+    "Transferring a limit law from the reference walk",
+    "invariance principle",
+    "C1",
+    "Theorem 17.15",
+    "[DP, Theorem 17.15]",
+    "Transferring convergence in law to finite-volume polymer measures"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk",
+  "statement": "Let measurable statistics converge in law under the reference walk to μ on a complete separable metric space with its Borel sets. Require that replacing each fixed initial segment changes the statistic by a distance tending to zero in probability. Under weak disorder, polymer expectations of each bounded continuous function converge to its μ-integral in mean absolute error, uniformly over N ≥ n, and in probability at N = n.",
+  "setting": [
+    "The polymer law weights the reference walk by the product of the site weights up to the terminal time and divides by the partition function.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment.",
+  "qualifications": [
+    "To deduce a limit for polymer expectations from this comparison, first establish the limit under the reference walk law. For general statistics check the effect of replacing a fixed number of initial increments.",
+    "Require a complete separable metric target with its Borel sets and convergence in probability of the replacement error for each fixed initial segment.",
+    "Replace any fixed number of initial increments by the corresponding increments from an independent reference walk. The distance between the original and modified statistics must tend to zero in probability under the product of the two reference laws. The statistic may use the entire sequence."
+  ],
+  "declaration": "theorem polymerExpectation_tendsto_of_referenceWalk : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (hWeak : WeakDisorder p ν β hExp P ω x),\n  let w := fun η j => (normalizedGibbsFactor ν β hExp (fun l => ω l η) j).val\n  let R := referenceWalkIncrementLaw p\n  ∀ {E : Type v} [MetricSpace E] [CompleteSpace E] [SecondCountableTopology E]\n    [MeasurableSpace E] [BorelSpace E] (μ : Measure E) [IsProbabilityMeasure μ]\n    (X : ℕ → (ℕ → LatticeSite d) → E) (hX : ∀ n, Measurable (X n))\n    (hLimit : ∀ f : E →ᵇ ℝ, Tendsto (fun n => ∫ b, f (X n b) ∂R)\n      atTop (𝓝 (∫ y, f y ∂μ)))\n    (hReplace : ∀ m : ℕ, TendstoInMeasure (R.prod R)\n      (fun n z => dist (X n z.1) (X n (fun i => if i < m then z.2 i else z.1 i))) atTop (fun _ => 0))\n    (f : E →ᵇ ℝ),\n    let Y := fun n N η => polymerExpectation p (w η) x N (fun b => f (X n b))\n    (∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ N : ℕ, n ≤ N →\n      Integrable (Y n N) P ∧ (∫ η, |Y n N η - (∫ y, f y ∂μ)| ∂P) < ε) ∧\n    TendstoInMeasure P (fun n => Y n n) atTop (fun _ => ∫ y, f y ∂μ)\n)",
+  "examples": [],
+  "proof_idea": "Bound the change in the function by a constant times the distance between the two statistics plus a bounded continuous error with arbitrarily small mean under the limiting law. Use convergence in law for the error and boundedness of the function when the distance is large. The comparison of expectations then gives convergence in mean absolute error uniformly over terminal times, hence convergence in probability along the diagonal.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions · Uniformity",
+  "literature": [
+    {
+      "authors": "Lacoin · Berger · Comets and Yoshida",
+      "work": "Transferring reference walk limits",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Q. Berger",
+          "title": "Random polymers in random environment: an introduction to disordered systems",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "work_id": "16"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The product correlation estimate uses the general Harris inequality retained from Critical2DKPZ, with earlier Lattice-Probability credit to Ahmed Bou-Rabee and the formal-math contributors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "44be3e836b166f55cb7ed7f61ed39adaeb34f1a2bd9bd19df1f6bc933dd90b7c",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "e2e7c1e294f8ee93937e6e1ce2a2a47c5a8c64cde2274394a739c2b93cc2faa5"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.md",
+    "html": "results/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.html",
+    "json": "results/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.rescaledWalkPath_tendstoInDistribution",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_tendsto",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_tendsto_of_referenceWalk",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InvariancePrinciple.C1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "44be3e836b166f55cb7ed7f61ed39adaeb34f1a2bd9bd19df1f6bc933dd90b7c",
+    "relationship": "These are transfer results. The reference path limit is an input. The finite and infinite-volume polymer laws require distinct approximation arguments. A Brownian conclusion additionally needs an invariance principle for the reference walk.",
+    "citations": [
+      {
+        "work": "43",
+        "role": "Transfer argument",
+        "version": "journal",
+        "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+        "scope": "The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§1.4, Proposition 1.2, (2), p. 2, and §§2.1–2.3, pp. 3–4"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Let measurable statistics converge in law under the reference walk to μ on a complete separable metric space with its Borel sets. Require that replacing each fixed initial segment changes the statistic by a distance tending to zero in probability. Under weak disorder, polymer expectations of each bounded continuous function converge to its μ-integral in mean absolute error, uniformly over N ≥ n, and in probability at N = n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.html",
+    "json": "../maps/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.json",
+    "md": "../maps/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.md"
+  },
+  "number": "17.15",
+  "reference": "Theorem 17.15",
+  "topic_number": 17,
+  "ordinal": 15,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.15",
+    "title": "Transfer of convergence in law from the walk to finite-volume polymer measures",
+    "reference": "Theorem 17.15",
+    "citation": "[DP, Theorem 17.15]",
+    "citation_latex": "\\cite[Theorem~17.15]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.15",
+    "reference": "Theorem 17.15",
+    "lean_name": "DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk",
+    "title": "Transfer of convergence in law from the walk to finite-volume polymer measures",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.md",
+      "html": "results/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.html",
+      "json": "results/DirectedPolymer.polymerExpectation_tendsto_of_referenceWalk.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "different",
+      "uniformity"
+    ],
+    "summary": "Assuming the stated reference walk limit and the hypotheses of the transfer result, the mean absolute error for each fixed bounded continuous function tends to zero uniformly over later horizons.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "43",
+        "role": "Transfer argument",
+        "version": "journal",
+        "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+        "scope": "The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§1.4, Proposition 1.2, (2), p. 2, and §§2.1–2.3, pp. 3–4"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "These are transfer results. The reference path limit is an input. The finite and infinite-volume polymer laws require distinct approximation arguments. A Brownian conclusion additionally needs an invariance principle for the reference walk.",
+    "featured": false,
+    "search_filters": [
+      "later"
+    ]
+  }
+}

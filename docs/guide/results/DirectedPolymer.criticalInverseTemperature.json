@@ -1,0 +1,189 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.criticalInverseTemperature",
+  "kind": "definition",
+  "title": "Critical inverse temperature for weak disorder",
+  "group": "The phase threshold",
+  "search_terms": [
+    "phase transition",
+    "critical point",
+    "critical inverse temperature",
+    "phase boundary",
+    "equality",
+    "beta c",
+    "beta_c",
+    "The phase threshold",
+    "Definition 3.4",
+    "[DP, Definition 3.4]",
+    "Critical inverse temperature for weak disorder"
+  ],
+  "recommended_import": "DirectedPolymer.CriticalInverseTemperature",
+  "lookup": "import DirectedPolymer.CriticalInverseTemperature\n#check DirectedPolymer.criticalInverseTemperature",
+  "statement": "The critical inverse temperature β_(c) is the supremum of the admissible β ≥ 0 for which weak disorder holds in the product environment from the origin. It can be infinite. The definition does not require the supremum to belong to this set.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "Weak disorder means an almost surely positive finite limit from time zero at the indicated site. Strong disorder means the limit is zero almost surely."
+  ],
+  "assumptions": "Fix the step law and a probability law ν on the real line. Use the product field in the definition.",
+  "qualifications": [
+    "The below-threshold assertion supplies admissibility. Above the threshold the theorem assumes it. Neither conclusion assigns the phase at equality."
+  ],
+  "declaration": "noncomputable def criticalInverseTemperature {d : ℕ+}\n    (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν] : ℝ≥0∞ :=\n  sSup {b : ℝ≥0∞ | ∃ (β : ℝ≥0)\n    (hExp : Integrable (fun r : ℝ => Real.exp ((β : ℝ) * r)) ν),\n    b = (β : ℝ≥0∞) ∧ WeakDisorder p ν β hExp\n      (Measure.infinitePi (fun _ : ℕ+ × LatticeSite d => ν)) (fun j ζ => ζ j) 0}",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Earlier companion arguments on one crossing and finite products informed the monotonicity proof.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "ab6f8e812dc804e9870e1b21752f4167092bf4bfea04562b54e07b0d26f4a618",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "60c5cdbf33a95efa891a8b51c7a19d8dd0b08d6a596b52abf07c824d7ff0ea53"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.criticalInverseTemperature.md",
+    "html": "results/DirectedPolymer.criticalInverseTemperature.html",
+    "json": "results/DirectedPolymer.criticalInverseTemperature.json"
+  },
+  "topic": "Martingales and disorder phases",
+  "related": [
+    "DirectedPolymer.l2CriticalInverseTemperature_le_criticalInverseTemperature",
+    "DirectedPolymer.weakDisorder_of_lt_criticalInverseTemperature",
+    "DirectedPolymer.strongDisorder_of_criticalInverseTemperature_lt",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature",
+    "DirectedPolymer.WeakDisorder",
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.lintegral_min_normalizedPointToPlanePartitionFunction_le_of_inverseTemperature_le",
+    "DirectedPolymer.criticalInverseTemperature_eq_zero_iff_l2CriticalInverseTemperature_eq_zero",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.weakDisorder_at_criticalInverseTemperature_of_l2CriticalInverseTemperature_lt"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CriticalInverseTemperature"
+  ],
+  "defining_module": "DirectedPolymer.CriticalInverseTemperature.Definition",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "ab6f8e812dc804e9870e1b21752f4167092bf4bfea04562b54e07b0d26f4a618",
+    "relationship": "Comets and Yoshida study monotonicity and the phase threshold. The library treats admissibility at each parameter explicitly. The implications above and below a supremum do not, by themselves, settle the phase at that supremum.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equation (1.7), p. 3. The supremum runs over admissible nonnegative inverse temperatures in weak disorder. The definition leaves the phase at a finite endpoint to be determined separately.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equation (1.7), p. 3",
+      "relationship": "Definition",
+      "reading": "The supremum runs over admissible nonnegative inverse temperatures in weak disorder. The definition leaves the phase at a finite endpoint to be determined separately.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Fix the step law and a probability law ν on the real line. Use the product field in the definition. The critical inverse temperature β_(c) is the supremum of the admissible β ≥ 0 for which weak disorder holds in the product environment from the origin. It can be infinite. The definition does not require the supremum to belong to this set.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.criticalInverseTemperature.html",
+    "json": "../maps/DirectedPolymer.criticalInverseTemperature.json",
+    "md": "../maps/DirectedPolymer.criticalInverseTemperature.md"
+  },
+  "number": "3.4",
+  "reference": "Definition 3.4",
+  "topic_number": 3,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.criticalInverseTemperature.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.criticalInverseTemperature",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "3.4",
+    "title": "Critical inverse temperature for weak disorder",
+    "reference": "Definition 3.4",
+    "citation": "[DP, Definition 3.4]",
+    "citation_latex": "\\cite[Definition~3.4]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment",
+  "kind": "theorem",
+  "title": "Second moment at a fixed degree of the polymer expansion",
+  "group": "Arrival sites and polymer coefficients",
+  "search_terms": [
+    "Arrival sites and polymer coefficients",
+    "polymer chaos",
+    "PC6_3",
+    "Theorem 18.3",
+    "[DP, Theorem 18.3]",
+    "Second moment at a fixed degree of the polymer expansion"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerChaos.PC6_3",
+  "lookup": "import DirectedPolymer.Frozen.PolymerChaos.PC6_3\n#check DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment",
+  "statement": "The free endpoint component of degree k has second moment (σ(β)²)^k times the cumulative k-fold convolution of the meeting probabilities through n − m. Summing these contributions above K gives the mean squared truncation error.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use independent copies of a disorder with admissible β and finite variance of the normalized weight.",
+  "qualifications": [
+    "The degree counts distinct marked arrival times. The walk starts at the given site and the endpoint is free.",
+    "The convolution uses strictly positive gaps. The degree zero term contributes one."
+  ],
+  "declaration": "theorem normalizedPointToPlane_chaos_order_second_moment : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hσ : normalizedDisorderWeightVariance ν β hExp < ⊤)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ i, IdentDistrib (ω i) id P ν)\n  (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d),\n  let ξ := fun i η => (normalizedDisorderWeight ν β hExp (ω i η)).val - 1\n  let σSq := (normalizedDisorderWeightVariance ν β hExp).toReal\n  let Z := fun x η => normalizedPointToPlanePartitionFunction p ν β hExp\n    (fun i => ω i η) m n hmn x\n  let u := fun r => (referenceWalkCollisionProbability p r).toReal\n  let b := fun (k t : ℕ) => ∑ r ∈ Finset.range (t + 1),\n    renewalKernelConvolution (fun _ j => u (j : ℕ)) k 0 r (Nat.zero_le r)\n  let ψ := referenceWalkVisitWeight p m n hmn x (fun _ => 1)\n  let ψk := fun (k : ℕ) (A : Finset (ℕ+ × LatticeSite d)) =>\n    if A.card = k then ψ A else 0\n  ∃ Y : ℕ → Ω → ℝ,\n    (∀ k, HasPolynomialChaos P ξ (ψk k) (Y k)) ∧\n    ((fun η => (Z x η).toReal) =ᵐ[P] fun η => ∑ k ∈ Finset.range (n - m + 1), Y k η) ∧\n    (∀ k, HasSum (fun A => (ψk k A) ^ 2) (b k (n - m)) ∧\n      (∫ η, Y k η ^ 2 ∂P) = σSq ^ k * b k (n - m)) ∧\n    ∀ K : ℕ, (∫ η, ((Z x η).toReal - ∑ k ∈ Finset.range (K + 1), Y k η) ^ 2 ∂P) =\n      ∑ k ∈ Finset.Ioc K (n - m), σSq ^ k * b k (n - m)\n)",
+  "examples": [],
+  "proof_idea": "By orthogonality, the second moment at a fixed degree is the sum of squared visit coefficients multiplied by the variance of the normalized site weight raised to that degree. Squaring a visit probability amounts to requiring two independent walks to visit the prescribed marks. Summing over sites and successive time gaps gives the convolution of meeting probabilities. Different degrees are orthogonal, so the omitted second moments add to the mean squared error.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna, Cottini and Rossi · Alberts, Khanin and Quastel",
+      "work": "Directed polymer expansions",
+      "location": "Caravenna, Sun and Zygouras, Universality, (4.1)–(4.3), pp. 3069–3070, and after (5.7), p. 3075 · Polynomial chaos, §7, (7.4)–(7.5), pp. 46–47, with (3.3)–(3.4) on p. 20 for pinning · Caravenna, Cottini and Rossi, (2.2), p. 2609, and (3.4), p. 2612 · Alberts, Khanin and Quastel, (4)–(6), pp. 1217–1218, and proof of Proposition 5.4, pp. 1241–1242 · Caravenna, Sun and Zygouras, The Dickman subordinator, (3.15), p. 11, and (A.9)–(A.11), pp. 31–32",
+      "scope": "The first article expands the free endpoint sum. In the second, Section 7 conditions on the endpoint. In the third the walk starts at time zero even when the disorder acts later. The library can instead fix the position at the left boundary and include a function of the endpoint. The modified product in (6) gives the exponential model after substitution of the normalized weight from Proposition 5.4. The Dickman article sums squared coefficients for the planar simple walk.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Universality in marginally relevant disordered systems",
+          "url": "https://doi.org/10.1214/17-aap1276",
+          "work_id": "35"
+        },
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=46",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini, Maurizia Rossi",
+          "title": "Quasi-critical fluctuations for 2D directed polymers",
+          "url": "https://doi.org/10.1214/25-aap2182",
+          "work_id": "38"
+        },
+        {
+          "authors": "Tom Alberts, Konstantin Khanin, Jeremy Quastel",
+          "title": "The intermediate disorder regime for directed polymers in dimension 1+1",
+          "url": "https://doi.org/10.1214/13-AOP858",
+          "work_id": "57"
+        },
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The Dickman subordinator, renewal theorems, and disordered systems",
+          "url": "https://doi.org/10.1214/19-EJP353",
+          "work_id": "61"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The polymer coefficients use the general polynomial chaos formalization and the reference walk calculations.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "7958edb8ed43481ccc2846727db7ac2636e9bdba905ef3facea09f4dd1ad9b2f",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "9ce03da2dc395d99348f3a12105d98df3c2f04f1858a88a4621d7e8b2270d226"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums",
+    "DirectedPolymer.renewalKernelConvolution"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerChaos.PC6_3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "7958edb8ed43481ccc2846727db7ac2636e9bdba905ef3facea09f4dd1ad9b2f",
+    "relationship": "For a free endpoint, summing squared transition probabilities over positions gives the meeting probability for each positive gap. The total of the gaps cannot exceed the duration. Orthogonality gives the exact truncation error by adding the second moments of the omitted degrees.",
+    "citations": [
+      {
+        "work": "35",
+        "role": "Second moment by degree",
+        "version": "journal",
+        "locator": "(2.7), p. 3057, (4.1)–(4.3), pp. 3069–3070, after (5.7), p. 3075, and (6.4), p. 3082",
+        "scope": "The paper controls the tail in degree in the subcritical scaling. The library computes the exact second moment at a fixed duration using the actual site variance. The positive time gaps must have total at most the duration. It gives the exact error from dropping higher degrees.",
+        "version_note": "Equation (4.3) is on p. 17 of the preprint. The estimate using unit variance in (6.4) concerns the enlarged sum. The variance convention after (5.7) is needed to interpret it.",
+        "earlier_version": "arXiv 1510.06287v3",
+        "earlier_locator": "(2.7), p. 7, (4.1)–(4.2), p. 16, (4.3), p. 17, after (5.7), p. 21, and (6.4), p. 27",
+        "earlier_url": "https://arxiv.org/pdf/1510.06287v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "61",
+        "role": "Free endpoint second moment",
+        "version": "journal",
+        "locator": "(3.15), p. 11, (A.9), p. 31, and (A.10)–(A.11) in §A.2, p. 32",
+        "scope": "For the planar simple walk, summing the squared transition probabilities in (A.11) gives (A.9) by (3.15). The library uses the meeting probability for arbitrary lattice increments and gives the exact mean squared error after truncation.",
+        "version_note": "In (A.11) the last marked time runs through the duration of the partition function. Formula (A.9) uses the same duration on both sides. The asymptotic estimates of Proposition A.2 are separate.",
+        "earlier_version": "arXiv 1805.01465v4",
+        "earlier_locator": "(3.15), p. 11, (A.9), p. 32, and (A.10)–(A.11) in §A.2, p. 33",
+        "earlier_url": "https://arxiv.org/pdf/1805.01465v4",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47",
+        "scope": "The polymer expansion has a conditioned endpoint. Equations (3.3)–(3.4) concern pinning.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use independent copies of a disorder with admissible β and finite variance of the normalized weight. The free endpoint component of degree k has second moment (σ(β)²)^k times the cumulative k-fold convolution of the meeting probabilities through n − m. Summing these contributions above K gives the mean squared truncation error.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.md"
+  },
+  "number": "18.3",
+  "reference": "Theorem 18.3",
+  "topic_number": 18,
+  "ordinal": 3,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.3",
+    "title": "Second moment at a fixed degree of the polymer expansion",
+    "reference": "Theorem 18.3",
+    "citation": "[DP, Theorem 18.3]",
+    "citation_latex": "\\cite[Theorem~18.3]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.3",
+    "reference": "Theorem 18.3",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment",
+    "title": "Second moment at a fixed degree of the polymer expansion",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolymerChaos.PC6_3",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Orthogonality reduces the second moment at a fixed degree to a product of meeting probabilities for the successive positive gaps.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "35",
+        "role": "Second moment by degree",
+        "version": "journal",
+        "locator": "(2.7), p. 3057, (4.1)–(4.3), pp. 3069–3070, after (5.7), p. 3075, and (6.4), p. 3082",
+        "scope": "The paper controls the tail in degree in the subcritical scaling. The library computes the exact second moment at a fixed duration using the actual site variance. The positive time gaps must have total at most the duration. It gives the exact error from dropping higher degrees.",
+        "version_note": "Equation (4.3) is on p. 17 of the preprint. The estimate using unit variance in (6.4) concerns the enlarged sum. The variance convention after (5.7) is needed to interpret it.",
+        "earlier_version": "arXiv 1510.06287v3",
+        "earlier_locator": "(2.7), p. 7, (4.1)–(4.2), p. 16, (4.3), p. 17, after (5.7), p. 21, and (6.4), p. 27",
+        "earlier_url": "https://arxiv.org/pdf/1510.06287v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "61",
+        "role": "Free endpoint second moment",
+        "version": "journal",
+        "locator": "(3.15), p. 11, (A.9), p. 31, and (A.10)–(A.11) in §A.2, p. 32",
+        "scope": "For the planar simple walk, summing the squared transition probabilities in (A.11) gives (A.9) by (3.15). The library uses the meeting probability for arbitrary lattice increments and gives the exact mean squared error after truncation.",
+        "version_note": "In (A.11) the last marked time runs through the duration of the partition function. Formula (A.9) uses the same duration on both sides. The asymptotic estimates of Proposition A.2 are separate.",
+        "earlier_version": "arXiv 1805.01465v4",
+        "earlier_locator": "(3.15), p. 11, (A.9), p. 32, and (A.10)–(A.11) in §A.2, p. 33",
+        "earlier_url": "https://arxiv.org/pdf/1805.01465v4",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47",
+        "scope": "The polymer expansion has a conditioned endpoint. Equations (3.3)–(3.4) concern pinning.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      }
+    ],
+    "relationship": "For a free endpoint, summing squared transition probabilities over positions gives the meeting probability for each positive gap. The total of the gaps cannot exceed the duration. Orthogonality gives the exact truncation error by adding the second moments of the omitted degrees.",
+    "featured": false,
+    "search_filters": []
+  }
+}

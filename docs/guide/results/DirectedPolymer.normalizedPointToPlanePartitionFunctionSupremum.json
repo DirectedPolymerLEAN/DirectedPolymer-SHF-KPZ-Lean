@@ -1,0 +1,167 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+  "kind": "definition",
+  "title": "Supremum of the normalized point-to-plane partition function up to a fixed time",
+  "group": "Suprema of point-to-point partition functions and the restart argument",
+  "search_terms": [
+    "Suprema of point-to-point partition functions and the restart argument",
+    "strong disorder gap",
+    "NormalizedPointToPlanePartitionFunctionSupremum",
+    "point to plane maximum",
+    "partition function supremum",
+    "Definition 19.16",
+    "[DP, Definition 19.16]",
+    "Point-to-plane supremum through a finite horizon"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+  "lookup": "import DirectedPolymer.Frozen.StrongDisorderGap.A1\n#check DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+  "statement": "For a fixed start at time m and site x, take the supremum of the normalized point-to-plane partition function over durations from 0 through L. The value at duration zero is one.",
+  "setting": [
+    "The point-to-plane supremum ranges over durations up to the cutoff. For the point-to-point supremum, also vary the endpoint. Both use normalized partition functions. Both include duration zero."
+  ],
+  "assumptions": "The environment is fixed. Specify the step law, the disorder law, an admissible parameter, a start and a finite cutoff.",
+  "qualifications": [
+    "For restarting the strict threshold is important. The starting time and starting site are deterministic."
+  ],
+  "declaration": "noncomputable def normalizedPointToPlanePartitionFunctionSupremum {d : ℕ+}\n    (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n    (ω : ℕ+ × LatticeSite d → ℝ) (m L : ℕ) (x : LatticeSite d) : ℝ≥0∞ :=\n  ⨆ j : Fin (L + 1),\n    normalizedPointToPlanePartitionFunction p ν β hExp ω m (m + j.val)\n      (Nat.le_add_right m j.val) x",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Definition and convention",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin",
+      "work": "Endpoint maxima and the strong-disorder threshold",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106",
+      "scope": "For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library adapts Path Overlap proofs for the martingale, truncation, restart and maximum estimates. Retain the companion and upstream credits.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "293f86eef613978ffa471c617d700a37aa3bc7c7a89bfd751560ae02460d7468",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "71c75869c9920321c397f9ef6f292877ab0a79e8c3f7b442bb763ee5842e485e"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A3",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B7",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C3",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C7"
+  ],
+  "defining_module": "DirectedPolymer.StrongDisorderGap.NormalizedPointToPlanePartitionFunctionSupremum",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "293f86eef613978ffa471c617d700a37aa3bc7c7a89bfd751560ae02460d7468",
+    "relationship": "The first maximum in the paper is taken after summing over endpoints.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, First maximum in (A.3), p. 29. Sum over all endpoints before taking the maximum over durations, including zero. The library allows an arbitrary deterministic start.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "First maximum in (A.3), p. 29",
+      "relationship": "Definition",
+      "reading": "Sum over all endpoints before taking the maximum over durations, including zero. The library allows an arbitrary deterministic start.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "The environment is fixed. Specify the step law, the disorder law, an admissible parameter, a start and a finite cutoff. For a fixed start at time m and site x, take the supremum of the normalized point-to-plane partition function over durations from 0 through L. The value at duration zero is one.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.md"
+  },
+  "number": "19.16",
+  "reference": "Definition 19.16",
+  "topic_number": 19,
+  "ordinal": 16,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.16",
+    "title": "Supremum of the normalized point-to-plane partition function up to a fixed time",
+    "reference": "Definition 19.16",
+    "citation": "[DP, Definition 19.16]",
+    "citation_latex": "\\cite[Definition~19.16]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

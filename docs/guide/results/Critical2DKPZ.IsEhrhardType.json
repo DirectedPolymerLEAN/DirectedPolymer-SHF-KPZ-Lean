@@ -1,0 +1,179 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "Critical2DKPZ.IsEhrhardType",
+  "kind": "definition",
+  "title": "Real probability laws of Ehrhard type",
+  "group": "Convex functions of Gaussian variables",
+  "search_terms": [
+    "Convex functions of Gaussian variables",
+    "gaussian convexity",
+    "IsEhrhardType",
+    "Definition 15.7",
+    "[DP, Definition 15.7]",
+    "Real probability laws of Ehrhard type"
+  ],
+  "recommended_import": "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.IsEhrhardType",
+  "lookup": "import DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.IsEhrhardType\n#check Critical2DKPZ.IsEhrhardType",
+  "statement": "A probability law on the real line is of Ehrhard type if it is a point mass or satisfies the following condition. For every real a, the probability of X < a is less than one. Wherever this probability is positive, applying the inverse standard normal distribution function to it gives a concave function of a.",
+  "setting": [
+    "A law of Ehrhard type is described by its distribution function relative to the standard normal distribution, with point masses allowed."
+  ],
+  "assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement.",
+  "qualifications": [
+    "Check the moment normalization separately. These results concern the law of a real variable and do not require a polymer."
+  ],
+  "declaration": "def IsEhrhardType (μ : Measure ℝ) : Prop :=\n  IsProbabilityMeasure μ ∧\n  ((∃ c, μ = Measure.dirac c) ∨\n  ((∀ a, μ (Set.Iio a) < 1) ∧\n    ∃ g : ℝ → ℝ, ConcaveOn ℝ {a | 0 < μ (Set.Iio a)} g ∧\n      ∀ a, 0 < μ (Set.Iio a) → (μ (Set.Iio a)).toReal = cdf (gaussianReal 0 1) (g a)))",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Definition and convention",
+  "literature": [
+    {
+      "authors": "Berger and coauthors · Chen · Liu and Xie · Fernández-Unzueta, Melbourne and Palafox-Castillo",
+      "work": "Convex functions of Gaussian vectors and Ehrhard’s inequality",
+      "location": "2610.31614v1, §§3.1–3.3 · Chen, Theorem 1, p. 195, and Theorem 2, part 1, (1), p. 196 · Liu and Xie, §§2–3 · Fernández-Unzueta, Melbourne and Palafox-Castillo, 2510.06676v1, for the distribution function comparison",
+      "scope": "Check the convention for point masses and the interval of finite exponential moments. For the centered bound on the negative half-line, Chen assumes square integrability of a convex function of a Gaussian vector. The remaining bounds use the library’s hypotheses on the law.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=16",
+          "work_id": "24"
+        },
+        {
+          "authors": "Wei-Kuo Chen",
+          "title": "A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses",
+          "url": "https://doi.org/10.1214/24-aihp1527",
+          "work_id": "25"
+        },
+        {
+          "authors": "Ziyang Liu, Zuodi Xie",
+          "title": "Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC",
+          "url": "https://arxiv.org/pdf/2609.12820v1#page=15",
+          "work_id": "39"
+        },
+        {
+          "authors": "Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo",
+          "title": "On Convex Functions of Gaussian Variables",
+          "url": "https://arxiv.org/pdf/2510.06676v1",
+          "work_id": "40"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Scott Armstrong’s Critical2DKPZ implementation supplies the Gaussian convexity proofs. The library adapted imports and provided interfaces. The underlying notices and inherited credits remain applicable.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "82b6eb8d44d2999264359bf23806d2077165bdeb8eee3a7131df9231d1a09aa4",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "400d37fc01987c790ebd6dcbdc8618273348841f79498959651042e37797f378"
+  },
+  "pages": {
+    "md": "results/Critical2DKPZ.IsEhrhardType.md",
+    "html": "results/Critical2DKPZ.IsEhrhardType.html",
+    "json": "results/Critical2DKPZ.IsEhrhardType.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.isEhrhardType_map_of_convex_gaussian",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.IsEhrhardType",
+    "DirectedPolymer.Frozen.GaussianConvexity.G1",
+    "DirectedPolymer.Frozen.GaussianConvexity.G2",
+    "DirectedPolymer.Frozen.GaussianConvexity.G3",
+    "DirectedPolymer.Frozen.GaussianConvexity.G4",
+    "DirectedPolymer.Frozen.GaussianConvexity.M1",
+    "DirectedPolymer.Frozen.GaussianPartitionFunction.P3"
+  ],
+  "defining_module": "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.IsEhrhardType",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "82b6eb8d44d2999264359bf23806d2077165bdeb8eee3a7131df9231d1a09aa4",
+    "relationship": "Berger and coauthors explicitly include constant variables. This convention includes point masses.",
+    "citations": [
+      {
+        "work": "24",
+        "role": "Convention",
+        "version": "preprint",
+        "locator": "Definition 3.5 and Lemma 3.6, p. 18",
+        "scope": "Definition 3.5 explicitly allows a point mass. In the other case the distribution function uses strict sublevel sets."
+      },
+      {
+        "work": "39",
+        "role": "Convention",
+        "version": "preprint",
+        "locator": "Definition 2.4, pp. 12–14 in v1 and pp. 13–15 in v2",
+        "scope": "This class requires support unbounded above. The library also includes point masses.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      },
+      {
+        "work": "68",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Theorem 3.2, (3.2.1), p. 292, and Theorem 4.1, (4.1.2) and proof, p. 296",
+        "scope": "For a convex function, Ehrhard uses convex sublevel sets to prove that its increasing Gaussian rearrangement is convex. The proof uses the non-strict distribution function.",
+        "read_url": "https://www.mscand.dk/article/download/12035/10051#page=16"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement. A probability law on the real line is of Ehrhard type if it is a point mass or satisfies the following condition. For every real a, the probability of X < a is less than one. Wherever this probability is positive, applying the inverse standard normal distribution function to it gives a concave function of a.",
+  "dependency_map": {
+    "html": "../maps/Critical2DKPZ.IsEhrhardType.html",
+    "json": "../maps/Critical2DKPZ.IsEhrhardType.json",
+    "md": "../maps/Critical2DKPZ.IsEhrhardType.md"
+  },
+  "number": "15.7",
+  "reference": "Definition 15.7",
+  "topic_number": 15,
+  "ordinal": 7,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/Critical2DKPZ.IsEhrhardType.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "Critical2DKPZ.IsEhrhardType",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.7",
+    "title": "Real probability laws of Ehrhard type",
+    "reference": "Definition 15.7",
+    "citation": "[DP, Definition 15.7]",
+    "citation_latex": "\\cite[Definition~15.7]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerMeasure_endpoint_probability",
+  "kind": "theorem",
+  "title": "Endpoint distribution of a finite polymer",
+  "group": "Cutting and conditioning a path",
+  "search_terms": [
+    "endpoint probability",
+    "endpoint distribution",
+    "distribution of the endpoint",
+    "endpoint law",
+    "point to plane",
+    "fixed endpoint",
+    "free endpoint",
+    "partition function finiteness",
+    "finite support",
+    "finitely supported steps",
+    "polymer measure",
+    "terminal site",
+    "Cutting and conditioning a path",
+    "Theorem 1.2",
+    "[DP, Theorem 1.2]",
+    "The distribution of the endpoint",
+    "Endpoint distribution of a finite polymer"
+  ],
+  "recommended_import": "DirectedPolymer.FiniteVolume.Identities",
+  "lookup": "import DirectedPolymer.FiniteVolume.Identities\n#check DirectedPolymer.polymerMeasure_endpoint_probability",
+  "statement": "If the point-to-plane partition function is finite, the probability of ending at y is the point-to-point partition function divided by the point-to-plane partition function.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Fix positive weights and ordered times. To take a probability under the free polymer law assume the free partition function is finite.",
+  "qualifications": [
+    "The sum identities allow infinite masses. The endpoint probability formula assumes the point-to-plane partition function is finite. Finite step support is one way to prove this."
+  ],
+  "declaration": "theorem polymerMeasure_endpoint_probability : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m N : ℕ) (hmN : m ≤ N) (x y : LatticeSite d)\n    (hFinite : pointToPlanePartitionFunction p w m N hmN x ≠ ∞),\n  (PMF.map\n    (fun a : PathIncrements d (N - m) =>\n      pathPosition m N x a ⟨N, hmN, le_rfl⟩)\n    (polymerMeasure p w m N hmN x hFinite)) y =\n    pointToPointPartitionFunction p w m N hmN x y /\n      pointToPlanePartitionFunction p w m N hmN x\n)",
+  "examples": [
+    {
+      "title": "Start from a finite partition function",
+      "explanation": "With finiteness already established, use this single import for any step law. The next example proves finiteness from finite support before using the same formula.",
+      "imports": [
+        "DirectedPolymer.FiniteVolume.Identities"
+      ],
+      "code": "import DirectedPolymer.FiniteVolume.Identities\n\nopen DirectedPolymer\nopen scoped ENNReal\n\n-- Finiteness is enough. No assumption on the support appears here.\nexample {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m n : ℕ) (h : m ≤ n) (x y : LatticeSite d)\n    (hf : pointToPlanePartitionFunction p w m n h x ≠ ∞) :\n    (PMF.map (fun a : PathIncrements d (n - m) =>\n      pathPosition m n x a ⟨n, h, le_rfl⟩) (polymerMeasure p w m n h x hf)) y =\n    pointToPointPartitionFunction p w m n h x y /\n      pointToPlanePartitionFunction p w m n h x := by\n  exact polymerMeasure_endpoint_probability p w m n h x y hf\n"
+    },
+    {
+      "title": "Obtain the endpoint law for a walk of finite support",
+      "explanation": "For fixed positive weights, the endpoint formula in DirectedPolymer.FiniteVolume.Identities applies once the point-to-plane partition function is finite. This example uses DirectedPolymer.FiniteVolume to prove finiteness from finite support of the step law. If you already have a proof of finiteness, the identities import alone suffices. The local proof h establishes finiteness. The pair ⟨h, …⟩ supplies this proof and the endpoint formula for the resulting polymer measure.",
+      "imports": [
+        "DirectedPolymer.FiniteVolume",
+        "DirectedPolymer.FiniteVolume.Identities"
+      ],
+      "code": "import DirectedPolymer.FiniteVolume\nimport DirectedPolymer.FiniteVolume.Identities\n\nopen DirectedPolymer\nopen scoped ENNReal\n\nexample {d : ℕ+} (p : PMF (LatticeSite d)) (hp : p.support.Finite)\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (n : ℕ) (x y : LatticeSite d) :\n    ∃ h : pointToPlanePartitionFunction p w 0 n (Nat.zero_le n) x ≠ ∞,\n      (PMF.map (fun a : PathIncrements d (n - 0) =>\n        pathPosition 0 n x a ⟨n, Nat.zero_le n, le_rfl⟩)\n        (polymerMeasure p w 0 n (Nat.zero_le n) x h)) y =\n      pointToPointPartitionFunction p w 0 n (Nat.zero_le n) x y /\n        pointToPlanePartitionFunction p w 0 n (Nat.zero_le n) x := by\n  have h := pointToPlanePartitionFunction_ne_top_of_finite_support\n    p hp w 0 n (Nat.zero_le n) x\n  exact ⟨h, polymerMeasure_endpoint_probability p w 0 n (Nat.zero_le n) x y h⟩\n"
+    }
+  ],
+  "proof_idea": "Sum the polymer probabilities of the paths ending at the specified site. All have the same normalizing denominator. The sum of their unnormalized weights is the point-to-point partition function.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    },
+    {
+      "authors": "C. Janjigian and F. Rassoul-Agha",
+      "work": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+      "location": "Journal article · §2, (2.1)–(2.3), p. 674",
+      "scope": "Compare the bridge and the backward transition ratio for up-right paths. Their geometry determines the allowed increments. The library keeps the step probabilities explicit and proves conditional identities for countable path laws with free or prescribed endpoints. This comparison concerns the finite path construction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Christopher Janjigian, Firas Rassoul-Agha",
+          "title": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+          "url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+          "work_id": "4"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The finite-path construction uses Mathlib probability mass functions and extended nonnegative sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "c71786a0ea88a5575158ce74fa55d5ac9cc149d63d11790ab2b09466d8cff1c6",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "dc9b126626b7a2375d1cff72758addb85c9aef38d6117d95178e1bf910ab3560"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerMeasure_endpoint_probability.md",
+    "html": "results/DirectedPolymer.polymerMeasure_endpoint_probability.html",
+    "json": "results/DirectedPolymer.polymerMeasure_endpoint_probability.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.predictiveEndpointOverlap_comparison_with_endpointOverlap",
+    "DirectedPolymer.polymerMeasure_filter_endpoint_eq_pointToPointPolymerMeasure",
+    "DirectedPolymer.pointToPlanePartitionFunction_ne_top_of_finite_support",
+    "DirectedPolymer.pointToPlanePartitionFunction_eq_tsum",
+    "DirectedPolymer.polymerMeasure_future_given_past",
+    "DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio",
+    "DirectedPolymer.pointToPlanePartitionFunction_concatenation"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FiniteVolume.Identities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FiniteVolumeIdentities.PolymerMeasureEndpointProbability",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "c71786a0ea88a5575158ce74fa55d5ac9cc149d63d11790ab2b09466d8cff1c6",
+    "relationship": "The decomposition used by Comets and Vargas is the starting comparison. Cutting an increment sequence leaves two pieces with independent reference probabilities. A zero-length piece carries no arrival weight.",
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix positive weights and ordered times. To take a probability under the free polymer law assume the free partition function is finite. If the point-to-plane partition function is finite, the probability of ending at y is the point-to-point partition function divided by the point-to-plane partition function.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerMeasure_endpoint_probability.html",
+    "json": "../maps/DirectedPolymer.polymerMeasure_endpoint_probability.json",
+    "md": "../maps/DirectedPolymer.polymerMeasure_endpoint_probability.md"
+  },
+  "number": "1.2",
+  "reference": "Theorem 1.2",
+  "topic_number": 1,
+  "ordinal": 2,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerMeasure_endpoint_probability.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerMeasure_endpoint_probability",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.2",
+    "title": "Endpoint distribution of a finite polymer",
+    "reference": "Theorem 1.2",
+    "citation": "[DP, Theorem 1.2]",
+    "citation_latex": "\\cite[Theorem~1.2]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.2",
+    "reference": "Theorem 1.2",
+    "lean_name": "DirectedPolymer.polymerMeasure_endpoint_probability",
+    "title": "Endpoint distribution of a finite polymer",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerMeasure_endpoint_probability.md",
+      "html": "results/DirectedPolymer.polymerMeasure_endpoint_probability.html",
+      "json": "results/DirectedPolymer.polymerMeasure_endpoint_probability.json"
+    },
+    "recommended_import": "DirectedPolymer.FiniteVolume.Identities",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "The path decomposition of Comets and Vargas also gives these identities by allowing a segment of length zero and keeping track of the terminal condition.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      }
+    ],
+    "relationship": "The decomposition used by Comets and Vargas is the starting comparison. Cutting an increment sequence leaves two pieces with independent reference probabilities. A zero-length piece carries no arrival weight.",
+    "featured": false,
+    "search_filters": []
+  }
+}

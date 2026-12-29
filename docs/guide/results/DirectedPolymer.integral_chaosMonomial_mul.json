@@ -1,0 +1,212 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.integral_chaosMonomial_mul",
+  "kind": "theorem",
+  "title": "Orthogonality of monomials on different sets",
+  "group": "Expansions and orthogonality",
+  "search_terms": [
+    "Expansions and orthogonality",
+    "polynomial chaos",
+    "PC1_1",
+    "Theorem 18.5",
+    "[DP, Theorem 18.5]",
+    "Orthogonality of monomials on different sets"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_1",
+  "lookup": "import DirectedPolymer.Frozen.PolynomialChaos.PC1_1\n#check DirectedPolymer.integral_chaosMonomial_mul",
+  "statement": "For two centered square-integrable fields whose pairs are independent across sites, the monomials are square integrable. The mean of their product is zero for different sets. For equal sets it is the product of the within-site covariances.",
+  "setting": [
+    "A monomial is a product over a finite set of coordinates. Degree is the cardinality of that set. The empty product is one."
+  ],
+  "assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site.",
+  "qualifications": [
+    "The series converges in mean square. A coordinate with variance zero can prevent uniqueness of its coefficient."
+  ],
+  "declaration": "theorem integral_chaosMonomial_mul : (\n∀ {ι : Type uι} {Ω : Type uΩ} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P] (ξ ξ' : ι → Ω → ℝ)\n  (hi : iIndepFun (fun i η => (ξ i η, ξ' i η)) P)\n  (h₂ : ∀ i, MemLp (ξ i) 2 P) (h₂' : ∀ i, MemLp (ξ' i) 2 P)\n  (h₀ : ∀ i, ∫ η, ξ i η ∂P = 0) (h₀' : ∀ i, ∫ η, ξ' i η ∂P = 0) (A B : Finset ι),\n  MemLp (chaosMonomial ξ A) 2 P ∧ MemLp (chaosMonomial ξ' B) 2 P ∧\n  (∫ η, chaosMonomial ξ A η * chaosMonomial ξ' B η ∂P) =\n    if A = B then ∏ i ∈ A, ∫ η, ξ i η * ξ' i η ∂P else 0\n)",
+  "examples": [],
+  "proof_idea": "Factor the product expectation over sites. A site in just one set contributes a centered variable with mean zero. If the sets agree, every site contributes the covariance of its pair. The same factorization of squares gives square integrability.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini",
+      "work": "Polynomial chaos and orthogonal expansions",
+      "location": "Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4",
+      "scope": "Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=12",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini",
+          "title": "Gaussian limits for subcritical chaos",
+          "url": "https://doi.org/10.1214/22-ejp798",
+          "work_id": "46"
+        },
+        {
+          "authors": "Francesco Caravenna, Anna Donadini",
+          "title": "Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow",
+          "url": "https://arxiv.org/pdf/2507.10379v2#page=16",
+          "work_id": "47"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The general expansion, projections and resampling use the library’s countable product and mean-square arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "c00b93b118e234e1be850d68328855aa75e779d5e83a127c42a4e138677bef58",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "6583bbc77e5677040bd1802500ec8dfdf38a51e57e78a76a5686368b287abb2e"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.integral_chaosMonomial_mul.md",
+    "html": "results/DirectedPolymer.integral_chaosMonomial_mul.html",
+    "json": "results/DirectedPolymer.integral_chaosMonomial_mul.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_1",
+    "DirectedPolymer.PolymerChaos.PathArrivalSites",
+    "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_3",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_2",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolynomialChaos.PC1_1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "c00b93b118e234e1be850d68328855aa75e779d5e83a127c42a4e138677bef58",
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Orthogonality and moments",
+        "version": "journal",
+        "locator": "§2.1, (2.1), p. 2, and (2.3)–(2.5), p. 3",
+        "scope": "A coordinate present in exactly one product forces mean zero. The paper uses one field. For two fields, independence of pairs across sites leaves the product of within-site covariances on matching sets.",
+        "version_note": "The moment identity is (2.5) in both versions. Uniform integrability of the squares in (2.2) concerns the asymptotic setting.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.1) and (2.3)–(2.5), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site. For two centered square-integrable fields whose pairs are independent across sites, the monomials are square integrable. The mean of their product is zero for different sets. For equal sets it is the product of the within-site covariances.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.integral_chaosMonomial_mul.html",
+    "json": "../maps/DirectedPolymer.integral_chaosMonomial_mul.json",
+    "md": "../maps/DirectedPolymer.integral_chaosMonomial_mul.md"
+  },
+  "number": "18.5",
+  "reference": "Theorem 18.5",
+  "topic_number": 18,
+  "ordinal": 5,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.integral_chaosMonomial_mul.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.integral_chaosMonomial_mul",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.5",
+    "title": "Orthogonality of monomials on different sets",
+    "reference": "Theorem 18.5",
+    "citation": "[DP, Theorem 18.5]",
+    "citation_latex": "\\cite[Theorem~18.5]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.5",
+    "reference": "Theorem 18.5",
+    "lean_name": "DirectedPolymer.integral_chaosMonomial_mul",
+    "title": "Orthogonality of monomials on different sets",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.integral_chaosMonomial_mul.md",
+      "html": "results/DirectedPolymer.integral_chaosMonomial_mul.html",
+      "json": "results/DirectedPolymer.integral_chaosMonomial_mul.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_1",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Orthogonality and moments",
+        "version": "journal",
+        "locator": "§2.1, (2.1), p. 2, and (2.3)–(2.5), p. 3",
+        "scope": "A coordinate present in exactly one product forces mean zero. The paper uses one field. For two fields, independence of pairs across sites leaves the product of within-site covariances on matching sets.",
+        "version_note": "The moment identity is (2.5) in both versions. Uniform integrability of the squares in (2.2) concerns the asymptotic setting.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.1) and (2.3)–(2.5), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "featured": false,
+    "search_filters": []
+  }
+}

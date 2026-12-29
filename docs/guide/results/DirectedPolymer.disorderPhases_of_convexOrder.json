@@ -1,0 +1,219 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.disorderPhases_of_convexOrder",
+  "kind": "theorem",
+  "title": "Transfer of disorder phases by convex order",
+  "group": "Consequences at large times",
+  "search_terms": [
+    "Consequences at large times",
+    "polymer comparisons",
+    "B5",
+    "Theorem 11.3",
+    "[DP, Theorem 11.3]",
+    "Transfer of weak and strong disorder by convex order",
+    "Transfer of disorder phases by convex order"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.B5",
+  "lookup": "import DirectedPolymer.Frozen.PolymerComparisons.B5\n#check DirectedPolymer.disorderPhases_of_convexOrder",
+  "statement": "For models ordered at every horizon, weak disorder transfers from the larger to the smaller law and strong disorder transfers in the other direction. The dimensions may differ.",
+  "setting": [
+    "A smaller law in convex order has smaller or equal expectation for every admissible convex function. The two means agree.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume convex order for the normalized partition function laws at every duration.",
+  "qualifications": [
+    "The two models may have different dimensions. Keep the direction of comparison when passing from laws to phases.",
+    "Weak disorder transfers from the larger law to the smaller law. Strong disorder transfers in the reverse direction.",
+    "This is a deduction from the comparison of convex functions."
+  ],
+  "declaration": "theorem disorderPhases_of_convexOrder : (\n∀ {d₁ d₂ : ℕ+} (p₁ : PMF (LatticeSite d₁)) (p₂ : PMF (LatticeSite d₂))\n  (ν₁ ν₂ : Measure ℝ) [IsProbabilityMeasure ν₁] [IsProbabilityMeasure ν₂]\n  (β₁ β₂ : ℝ)\n  (hExp₁ : Integrable (fun r : ℝ => Real.exp (β₁ * r)) ν₁)\n  (hExp₂ : Integrable (fun r : ℝ => Real.exp (β₂ * r)) ν₂)\n  (h : ∀ N : ℕ, ConvexOrder (normalizedPointToPlanePartitionFunctionLaw p₁ ν₁ β₁ hExp₁ N)\n    (normalizedPointToPlanePartitionFunctionLaw p₂ ν₂ β₂ hExp₂ N))\n  {Ω₁ : Type u} [MeasurableSpace Ω₁] (P₁ : Measure Ω₁) [IsProbabilityMeasure P₁]\n  (ω₁ : (ℕ+ × LatticeSite d₁) → Ω₁ → ℝ)\n  (hIndep₁ : iIndepFun ω₁ P₁) (hLaw₁ : ∀ j, IdentDistrib (ω₁ j) id P₁ ν₁)\n  (x₁ : LatticeSite d₁)\n  {Ω₂ : Type v} [MeasurableSpace Ω₂] (P₂ : Measure Ω₂) [IsProbabilityMeasure P₂]\n  (ω₂ : (ℕ+ × LatticeSite d₂) → Ω₂ → ℝ)\n  (hIndep₂ : iIndepFun ω₂ P₂) (hLaw₂ : ∀ j, IdentDistrib (ω₂ j) id P₂ ν₂)\n  (x₂ : LatticeSite d₂),\n  (WeakDisorder p₂ ν₂ β₂ hExp₂ P₂ ω₂ x₂ → WeakDisorder p₁ ν₁ β₁ hExp₁ P₁ ω₁ x₁) ∧\n  (StrongDisorder p₁ ν₁ β₁ hExp₁ P₁ ω₁ x₁ → StrongDisorder p₂ ν₂ β₂ hExp₂ P₂ ω₂ x₂)\n)",
+  "examples": [],
+  "proof_idea": "Compare the expected partition functions truncated at one. Convex order reverses the comparison of these truncated means. If they tend to zero for the smaller law, they must also tend to zero for the larger law. This transfers strong disorder, and the phase dichotomy transfers weak disorder in the opposite direction.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk (2020, 2022)",
+      "work": "Convex order and comparison of polymer laws",
+      "location": "Lacoin, §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 · Junk (2020), Theorem 1 and Corollary 1, p. 99, and Corollary 2, p. 101 · Junk (2022), Theorem 1.1(i), p. 1089, and (8), p. 1091",
+      "scope": "Lacoin compares site weights. Junk compares walks by adding an independent walk. These are different ways to order partition functions. The criterion for an all-time maximum has separate hypotheses.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "The localization transition for the directed polymer in a random environment is smooth",
+          "url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+          "work_id": "30"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "Comparison of partition functions in a space–time random environment",
+          "url": "https://doi.org/10.1007/s10955-020-02566-4",
+          "work_id": "31"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments",
+          "url": "https://doi.org/10.1007/s00220-021-04259-9",
+          "work_id": "32"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The implementation combines Mathlib convexity with local partition function and conditional expectation arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "cf9ff2d5267809caed11e9b452fb1273d5c48fee2902d6ee3c7b4e4c60a158b1",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "01dfc0f2f517f7d7fe3d330f8ed3f1b019dc11b0e7fe7c071f06e317a2be48a3"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.disorderPhases_of_convexOrder.md",
+    "html": "results/DirectedPolymer.disorderPhases_of_convexOrder.html",
+    "json": "results/DirectedPolymer.disorderPhases_of_convexOrder.json"
+  },
+  "topic": "Convex order and disorder phases",
+  "related": [
+    "DirectedPolymer.convexOrder_of_inverseTemperature_le",
+    "DirectedPolymer.convexOrder_of_normalizedDisorderWeight",
+    "DirectedPolymer.convexOrder_of_convolution",
+    "DirectedPolymer.normalizedFreeEnergy_le_of_convexOrder",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder",
+    "DirectedPolymer.convexOrder_iff_integral_posPart_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerComparisons.B5"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerComparisons.B5",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "cf9ff2d5267809caed11e9b452fb1273d5c48fee2902d6ee3c7b4e4c60a158b1",
+    "relationship": "The comparison is between two models at each duration. Uniform integrability passes from the larger law in convex order to the smaller one.",
+    "citations": [
+      {
+        "work": "32",
+        "role": "Context for convex order",
+        "version": "journal",
+        "locator": "§1.3, p. 1089, and Theorem 2.1, (8), p. 1091",
+        "scope": "Junk discusses the uniform integrability criterion and compares a future ratio within a single model. Transferring weak disorder between two models instead uses convex order at every duration and uniform integrability. The models may have different dimensions.",
+        "version_note": "Neither passage states the two-model implication.",
+        "earlier_version": "arXiv 2105.03107v1",
+        "earlier_locator": "§1.3, p. 2, and Theorem 2.1, (8), p. 4",
+        "earlier_url": "https://arxiv.org/pdf/2105.03107v1",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "30",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+        "scope": "Lacoin compares integrable laws with the same mean by expectations of the excess above each threshold. Lemma 5.1 compares independent pairs for functions convex in each coordinate. Lemma 5.2 orders normalized site weights and finite partition functions as the nonnegative inverse temperature increases.",
+        "version_note": "The equations were renumbered. The lemma numbers agree.",
+        "read_url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+        "earlier_locator": "§5.2, (30)–(31) and Lemmas 5.1–5.2, pp. 16–17",
+        "earlier_version": "arXiv 2505.13382v2",
+        "earlier_url": "https://arxiv.org/pdf/2505.13382v2"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume convex order for the normalized partition function laws at every duration. For models ordered at every horizon, weak disorder transfers from the larger to the smaller law and strong disorder transfers in the other direction. The dimensions may differ.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.disorderPhases_of_convexOrder.html",
+    "json": "../maps/DirectedPolymer.disorderPhases_of_convexOrder.json",
+    "md": "../maps/DirectedPolymer.disorderPhases_of_convexOrder.md"
+  },
+  "number": "11.3",
+  "reference": "Theorem 11.3",
+  "topic_number": 11,
+  "ordinal": 3,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.disorderPhases_of_convexOrder.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.disorderPhases_of_convexOrder",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "11.3",
+    "title": "Transfer of disorder phases by convex order",
+    "reference": "Theorem 11.3",
+    "citation": "[DP, Theorem 11.3]",
+    "citation_latex": "\\cite[Theorem~11.3]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "11.3",
+    "reference": "Theorem 11.3",
+    "lean_name": "DirectedPolymer.disorderPhases_of_convexOrder",
+    "title": "Transfer of disorder phases by convex order",
+    "topic": "Convex order and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.disorderPhases_of_convexOrder.md",
+      "html": "results/DirectedPolymer.disorderPhases_of_convexOrder.html",
+      "json": "results/DirectedPolymer.disorderPhases_of_convexOrder.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.B5",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Uniform integrability passes from the larger law in convex order to the smaller law.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "32",
+        "role": "Context for convex order",
+        "version": "journal",
+        "locator": "§1.3, p. 1089, and Theorem 2.1, (8), p. 1091",
+        "scope": "Junk discusses the uniform integrability criterion and compares a future ratio within a single model. Transferring weak disorder between two models instead uses convex order at every duration and uniform integrability. The models may have different dimensions.",
+        "version_note": "Neither passage states the two-model implication.",
+        "earlier_version": "arXiv 2105.03107v1",
+        "earlier_locator": "§1.3, p. 2, and Theorem 2.1, (8), p. 4",
+        "earlier_url": "https://arxiv.org/pdf/2105.03107v1",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "30",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+        "scope": "Lacoin compares integrable laws with the same mean by expectations of the excess above each threshold. Lemma 5.1 compares independent pairs for functions convex in each coordinate. Lemma 5.2 orders normalized site weights and finite partition functions as the nonnegative inverse temperature increases.",
+        "version_note": "The equations were renumbered. The lemma numbers agree.",
+        "read_url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+        "earlier_locator": "§5.2, (30)–(31) and Lemmas 5.1–5.2, pp. 16–17",
+        "earlier_version": "arXiv 2505.13382v2",
+        "earlier_url": "https://arxiv.org/pdf/2505.13382v2"
+      }
+    ],
+    "relationship": "The comparison is between two models at each duration. Uniform integrability passes from the larger law in convex order to the smaller one.",
+    "featured": false,
+    "search_filters": []
+  }
+}

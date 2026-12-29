@@ -1,0 +1,208 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap",
+  "kind": "theorem",
+  "title": "Expected interval overlap via maximal conditional overlap",
+  "group": "Locations of high overlap",
+  "search_terms": [
+    "fixed terminal time",
+    "interval overlap",
+    "two paths",
+    "favorite path",
+    "favourite path",
+    "support path",
+    "overlap with a fixed path",
+    "Locations of high overlap",
+    "Theorem 6.11",
+    "[DP, Theorem 6.11]",
+    "Bounds using the best overlap on the support",
+    "Expected interval overlap via maximal conditional overlap"
+  ],
+  "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+  "lookup": "import DirectedPolymer.LocalizationAndBridges\n#check DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap",
+  "statement": "Let M be the supremum of conditional overlaps over paths of positive polymer probability. With the interval and environment fixed, the expected interval overlap lies between M² and M.",
+  "setting": [
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."
+  ],
+  "assumptions": "Take positive site weights and a finite free partition function from (m,x) to time N. Choose m ≤ a ≤ b ≤ N. Both endpoints of the observation interval count.",
+  "qualifications": [
+    "Take the supremum over paths of positive probability, with the terminal time and observation interval fixed."
+  ],
+  "declaration": "theorem expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d)\n    (hFinite : pointToPlanePartitionFunction p w m N hmN x ≠ ∞)\n    (a b : ℕ) (hma : m ≤ a) (hab : a ≤ b) (hbN : b ≤ N),\n  let r := conditionalOverlap p w m N hmN x hFinite a b hma hab hbN\n  let R := expectedIntervalOverlap p w m N hmN x hFinite a b hma hab hbN\n  let μ := polymerMeasure p w m N hmN x hFinite\n  (⨆ s : μ.support, r s.val) ^ 2 ≤ R ∧ R ≤ (⨆ s : μ.support, r s.val)\n)",
+  "examples": [],
+  "proof_idea": "The fixed-path bound controls the square of the supremum. In the other direction, the average conditional overlap cannot exceed its supremum over paths of positive probability.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These definitions and proofs extend the library’s finite-volume path construction and visit identities.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "f8d9910c1dbfc793157623c2c0ff2144045ef9a150047e8b2bdf1c3ecc055153",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "75865ff01cdf2afd192101432c8d0cd638fad75f452339c2ecff9a938062f41b"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.md",
+    "html": "results/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.html",
+    "json": "results/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.json"
+  },
+  "topic": "Visits and overlap",
+  "related": [
+    "DirectedPolymer.conditionalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths",
+    "DirectedPolymer.exists_mem_support_expectedIntervalOverlap_le_conditionalOverlap"
+  ],
+  "available_imports": [
+    "DirectedPolymer.LocalizationAndBridges"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.LocalizationAndBridges.L3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "f8d9910c1dbfc793157623c2c0ff2144045ef9a150047e8b2bdf1c3ecc055153",
+    "relationship": "Chatterjee compares overlap with the best deterministic target. Here the path law can be countable and the observation times form the specified finite family. Taking a supremum requires no prior existence of a maximizer.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Deterministic overlap comparison",
+        "version": "journal",
+        "locator": "Definition 1.1 and (1.1), p. 704, Proposition 1.4, p. 705, proof pp. 707–708",
+        "scope": "Take the supremum over paths of positive probability. The upper bound on this supremum follows path by path. The other inequality follows by averaging. Both bounds hold for the given interval in a fixed environment.",
+        "version_note": "The proposition concerns a probability law on paths. The disorder assumptions for Theorem 1.5 play no role.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "Definition 1.1, (1.1) and Proposition 1.4, p. 2, proof p. 6",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Take positive site weights and a finite free partition function from (m,x) to time N. Choose m ≤ a ≤ b ≤ N. Both endpoints of the observation interval count. Let M be the supremum of conditional overlaps over paths of positive polymer probability. With the interval and environment fixed, the expected interval overlap lies between M² and M.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.html",
+    "json": "../maps/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.json",
+    "md": "../maps/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.md"
+  },
+  "number": "6.11",
+  "reference": "Theorem 6.11",
+  "topic_number": 6,
+  "ordinal": 11,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-6.11.bib",
+    "number": "6.11",
+    "title": "Expected interval overlap via maximal conditional overlap",
+    "reference": "Theorem 6.11",
+    "citation": "[DP, Theorem 6.11]",
+    "citation_latex": "\\cite[Theorem~6.11]{DirectedPolymer010}",
+    "prose": "We use the comparison with a supremum over the support of a countable path law [DP, Theorem 6.11]. Compare Chatterjee (2019, Proposition 1.4).",
+    "latex": "We use the comparison with a supremum over the support of a countable path law~\\cite[Theorem~6.11]{DirectedPolymer010}. Compare Chatterjee~\\cite[Proposition 1.4]{Chatterjee2019}.",
+    "article_bibtex": "@article{Chatterjee2019,\n  author = {Sourav Chatterjee},\n  title = {{Proof of the Path Localization Conjecture for Directed Polymers}},\n  journal = {Communications in Mathematical Physics},\n  volume = {370},\n  number = {2},\n  year = {2019},\n  pages = {703--717},\n  doi = {10.1007/s00220-019-03533-1}\n}",
+    "theorem_citation": "[DP, Theorem 6.11]",
+    "theorem_latex": "\\cite[Theorem~6.11]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "5",
+    "authors": "Chatterjee (2019)",
+    "locator": "Proposition 1.4",
+    "category": "Different setting",
+    "published_url": "https://doi.org/10.1007/s00220-019-03533-1",
+    "title": "Different setting",
+    "comparison": "Chatterjee compares the overlap with the best deterministic target. For the stated interval and fixed environment the library takes a supremum over paths of positive probability. This works for countable support without an assumption that the supremum is attained.",
+    "source_scope": "Take the supremum over paths of positive probability. The upper bound on this supremum follows path by path. The other inequality follows by averaging. Both bounds hold for the given interval in a fixed environment.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "6.11",
+    "reference": "Theorem 6.11",
+    "lean_name": "DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap",
+    "title": "Expected interval overlap via maximal conditional overlap",
+    "topic": "Visits and overlap",
+    "pages": {
+      "md": "results/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.md",
+      "html": "results/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.html",
+      "json": "results/DirectedPolymer.expectedIntervalOverlap_bounds_by_iSup_conditionalOverlap.json"
+    },
+    "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+    "categories": [
+      "setting"
+    ],
+    "summary": "Chatterjee compares with a best target path. Taking the supremum over paths of positive probability gives the interval comparison for a countable law without assuming a maximizer.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "5",
+        "role": "Deterministic overlap comparison",
+        "version": "journal",
+        "locator": "Definition 1.1 and (1.1), p. 704, Proposition 1.4, p. 705, proof pp. 707–708",
+        "scope": "Take the supremum over paths of positive probability. The upper bound on this supremum follows path by path. The other inequality follows by averaging. Both bounds hold for the given interval in a fixed environment.",
+        "version_note": "The proposition concerns a probability law on paths. The disorder assumptions for Theorem 1.5 play no role.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "Definition 1.1, (1.1) and Proposition 1.4, p. 2, proof p. 6",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Chatterjee compares overlap with the best deterministic target. Here the path law can be countable and the observation times form the specified finite family. Taking a supremum requires no prior existence of a maximizer.",
+    "featured": true,
+    "search_filters": [],
+    "work": "5",
+    "locator": "Proposition 1.4",
+    "authors": "Chatterjee (2019)",
+    "comparison": "Chatterjee compares the overlap with the best deterministic target. For the stated interval and fixed environment the library takes a supremum over paths of positive probability. This works for countable support without an assumption that the supremum is attained.",
+    "bibliography": "citations/theorem-6.11.bib"
+  }
+}

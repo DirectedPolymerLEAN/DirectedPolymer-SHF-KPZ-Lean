@@ -1,0 +1,206 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weightedMean_log_expectation_and_second_moment_le",
+  "kind": "theorem",
+  "title": "Bounds on the first two moments of minus the logarithm of a weighted mean",
+  "group": "Predicting the next endpoint",
+  "search_terms": [
+    "log of weighted mean",
+    "countable family",
+    "upper bound",
+    "negative part",
+    "Predicting the next endpoint",
+    "Theorem 4.31",
+    "[DP, Theorem 4.31]",
+    "Upper bounds for the log of a weighted mean",
+    "Moment bounds for the negative log of a weighted mean"
+  ],
+  "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+  "lookup": "import DirectedPolymer.PredictiveOverlapAndSecondMoments\n#check DirectedPolymer.weightedMean_log_expectation_and_second_moment_le",
+  "statement": "Write Z = ∑ᵢ πᵢYᵢ on a countable index set. The deterministic coefficients are nonnegative and sum to one. The Yᵢ are independent, almost surely positive, integrable and of mean one. Their laws may differ. For a common B ≥ 1, each Yᵢ² and each (max(0,−log Yᵢ))² is integrable with expectation at most B. The series for Z converges almost surely to a positive number. The log and its square are integrable. Both −E[log Z] and E[(log Z)²] are at most C ∑ᵢ πᵢ².",
+  "setting": [
+    "The index set may be finite or countably infinite. The coefficients are deterministic."
+  ],
+  "assumptions": "Write Z = ∑ᵢ πᵢYᵢ on a countable index set. The deterministic coefficients are nonnegative and sum to one. The Yᵢ are independent, almost surely positive, integrable and of mean one. Their laws may differ. For a common B ≥ 1, each Yᵢ² and each (max(0,−log Yᵢ))² is integrable with expectation at most B.",
+  "qualifications": [
+    "The same C > 0 works for a given B across all such countable families and probability spaces."
+  ],
+  "declaration": "theorem weightedMean_log_expectation_and_second_moment_le : (\n∀ (B : ℝ) (hB : 1 ≤ B),\n  ∃ C : ℝ, 0 < C ∧\n  ∀ {ι : Type v} [Countable ι] {Ω : Type u} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P] (π : ι → ℝ)\n  (hπ : ∀ i, 0 ≤ π i) (hSum : HasSum π 1)\n  (Y : ι → Ω → ℝ) (hIndep : iIndepFun Y P)\n  (hPos : ∀ i, ∀ᵐ η ∂P, 0 < Y i η)\n  (hInt : ∀ i, Integrable (Y i) P) (hMean : ∀ i, (∫ η, Y i η ∂P) = 1)\n  (hY2 : ∀ i, Integrable (fun η => Y i η ^ 2) P)\n  (hB2 : ∀ i, (∫ η, Y i η ^ 2 ∂P) ≤ B)\n  (hLog2 : ∀ i, Integrable (fun η => (max 0 (-Real.log (Y i η))) ^ 2) P)\n  (hBL : ∀ i, (∫ η, (max 0 (-Real.log (Y i η))) ^ 2 ∂P) ≤ B),\n  let Z : Ω → ℝ := fun η => ∑' i, π i * Y i η\n  (∀ᵐ η ∂P, Summable (fun i => π i * Y i η) ∧ 0 < Z η) ∧\n  Integrable (fun η => Real.log (Z η)) P ∧\n  Integrable (fun η => (Real.log (Z η)) ^ 2) P ∧\n  -(∫ η, Real.log (Z η) ∂P) ≤ C * ∑' i, π i ^ 2 ∧\n  (∫ η, (Real.log (Z η)) ^ 2 ∂P) ≤ C * ∑' i, π i ^ 2\n)",
+  "examples": [],
+  "proof_idea": "Control fluctuations of the mean by its variance and bound the contribution of small values using the negative logarithms.",
+  "construction": null,
+  "comparison": "Weaker assumptions · Different setting",
+  "literature": [
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These proofs are part of the library. The polymer application uses earlier library results on endpoint probabilities and free energy.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "84680b11e6a389e5650ff1d6c63e8742cb4620742b57f5800904fcae1d6ba2ce",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "13ca68b1b9e6c9128e24f8a4cb11c30ea9f21aa862d712a7d481dca473ddccd0"
+  },
+  "related": [
+    "DirectedPolymer.weightedMean_neg_log_expectation_ge",
+    "DirectedPolymer.normalizedPointToPlane_ratio_eq_predictive_weighted_mean",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PredictiveOverlapAndSecondMoments.A1",
+  "pages": {
+    "md": "results/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.md",
+    "html": "results/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.html",
+    "json": "results/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "84680b11e6a389e5650ff1d6c63e8742cb4620742b57f5800904fcae1d6ba2ce",
+    "relationship": "Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Weighted sums and logarithms",
+        "version": "journal",
+        "locator": "Lemma 3.1, (3.1)–(3.3), p. 711, and (3.8)–(3.11), pp. 712–713",
+        "scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Lemma 2.1, (2.1)–(2.3), p. 7, and (2.8)–(2.11), p. 9"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Write Z = ∑ᵢ πᵢYᵢ on a countable index set. The deterministic coefficients are nonnegative and sum to one. The Yᵢ are independent, almost surely positive, integrable and of mean one. Their laws may differ. For a common B ≥ 1, each Yᵢ² and each (max(0,−log Yᵢ))² is integrable with expectation at most B. The series for Z converges almost surely to a positive number. The log and its square are integrable. Both −E[log Z] and E[(log Z)²] are at most C ∑ᵢ πᵢ².",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.html",
+    "json": "../maps/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.json",
+    "md": "../maps/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.md"
+  },
+  "number": "4.31",
+  "reference": "Theorem 4.31",
+  "topic_number": 4,
+  "ordinal": 31,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weightedMean_log_expectation_and_second_moment_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-4.31.bib",
+    "number": "4.31",
+    "title": "Bounds on the first two moments of minus the logarithm of a weighted mean",
+    "reference": "Theorem 4.31",
+    "citation": "[DP, Theorem 4.31]",
+    "citation_latex": "\\cite[Theorem~4.31]{DirectedPolymer010}",
+    "prose": "We use the logarithmic upper bounds for countably many independent positive weights of mean one under the common moment bounds of [DP, Theorem 4.31]. Compare Comets, Shiga and Yoshida (2003, Lemma 3.1).",
+    "latex": "We use the logarithmic upper bounds for countably many independent positive weights of mean one under the common moment bounds of~\\cite[Theorem~4.31]{DirectedPolymer010}. Compare Comets, Shiga and Yoshida~\\cite[Lemma 3.1]{CometsShigaYoshida2003}.",
+    "article_bibtex": "@article{CometsShigaYoshida2003,\n  author = {Francis Comets and Tokuzo Shiga and Nobuo Yoshida},\n  title = {{Directed polymers in a random environment: path localization and strong disorder}},\n  journal = {Bernoulli},\n  volume = {9},\n  number = {4},\n  year = {2003},\n  pages = {705--723},\n  doi = {10.3150/bj/1066223275}\n}",
+    "theorem_citation": "[DP, Theorem 4.31]",
+    "theorem_latex": "\\cite[Theorem~4.31]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "11",
+    "authors": "Comets, Shiga and Yoshida (2003)",
+    "locator": "Lemma 3.1",
+    "category": "Weaker assumptions",
+    "published_url": "https://doi.org/10.3150/bj/1066223275",
+    "title": "Weaker assumptions",
+    "comparison": "Comets, Shiga and Yoshida consider a finite family of identically distributed weights with a finite third moment and a square-integrable logarithm. Here the independent weights may have different laws and a countable index set. Common second-moment bounds on the weights and on the negative parts of their logarithms suffice for the two upper bounds.",
+    "source_scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "4.31",
+    "reference": "Theorem 4.31",
+    "lean_name": "DirectedPolymer.weightedMean_log_expectation_and_second_moment_le",
+    "title": "Bounds on the first two moments of minus the logarithm of a weighted mean",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.md",
+      "html": "results/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.html",
+      "json": "results/DirectedPolymer.weightedMean_log_expectation_and_second_moment_le.json"
+    },
+    "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+    "categories": [
+      "weaker",
+      "setting"
+    ],
+    "summary": "Lemma 3.1 of Comets, Shiga and Yoshida assumes finitely many identically distributed weights with a finite third moment. Here common second-moment bounds suffice for the upper estimates, with countably many possibly different laws.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "11",
+        "role": "Weighted sums and logarithms",
+        "version": "journal",
+        "locator": "Lemma 3.1, (3.1)–(3.3), p. 711, and (3.8)–(3.11), pp. 712–713",
+        "scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Lemma 2.1, (2.1)–(2.3), p. 7, and (2.8)–(2.11), p. 9"
+      }
+    ],
+    "relationship": "Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.",
+    "featured": true,
+    "search_filters": [
+      "moments"
+    ],
+    "work": "11",
+    "locator": "Lemma 3.1",
+    "authors": "Comets, Shiga and Yoshida (2003)",
+    "comparison": "Comets, Shiga and Yoshida consider a finite family of identically distributed weights with a finite third moment and a square-integrable logarithm. Here the independent weights may have different laws and a countable index set. Common second-moment bounds on the weights and on the negative parts of their logarithms suffice for the two upper bounds.",
+    "bibliography": "citations/theorem-4.31.bib"
+  }
+}

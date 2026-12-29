@@ -1,0 +1,202 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq",
+  "kind": "theorem",
+  "title": "Site weight variance as inverse temperature tends to zero",
+  "group": "Changing the inverse temperature",
+  "search_terms": [
+    "Changing the inverse temperature",
+    "disorder moments",
+    "M13_4",
+    "Theorem 15.6",
+    "[DP, Theorem 15.6]",
+    "Variance of the normalized weight near inverse temperature zero",
+    "Site weight variance as inverse temperature tends to zero"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.DisorderMoments.M13_4",
+  "lookup": "import DirectedPolymer.Frozen.DisorderMoments.M13_4\n#check DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq",
+  "statement": "A positive inverse temperature is admissible if the exponential moment of the disorder at that parameter is finite. As admissible parameters approach zero from above, the variance of the normalized site weight, denoted by σ(β)², is eventually finite and tends to zero. The ratio σ(β)²/β² tends to the variance of the disorder if its second moment is finite and to infinity otherwise.",
+  "setting": [
+    "Here Y is the single-site exponential weight divided by its expectation. The parameter varies only when taking a limit or comparing temperatures."
+  ],
+  "assumptions": "Use a probability law on the real line and the exponential integrability specified for each parameter.",
+  "qualifications": [
+    "These are statements about one disorder variable. They do not impose a moment assumption on the walk."
+  ],
+  "declaration": "theorem normalizedDisorderWeightVariance_tendsto_div_sq : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  {ι : Type v} {l : Filter ι} (β : ι → ℝ) (hβ : Tendsto β l (𝓝[>] (0 : ℝ)))\n  (hExp : ∀ i, Integrable (fun r : ℝ => Real.exp (β i * r)) ν),\n  let σSq := fun i => normalizedDisorderWeightVariance ν (β i) (hExp i)\n  (∀ᶠ i in l, σSq i < ⊤) ∧\n  Tendsto σSq l (𝓝 0) ∧\n  (MemLp id 2 ν → Tendsto (fun i => (σSq i).toReal / β i ^ 2) l (𝓝 (Var[id; ν]))) ∧\n  (¬ MemLp id 2 ν → Tendsto (fun i => (σSq i).toReal / β i ^ 2) l atTop)\n)",
+  "examples": [],
+  "proof_idea": "As the parameter decreases to zero, the exponential moments at that parameter and at twice its value tend to one. Thus the normalized weight variance tends to zero. Dividing by the squared parameter gives the variance of the exponential difference quotient divided by the square of the normalizing moment. For square-integrable disorder the quotient converges in mean square. Otherwise Fatou’s lemma gives divergence of its second moment. Dividing the quotient by its root mean square gives variables with second moment one that tend pointwise to zero. Their means tend to zero, so centering does not prevent divergence of the variance.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Caravenna, Cottini and Rossi",
+      "work": "Single-site normalization in quasi-critical fluctuations",
+      "location": "Caravenna, Cottini and Rossi, (1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+      "scope": "The paper gives the mean and variance of a centered weight. The library treats real orders and mixed temperatures. For the right derivative at zero in a specified Lᵖ space, the corresponding moment of the negative part is an explicit assumption. The comparison does not use the higher moment bound in (3.2).",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini, Maurizia Rossi",
+          "title": "Quasi-critical fluctuations for 2D directed polymers",
+          "url": "https://doi.org/10.1214/25-aap2182",
+          "work_id": "38"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its normalized weight calculations using Mathlib integration and moment generating functions.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "1f8b5ee87f2de3147210dc86c4a1aea8041f0a2532e12bcb5b81de9719b42ff1",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "befba51d528cf9e6407c8e1ac98ee8b9139a720d9ead485636059e4450e8a9bc"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.md",
+    "html": "results/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.html",
+    "json": "results/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments",
+    "DirectedPolymer.normalizedDisorderWeightVariance",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit",
+    "DirectedPolymer.normalizedDisorderWeight"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.DisorderMoments.M13_4"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.DisorderMoments.M13_4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "1f8b5ee87f2de3147210dc86c4a1aea8041f0a2532e12bcb5b81de9719b42ff1",
+    "relationship": "Compare the normalization of one weight in Caravenna, Cottini and Rossi. The limit of σ(β)² divided by β² as β decreases to zero includes infinite variance. The right derivative in Lᵖ has its own integrability assumption.",
+    "citations": [
+      {
+        "work": "38",
+        "role": "Normalized site weights",
+        "version": "journal",
+        "locator": "(1.1)–(1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+        "scope": "For centered unit-variance disorder the asymptotic after (1.7) gives limit one after division of the site variance by the squared inverse temperature. The library recovers the disorder variance in the finite case and proves divergence of the ratio in the infinite case, along admissible positive parameters.",
+        "version_note": "The equation numbers agree. The comparison uses the mean and variance in (3.2). It does not rely on the higher moment estimate in that display.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(1.1)–(1.2), p. 1, (1.7), p. 2, and (3.1)–(3.2), p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use a probability law on the real line and the exponential integrability specified for each parameter. A positive inverse temperature is admissible if the exponential moment of the disorder at that parameter is finite. As admissible parameters approach zero from above, the variance of the normalized site weight, denoted by σ(β)², is eventually finite and tends to zero. The ratio σ(β)²/β² tends to the variance of the disorder if its second moment is finite and to infinity otherwise.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.html",
+    "json": "../maps/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.json",
+    "md": "../maps/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.md"
+  },
+  "number": "15.6",
+  "reference": "Theorem 15.6",
+  "topic_number": 15,
+  "ordinal": 6,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-15.6.bib",
+    "number": "15.6",
+    "title": "Site weight variance as inverse temperature tends to zero",
+    "reference": "Theorem 15.6",
+    "citation": "[DP, Theorem 15.6]",
+    "citation_latex": "\\cite[Theorem~15.6]{DirectedPolymer010}",
+    "prose": "For the small-parameter variance asymptotic, including divergence of the ratio when the disorder has infinite second moment, see [DP, Theorem 15.6]. Compare the unit-variance case in Caravenna, Cottini and Rossi (2025, discussion after (1.7)).",
+    "latex": "For the small-parameter variance asymptotic, including divergence of the ratio when the disorder has infinite second moment, see~\\cite[Theorem~15.6]{DirectedPolymer010}. Compare the unit-variance case in Caravenna, Cottini and Rossi~\\cite[discussion after (1.7)]{CaravennaCottiniRossi2025}.",
+    "article_bibtex": "@article{CaravennaCottiniRossi2025,\n  author = {Francesco Caravenna and Francesca Cottini and Maurizia Rossi},\n  title = {{Quasi-critical fluctuations for 2D directed polymers}},\n  journal = {The Annals of Applied Probability},\n  volume = {35},\n  number = {4},\n  year = {2025},\n  pages = {2604--2643},\n  doi = {10.1214/25-aap2182}\n}",
+    "theorem_citation": "[DP, Theorem 15.6]",
+    "theorem_latex": "\\cite[Theorem~15.6]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "38",
+    "authors": "Caravenna, Cottini and Rossi (2025)",
+    "locator": "discussion after (1.7)",
+    "category": "Different setting",
+    "published_url": "https://doi.org/10.1214/25-aap2182",
+    "title": "Different setting",
+    "comparison": "Caravenna, Cottini and Rossi obtain limit one for centered disorder of unit variance. As the positive parameter approaches zero through admissible values, the ratio here tends to the variance for square-integrable disorder. It tends to infinity if the second moment is infinite.",
+    "source_scope": "For centered unit-variance disorder the asymptotic after (1.7) gives limit one after division of the site variance by the squared inverse temperature. The library recovers the disorder variance in the finite case and proves divergence of the ratio in the infinite case, along admissible positive parameters.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "15.6",
+    "reference": "Theorem 15.6",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq",
+    "title": "Site weight variance as inverse temperature tends to zero",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.md",
+      "html": "results/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.html",
+      "json": "results/DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.DisorderMoments.M13_4",
+    "categories": [
+      "setting"
+    ],
+    "summary": "Caravenna, Cottini and Rossi give the limit one for centered disorder of unit variance. Here the ratio tends to the disorder variance when finite and diverges for infinite second moment.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "38",
+        "role": "Normalized site weights",
+        "version": "journal",
+        "locator": "(1.1)–(1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+        "scope": "For centered unit-variance disorder the asymptotic after (1.7) gives limit one after division of the site variance by the squared inverse temperature. The library recovers the disorder variance in the finite case and proves divergence of the ratio in the infinite case, along admissible positive parameters.",
+        "version_note": "The equation numbers agree. The comparison uses the mean and variance in (3.2). It does not rely on the higher moment estimate in that display.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(1.1)–(1.2), p. 1, (1.7), p. 2, and (3.1)–(3.2), p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Compare the normalization of one weight in Caravenna, Cottini and Rossi. The limit of σ(β)² divided by β² as β decreases to zero includes infinite variance. The right derivative in Lᵖ has its own integrability assumption.",
+    "featured": true,
+    "search_filters": [],
+    "work": "38",
+    "locator": "discussion after (1.7)",
+    "authors": "Caravenna, Cottini and Rossi (2025)",
+    "comparison": "Caravenna, Cottini and Rossi obtain limit one for centered disorder of unit variance. As the positive parameter approaches zero through admissible values, the ratio here tends to the variance for square-integrable disorder. It tends to infinity if the second moment is infinite.",
+    "bibliography": "citations/theorem-15.6.bib"
+  }
+}

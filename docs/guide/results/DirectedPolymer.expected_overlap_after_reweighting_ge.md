@@ -1,0 +1,121 @@
+# Theorem 14.12 · Overlap after reweighting a countable probability vector
+
+[Numbered index](../numbers.html#n14.12) · [DP, Theorem 14.12]
+
+Reader’s guide · Delocalization and removal of a layer · theorem · Source checks of 25 December 2026
+
+```lean
+import DirectedPolymer.Frozen.OverlapAndLayerRemoval.B4
+#check DirectedPolymer.expected_overlap_after_reweighting_ge
+```
+
+[Dependency map](../maps/DirectedPolymer.expected_overlap_after_reweighting_ge.html) · [Text](../maps/DirectedPolymer.expected_overlap_after_reweighting_ge.md) · [Data](../maps/DirectedPolymer.expected_overlap_after_reweighting_ge.json)
+
+## Mathematical statement
+
+**Assumptions**
+
+Take a countable probability vector and positive random weights of mean one. The weights may be dependent. Impose the common lower moment bound stated above.
+
+Let π be a countable probability vector and let Yᵢ be positive random variables of mean one. Normalize the products πᵢYᵢ to probabilities qᵢ. If E[Yᵢ^(2/3)] ≥ a ≥ 0 for all i, then E[∑ᵢ qᵢ²] ≥ a³ ∑ᵢ πᵢ². The weights may be dependent.
+
+## Comparison with the literature
+
+**Deduction · Manuscript comparison**
+
+The paper uses Jensen’s inequality and logarithmic moments. The library uses Hölder’s inequality and a lower bound on moments of order two thirds. Its mean-one weights may be dependent.
+
+**Outstanding reference question**
+
+- Check the numbering and pages against the posted arXiv version when it appears.
+
+[Compare by topic](../comparisons.html#n14.12)
+
+## Setting and notation
+
+- The original probabilities are deterministic. The random reweighting is normalized by the sum of all weighted masses.
+
+## Scope
+
+- No independence between the weights is needed.
+
+## Import paths
+
+Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.
+
+Defining module — DirectedPolymer.Frozen.OverlapAndLayerRemoval.B4
+
+Documented imports. Choose one. Other routes may exist.
+
+```lean
+import DirectedPolymer.Frozen.OverlapAndLayerRemoval.B4
+```
+
+## Exact Lean declaration
+
+This excerpt uses the original namespace. Use the displayed import and lookup in your own project.
+
+```lean
+theorem expected_overlap_after_reweighting_ge : (
+∀ {ι : Type v} [Countable ι] {Ω : Type u} [MeasurableSpace Ω]
+  (P : Measure Ω) [IsProbabilityMeasure P] (π : ι → ℝ)
+  (hπ : ∀ i, 0 ≤ π i) (hSum : HasSum π 1)
+  (Y : ι → Ω → ℝ) (hPos : ∀ i, ∀ᵐ η ∂P, 0 < Y i η)
+  (hInt : ∀ i, Integrable (Y i) P) (hMean : ∀ i, (∫ η, Y i η ∂P) = 1),
+  let Z : Ω → ℝ := fun η => ∑' i, π i * Y i η
+  let q : ι → Ω → ℝ := fun i η => π i * Y i η / Z η
+  let R : Ω → ℝ := fun η => ∑' i, q i η ^ 2
+  (∀ᵐ η ∂P, Summable (fun i => π i * Y i η) ∧ 0 < Z η ∧
+    HasSum (fun i => q i η) 1 ∧ Summable (fun i => q i η ^ 2)) ∧
+  Integrable R P ∧
+  ∀ a : ℝ, 0 ≤ a → (∀ i, a ≤ ∫ η, Y i η ^ (2 / 3 : ℝ) ∂P) →
+    a ^ 3 * (∑' i, π i ^ 2) ≤ ∫ η, R η ∂P
+)
+```
+
+## Related results
+
+- [Theorem 14.4 · Weighted bound on the largest visit probability](../results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.md) · Delocalization and removal of a layer
+- [Theorem 14.13 · Logarithmic loss of a weighted mean](../results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.md) · Delocalization and removal of a layer
+- [Theorem 14.14 · One-layer loss and the overlap at that time](../results/DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc.md) · Delocalization and removal of a layer
+- [Theorem 14.15 · Finite-volume free energy bound via overlaps at successive durations](../results/DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc.md) · Delocalization and removal of a layer
+- [Theorem 14.11 · Expected log of the normalized partition function after removing one layer](../results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.md) · Delocalization and removal of a layer
+- [Theorem 14.1 · Delocalization in weak disorder via the expected supremum of visit probabilities](../results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.md) · Delocalization and removal of a layer
+- [Theorem 14.2 · Vanishing mean maximal overlap on macroscopic intervals in weak disorder](../results/DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder.md) · Delocalization and removal of a layer
+- [Theorem 14.3 · Average endpoint overlap criterion for negative normalized free energy](../results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.md) · Delocalization and removal of a layer
+
+## Cite this result
+
+[DP, Theorem 14.12] · `\cite[Theorem~14.12]{DirectedPolymer010}` · [Library BibTeX](../citations/library.bib)
+
+Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathematical sources for their contributions.
+
+## Mathematical sources
+
+This estimate is a direct application of Hölder’s inequality to a countable probability vector after reweighting. The mean-one weights may be dependent.
+
+Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.5, (3.23), p. 15. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.
+
+**Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper.
+
+## Other comparisons for the topic
+
+These references concern the topic. See the comparison above for this theorem.
+
+**Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang**. Full-path overlap and removal of a time layer. Li, Sun, Wei and Zhang, submission copy, Section 3.2, Lemmas 3.3 and 3.5 and Remark 3.4, pp. 12–15. Comparison with the accompanying manuscript. The paper removes a time layer and compares the overlap before and after restoration. The library extends the temperature range and gives a separate reweighting inequality for dependent weights.
+
+[Path Overlap companion](../companion.md) · Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026.
+
+## Proof idea
+
+Multiply qᵢ by the normalizing sum to recover the product πᵢYᵢ. Raise this identity to the power two thirds and take expectations. Hölder’s inequality with exponents three and three halves bounds the result by the cube root of the mean square of qᵢ, since the normalizing sum has mean one. Use the lower bound on the moment of order two thirds, cube both sides and sum over sites. Independence is unnecessary.
+
+## Lean implementation
+
+The library and the Path Overlap companion share the layer and reweighting calculations. The library covers countable probability vectors.
+
+Axioms reported for this declaration and its dependencies — Classical.choice, Quot.sound, propext.
+
+Directed Polymer, SHF and KPZ · 0.1.0 · Lean 4.35.0 · Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.
+
+[Topic index](../topics/delocalization.md) · [All topics](../INDEX.md) · [Agent guide](../AGENT-GUIDE.md) · [Structured record](DirectedPolymer.expected_overlap_after_reweighting_ge.json)

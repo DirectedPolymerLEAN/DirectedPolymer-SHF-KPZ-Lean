@@ -1,0 +1,6 @@
+module
+
+public import DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A1
+public import DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A2
+public import DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A3
+public import DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A4

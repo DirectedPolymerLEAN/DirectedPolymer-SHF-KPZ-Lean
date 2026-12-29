@@ -1,0 +1,42 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
+module
+public import DirectedPolymer.LocalizationAndBridges
+public import DirectedPolymer.SharpSecondMoments
+public import DirectedPolymer.ReferenceWalk.DifferenceStepDistribution
+public import DirectedPolymer.ReferenceWalk.SimpleSymmetric
+public import Mathlib.Probability.ProductMeasure
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+
+public import DirectedPolymer.PolymerAndWalkIdentities.D1
+public import DirectedPolymer.PolymerAndWalkIdentities.D2
+public import DirectedPolymer.PolymerAndWalkIdentities.D3
+public import DirectedPolymer.PolymerAndWalkIdentities.D4
+public import DirectedPolymer.PolymerAndWalkIdentities.D5
+public import DirectedPolymer.PolymerAndWalkIdentities.D6
+public import DirectedPolymer.PolymerAndWalkIdentities.D7
+import DirectedPolymer.PolymerAndWalkIdentities.Providers.C7
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.unusedVariables false
+open MeasureTheory ProbabilityTheory Filter
+open scoped BigOperators Classical ENNReal NNReal Topology
+universe u
+namespace DirectedPolymer
+@[expose] public section
+
+theorem referenceWalkCollisionGreenFunction_eq_meeting_probability_div : (
+∀ {d : ℕ+} (p : PMF (LatticeSite d)),
+  referenceWalkCollisionGreenFunction p =
+    referenceWalkMeetingProbability p / (1 - referenceWalkMeetingProbability p) ∧
+  (referenceWalkCollisionGreenFunction p < ∞ ↔ referenceWalkMeetingProbability p < 1)
+) :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
+by exact DirectedPolymer.Internal.PolymerAndWalkIdentities.Providers.C7
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
+
+end
+end DirectedPolymer
+-- FROZEN_ANCHOR_SUFFIX_END

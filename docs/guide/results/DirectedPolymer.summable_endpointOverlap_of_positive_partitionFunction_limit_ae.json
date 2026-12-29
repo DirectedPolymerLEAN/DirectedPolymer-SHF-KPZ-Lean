@@ -1,0 +1,261 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae",
+  "kind": "theorem",
+  "title": "Almost sure summability of endpoint and predictive overlaps on the event W∞ > 0",
+  "group": "Endpoint and predictive overlaps",
+  "search_terms": [
+    "Endpoint and predictive overlaps",
+    "Theorem 6.4",
+    "[DP, Theorem 6.4]",
+    "Summability on the event of a positive limit",
+    "Summability of overlaps on the event of a positive limit",
+    "Summability of endpoint and predictive overlaps on the event W∞ > 0"
+  ],
+  "recommended_import": "DirectedPolymer.EndpointOverlapAndWeakDisorder",
+  "lookup": "import DirectedPolymer.EndpointOverlapAndWeakDisorder\n#check DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae",
+  "statement": "Almost surely on the event W∞ > 0, the series of predictive overlaps Iₙ and the series of endpoint overlaps R_(n,n) both converge. Each series starts at time one. A second moment of Y is unnecessary.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "The prediction for time n + 1 adds one walk increment to the endpoint at n before weighting the next layer. Each overlap sums the squared probabilities of the corresponding law."
+  ],
+  "assumptions": "Take independent field coordinates with common law ν, admissible β and normalized weight Y not almost surely one. Use a fixed starting site at time zero. The endpoint overlap at n is the sum of the squared probabilities of the endpoint under the polymer law ending at n. Its prediction for n + 1 takes one further walk step before using the next weights.",
+  "qualifications": [
+    "The assertion is on the event of a positive limit. Constant normalized weights are excluded. A deterministic walk with constant weights has limit one and overlap one at each time."
+  ],
+  "declaration": "theorem summable_endpointOverlap_of_positive_partitionFunction_limit_ae : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν),\n  let Y : ℝ → ℝ := fun r => (normalizedDisorderWeight ν β hExp r).val\n  (¬ (∀ᵐ r ∂ν, Y r = 1)) →\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  let I : ℕ → Ω → ℝ := fun n η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 n (Nat.zero_le n) x ≠ ∞ then\n      predictiveEndpointOverlap p w 0 (n + 1) (Nat.zero_lt_succ n) x h\n    else 0\n  let R : ℕ → Ω → ℝ := fun n η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 (n + 1) (Nat.zero_le _) x ≠ ∞ then\n      expectedIntervalOverlap p w 0 (n + 1) (Nat.zero_le _) x h\n        (n + 1) (n + 1) (Nat.zero_le _) le_rfl le_rfl\n    else 0\n  let Wlim : Ω → ℝ≥0∞ := fun η =>\n    normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp (fun j => ω j η) x\n  ∀ᵐ η ∂P, 0 < Wlim η →\n    Summable (fun n => I n η) ∧ Summable (fun n => R n η)\n)",
+  "examples": [],
+  "proof_idea": "The conditional decrease of the square root of the partition function controls the predictive overlap multiplied by that square root. Summing the decreases gives a finite weighted series. On the positive-limit event the multiplier is eventually bounded below. The comparison of the two overlaps gives the endpoint conclusion.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets",
+      "work": "Weak disorder for low dimensional polymers: The model of stable laws",
+      "location": "math/0603390v1 · (2.4) and (2.8), pp. 5, 7 · Theorem 6.2 (6.26)–(6.27) and Corollary 6.3, pp. 16–17",
+      "scope": "Comets assumes a walk in the domain of attraction of a full-dimensional stable law and nonconstant disorder with all exponential moments. A meeting at time n uses weights through n − 1. For β ≠ 0, (6.26) identifies divergence of the predictive overlap sum with a zero limit of the normalized partition function. When that limit is almost surely zero, (6.27) compares the partial sums with the negative logarithm for all sufficiently large times. Corollary 6.3 uses the largest predictive mass. The library also treats weighted endpoints by a separate convolution estimate.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets",
+          "title": "Weak disorder for low dimensional polymers: The model of stable laws",
+          "url": "https://arxiv.org/pdf/math/0603390v1#page=16",
+          "work_id": "21"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These results use the library’s prediction and weighted-mean estimates together with martingale arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "e942fc0a154a2e0b77ac82f76181453a4b03e01d08d0f43865daa17356c02809",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "e4e506d7a167d25a413e77af780a3da9e0408981fb2a4c047cc6811960888cf8"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.md",
+    "html": "results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.html",
+    "json": "results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.json"
+  },
+  "topic": "Visits and overlap",
+  "related": [
+    "DirectedPolymer.predictiveEndpointProbability",
+    "DirectedPolymer.predictiveEndpointOverlap",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds",
+    "DirectedPolymer.predictiveEndpointOverlap_comparison_with_endpointOverlap",
+    "DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap"
+  ],
+  "available_imports": [
+    "DirectedPolymer.EndpointOverlapAndWeakDisorder"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "e942fc0a154a2e0b77ac82f76181453a4b03e01d08d0f43865daa17356c02809",
+    "relationship": "The library derives summability from positivity without assuming a second moment of the normalized weight. Yoshida’s product criterion uses square integrability for an implication in the other direction.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Predictive overlap",
+        "version": "journal",
+        "locator": "(2.1) and Theorem 2.1, (2.2)–(2.3), p. 708, Remark 2.1, p. 709, and (3.8)–(3.11), pp. 712–713",
+        "scope": "The source uses simple symmetric walk, nonzero inverse temperature and all exponential moments. It compares the sum of predictive overlaps with the negative logarithm and credits Carmona and Hu for Gaussian disorder. Passing to terminal endpoint probabilities requires another comparison.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1, (1.11)–(1.13), p. 4, Remark 1.1, p. 5, and (2.8)–(2.11), p. 9"
+      },
+      {
+        "work": "21",
+        "role": "Predictive overlap criterion",
+        "version": "preprint",
+        "locator": "pp. 5, 7 and 16 · (2.4), (2.8) and Theorem 6.2 (6.26)",
+        "scope": "Comets assumes a walk in the domain of attraction of a full-dimensional stable law and nonconstant disorder with all exponential moments. For β ≠ 0 take the complement in (6.26). The library obtains summability on the event W∞ > 0 for both overlaps, for arbitrary increments and without assuming a second moment of the normalized weight.",
+        "version_note": "Use the numbering of arXiv math/0603390v1 only. The published passage remains to be checked."
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "54",
+        "role": "Product martingale and positivity",
+        "version": "journal",
+        "locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 607, proof pp. 610–611",
+        "scope": "Under square integrability, increments bounded below by minus one and a uniform conditional second moment bound, survival and finite predictable quadratic variation give a positive limit. The implication here goes in the other direction and needs no second moment of the site weight.",
+        "version_note": "Part (a) agrees in the journal, arXiv v3 and the corrected author copy, p. 9. The correction to part (b) is separate.",
+        "read_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9",
+        "earlier_version": "arXiv 0810.4218v3",
+        "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
+        "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Take independent field coordinates with common law ν, admissible β and normalized weight Y not almost surely one. Use a fixed starting site at time zero. The endpoint overlap at n is the sum of the squared probabilities of the endpoint under the polymer law ending at n. Its prediction for n + 1 takes one further walk step before using the next weights. Almost surely on the event W∞ > 0, the series of predictive overlaps Iₙ and the series of endpoint overlaps R_(n,n) both converge. Each series starts at time one. A second moment of Y is unnecessary.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.html",
+    "json": "../maps/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.json",
+    "md": "../maps/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.md"
+  },
+  "number": "6.4",
+  "reference": "Theorem 6.4",
+  "topic_number": 6,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "6.4",
+    "title": "Almost sure summability of endpoint and predictive overlaps on the event W∞ > 0",
+    "reference": "Theorem 6.4",
+    "citation": "[DP, Theorem 6.4]",
+    "citation_latex": "\\cite[Theorem~6.4]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "6.4",
+    "reference": "Theorem 6.4",
+    "lean_name": "DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae",
+    "title": "Almost sure summability of endpoint and predictive overlaps on the event W∞ > 0",
+    "topic": "Visits and overlap",
+    "pages": {
+      "md": "results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.md",
+      "html": "results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.html",
+      "json": "results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.json"
+    },
+    "recommended_import": "DirectedPolymer.EndpointOverlapAndWeakDisorder",
+    "categories": [
+      "different"
+    ],
+    "summary": "The direction of the implication matters in the product criterion. Passing between predictive and weighted endpoint overlaps requires an additional comparison.",
+    "status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "citations": [
+      {
+        "work": "11",
+        "role": "Predictive overlap",
+        "version": "journal",
+        "locator": "(2.1) and Theorem 2.1, (2.2)–(2.3), p. 708, Remark 2.1, p. 709, and (3.8)–(3.11), pp. 712–713",
+        "scope": "The source uses simple symmetric walk, nonzero inverse temperature and all exponential moments. It compares the sum of predictive overlaps with the negative logarithm and credits Carmona and Hu for Gaussian disorder. Passing to terminal endpoint probabilities requires another comparison.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1, (1.11)–(1.13), p. 4, Remark 1.1, p. 5, and (2.8)–(2.11), p. 9"
+      },
+      {
+        "work": "21",
+        "role": "Predictive overlap criterion",
+        "version": "preprint",
+        "locator": "pp. 5, 7 and 16 · (2.4), (2.8) and Theorem 6.2 (6.26)",
+        "scope": "Comets assumes a walk in the domain of attraction of a full-dimensional stable law and nonconstant disorder with all exponential moments. For β ≠ 0 take the complement in (6.26). The library obtains summability on the event W∞ > 0 for both overlaps, for arbitrary increments and without assuming a second moment of the normalized weight.",
+        "version_note": "Use the numbering of arXiv math/0603390v1 only. The published passage remains to be checked."
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "54",
+        "role": "Product martingale and positivity",
+        "version": "journal",
+        "locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 607, proof pp. 610–611",
+        "scope": "Under square integrability, increments bounded below by minus one and a uniform conditional second moment bound, survival and finite predictable quadratic variation give a positive limit. The implication here goes in the other direction and needs no second moment of the site weight.",
+        "version_note": "Part (a) agrees in the journal, arXiv v3 and the corrected author copy, p. 9. The correction to part (b) is separate.",
+        "read_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9",
+        "earlier_version": "arXiv 0810.4218v3",
+        "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
+        "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "The library derives summability from positivity without assuming a second moment of the normalized weight. Yoshida’s product criterion uses square integrability for an implication in the other direction.",
+    "featured": false,
+    "search_filters": []
+  }
+}

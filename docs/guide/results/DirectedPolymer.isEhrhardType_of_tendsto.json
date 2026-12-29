@@ -1,0 +1,208 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.isEhrhardType_of_tendsto",
+  "kind": "theorem",
+  "title": "Weak limits of laws of Ehrhard type",
+  "group": "Convex functions of Gaussian variables",
+  "search_terms": [
+    "Convex functions of Gaussian variables",
+    "gaussian convexity",
+    "G3",
+    "Theorem 15.10",
+    "[DP, Theorem 15.10]",
+    "Closure of Ehrhard-type laws under weak convergence",
+    "Weak limits of laws of Ehrhard type"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.G3",
+  "lookup": "import DirectedPolymer.Frozen.GaussianConvexity.G3\n#check DirectedPolymer.isEhrhardType_of_tendsto",
+  "statement": "If probability laws of Ehrhard type converge weakly to a probability law on the real line, the limit is also of Ehrhard type, even if it is a point mass.",
+  "setting": [
+    "A law of Ehrhard type is described by its distribution function relative to the standard normal distribution, with point masses allowed."
+  ],
+  "assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement.",
+  "qualifications": [
+    "Check the moment normalization separately. These results concern the law of a real variable and do not require a polymer."
+  ],
+  "declaration": "theorem isEhrhardType_of_tendsto : (\n∀ (ν : ℕ → ProbabilityMeasure ℝ) (νlim : ProbabilityMeasure ℝ),\n  Tendsto ν atTop (nhds νlim) →\n  (∀ n, IsEhrhardType (ν n : Measure ℝ)) →\n  IsEhrhardType (νlim : Measure ℝ)\n)",
+  "examples": [],
+  "proof_idea": "Apply the generalized inverse distribution functions to standard normal probabilities. For two fixed arguments, increase the values of the limiting transform by a small positive amount. Weak convergence gives these upper bounds for the approximating transforms at slightly larger arguments. Apply convexity there and transfer the resulting upper bound to the limiting transform at the original convex combination. Let the increase tend to zero. This also covers a constant limiting transform.",
+  "construction": null,
+  "comparison": "Corresponding formulation",
+  "literature": [
+    {
+      "authors": "Berger and coauthors · Chen · Liu and Xie · Fernández-Unzueta, Melbourne and Palafox-Castillo",
+      "work": "Convex functions of Gaussian vectors and Ehrhard’s inequality",
+      "location": "2610.31614v1, §§3.1–3.3 · Chen, Theorem 1, p. 195, and Theorem 2, part 1, (1), p. 196 · Liu and Xie, §§2–3 · Fernández-Unzueta, Melbourne and Palafox-Castillo, 2510.06676v1, for the distribution function comparison",
+      "scope": "Check the convention for point masses and the interval of finite exponential moments. For the centered bound on the negative half-line, Chen assumes square integrability of a convex function of a Gaussian vector. The remaining bounds use the library’s hypotheses on the law.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=16",
+          "work_id": "24"
+        },
+        {
+          "authors": "Wei-Kuo Chen",
+          "title": "A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses",
+          "url": "https://doi.org/10.1214/24-aihp1527",
+          "work_id": "25"
+        },
+        {
+          "authors": "Ziyang Liu, Zuodi Xie",
+          "title": "Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC",
+          "url": "https://arxiv.org/pdf/2609.12820v1#page=15",
+          "work_id": "39"
+        },
+        {
+          "authors": "Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo",
+          "title": "On Convex Functions of Gaussian Variables",
+          "url": "https://arxiv.org/pdf/2510.06676v1",
+          "work_id": "40"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Scott Armstrong’s Critical2DKPZ implementation supplies the Gaussian convexity proofs. The library adapted imports and provided interfaces. The underlying notices and inherited credits remain applicable.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "85ed971268e7878a6ce55a198dd4ecd7523d0eb24919dd720887bbb849c41f50",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "40a1cd64952124f5cfc73bdd5fa62ace88cbf7bf29b01ec0eff73e552eab3768"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.isEhrhardType_of_tendsto.md",
+    "html": "results/DirectedPolymer.isEhrhardType_of_tendsto.html",
+    "json": "results/DirectedPolymer.isEhrhardType_of_tendsto.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.isEhrhardType_iff_exists_monotone_convex",
+    "DirectedPolymer.integrable_exp_mul_of_isEhrhardType",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.GaussianConvexity.G3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GaussianConvexity.G3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "85ed971268e7878a6ce55a198dd4ecd7523d0eb24919dd720887bbb849c41f50",
+    "relationship": "Berger and coauthors include a constant limit. Liu and Xie assume a nonconstant limit in Lemma 2.6. Weak closure is a distributional assertion and gives no convergence of moments.",
+    "citations": [
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Definition 3.5 and Lemma 3.6, p. 18",
+        "scope": "Constants are explicitly included. The law is tested with strict sublevel sets."
+      },
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 2.6, pp. 12–14 in v1 and pp. 13–15 in v2",
+        "scope": "The authors require a nonconstant limit. The library also allows the weak limit to be a point mass.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement. If probability laws of Ehrhard type converge weakly to a probability law on the real line, the limit is also of Ehrhard type, even if it is a point mass.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.isEhrhardType_of_tendsto.html",
+    "json": "../maps/DirectedPolymer.isEhrhardType_of_tendsto.json",
+    "md": "../maps/DirectedPolymer.isEhrhardType_of_tendsto.md"
+  },
+  "number": "15.10",
+  "reference": "Theorem 15.10",
+  "topic_number": 15,
+  "ordinal": 10,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.isEhrhardType_of_tendsto.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.isEhrhardType_of_tendsto",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.10",
+    "title": "Weak limits of laws of Ehrhard type",
+    "reference": "Theorem 15.10",
+    "citation": "[DP, Theorem 15.10]",
+    "citation_latex": "\\cite[Theorem~15.10]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.10",
+    "reference": "Theorem 15.10",
+    "lean_name": "DirectedPolymer.isEhrhardType_of_tendsto",
+    "title": "Weak limits of laws of Ehrhard type",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.isEhrhardType_of_tendsto.md",
+      "html": "results/DirectedPolymer.isEhrhardType_of_tendsto.html",
+      "json": "results/DirectedPolymer.isEhrhardType_of_tendsto.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.G3",
+    "categories": [
+      "formulation"
+    ],
+    "summary": "The weak closure statement permits a constant limit as in Berger and coauthors. A conclusion about moments needs further hypotheses.",
+    "status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "citations": [
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Definition 3.5 and Lemma 3.6, p. 18",
+        "scope": "Constants are explicitly included. The law is tested with strict sublevel sets."
+      },
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 2.6, pp. 12–14 in v1 and pp. 13–15 in v2",
+        "scope": "The authors require a nonconstant limit. The library also allows the weak limit to be a point mass.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      }
+    ],
+    "relationship": "Berger and coauthors include a constant limit. Liu and Xie assume a nonconstant limit in Lemma 2.6. Weak closure is a distributional assertion and gives no convergence of moments.",
+    "featured": false,
+    "search_filters": []
+  }
+}

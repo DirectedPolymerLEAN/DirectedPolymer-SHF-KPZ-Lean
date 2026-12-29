@@ -1,0 +1,420 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+  "kind": "theorem",
+  "title": "Sharp second-moment criterion",
+  "group": "The criterion and its consequences",
+  "search_terms": [
+    "second moment criterion",
+    "exact bound",
+    "bounded in L2",
+    "strict inequality",
+    "at equality",
+    "supremum over durations",
+    "recurrent walk",
+    "sigma(beta)^2 G",
+    "second moment",
+    "second moments",
+    "L2 criterion",
+    "sharp second moment",
+    "σ(β)²",
+    "σ(β)² G",
+    "L² convergence",
+    "bounded second moments",
+    "The criterion and its consequences",
+    "Theorem 4.1",
+    "[DP, Theorem 4.1]",
+    "The sharp second-moment criterion",
+    "Sharp second-moment criterion"
+  ],
+  "recommended_import": "DirectedPolymer.SharpSecondMoments",
+  "lookup": "import DirectedPolymer.SharpSecondMoments\n#check DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+  "statement": "For each fixed start let Mₙ = E[Wₙ²] be the second moment after n steps. The sequence is nondecreasing. Its limit and supremum are 1/(1 − σ(β)² G) if σ(β)² G < 1 and infinity if σ(β)² G ≥ 1. Thus the second moments are uniformly bounded in n exactly when σ(β)² G < 1.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite.",
+    "Starting at time m and site x, Wₙ is the walk average of the product of normalized weights Y at the next n arrivals, with free endpoint. The initial site carries no weight. Mₙ = E[Wₙ²] averages over the field."
+  ],
+  "assumptions": "Assume the disorder at one site has a finite exponential moment at β. Fix the starting time m and site x. Allow every duration n ≥ 0. No assumption of transience or finite exponential moment at 2β is needed.",
+  "qualifications": [
+    "The formula is independent of m and x. Take expectations at each fixed start before taking a supremum over durations. The theorem needs no separate proof of measurability for each coordinate. Lean calls the product σ(β)² G by the name ρ. Its expression (1 - ρ)⁻¹ uses truncated subtraction and the extended nonnegative reals.",
+    "At equality the finite-time second moments increase to infinity. This alone does not determine the phase or the second moment of W∞. In the extended nonnegative reals, 0 · ∞ = 0. If σ(β)² = 0, the supremum is one even when G is infinite. W∞ is the almost sure limit of Wₙ."
+  ],
+  "declaration": "theorem normalizedPointToPlane_second_moment_limit_and_criterion : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d),\n  let M : ℕ → ℝ≥0∞ := fun n =>\n    ∫⁻ η, (normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) m (m + n) (Nat.le_add_right m n) x) ^ 2 ∂P\n  let ρ := normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p\n  Monotone M ∧ (⨆ n : ℕ, M n) = (1 - ρ)⁻¹ ∧\n    Tendsto M atTop (𝓝 (1 - ρ)⁻¹) ∧ ((⨆ n : ℕ, M n) < ⊤ ↔ ρ < 1)\n)",
+  "examples": [
+    {
+      "title": "Extract the criterion for bounded second moments",
+      "explanation": "Keep only the equivalence from the four conclusions. The projection h.2.2.2 selects the last one.",
+      "imports": [
+        "DirectedPolymer.SharpSecondMoments"
+      ],
+      "code": "import DirectedPolymer.SharpSecondMoments\n\nopen MeasureTheory ProbabilityTheory Filter DirectedPolymer\nopen scoped ENNReal Topology\n\nvariable {d : ℕ+} {Ω : Type} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n\nexample (m : ℕ) (x : LatticeSite d) :\n    let W := fun (n : ℕ) (η : Ω) =>\n      normalizedPointToPlanePartitionFunction p ν β hExp\n        (fun j => ω j η) m (m + n) (Nat.le_add_right m n) x\n    (⨆ n : ℕ, ∫⁻ η, (W n η) ^ 2 ∂P) < ⊤ ↔\n      normalizedDisorderWeightVariance ν β hExp *\n        referenceWalkCollisionGreenFunction p < 1 := by\n  have h := normalizedPointToPlane_second_moment_limit_and_criterion\n    p ν β hExp P ω hIndep hLaw m x\n  exact h.2.2.2\n"
+    }
+  ],
+  "proof_idea": "The assumption on the law of each disorder variable allows us to choose a measurable version. Since there are only countably many coordinates, the two fields agree almost surely at all space-time points simultaneously. By Theorem 4.10, the second moment is the expectation for two independent reference walks of the product of the meeting factors. Each meeting after time zero contributes 1 + σ(β)². Apply the recursion in the proof of Theorem 4.12 with reward σ(β)². The supremum is the sum of a geometric series with ratio σ(β)² G. Monotonicity identifies the limit with the supremum, including when the series diverges.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner",
+      "work": "A condition for weak disorder for directed polymers in random environment",
+      "location": "Electronic Communications in Probability 9 (2004), 22–25 · p. 23, discussion following Proposition 1 · DOI 10.1214/ECP.v9-1104",
+      "scope": "For a transient difference walk, the paragraph after Proposition 1 gives the ordinary second-moment criterion in terms of positive-time meetings. Proposition 1 itself conditions on one of the two walks and gives a sufficient condition for weak disorder. Birkner uses a translation-invariant irreducible walk and assumes all real exponential moments of the disorder are finite. If the normalized weight is constant, the second moment is one even for a recurrent difference walk.",
+      "review": "Comparison with the journal article",
+      "references": [
+        {
+          "authors": "M. Birkner",
+          "title": "A condition for weak disorder for directed polymers in random environment",
+          "url": "https://doi.org/10.1214/ECP.v9-1104",
+          "work_id": "9"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    },
+    {
+      "authors": "C. Cosco and S. Nakajima",
+      "work": "Gaussian fluctuations for the directed polymer partition function for d ≥ 3 and in the whole L²-region",
+      "location": "1903.00997v2 · pp. 2–3, 9–10, 12 and 17 · (2)–(3), (22), Theorem 2.2 (25), (26)–(27), Proposition 3.1 (35) and (39)",
+      "scope": "For simple symmetric walk in dimension d ≥ 3 and nonconstant disorder with all exponential moments, fix 0 < β < β₂. The site variance σ(β)² in this guide is κ₂(β) in (27). The authors use σ² in (39) for the fluctuation variance. The first weight in (2) is at time one. Use E[W∞²] = 1/(1 − σ(β)² G) as after (39). In v2 the finite branch of (3) has an extra factor 1 + σ(β)². Its other branch cannot describe W∞ in strong disorder. For the mean squared error Dₙ take expectations in the L¹ convergence in (25) and apply (22). Thus n^((d−2)/2) Dₙ tends to the fluctuation variance times E[W∞²]. The error decays as n^(1−d/2). In v2 the power in (26) has the opposite sign. With Rₙ the sum of meeting probabilities strictly after n, Proposition 3.1 gives a positive limit for n^((d−2)/2) Rₙ. By (39) this limit times σ(β)² E[W∞²] is the fluctuation variance. Division gives Dₙ/Rₙ → σ(β)²/(1 − σ(β)² G)². These comments refer to the preprint.",
+      "review": "Derivation checked against arXiv v2",
+      "references": [
+        {
+          "authors": "Clément Cosco, Shuta Nakajima",
+          "title": "Gaussian fluctuations for the directed polymer partition function for d ≥ 3 and in the whole L²-region",
+          "url": "https://arxiv.org/pdf/1903.00997v2#page=10",
+          "work_id": "17"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The sharp walk calculation reuses the library’s collision recurrence. The polymer argument adapts earlier work in the library on measurable versions of the random field.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "429399c6e3b0c0c8d97577418ff364c0fa6aa64b3d763b409e066355967aaf4d",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "ec5d6c2c668e08a2919aca7a9b143d7ac489b53da33bc57842e81992075bcb0a"
+  },
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction",
+    "DirectedPolymer.l2CriticalInverseTemperature_eq_sSup_of_bounded_second_moments",
+    "DirectedPolymer.l2CriticalInverseTemperature_endpoint",
+    "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_bound_and_weakDisorder",
+    "DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_eq_top_of_weakDisorder",
+    "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "DirectedPolymer.normalizedDisorderWeightVariance",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2"
+  ],
+  "available_imports": [
+    "DirectedPolymer.SharpSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.SharpSecondMoments.Polymer",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "429399c6e3b0c0c8d97577418ff364c0fa6aa64b3d763b409e066355967aaf4d",
+    "relationship": "The product may be infinite. Under the strict inequality the geometric series has a finite sum. At equality or above the second moments diverge. The criterion alone makes no assertion about the phase in those cases.",
+    "citations": [
+      {
+        "work": "51",
+        "role": "Earlier primary argument",
+        "version": "journal",
+        "locator": "Definitions on pp. 173–175, assumption (1), Theorem 1 with proof and Theorem 3, pp. 175–176",
+        "scope": "For simple symmetric walk, Sinai’s α is the sum of the positive-time meeting probabilities and his λ is the relative variance of the exponential weight. The strict condition is the same. The proof sums the squared norms of orthogonal terms in the future expansion as a geometric series. Theorem 3 gives positivity. The initial site is included in his path weight. The forward series here uses strictly later times.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf#page=3"
+      },
+      {
+        "work": "48",
+        "role": "Earlier proof",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "For simple symmetric walk in dimension greater than two, sum the contributions of selected meetings. If p is the probability of a positive return, then G = p/(1 − p). Their sufficient condition becomes σ(β)² G < 1. This proves sufficiency in their model."
+      },
+      {
+        "work": "3",
+        "role": "Published identity",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Take the real-parameter case of the complex second-moment calculation. The environment average produces one factor per meeting at times 1 through n. The simple walk and moment assumptions are stronger than those used here.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=20"
+      },
+      {
+        "work": "9",
+        "role": "Classical comparison",
+        "version": "journal",
+        "locator": "p. 23, paragraph following Proposition 1",
+        "scope": "The ordinary two-walk condition is discussed here for a transient walk. Proposition 1 itself conditions on one path and gives a different sufficient condition.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=2"
+      },
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "(7)–(10) and the display after (10), pp. 3–4"
+      },
+      {
+        "work": "10",
+        "role": "Published threshold comparison",
+        "version": "journal",
+        "locator": "(2)–(3), p. 89 and (4) with the following paragraph, p. 91",
+        "scope": "Junk and Lacoin assume all real exponential moments here. They use a non-strict inequality to define a supremum over nonnegative β. A product equal to one still gives divergent second moments at that fixed parameter. The threshold formula also appears as (4) on p. 3 of arXiv 2502.04113v2.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf#page=4"
+      },
+      {
+        "work": "17",
+        "role": "Simple walk comparison",
+        "version": "preprint",
+        "locator": "pp. 2–3 · (2) and condition (L2)",
+        "scope": "For simple symmetric walk in dimension at least three, (L2) cites Comets and Liu. It gives the strict threshold under stronger moment assumptions. The library computes the supremum and limit of the finite-time moments for all lattice step laws. Divergence at equality concerns those moments, even if W∞ vanishes.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      },
+      {
+        "work": "11",
+        "role": "Earlier account",
+        "version": "journal",
+        "locator": "(1.7)–(1.8) and the following discussion, p. 707",
+        "scope": "The authors cite Song and Zhou for a sufficient condition in dimension at least three and mention Bolthausen and Sinai. Their q is the escape probability, so the return probability is one minus q. The statement concerns simple symmetric walk.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.7)–(1.8) and the following discussion, p. 3"
+      },
+      {
+        "work": "49",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335",
+        "scope": "Comets and Liu attribute the calculation with two independent walks to Bolthausen. The exact limit, the boundary case and the criterion for general increments require further steps.",
+        "via": "8"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "earlier questions": "Check earlier originals and the journal locations for the later comparisons. No source here is credited with the complete generality of this formula."
+    },
+    "origin": "Sinai proves convergence of the series for simple symmetric walk. Song and Zhou prove a sufficient criterion for this walk. Birkner discusses a transient walk criterion. Later statements allow more general walks.",
+    "direct_source": "The exact formula comes from the library’s collision recurrence and summation over ordered meetings. The references describe the ingredients and related criteria.",
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Assume the disorder at one site has a finite exponential moment at β. Fix the starting time m and site x. Allow every duration n ≥ 0. No assumption of transience or finite exponential moment at 2β is needed. For each fixed start let Mₙ = E[Wₙ²] be the second moment after n steps. The sequence is nondecreasing. Its limit and supremum are 1/(1 − σ(β)² G) if σ(β)² G < 1 and infinity if σ(β)² G ≥ 1. Thus the second moments are uniformly bounded in n exactly when σ(β)² G < 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.md"
+  },
+  "number": "4.1",
+  "reference": "Theorem 4.1",
+  "topic_number": 4,
+  "ordinal": 1,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.1",
+    "title": "Sharp second-moment criterion",
+    "reference": "Theorem 4.1",
+    "citation": "[DP, Theorem 4.1]",
+    "citation_latex": "\\cite[Theorem~4.1]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.1",
+    "reference": "Theorem 4.1",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "title": "Sharp second-moment criterion",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.json"
+    },
+    "recommended_import": "DirectedPolymer.SharpSecondMoments",
+    "categories": [
+      "setting"
+    ],
+    "summary": "Song and Zhou prove sufficiency for simple symmetric walk. The library gives both directions and the value of the supremum over durations for general lattice increments. At equality the second moments diverge, which alone does not decide the disorder phase.",
+    "status": "open",
+    "questions": {
+      "earlier questions": "Check earlier originals and the journal locations for the later comparisons. No source here is credited with the complete generality of this formula."
+    },
+    "citations": [
+      {
+        "work": "51",
+        "role": "Earlier primary argument",
+        "version": "journal",
+        "locator": "Definitions on pp. 173–175, assumption (1), Theorem 1 with proof and Theorem 3, pp. 175–176",
+        "scope": "For simple symmetric walk, Sinai’s α is the sum of the positive-time meeting probabilities and his λ is the relative variance of the exponential weight. The strict condition is the same. The proof sums the squared norms of orthogonal terms in the future expansion as a geometric series. Theorem 3 gives positivity. The initial site is included in his path weight. The forward series here uses strictly later times.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf#page=3"
+      },
+      {
+        "work": "48",
+        "role": "Earlier proof",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "For simple symmetric walk in dimension greater than two, sum the contributions of selected meetings. If p is the probability of a positive return, then G = p/(1 − p). Their sufficient condition becomes σ(β)² G < 1. This proves sufficiency in their model."
+      },
+      {
+        "work": "3",
+        "role": "Published identity",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Take the real-parameter case of the complex second-moment calculation. The environment average produces one factor per meeting at times 1 through n. The simple walk and moment assumptions are stronger than those used here.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=20"
+      },
+      {
+        "work": "9",
+        "role": "Classical comparison",
+        "version": "journal",
+        "locator": "p. 23, paragraph following Proposition 1",
+        "scope": "The ordinary two-walk condition is discussed here for a transient walk. Proposition 1 itself conditions on one path and gives a different sufficient condition.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=2"
+      },
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "(7)–(10) and the display after (10), pp. 3–4"
+      },
+      {
+        "work": "10",
+        "role": "Published threshold comparison",
+        "version": "journal",
+        "locator": "(2)–(3), p. 89 and (4) with the following paragraph, p. 91",
+        "scope": "Junk and Lacoin assume all real exponential moments here. They use a non-strict inequality to define a supremum over nonnegative β. A product equal to one still gives divergent second moments at that fixed parameter. The threshold formula also appears as (4) on p. 3 of arXiv 2502.04113v2.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf#page=4"
+      },
+      {
+        "work": "17",
+        "role": "Simple walk comparison",
+        "version": "preprint",
+        "locator": "pp. 2–3 · (2) and condition (L2)",
+        "scope": "For simple symmetric walk in dimension at least three, (L2) cites Comets and Liu. It gives the strict threshold under stronger moment assumptions. The library computes the supremum and limit of the finite-time moments for all lattice step laws. Divergence at equality concerns those moments, even if W∞ vanishes.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      },
+      {
+        "work": "11",
+        "role": "Earlier account",
+        "version": "journal",
+        "locator": "(1.7)–(1.8) and the following discussion, p. 707",
+        "scope": "The authors cite Song and Zhou for a sufficient condition in dimension at least three and mention Bolthausen and Sinai. Their q is the escape probability, so the return probability is one minus q. The statement concerns simple symmetric walk.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.7)–(1.8) and the following discussion, p. 3"
+      },
+      {
+        "work": "49",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335",
+        "scope": "Comets and Liu attribute the calculation with two independent walks to Bolthausen. The exact limit, the boundary case and the criterion for general increments require further steps.",
+        "via": "8"
+      }
+    ],
+    "relationship": "The product may be infinite. Under the strict inequality the geometric series has a finite sum. At equality or above the second moments diverge. The criterion alone makes no assertion about the phase in those cases.",
+    "featured": false,
+    "search_filters": []
+  }
+}

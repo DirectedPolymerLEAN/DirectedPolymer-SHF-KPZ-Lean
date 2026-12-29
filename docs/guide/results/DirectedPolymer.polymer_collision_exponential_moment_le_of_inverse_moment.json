@@ -1,0 +1,185 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment",
+  "kind": "theorem",
+  "title": "Exponential collision bound from a negative moment",
+  "group": "Tilting by the number of meetings",
+  "search_terms": [
+    "Tilting by the number of meetings",
+    "mixed second moments and overlap",
+    "B3",
+    "Theorem 13.17",
+    "[DP, Theorem 13.17]",
+    "From a negative moment to exponential collision bounds",
+    "Exponential collision bound from a negative moment"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3",
+  "lookup": "import DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3\n#check DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment",
+  "statement": "Fix N ≥ 1 and a > 0 with Tₐ G < 1. Suppose W from (0,x) to N has E[W^(−r)] ≤ K for r > 0. With θ = r/(r + 2), E[exp(θaN R_N)] ≤ E[U_N(θa)] ≤ B_a^θ K^(1−θ).",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "For two independent paths under the polymer law in the same environment, R_(N,k) is the probability of a meeting at time k with terminal time N. It is the sum of squared visit probabilities. R_N is its average over times 1 through N.",
+    "B is the reciprocal of 1 − σ(β)² G in the strict second-moment regime.",
+    "The conditional exponential moment of the count of meetings through time N with parameter a is denoted by U_N(a).",
+    "The tilted parameter Tₐ is (1 + σ(β)²) exp(a) − 1. The tilted bound Bₐ is the reciprocal of 1 − Tₐ G."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.",
+  "qualifications": [
+    "Two polymer paths are conditionally independent in the same environment. Their meeting count starts after time zero."
+  ],
+  "declaration": "theorem polymer_collision_exponential_moment_le_of_inverse_moment : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d)\n  (N : ℕ+) (a : ℝ) (ha : 0 < a)\n  (r K : ℝ) (hr : 0 < r),\n  let W : ℕ → Ω → ℝ≥0∞ := fun n η =>\n    normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η) 0 n (Nat.zero_le _) x\n  let w := fun η => gibbsFactor β (fun j => ω j η)\n  let U : ℝ → ℕ → Ω → ℝ≥0∞ := fun t n η =>\n    if hf : pointToPlanePartitionFunction p (w η) 0 n (Nat.zero_le _) x ≠ ∞ then\n      polymerPairExpectation p (w η) 0 n n (Nat.zero_le _) (Nat.zero_le _) x x hf hf\n        (fun s s' => ENNReal.ofReal (Real.exp (t * (pathCollisionLocalTime n s s' : ℝ))))\n    else 0\n  let R : Ω → ℝ := fun η =>\n    if hf : pointToPlanePartitionFunction p (w η) 0 N (Nat.zero_le _) x ≠ ∞ then\n      expectedIntervalOverlap p (w η) 0 N (Nat.zero_le _) x hf 1 N\n        (Nat.zero_le _) N.property le_rfl\n    else 0\n  let χ := normalizedDisorderWeightVariance ν β hExp\n  let G := referenceWalkCollisionGreenFunction p\n  let χa := (1 + χ) * ENNReal.ofReal (Real.exp a) - 1\n  let Ba := ((1 - χa * G)⁻¹).toReal\n  let θ := r / (r + 2)\n  χa * G < 1 →\n  Integrable (fun η => (W N η).toReal ^ (-r)) P →\n  (∫ η, (W N η).toReal ^ (-r) ∂P) ≤ K →\n  (∀ᵐ η ∂P, 0 < W N η ∧ W N η < ⊤ ∧\n    pointToPlanePartitionFunction p (w η) 0 N (Nat.zero_le _) x ≠ ∞) ∧\n  Integrable (fun η => (U (θ * a) N η).toReal) P ∧\n  Integrable (fun η => Real.exp (θ * a * (N : ℝ) * R η)) P ∧\n  (∫ η, Real.exp (θ * a * (N : ℝ) * R η) ∂P) ≤\n    (∫ η, (U (θ * a) N η).toReal ∂P) ∧\n  (∫ η, (U (θ * a) N η).toReal ∂P) ≤ Ba ^ θ * K ^ (1 - θ)\n)",
+  "examples": [],
+  "proof_idea": "Jensen’s inequality under the two-path law bounds the exponential of the mean count by its exponential moment. Concavity bounds the moment at the reduced tilt by the corresponding power of the moment at the full tilt. Apply Hölder’s inequality to separate the factor weighted by the squared partition function from its compensating negative power.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Comets and Liu",
+      "work": "Two walks and spatial covariance",
+      "location": "Comets and Liu, journal, (4)–(5) and Proposition 2.1",
+      "scope": "Check the initial weight. Here meetings are counted strictly after the start. Unequal durations, spatial averaging and the tilted estimates require additional calculations.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its fixed-path averages, difference walk identities and renewal formulas.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "325d7c57d41f99ee89028ac85fd91758f80a4518167c73f5c28510a093acb588",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "bd7513b14e09d30a0d09d1ccadc9c800fef85f37ffd603c97cc8081a32e35916"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.md",
+    "html": "results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.html",
+    "json": "results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.json"
+  },
+  "topic": "Spatial covariance and meetings of two paths",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_weighted_collision_exponential_moment_iSup",
+    "DirectedPolymer.expected_full_path_overlap_le_of_log_moment",
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly",
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "325d7c57d41f99ee89028ac85fd91758f80a4518167c73f5c28510a093acb588",
+    "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Two-walk background",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+        "scope": "The reference calculation averages the field for two independent reference walks. It does not by itself control probabilities under two normalized polymer laws, a maximum over durations or an infinite-volume polymer.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Fix N ≥ 1 and a > 0 with Tₐ G < 1. Suppose W from (0,x) to N has E[W^(−r)] ≤ K for r > 0. With θ = r/(r + 2), E[exp(θaN R_N)] ≤ E[U_N(θa)] ≤ B_a^θ K^(1−θ).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.html",
+    "json": "../maps/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.json",
+    "md": "../maps/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.md"
+  },
+  "number": "13.17",
+  "reference": "Theorem 13.17",
+  "topic_number": 13,
+  "ordinal": 17,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "13.17",
+    "title": "Exponential collision bound from a negative moment",
+    "reference": "Theorem 13.17",
+    "citation": "[DP, Theorem 13.17]",
+    "citation_latex": "\\cite[Theorem~13.17]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "13.17",
+    "reference": "Theorem 13.17",
+    "lean_name": "DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment",
+    "title": "Exponential collision bound from a negative moment",
+    "topic": "Spatial covariance and meetings of two paths",
+    "pages": {
+      "md": "results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.md",
+      "html": "results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.html",
+      "json": "results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3",
+    "categories": [
+      "method"
+    ],
+    "summary": "The two-walk formula controls a numerator. Bounds under the polymer law also require control of the random denominator, with the assumptions specified in each result.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "8",
+        "role": "Two-walk background",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+        "scope": "The reference calculation averages the field for two independent reference walks. It does not by itself control probabilities under two normalized polymer laws, a maximum over durations or an infinite-volume polymer.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
+    "featured": false,
+    "search_filters": []
+  }
+}

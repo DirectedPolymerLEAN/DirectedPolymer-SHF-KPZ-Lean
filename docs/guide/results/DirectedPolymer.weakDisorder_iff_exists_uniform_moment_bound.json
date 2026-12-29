@@ -1,0 +1,253 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound",
+  "kind": "theorem",
+  "title": "Weak disorder criterion via a uniform moment bound of order 1 < p < 2",
+  "group": "Positive moments",
+  "search_terms": [
+    "Positive moments",
+    "stopped moments",
+    "C3",
+    "weak disorder positive moments",
+    "uniform moment criterion",
+    "Theorem 12.1",
+    "[DP, Theorem 12.1]",
+    "A moment criterion for weak disorder",
+    "Weak disorder and a uniform moment above one",
+    "Positive moment criterion for weak disorder",
+    "Weak disorder criterion via a uniform moment bound of order 1 < p < 2"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.StoppedMoments.C3",
+  "lookup": "import DirectedPolymer.Frozen.StoppedMoments.C3\n#check DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound",
+  "statement": "Let W_N be the normalized partition function of a polymer of length N with a free endpoint. Weak disorder holds if and only if there exists an exponent 1 < p < 2 such that sup over N ≥ 0 of E[W_N^p] < ∞. The expectation is over the disorder. The same exponent p and the same bound must work for every N.",
+  "setting": [
+    "Weak disorder means that the normalized partition function converges almost surely to a finite, strictly positive limit as the duration tends to infinity.",
+    "The assumption at 2β ensures that the exponential moment at β is finite, so the partition function can be normalized."
+  ],
+  "assumptions": "Fix the starting site of a lattice walk with independent, identically distributed increments. The disorder variables at the space-time sites are independent and have the same law. Write ω for the disorder at one site. Fix a real inverse temperature β such that E[exp(2βω)] < ∞.",
+  "qualifications": [
+    "The exponent and the bound may depend on the walk law, the disorder law, β and the starting site."
+  ],
+  "declaration": "theorem weakDisorder_iff_exists_uniform_moment_bound : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExpTwo : Integrable (fun y : ℝ => Real.exp ((2 * β) * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν) (x : LatticeSite d),\n  let hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν :=\n    (le_total 0 β).elim\n      (fun h => integrable_exp_mul_of_nonneg_of_le (X := id) hExpTwo h\n        ((le_add_of_nonneg_right h).trans (two_mul β).symm.le))\n      (fun h => integrable_exp_mul_of_nonpos_of_ge (X := id) hExpTwo h\n        ((two_mul β).le.trans (add_le_of_nonpos_right h)))\n  let W := fun n : ℕ => fun ζ => normalizedPointToPlanePartitionFunction p ν β hExp\n    (fun j => ω j ζ) 0 n (Nat.zero_le n) x\n  WeakDisorder p ν β hExp P ω x ↔\n    ∃ r : ℝ, 1 < r ∧ r < 2 ∧ (⨆ N : ℕ, ∫⁻ ζ, (W N ζ) ^ r ∂P) < ∞\n)",
+  "examples": [],
+  "proof_idea": "In weak disorder the supremum of the normalized partition functions over all durations is integrable, so the mean contribution at a sufficiently high first crossing is small. The exponential moment at twice the inverse temperature controls the stopped second moment. Together these bounds give a moment of some order strictly between one and two, uniformly in the duration. Conversely, a uniform bound of order greater than one gives uniform integrability.",
+  "construction": null,
+  "comparison": "Weaker assumptions",
+  "literature": [
+    {
+      "authors": "Junk and Lacoin · Junk",
+      "work": "First crossings and positive moments",
+      "location": "Junk and Lacoin (2025), (2.3), p. 3, Corollary 2.20(i), p. 11, (3.12), p. 13, and Remark 3.3, p. 16 · Junk (2022), Theorem 1.1(i)–(ii), p. 1089, (8)–(11), pp. 1091–1092, and (20), p. 1094",
+      "scope": "Junk’s martingale theorem gives an integrable maximum under the product assumption. Junk and Lacoin allow arbitrary independent identically distributed lattice increments and assume all nonnegative exponential moments of the disorder. The library bounds the stopped second moment directly and needs only the exponential moment at twice the inverse temperature.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase",
+          "url": "https://doi.org/10.1007/s00220-025-05246-0",
+          "work_id": "33"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments",
+          "url": "https://doi.org/10.1007/s00220-021-04259-9",
+          "work_id": "32"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The local proof uses first crossings and the partition function comparison estimates. The uniform integrability argument adapts the Path Overlap companion to the manuscript by Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang. It uses Mathlib’s estimate on a restricted measure and allows an arbitrary index set, a finite measure and extended absolute moments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "8113c99b67027ea83c3126e3564e6a374c2f5684a87488f1be759846a203a741",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "38ab9b1f7a7d844b0a3c1119bc2d9e724ce76e539e28f3571b3c2bb66ee7e600"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.md",
+    "html": "results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html",
+    "json": "results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.json"
+  },
+  "topic": "Crossings and moments in weak disorder",
+  "related": [
+    "DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one",
+    "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one",
+    "DirectedPolymer.weakDisorder_of_uniform_rpow_moment_bound",
+    "DirectedPolymer.weakDisorder_iff_lintegral_iSup_lt_top",
+    "DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound",
+    "DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow",
+    "DirectedPolymer.WeakDisorder",
+    "DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.StoppedMoments.C3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.StoppedMoments.C3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8113c99b67027ea83c3126e3564e6a374c2f5684a87488f1be759846a203a741",
+    "relationship": "Junk and Lacoin treat arbitrary independent identically distributed lattice increments in Corollary 2.20(i). Their argument uses an integrable maximum and a lower bound on the crossing probability. The library controls a stopped second moment directly.",
+    "citations": [
+      {
+        "work": "32",
+        "role": "Positive moments",
+        "version": "journal",
+        "locator": "Theorem 1.1(ii), (4), p. 1089, Theorem 2.1(ii), (8), (10)–(11), pp. 1091–1092, and (20), p. 1094",
+        "scope": "Junk controls the overshoot by a deterministic upper bound on the one-step ratio. The library instead estimates the stopped second moment under a finite exponential moment at twice the inverse temperature. It gets an order strictly between one and two, uniformly over durations for the fixed model and start.",
+        "version_note": "The positive moment conclusion moves from (i) to (ii) in Theorem 1.1. The bound on the running maximum is separate in print.",
+        "earlier_version": "arXiv 2105.03107v1",
+        "earlier_locator": "Theorem 1.1(i), (4), p. 2, Theorem 2.1(ii), (8), (10)–(11), p. 4, and (20), p. 6",
+        "earlier_url": "https://arxiv.org/pdf/2105.03107v1",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "33",
+        "role": "Positive moments in weak disorder",
+        "version": "journal",
+        "locator": "(2.3), p. 3, §2.7, (2.29) and Proposition 2.19, p. 10, Corollary 2.20(i), p. 11, and Remark 3.3, p. 16",
+        "scope": "For independent identically distributed lattice increments, weak disorder gives an exponent above one under all nonnegative exponential moments. The library needs only the exponential moment at twice the inverse temperature. It obtains some order strictly between one and two, uniformly over durations for the fixed model and start. The converse follows by uniform integrability.",
+        "version_note": "Corollary 2.20(i) keeps its number. The library controls an unconditional stopped second moment. The paper’s conditional overshoot bound in Proposition 2.3 is a different estimate.",
+        "earlier_version": "arXiv 2405.04335v3",
+        "earlier_locator": "(2.3), p. 3, §2.7, (2.29), Proposition 2.19 and Corollary 2.20(i), p. 9, and Remark 3.3, p. 14",
+        "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix the starting site of a lattice walk with independent, identically distributed increments. The disorder variables at the space-time sites are independent and have the same law. Write ω for the disorder at one site. Fix a real inverse temperature β such that E[exp(2βω)] < ∞. Let W_N be the normalized partition function of a polymer of length N with a free endpoint. Weak disorder holds if and only if there exists an exponent 1 < p < 2 such that sup over N ≥ 0 of E[W_N^p] < ∞. The expectation is over the disorder. The same exponent p and the same bound must work for every N.",
+  "reader_help": {
+    "note": "Once the model and assumptions have been supplied, let h denote the equivalence. Use h.mp to deduce the moment bound from weak disorder and h.mpr for the converse.",
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound",
+        "what": "Compare the negative moment criterion and its extra one-site hypothesis"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html",
+    "json": "../maps/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.json",
+    "md": "../maps/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.md"
+  },
+  "literature_comparison": {
+    "category": "weaker assumption",
+    "title": "Which exponential moments of the disorder are needed?",
+    "shared": "Fix β > 0. Both results allow arbitrary lattice increment laws. The difference lies in the hypothesis used to deduce the moment bound from weak disorder.",
+    "preceding": "The paper assumes E[exp(tω)] < ∞ for every t ≥ 0.",
+    "here": "It suffices to assume E[exp(2βω)] < ∞ at the chosen inverse temperature.",
+    "display": "sup over N ≥ 0 of E[W_N^p] < ∞",
+    "limit": "For the converse, the moment bound implies uniform integrability. The limit of the normalized partition functions then has mean one. By the zero-one law for weak disorder, it is strictly positive almost surely.",
+    "work": "33",
+    "authors": "Junk and Lacoin (2025)",
+    "locator": "Assumption (2.3), p. 3, and Corollary 2.20(i), p. 11",
+    "published_url": "https://doi.org/10.1007/s00220-025-05246-0",
+    "formula_tex": "\\sup_{N\\ge 0}\\mathbb{E}[W_{N}^{p}] < \\infty",
+    "scope": "Comparison with the cited statement only. Historical priority has not been inferred."
+  },
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/moments.bib",
+    "theorem_citation": "[DP, Theorem 12.1]",
+    "theorem_latex": "\\cite[Theorem~12.1]{DirectedPolymer010}",
+    "prose": "Let W_N be the normalized partition function for a polymer of length N. Junk and Lacoin (2025, Corollary 2.20(i)) show that in weak disorder there exists p > 1 such that E[W_N^p] is bounded uniformly in N. Their assumption (2.3) requires finite exponential moments of the disorder at every nonnegative parameter. For fixed β > 0, it suffices to assume a finite exponential moment at 2β. See [DP, Theorem 12.1].",
+    "latex": "Let \\(W_{N}\\) be the normalized partition function for a polymer of length \\(N\\). Junk and Lacoin~\\cite[Corollary~2.20(i)]{JunkLacoin2025} show that in weak disorder there exists \\(p > 1\\) such that \\(\\mathbb{E}[W_{N}^{p}]\\) is bounded uniformly in \\(N\\). Their assumption~(2.3) requires finite exponential moments of the disorder at every nonnegative parameter. For fixed \\(\\beta > 0\\), it suffices to assume a finite exponential moment at \\(2\\beta\\). See \\cite[Theorem~12.1]{DirectedPolymer010}.",
+    "article_bibtex": "@article{JunkLacoin2025,\n  author = {Stefan Junk and Hubert Lacoin},\n  title = {The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase},\n  journal = {Communications in Mathematical Physics},\n  volume = {406},\n  number = {3},\n  year = {2025},\n  note = {Article 48},\n  doi = {10.1007/s00220-025-05246-0}\n}",
+    "number": "12.1",
+    "title": "Weak disorder criterion via a uniform moment bound of order 1 < p < 2",
+    "reference": "Theorem 12.1",
+    "citation": "[DP, Theorem 12.1]",
+    "citation_latex": "\\cite[Theorem~12.1]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "number": "12.1",
+  "reference": "Theorem 12.1",
+  "topic_number": 12,
+  "ordinal": 1,
+  "comparison_review": {
+    "number": "12.1",
+    "reference": "Theorem 12.1",
+    "lean_name": "DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound",
+    "title": "Weak disorder criterion via a uniform moment bound of order 1 < p < 2",
+    "topic": "Crossings and moments in weak disorder",
+    "pages": {
+      "md": "results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.md",
+      "html": "results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html",
+      "json": "results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.StoppedMoments.C3",
+    "categories": [
+      "weaker"
+    ],
+    "summary": "Junk and Lacoin assume all nonnegative exponential moments. At a fixed positive inverse temperature the implication from weak disorder uses only the moment at twice that parameter here.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "32",
+        "role": "Positive moments",
+        "version": "journal",
+        "locator": "Theorem 1.1(ii), (4), p. 1089, Theorem 2.1(ii), (8), (10)–(11), pp. 1091–1092, and (20), p. 1094",
+        "scope": "Junk controls the overshoot by a deterministic upper bound on the one-step ratio. The library instead estimates the stopped second moment under a finite exponential moment at twice the inverse temperature. It gets an order strictly between one and two, uniformly over durations for the fixed model and start.",
+        "version_note": "The positive moment conclusion moves from (i) to (ii) in Theorem 1.1. The bound on the running maximum is separate in print.",
+        "earlier_version": "arXiv 2105.03107v1",
+        "earlier_locator": "Theorem 1.1(i), (4), p. 2, Theorem 2.1(ii), (8), (10)–(11), p. 4, and (20), p. 6",
+        "earlier_url": "https://arxiv.org/pdf/2105.03107v1",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "33",
+        "role": "Positive moments in weak disorder",
+        "version": "journal",
+        "locator": "(2.3), p. 3, §2.7, (2.29) and Proposition 2.19, p. 10, Corollary 2.20(i), p. 11, and Remark 3.3, p. 16",
+        "scope": "For independent identically distributed lattice increments, weak disorder gives an exponent above one under all nonnegative exponential moments. The library needs only the exponential moment at twice the inverse temperature. It obtains some order strictly between one and two, uniformly over durations for the fixed model and start. The converse follows by uniform integrability.",
+        "version_note": "Corollary 2.20(i) keeps its number. The library controls an unconditional stopped second moment. The paper’s conditional overshoot bound in Proposition 2.3 is a different estimate.",
+        "earlier_version": "arXiv 2405.04335v3",
+        "earlier_locator": "(2.3), p. 3, §2.7, (2.29), Proposition 2.19 and Corollary 2.20(i), p. 9, and Remark 3.3, p. 14",
+        "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Junk and Lacoin treat arbitrary independent identically distributed lattice increments in Corollary 2.20(i). Their argument uses an integrable maximum and a lower bound on the crossing probability. The library controls a stopped second moment directly.",
+    "featured": true,
+    "search_filters": [
+      "moments"
+    ],
+    "work": "33",
+    "locator": "Assumption (2.3), p. 3, and Corollary 2.20(i), p. 11",
+    "authors": "Junk and Lacoin (2025)",
+    "comparison": "It suffices to assume E[exp(2βω)] < ∞ at the chosen inverse temperature.",
+    "bibliography": "citations/moments.bib"
+  }
+}

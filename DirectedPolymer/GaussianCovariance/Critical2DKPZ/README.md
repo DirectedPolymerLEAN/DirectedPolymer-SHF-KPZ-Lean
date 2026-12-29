@@ -1,0 +1,3 @@
+# Critical2DKPZ
+
+Scott Armstrong, [The Critical 2D KPZ Process, a Lean formalization](https://github.com/scottnarmstrong/Critical2DKPZ/tree/f1c98dacb2a83737096bd976019dfa2c5986ee5a), accompanying the paper by Berger et al. and Armstrong’s note. See [software citation](CITATION.cff), [Apache 2.0 license](LICENSE) and the [library source guide](../../../docs/SOURCES.md). This directory supplies the [Harris inequality](Gaussian/Harris.lean) with unchanged source text. Preserve the credit to Ahmed Bou-Rabee and the formal-math contributors via Lattice-Probability. The module provides a general correlation inequality. Use a single copy of the declarations.

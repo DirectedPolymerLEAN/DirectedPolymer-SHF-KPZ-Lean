@@ -1,0 +1,265 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+  "kind": "theorem",
+  "title": "Almost sure Brownian limit of finite-volume polymer laws under a polynomial L¹ rate for Wₙ",
+  "group": "Almost sure Brownian limits",
+  "search_terms": [
+    "Almost sure Brownian limits",
+    "almost sure invariance",
+    "B2",
+    "almost sure invariance principle rate",
+    "quenched functional central limit theorem",
+    "Theorem 17.34",
+    "[DP, Theorem 17.34]",
+    "Almost sure Brownian limit under a polynomial rate",
+    "Almost sure finite-volume Brownian limit under a polynomial rate",
+    "Almost sure Brownian limit for finite-volume polymer measures under a polynomial L¹ rate for Wₙ"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+  "statement": "Assume the stated power bound for the mean absolute error of the partition function. Almost surely, for every bounded continuous function on path space, its expectation under the finite-volume polymer law on the rescaled paths converges to its Brownian expectation as n tends to infinity. The covariance of the Brownian motion per unit time is the covariance of one increment. For each such function the convergence is uniform over all terminal times N ≥ n.",
+  "setting": [
+    "Observe the first n steps. Subtract the mean displacement, interpolate linearly and divide by √n. The topology on continuous paths on [0,1] is uniform convergence.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Each coordinate of one step has finite second moment. No invertibility of its covariance matrix is required. For some positive a and C the mean absolute error of W_m relative to W∞ is at most C times m to the power −a for every positive m.",
+  "qualifications": [
+    "One event works for all bounded continuous functions. The cutoff for the error may depend on the function and the environment.",
+    "For each fixed function the error is uniform over finite horizons at least as long as the observed segment.",
+    "The almost sure conclusion adds a quantitative step to the usual convergence in probability."
+  ],
+  "declaration": "theorem ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (h₂ : ∀ i : Fin d.val, MemLp (fun z : LatticeSite d => (z i : ℝ)) 2 p.toMeasure)\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  let W := fun (n : ℕ) η =>\n    (normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) 0 n (Nat.zero_le n) x).toReal\n  let Wlim := fun η =>\n    (normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp (fun j => ω j η) x).toReal\n  (∃ a C : ℝ, 0 < a ∧ 0 < C ∧ ∀ m : ℕ+,\n      (∫⁻ η, ENNReal.ofReal |W (m : ℕ) η - Wlim η| ∂P) ≤\n        ENNReal.ofReal (C * Real.rpow (m : ℝ) (-a))) →\n  let w := fun η j => (normalizedGibbsFactor ν β hExp (fun l => ω l η) j).val\n  let c := fun i : Fin d.val => ∫ z : LatticeSite d, (z i : ℝ) ∂p.toMeasure\n  ∀ (μ : ProbabilityMeasure C(Set.Icc (0 : ℝ) 1, Fin d.val → ℝ))\n    (hμ : IsBrownianMotionLaw (referenceWalkCovariance p h₂) μ),\n    ∀ᵐ η ∂P, ∀ f : (C(Set.Icc (0 : ℝ) 1, Fin (d : ℕ) → ℝ)) →ᵇ ℝ,\n      ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ N : ℕ, n ≤ N →\n        |polymerExpectation p (w η) x N\n          (fun b => f (rescaledWalkPath c (fun j => Real.sqrt j) n b)) -\n          (∫ y, f y ∂(μ : Measure _))| < ε\n)",
+  "examples": [],
+  "proof_idea": "Choose a sequence of observation lengths growing as an integer power so the maximal and replacement error bounds are summable. Borel–Cantelli and a countable family of bounded Lipschitz functions give weak convergence on one event of probability one. Rescaling between consecutive lengths gives the full sequence. Allowing arbitrary choices of terminal times yields uniformity for each fixed function.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions · Uniformity",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida · Lacoin · Comets and Liu",
+      "work": "Diffusivity, maximal estimates and rates",
+      "location": "Comets and Yoshida, Theorem A, p. 1748, and Theorem 5.1, p. 1759 · Lacoin, Lemma 2.1, p. 4 · Comets and Liu, Proposition 2.1, p. 317",
+      "scope": "Comets and Yoshida give a collective historical account of the almost sure limit under the strict second-moment condition in Theorem A. Their Theorem 5.1 gives convergence in probability for each fixed bounded continuous function under weak disorder. The almost sure arguments here need additional estimates or summability.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its transfer estimates with its proof of the reference walk limit. See the Donsker implementation credit for the tightness argument.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "feafda474e1dbac5ecddc58f8490611b8a1bc4fa12eadaf73e6e00f359c49385",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "dc0ccba8017e1a39ae6ac8698bde92aa920967aada7d693f44214d2042b234d0"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.md",
+    "html": "results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.html",
+    "json": "results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+    "DirectedPolymer.IsBrownianMotionLaw"
+  ],
+  "available_imports": [
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.AlmostSureInvariance.B2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "feafda474e1dbac5ecddc58f8490611b8a1bc4fa12eadaf73e6e00f359c49385",
+    "relationship": "Pass from summable errors to almost sure convergence. A rate of approximation of the partition function supplies such errors along the chosen sequence. The second-moment regime provides a separate way to obtain the rate.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "43",
+        "role": "Mode of convergence",
+        "version": "journal",
+        "locator": "Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4",
+        "scope": "Lacoin obtains convergence in probability and then almost sure convergence along a subsequence. The full-sequence assertions here require an additional rate or summability argument. The transfer method alone gives no such rate.",
+        "version_note": "Both versions give the almost sure conclusion along a subsequence.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Theorem 1.1 and §1.3, p. 2, and Lemma 2.1, p. 3"
+      },
+      {
+        "work": "8",
+        "role": "Rate comparison",
+        "version": "journal",
+        "locator": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+        "scope": "The squared error estimate is for simple symmetric walk under a stronger restriction. This comparison concerns the partition function. The maximal estimates and the path limits use separate arguments.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Each coordinate of one step has finite second moment. No invertibility of its covariance matrix is required. For some positive a and C the mean absolute error of W_m relative to W∞ is at most C times m to the power −a for every positive m. Assume the stated power bound for the mean absolute error of the partition function. Almost surely, for every bounded continuous function on path space, its expectation under the finite-volume polymer law on the rescaled paths converges to its Brownian expectation as n tends to infinity. The covariance of the Brownian motion per unit time is the covariance of one increment. For each such function the convergence is uniform over all terminal times N ≥ n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.html",
+    "json": "../maps/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.json",
+    "md": "../maps/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.md"
+  },
+  "number": "17.34",
+  "reference": "Theorem 17.34",
+  "topic_number": 17,
+  "ordinal": 34,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-17.34.bib",
+    "number": "17.34",
+    "title": "Almost sure Brownian limit of finite-volume polymer laws under a polynomial L¹ rate for Wₙ",
+    "reference": "Theorem 17.34",
+    "citation": "[DP, Theorem 17.34]",
+    "citation_latex": "\\cite[Theorem~17.34]{DirectedPolymer010}",
+    "prose": "Under the additional polynomial rate in mean for the partition function we use the almost sure finite-volume limit along the full sequence [DP, Theorem 17.34]. Compare the subsequence argument in Lacoin (2025, Theorem 1.1 and Section 1.3).",
+    "latex": "Under the additional polynomial rate in mean for the partition function we use the almost sure finite-volume limit along the full sequence~\\cite[Theorem~17.34]{DirectedPolymer010}. Compare the subsequence argument in Lacoin~\\cite[Theorem 1.1 and Section 1.3]{Lacoin2025}.",
+    "article_bibtex": "@article{Lacoin2025,\n  author = {Hubert Lacoin},\n  title = {{A short proof of diffusivity for the directed polymers in the weak disorder phase}},\n  journal = {Electronic Communications in Probability},\n  volume = {30},\n  year = {2025},\n  pages = {1--6},\n  note = {Paper 42},\n  doi = {10.1214/25-ecp693}\n}",
+    "theorem_citation": "[DP, Theorem 17.34]",
+    "theorem_latex": "\\cite[Theorem~17.34]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "43",
+    "authors": "Lacoin (2025)",
+    "locator": "Theorem 1.1 and Section 1.3",
+    "category": "Different hypotheses or conclusions",
+    "published_url": "https://doi.org/10.1214/25-ecp693",
+    "title": "Different hypotheses or conclusions",
+    "comparison": "Lacoin obtains convergence in probability and almost sure convergence along a subsequence. The additional polynomial rate in mean for the partition function here permits almost sure convergence along the full sequence. For each fixed bounded continuous function the convergence is uniform over later terminal times.",
+    "source_scope": "Lacoin obtains convergence in probability and then almost sure convergence along a subsequence. The full-sequence assertions here require an additional rate or summability argument. The transfer method alone gives no such rate.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "17.34",
+    "reference": "Theorem 17.34",
+    "lean_name": "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "title": "Almost sure Brownian limit of finite-volume polymer laws under a polynomial L¹ rate for Wₙ",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.md",
+      "html": "results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.html",
+      "json": "results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate.json"
+    },
+    "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+    "categories": [
+      "different",
+      "uniformity"
+    ],
+    "summary": "The additional polynomial rate in mean for the partition function gives almost sure convergence along the full sequence. The convergence is uniform over later horizons for each fixed bounded continuous function.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "43",
+        "role": "Mode of convergence",
+        "version": "journal",
+        "locator": "Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4",
+        "scope": "Lacoin obtains convergence in probability and then almost sure convergence along a subsequence. The full-sequence assertions here require an additional rate or summability argument. The transfer method alone gives no such rate.",
+        "version_note": "Both versions give the almost sure conclusion along a subsequence.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Theorem 1.1 and §1.3, p. 2, and Lemma 2.1, p. 3"
+      },
+      {
+        "work": "8",
+        "role": "Rate comparison",
+        "version": "journal",
+        "locator": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+        "scope": "The squared error estimate is for simple symmetric walk under a stronger restriction. This comparison concerns the partition function. The maximal estimates and the path limits use separate arguments.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "relationship": "Pass from summable errors to almost sure convergence. A rate of approximation of the partition function supplies such errors along the chosen sequence. The second-moment regime provides a separate way to obtain the rate.",
+    "featured": true,
+    "search_filters": [
+      "later"
+    ],
+    "work": "43",
+    "locator": "Theorem 1.1 and Section 1.3",
+    "authors": "Lacoin (2025)",
+    "comparison": "Lacoin obtains convergence in probability and almost sure convergence along a subsequence. The additional polynomial rate in mean for the partition function here permits almost sure convergence along the full sequence. For each fixed bounded continuous function the convergence is uniform over later terminal times.",
+    "bibliography": "citations/theorem-17.34.bib"
+  }
+}

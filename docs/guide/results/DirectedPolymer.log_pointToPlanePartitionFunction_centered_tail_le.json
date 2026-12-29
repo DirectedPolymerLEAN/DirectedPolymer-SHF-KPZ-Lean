@@ -1,0 +1,223 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le",
+  "kind": "theorem",
+  "title": "Two-sided deviations of the log partition function",
+  "group": "Concentration of the log partition function",
+  "search_terms": [
+    "deviation probability",
+    "concentration",
+    "two sided tail",
+    "centered log",
+    "Concentration of the log partition function",
+    "Theorem 4.25",
+    "[DP, Theorem 4.25]",
+    "Two-sided deviations of the log partition function"
+  ],
+  "recommended_import": "DirectedPolymer.L2AndConcentration",
+  "lookup": "import DirectedPolymer.L2AndConcentration\n#check DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le",
+  "statement": "Take 0 < s ≤ 1 with E[exp(−sβω)] finite, in addition to the moment at β. For every ε > 0, P(|X| ≥ tε) ≤ 2 exp(−ct min(ε², ε)). The log is integrable.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "On [m,n] with m ≤ n, let t = n − m. Let Z be the walk average of the product of unnormalized weights exp(βω) at the arrivals. Set W = Z exp(−tλ(β)) and X = log Z − E[log Z]."
+  ],
+  "assumptions": "Take 0 < s ≤ 1 with E[exp(−sβω)] finite, in addition to the moment at β.",
+  "qualifications": [
+    "One c > 0 works for all lengths, sites and step laws with ν, β and s fixed.",
+    "The parameter ρ in Lean is s. The cutoff ε may be any positive real number."
+  ],
+  "declaration": "theorem log_pointToPlanePartitionFunction_centered_tail_le : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β ρ : ℝ)\n  (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hOpp : Integrable (fun r : ℝ => Real.exp ((-ρ * β) * r)) ν),\n  ∃ c : ℝ, 0 < c ∧\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d),\n  let F : Ω → ℝ := fun η => Real.log\n    (pointToPlanePartitionFunction p (gibbsFactor β (fun j => ω j η)) m n hmn x).toReal\n  let X : Ω → ℝ := fun η => F η - (∫ ξ, F ξ ∂P)\n  Integrable F P ∧\n  ∀ ε : ℝ, 0 < ε →\n    P.real {η | ((n - m : ℕ) : ℝ) * ε ≤ |X η|} ≤\n      2 * Real.exp (-((n - m : ℕ) : ℝ) * c * min (ε ^ 2) ε)\n)",
+  "examples": [],
+  "proof_idea": "Apply exponential Markov inequalities to both signs and choose the parameter in the permitted range.",
+  "construction": null,
+  "comparison": "Weaker assumptions · Different setting",
+  "literature": [
+    {
+      "authors": "Q. Liu and F. Watbled",
+      "work": "Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment",
+      "location": "Stochastic Processes and their Applications 119 · Theorem 1.4, p. 3105 · Theorem 6.1, (6.4)–(6.5), p. 3120 · Lemma 6.4 and proof, pp. 3121–3122",
+      "scope": "For simple random walk, Liu and Watbled remove one time layer to bound a conditional exponential moment. In print, (6.9) is the martingale decomposition and (6.10) is the conditional estimate. The paper assumes the full two-sided moment. The library allows a smaller exponent in the opposite direction. The maximum bound follows by summing over signs and intervals.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Quansheng Liu, Frédérique Watbled",
+          "title": "Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment",
+          "url": "https://doi.org/10.1016/j.spa.2009.05.001",
+          "work_id": "18"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The concentration proofs draw on the library’s earlier free energy work adapted from Google DeepMind’s formal-papers project. The maximum estimate is a separate deduction.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "0c289e64ce2902ba6bedb66b509914ec57dd736f99c2f88ec9b78acab4025a57",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "740838b6854f0515347f3367616a66e3661cb6ac8085f64fce6863a9ee78edd5"
+  },
+  "related": [
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_eq_normalized",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le",
+    "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.L2AndConcentration"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.L2AndConcentration.Tail",
+  "pages": {
+    "md": "results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.md",
+    "html": "results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.html",
+    "json": "results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "0c289e64ce2902ba6bedb66b509914ec57dd736f99c2f88ec9b78acab4025a57",
+    "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
+    "citations": [
+      {
+        "work": "18",
+        "role": "Concentration method",
+        "version": "journal",
+        "locator": "Theorem 6.1, (6.4)–(6.5), p. 3120, and Lemma 6.4, (6.10)–(6.12), p. 3121",
+        "scope": "The paper treats a simple walk with a finite exponential moment in both directions at the full parameter. Removing a layer bounds a conditional exponential moment. The library permits a smaller opposite exponential moment and general lattice increments.",
+        "version_note": "The conditional bound (6.9) in the preprint is (6.10) in print. Printed (6.9) is the martingale decomposition.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "Theorem 6.1, (6.4)–(6.5), and Lemma 6.4, (6.9)–(6.11), pp. 16–17",
+        "earlier_version": "arXiv 0812.1719v1",
+        "earlier_url": "https://arxiv.org/pdf/0812.1719v1"
+      },
+      {
+        "work": "42",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1, p. 134",
+        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Take 0 < s ≤ 1 with E[exp(−sβω)] finite, in addition to the moment at β. For every ε > 0, P(|X| ≥ tε) ≤ 2 exp(−ct min(ε², ε)). The log is integrable.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.html",
+    "json": "../maps/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.json",
+    "md": "../maps/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.md"
+  },
+  "number": "4.25",
+  "reference": "Theorem 4.25",
+  "topic_number": 4,
+  "ordinal": 25,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-4.25.bib",
+    "number": "4.25",
+    "title": "Two-sided deviations of the log partition function",
+    "reference": "Theorem 4.25",
+    "citation": "[DP, Theorem 4.25]",
+    "citation_latex": "\\cite[Theorem~4.25]{DirectedPolymer010}",
+    "prose": "For the two-sided deviation bound under finite exponential moments of the disorder at β and −sβ for some 0 < s ≤ 1, see [DP, Theorem 4.25]. Compare Liu and Watbled (2009, Theorem 6.1 and Lemma 6.4).",
+    "latex": "For the two-sided deviation bound under finite exponential moments of the disorder at \\(\\beta\\) and \\(-s\\beta\\) for some \\(0 < s \\le 1\\), see~\\cite[Theorem~4.25]{DirectedPolymer010}. Compare Liu and Watbled~\\cite[Theorem 6.1 and Lemma 6.4]{LiuWatbled2009}.",
+    "article_bibtex": "@article{LiuWatbled2009,\n  author = {Quansheng Liu and Frédérique Watbled},\n  title = {{Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment}},\n  journal = {Stochastic Processes and their Applications},\n  volume = {119},\n  number = {10},\n  year = {2009},\n  pages = {3101--3132},\n  doi = {10.1016/j.spa.2009.05.001}\n}",
+    "theorem_citation": "[DP, Theorem 4.25]",
+    "theorem_latex": "\\cite[Theorem~4.25]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "18",
+    "authors": "Liu and Watbled (2009)",
+    "locator": "Theorem 6.1 and Lemma 6.4",
+    "category": "Weaker assumptions",
+    "published_url": "https://doi.org/10.1016/j.spa.2009.05.001",
+    "title": "Weaker assumptions",
+    "comparison": "Liu and Watbled use exponential moments at β and −β. For the two-sided deviation bound here the moments at β and −sβ suffice for some 0 < s ≤ 1. With the disorder law, β and s fixed, one constant works for all step laws, starting sites and durations.",
+    "source_scope": "The paper treats a simple walk with a finite exponential moment in both directions at the full parameter. Removing a layer bounds a conditional exponential moment. The library permits a smaller opposite exponential moment and general lattice increments.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "4.25",
+    "reference": "Theorem 4.25",
+    "lean_name": "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le",
+    "title": "Two-sided deviations of the log partition function",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.md",
+      "html": "results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.html",
+      "json": "results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.json"
+    },
+    "recommended_import": "DirectedPolymer.L2AndConcentration",
+    "categories": [
+      "weaker",
+      "setting"
+    ],
+    "summary": "Liu and Watbled assume the full exponential moment in both directions for simple walk. The opposite moment here may be taken at a fraction of the parameter, for general lattice increments.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "18",
+        "role": "Concentration method",
+        "version": "journal",
+        "locator": "Theorem 6.1, (6.4)–(6.5), p. 3120, and Lemma 6.4, (6.10)–(6.12), p. 3121",
+        "scope": "The paper treats a simple walk with a finite exponential moment in both directions at the full parameter. Removing a layer bounds a conditional exponential moment. The library permits a smaller opposite exponential moment and general lattice increments.",
+        "version_note": "The conditional bound (6.9) in the preprint is (6.10) in print. Printed (6.9) is the martingale decomposition.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "Theorem 6.1, (6.4)–(6.5), and Lemma 6.4, (6.9)–(6.11), pp. 16–17",
+        "earlier_version": "arXiv 0812.1719v1",
+        "earlier_url": "https://arxiv.org/pdf/0812.1719v1"
+      },
+      {
+        "work": "42",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1, p. 134",
+        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+      }
+    ],
+    "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
+    "featured": true,
+    "search_filters": [
+      "moments"
+    ],
+    "work": "18",
+    "locator": "Theorem 6.1 and Lemma 6.4",
+    "authors": "Liu and Watbled (2009)",
+    "comparison": "Liu and Watbled use exponential moments at β and −β. For the two-sided deviation bound here the moments at β and −sβ suffice for some 0 < s ≤ 1. With the disorder law, β and s fixed, one constant works for all step laws, starting sites and durations.",
+    "bibliography": "citations/theorem-4.25.bib"
+  }
+}

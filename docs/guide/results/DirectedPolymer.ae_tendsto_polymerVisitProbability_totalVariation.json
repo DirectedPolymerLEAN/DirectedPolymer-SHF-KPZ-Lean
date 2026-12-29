@@ -1,0 +1,174 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation",
+  "kind": "theorem",
+  "title": "Almost sure convergence of visit probabilities at a fixed time",
+  "group": "Convergence and its uniformity",
+  "search_terms": [
+    "Convergence and its uniformity",
+    "infinite volume",
+    "A9",
+    "Theorem 16.13",
+    "[DP, Theorem 16.13]",
+    "Convergence of visit probabilities at a fixed time",
+    "Almost sure convergence of visit probabilities at a fixed time"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation",
+  "statement": "Assume weak disorder at x and start at (0,x). Almost surely, for each fixed positive time k, the sum over all sites of the absolute differences between the finite and infinite volume visit probabilities at k tends to zero as N tends to infinity.",
+  "setting": [
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "A visit probability concerns a fixed site at a fixed positive time under the polymer law of the stated horizon."
+  ],
+  "assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment.",
+  "qualifications": [
+    "For the infinite-volume polymer use weak disorder. The decomposition of the limiting partition function itself precedes division by a positive limit."
+  ],
+  "declaration": "theorem ae_tendsto_polymerVisitProbability_totalVariation : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (hWeak : WeakDisorder p ν β hExp P ω x),\n  let ξ := fun η j => ω j η\n  let v := fun (N k : ℕ+) (η : Ω) (y : LatticeSite d) =>\n    if hk : k.val ≤ N.val then\n      if hf : pointToPlanePartitionFunction p (gibbsFactor β (ξ η)) 0 N (Nat.zero_le _) x ≠ ∞ then\n        polymerVisitProbability p (gibbsFactor β (ξ η)) 0 N (Nat.zero_le _) x hf\n          ⟨k.val, Nat.zero_le _, hk⟩ y\n      else 0\n    else 0\n  let vLimit := fun (k : ℕ+) (η : Ω) (y : LatticeSite d) =>\n    (infiniteVolumePolymerTransitionProbability p ν β hExp (ξ η) 0 k (Nat.zero_le _) x y).toReal\n  ∀ᵐ η ∂P, ∀ k, Tendsto\n    (fun N => ∑' y, ENNReal.ofReal |v N k η y - vLimit k η y|) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "For a fixed observation time and site, factor the visit probability into a point-to-point term and a ratio of partition functions. Pass to the limits of the two partition functions. The limiting site probabilities sum to one, so pointwise convergence gives convergence in total variation.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida",
+      "work": "Infinite-volume polymers",
+      "location": "Comets and Yoshida, (2.3)–(2.4), p. 1751, (4.1)–(4.3), p. 1756, Proposition 4.3 and (4.7), pp. 1757–1758",
+      "scope": "The paper treats simple symmetric walk with stronger moment hypotheses. The uniform prefix estimate and the results on late meetings involve further arguments.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The construction adapts Etienne Marion’s Mathlib measurability argument for trajectory laws. The library supplies the countable path, renewal and overlap steps.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "8d1df00a052dce8ff6afae2bf769926ac3b9e1c69cdb951e1db852f6b83a393e",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c1626bf589f35eda51c86b93819ab21d9e10e5d9962c6cb83cec7ee0fedf6e46"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.md",
+    "html": "results/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.html",
+    "json": "results/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.json"
+  },
+  "topic": "Infinite-volume polymer measures",
+  "related": [
+    "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "DirectedPolymer.polymerVisitProbability",
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InfiniteVolume.A9",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8d1df00a052dce8ff6afae2bf769926ac3b9e1c69cdb951e1db852f6b83a393e",
+    "relationship": "Pass from the finite prefix law to its endpoint marginal at the fixed observation time. Taking a marginal cannot increase the total variation distance.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Assume weak disorder at x and start at (0,x). Almost surely, for each fixed positive time k, the sum over all sites of the absolute differences between the finite and infinite volume visit probabilities at k tends to zero as N tends to infinity.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.html",
+    "json": "../maps/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.json",
+    "md": "../maps/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.md"
+  },
+  "number": "16.13",
+  "reference": "Theorem 16.13",
+  "topic_number": 16,
+  "ordinal": 13,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "16.13",
+    "title": "Almost sure convergence of visit probabilities at a fixed time",
+    "reference": "Theorem 16.13",
+    "citation": "[DP, Theorem 16.13]",
+    "citation_latex": "\\cite[Theorem~16.13]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "16.13",
+    "reference": "Theorem 16.13",
+    "lean_name": "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation",
+    "title": "Almost sure convergence of visit probabilities at a fixed time",
+    "topic": "Infinite-volume polymer measures",
+    "pages": {
+      "md": "results/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.md",
+      "html": "results/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.html",
+      "json": "results/DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Project the initial segment law onto its endpoint. This cannot increase the total variation distance.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "Pass from the finite prefix law to its endpoint marginal at the fixed observation time. Taking a marginal cannot increase the total variation distance.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup",
+  "kind": "theorem",
+  "title": "Exact limit of the collision generating function",
+  "group": "Two walks in one environment",
+  "search_terms": [
+    "exact exponential moment of meetings",
+    "geometric series",
+    "walk only",
+    "local time reward",
+    "Two walks in one environment",
+    "Theorem 4.12",
+    "[DP, Theorem 4.12]",
+    "Exact sum over rewarded meetings",
+    "Exact limit of the collision generating function"
+  ],
+  "recommended_import": "DirectedPolymer.SharpSecondMoments",
+  "lookup": "import DirectedPolymer.SharpSecondMoments\n#check DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup",
+  "statement": "The walk expectation of (1 + t) raised to Lₙ is nondecreasing in n. Its supremum equals 1/(1 − tG) when tG < 1 and infinity otherwise.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite.",
+    "Lₙ counts the meetings at times 1 through n."
+  ],
+  "assumptions": "Take any extended nonnegative reward t.",
+  "qualifications": [
+    "The theorem states monotonicity and the supremum. Convergence follows by monotonicity. Its reward t is an arbitrary parameter, with no environment required. In the extended nonnegative reals, 0 · ∞ = 0. With zero reward the generating function is identically one even if the expected total number of meetings is infinite.",
+    "In the Lean declaration χ denotes the arbitrary reward t."
+  ],
+  "declaration": "theorem referenceWalk_collision_moment_monotone_and_iSup : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (χ : ℝ≥0∞),\n  let M : ℕ → ℝ≥0∞ := fun n =>\n    ∑' a : PathIncrements d n, ∑' b : PathIncrements d n,\n      referencePathProbability p a * referencePathProbability p b *\n        (1 + χ) ^ pathCollisionLocalTime n a b\n  Monotone M ∧ (⨆ n : ℕ, M n) = (1 - χ * referenceWalkCollisionGreenFunction p)⁻¹\n)",
+  "examples": [],
+  "proof_idea": "Expand the product of meeting factors and group terms by the first meeting selected in the expansion. The resulting recursion gives monotonicity by induction. Write S for the supremum of the expectations over all durations. At duration n + b, keep the terms for the first b possible times of the selected meeting. Each leaves at least n steps. Taking suprema over n and b gives S ≥ 1 + tGS. Iterating this inequality bounds every partial geometric sum by S. The upper bound follows from the same recursion when tG < 1. When tG ≥ 1, the partial sums have infinite supremum.",
+  "construction": null,
+  "comparison": "Choice of convention",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The sharp walk calculation reuses the library’s collision recurrence. The polymer argument adapts earlier work in the library on measurable versions of the random field.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "bf2ccd45726435be180e12f5420fae39646f0a9b3adcdb8d2b620f6b2db010bb",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "ace9bf418b33da424f9c8fa30ec400dcdd05c8f8efa0940b49687152fd39619c"
+  },
+  "related": [
+    "DirectedPolymer.pathCollisionLocalTime",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion"
+  ],
+  "available_imports": [
+    "DirectedPolymer.SharpSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.SharpSecondMoments.Walk",
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.md",
+    "html": "results/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.html",
+    "json": "results/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "bf2ccd45726435be180e12f5420fae39646f0a9b3adcdb8d2b620f6b2db010bb",
+    "relationship": "The successive positive gaps between selected meetings give a geometric series. The fixed-parameter bound requires a strict inequality. The non-strict inequality defining a supremum in the literature has a different purpose.",
+    "citations": [
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176",
+        "scope": "Sinai uses two independent simple walks, sums over positive meeting times and obtains a convergent geometric series under a strict inequality. The library also evaluates the divergent case and allows infinite nonnegative weights.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      },
+      {
+        "work": "48",
+        "role": "Background on the sufficient condition",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "The argument gives a sufficient bound for simple symmetric walk in dimension greater than two. The library also evaluates the divergent case of the geometric series."
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, and the discussion immediately after (4)",
+        "scope": "The threshold is a supremum defined with a non-strict inequality. The fixed-parameter calculation uses a strict inequality, except that a constant normalized weight always has bounded second moments. The library allows restricted exponential moment domains.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {},
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Take any extended nonnegative reward t. The walk expectation of (1 + t) raised to Lₙ is nondecreasing in n. Its supremum equals 1/(1 − tG) when tG < 1 and infinity otherwise.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.html",
+    "json": "../maps/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.json",
+    "md": "../maps/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.md"
+  },
+  "number": "4.12",
+  "reference": "Theorem 4.12",
+  "topic_number": 4,
+  "ordinal": 12,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.12",
+    "title": "Exact limit of the collision generating function",
+    "reference": "Theorem 4.12",
+    "citation": "[DP, Theorem 4.12]",
+    "citation_latex": "\\cite[Theorem~4.12]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.12",
+    "reference": "Theorem 4.12",
+    "lean_name": "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup",
+    "title": "Exact limit of the collision generating function",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.md",
+      "html": "results/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.html",
+      "json": "results/DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup.json"
+    },
+    "recommended_import": "DirectedPolymer.SharpSecondMoments",
+    "categories": [
+      "convention"
+    ],
+    "summary": "The geometric series counts positive meetings only. The strict inequality for a finite sum differs from the non-strict condition used to define the threshold.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176",
+        "scope": "Sinai uses two independent simple walks, sums over positive meeting times and obtains a convergent geometric series under a strict inequality. The library also evaluates the divergent case and allows infinite nonnegative weights.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      },
+      {
+        "work": "48",
+        "role": "Background on the sufficient condition",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "The argument gives a sufficient bound for simple symmetric walk in dimension greater than two. The library also evaluates the divergent case of the geometric series."
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, and the discussion immediately after (4)",
+        "scope": "The threshold is a supremum defined with a non-strict inequality. The fixed-parameter calculation uses a strict inequality, except that a constant normalized weight always has bounded second moments. The library allows restricted exponential moment domains.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "The successive positive gaps between selected meetings give a geometric series. The fixed-parameter bound requires a strict inequality. The non-strict inequality defining a supremum in the literature has a different purpose.",
+    "featured": false,
+    "search_filters": []
+  }
+}

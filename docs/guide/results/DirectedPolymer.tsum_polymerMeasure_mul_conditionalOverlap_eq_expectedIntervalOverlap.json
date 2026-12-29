@@ -1,0 +1,248 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap",
+  "kind": "theorem",
+  "title": "Averaging the conditional overlap",
+  "group": "Visits and interval overlap",
+  "search_terms": [
+    "fixed terminal time",
+    "interval overlap",
+    "two paths",
+    "Visits and interval overlap",
+    "Theorem 5.18",
+    "[DP, Theorem 5.18]",
+    "Averaging the conditional overlap"
+  ],
+  "recommended_import": "DirectedPolymer.FiniteVolume.Overlaps",
+  "lookup": "import DirectedPolymer.FiniteVolume.Overlaps\n#check DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap",
+  "statement": "Averaging the conditional overlap over the first path under the same polymer law gives the expected interval overlap. The weighted sum over paths is summable.",
+  "setting": [
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."
+  ],
+  "assumptions": "Keep a fixed field of positive weights and a finite free partition function from m to N. Observe the inclusive interval from a through b with m ≤ a ≤ b ≤ N.",
+  "qualifications": [
+    "The law still has terminal time N even if b is earlier. The mean is over paths in the same environment."
+  ],
+  "declaration": "theorem tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d)\n    (hFinite : pointToPlanePartitionFunction p w m N hmN x ≠ ∞),\n  ∀ (a b : ℕ) (hma : m ≤ a) (hab : a ≤ b) (hbN : b ≤ N),\n    Summable (fun s : PathIncrements d (N - m) =>\n      (polymerMeasure p w m N hmN x hFinite s).toReal *\n        conditionalOverlap p w m N hmN x hFinite a b hma hab hbN s) ∧\n    (∑' s : PathIncrements d (N - m),\n      (polymerMeasure p w m N hmN x hFinite s).toReal *\n        conditionalOverlap p w m N hmN x hFinite a b hma hab hbN s) =\n      expectedIntervalOverlap p w m N hmN x hFinite a b hma hab hbN\n)",
+  "examples": [],
+  "proof_idea": "Average the visit probability along the first path. Group its possible positions by site at each time. The probability of each position supplies a second copy of the same visit probability, giving the sum of squares.",
+  "construction": null,
+  "comparison": "Deduction · Manuscript comparison",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    },
+    {
+      "authors": "F. Caravenna, R. Sun and N. Zygouras",
+      "work": "The two-dimensional KPZ equation in the entire subcritical regime",
+      "location": "(1.21)–(1.22), p. 1091 · (2.1), p. 1092 · (3.5)–(3.6), p. 1096 · proof of Lemma 3.3, display after (3.22), p. 1098",
+      "scope": "Caravenna, Sun and Zygouras count meetings at the sites where disorder acts. To observe only part of a path under the full law, keep every weight and select the gradient components in the interval. The squared gradient sum gives the expected meeting count times the square of the inverse temperature. Divide the count by the number of times to obtain the expected fraction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The two-dimensional KPZ equation in the entire subcritical regime",
+          "url": "https://doi.org/10.1214/19-aop1383",
+          "work_id": "6"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library treats countable sums of visit probabilities. The companion used finite visit sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "9124bef3fdaac50af7a96fc8384a53ec8705515d3bd84bc6cffe1a7f409bce91",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "42341c17d02d0037e3237ad299e5c4ba9e56c38f9d3bac5047bafc5a37d1f58f"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.md",
+    "html": "results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.html",
+    "json": "results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.polymerMeasure_endpoint_probability",
+    "DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap",
+    "DirectedPolymer.conditionalOverlap_sq_le_expectedIntervalOverlap",
+    "DirectedPolymer.conditionalOverlap_eq_polymer_expectation_of_path_overlap",
+    "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FiniteVolume.Overlaps"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GibbsOverlap.MeanConditionalOverlap",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "9124bef3fdaac50af7a96fc8384a53ec8705515d3bd84bc6cffe1a7f409bce91",
+    "relationship": "Compare Chatterjee’s path overlap and the intersection calculation of Caravenna, Sun and Zygouras. Keep the terminal time fixed as the observation interval varies. The mean matching probability at one time is the sum of squared visit probabilities at that time.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Overlap at fixed horizon",
+        "version": "journal",
+        "locator": "Definition 1.1 and (1.1), p. 704, proof of Proposition 1.4, pp. 707–708, and §2, p. 711",
+        "scope": "The first step in the proof of Proposition 1.4 averages the overlap with a fixed path over that path. The library justifies summability for countable laws.",
+        "version_note": "The paper uses every arrival time and omits the starting point.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "Definition 1.1 and (1.1), p. 2, proof of Proposition 1.4, p. 6, and §2, p. 9",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Visit probabilities and meetings",
+        "version": "journal",
+        "locator": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "Average the fixed path comparison once more, over a path with the same law. The library proves summability and divides by the number of observed times. The paper uses the unnormalized meeting count.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(1.21)–(1.22), p. 6, and (2.1), p. 7 and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, The identity immediately after (2.2), p. 7. Average over the first path under the same polymer law, keeping the disorder fixed. The library also establishes summability for countably many possible paths.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "The identity immediately after (2.2), p. 7",
+      "relationship": "Identity",
+      "reading": "Average over the first path under the same polymer law, keeping the disorder fixed. The library also establishes summability for countably many possible paths.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Keep a fixed field of positive weights and a finite free partition function from m to N. Observe the inclusive interval from a through b with m ≤ a ≤ b ≤ N. Averaging the conditional overlap over the first path under the same polymer law gives the expected interval overlap. The weighted sum over paths is summable.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.html",
+    "json": "../maps/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.json",
+    "md": "../maps/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.md"
+  },
+  "number": "5.18",
+  "reference": "Theorem 5.18",
+  "topic_number": 5,
+  "ordinal": 18,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.18",
+    "title": "Averaging the conditional overlap",
+    "reference": "Theorem 5.18",
+    "citation": "[DP, Theorem 5.18]",
+    "citation_latex": "\\cite[Theorem~5.18]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.18",
+    "reference": "Theorem 5.18",
+    "lean_name": "DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap",
+    "title": "Averaging the conditional overlap",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.md",
+      "html": "results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.html",
+      "json": "results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.json"
+    },
+    "recommended_import": "DirectedPolymer.FiniteVolume.Overlaps",
+    "categories": [
+      "deduction",
+      "manuscript"
+    ],
+    "summary": "Keep the terminal time fixed while varying the observation interval. Independence under the same polymer law gives the sum of squared visit probabilities.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "5",
+        "role": "Overlap at fixed horizon",
+        "version": "journal",
+        "locator": "Definition 1.1 and (1.1), p. 704, proof of Proposition 1.4, pp. 707–708, and §2, p. 711",
+        "scope": "The first step in the proof of Proposition 1.4 averages the overlap with a fixed path over that path. The library justifies summability for countable laws.",
+        "version_note": "The paper uses every arrival time and omits the starting point.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "Definition 1.1 and (1.1), p. 2, proof of Proposition 1.4, p. 6, and §2, p. 9",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Visit probabilities and meetings",
+        "version": "journal",
+        "locator": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "Average the fixed path comparison once more, over a path with the same law. The library proves summability and divides by the number of observed times. The paper uses the unnormalized meeting count.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(1.21)–(1.22), p. 6, and (2.1), p. 7 and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Compare Chatterjee’s path overlap and the intersection calculation of Caravenna, Sun and Zygouras. Keep the terminal time fixed as the observation interval varies. The mean matching probability at one time is the sum of squared visit probabilities at that time.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "The identity immediately after (2.2), p. 7",
+      "relationship": "Identity",
+      "reading": "Average over the first path under the same polymer law, keeping the disorder fixed. The library also establishes summability for countably many possible paths.",
+      "posted_version": null
+    }
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances",
+  "kind": "theorem",
+  "title": "Short-block tail bounds from large values of point-to-point partition functions",
+  "group": "Suprema of point-to-point partition functions and the restart argument",
+  "search_terms": [
+    "Suprema of point-to-point partition functions and the restart argument",
+    "strong disorder gap",
+    "A4",
+    "Theorem 19.21",
+    "[DP, Theorem 19.21]",
+    "From exceedances of the threshold by point-to-point partition functions to short-block tails",
+    "Short-block tails from exceedances of the threshold by point-to-point partition functions"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.A4",
+  "lookup": "import DirectedPolymer.Frozen.StrongDisorderGap.A4\n#check DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances",
+  "statement": "Suppose that from one fixed start, for each ε > 0 there are arbitrarily large u for which the point-to-point supremum over all durations strictly exceeds u with probability at least u^(−1−ε). Then for every ε > 0 and every sufficiently large u, at some positive duration at most C log u, the normalized point-to-plane partition function from time zero and the origin strictly exceeds u with probability at least u^(−1−ε). The constant and the lower cutoff for u may depend on ε.",
+  "setting": [
+    "The point-to-plane supremum ranges over durations up to the cutoff. For the point-to-point supremum, also vary the endpoint. Both use normalized partition functions. Both include duration zero.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.",
+  "qualifications": [
+    "For restarting the strict threshold is important. The starting time and starting site are deterministic."
+  ],
+  "declaration": "theorem logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d)\n  (_hTail : ∀ ρ : ℝ, 0 < ρ → ∀ U : ℝ, ∃ u : ℝ, 1 < u ∧ U ≤ u ∧\n    ENNReal.ofReal (Real.rpow u (-1 - ρ)) ≤\n      P {η | ENNReal.ofReal u < ⨆ L : ℕ,\n        normalizedPointToPointPartitionFunctionSupremum p ν β hExp (fun j => ω j η) m L x}),\n  HasLogarithmicShortBlockTail p ν β hExp P ω\n)",
+  "examples": [],
+  "proof_idea": "Choose one large level with a slightly stronger tail exponent and approximate its crossing event by a finite horizon. Iterate this block to reach the desired level in logarithmically many steps. The free-endpoint mass dominates the selected endpoint mass. A union bound over possible durations gives one deterministic duration, with the exponent slack covering this loss.",
+  "construction": null,
+  "comparison": "Manuscript comparison · Related argument",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin",
+      "work": "Endpoint maxima and the strong-disorder threshold",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106",
+      "scope": "For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library adapts Path Overlap proofs for the martingale, truncation, restart and maximum estimates. Retain the companion and upstream credits.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "fcdf1d7b327ef7c46cf0dfa3c156e5dd1af20521da04e93d2277f02b74707567",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "aa1d97883c77960e05f57c5e0188f05b16d2db2385d9651a0d9267904f71fb33"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.md",
+    "html": "results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.html",
+    "json": "results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart_pow",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg",
+    "DirectedPolymer.HasLogarithmicShortBlockTail"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.StrongDisorderGap.A4"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.StrongDisorderGap.A4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "fcdf1d7b327ef7c46cf0dfa3c156e5dd1af20521da04e93d2277f02b74707567",
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, (A.5)–(A.7) and the subsequent union bound, pp. 29–30.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, (A.5)–(A.7) and the subsequent union bound, pp. 29–30",
+      "relationship": "General implication",
+      "reading": "Iteration and a union bound convert a lower bound at arbitrarily high levels into a deterministic-time bound at every sufficiently high level. The selected time may depend on that level.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Suppose that from one fixed start, for each ε > 0 there are arbitrarily large u for which the point-to-point supremum over all durations strictly exceeds u with probability at least u^(−1−ε). Then for every ε > 0 and every sufficiently large u, at some positive duration at most C log u, the normalized point-to-plane partition function from time zero and the origin strictly exceeds u with probability at least u^(−1−ε). The constant and the lower cutoff for u may depend on ε.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.html",
+    "json": "../maps/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.json",
+    "md": "../maps/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.md"
+  },
+  "number": "19.21",
+  "reference": "Theorem 19.21",
+  "topic_number": 19,
+  "ordinal": 21,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.21",
+    "title": "Short-block tail bounds from large values of point-to-point partition functions",
+    "reference": "Theorem 19.21",
+    "citation": "[DP, Theorem 19.21]",
+    "citation_latex": "\\cite[Theorem~19.21]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.21",
+    "reference": "Theorem 19.21",
+    "lean_name": "DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances",
+    "title": "Short-block tail bounds from large values of point-to-point partition functions",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.md",
+      "html": "results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.html",
+      "json": "results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.A4",
+    "categories": [
+      "manuscript",
+      "method"
+    ],
+    "summary": "Iteration and a union bound convert a lower bound at arbitrarily high levels into a deterministic-time bound at every sufficiently high level. The selected time may depend on that level.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, (A.5)–(A.7) and the subsequent union bound, pp. 29–30",
+      "relationship": "General implication",
+      "reading": "Iteration and a union bound convert a lower bound at arbitrarily high levels into a deterministic-time bound at every sufficiently high level. The selected time may depend on that level.",
+      "posted_version": null
+    }
+  }
+}

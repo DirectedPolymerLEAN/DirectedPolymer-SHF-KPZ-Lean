@@ -1,0 +1,35 @@
+module
+
+public import DirectedPolymer.L2AndConcentration.Proofs.Polymer
+
+set_option autoImplicit false
+open MeasureTheory ProbabilityTheory Filter
+open scoped BigOperators Classical ENNReal NNReal Topology
+universe u
+namespace DirectedPolymer.Internal.L2AndConcentration.Providers
+public section
+
+theorem normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error : (
+∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]
+  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]
+  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)
+  (P : Measure Ω) [IsProbabilityMeasure P]
+  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)
+  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)
+  (m : ℕ) (x : LatticeSite d),
+  let W : ℕ → Ω → ℝ≥0∞ := fun k η =>
+    normalizedPointToPlanePartitionFunction p ν β hExp
+      (fun j => ω j η) m (m + k) (Nat.le_add_right m k) x
+  let Wlim : Ω → ℝ≥0∞ := fun η =>
+    normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp
+      (environmentShift m 0 (fun j => ω j η)) x
+  let M : ℕ → ℝ≥0∞ := fun k => ∫⁻ η, (W k η) ^ 2 ∂P
+  (⨆ k : ℕ, M k) < ⊤ →
+    (∫⁻ η, (Wlim η) ^ 2 ∂P) = (⨆ k : ℕ, M k) ∧
+    ∀ k : ℕ, (∫⁻ η, ENNReal.ofReal
+      (((Wlim η).toReal - (W k η).toReal) ^ 2) ∂P) + M k = (⨆ j : ℕ, M j)
+) := by
+  intro d Ω _ p ν _ β hExp P _ ω hi hl m x
+  exact (polymer_moments p ν β hExp P ω hi hl m x).2
+end
+end DirectedPolymer.Internal.L2AndConcentration.Providers

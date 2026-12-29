@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder",
+  "kind": "theorem",
+  "title": "Lower bounds for the tail of the point-to-point supremum at arbitrarily high levels",
+  "group": "Comparing the two maxima",
+  "search_terms": [
+    "Comparing the two maxima",
+    "strong disorder gap",
+    "B7",
+    "Theorem 19.27",
+    "[DP, Theorem 19.27]",
+    "Arbitrarily large exceedances of the threshold by point-to-point partition functions",
+    "Lower bound on crossing of the threshold by a point-to-point partition function probabilities at arbitrarily high levels"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.B7",
+  "lookup": "import DirectedPolymer.Frozen.StrongDisorderGap.B7\n#check DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder",
+  "statement": "Under strong disorder with σ(β)² G > 1, for each ε > 0 there are arbitrarily large levels u at which the supremum of the normalized point-to-point partition function over all durations and endpoints strictly exceeds u with probability at least u^(−1−ε). The same levels work for every deterministic start and every independent field with the given law.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Assume strong disorder and σ(β)² G > 1.",
+  "qualifications": [
+    "The two suprema range over durations. Only the point-to-point supremum includes optimization over the endpoint."
+  ],
+  "declaration": "theorem arbitrarily_large_endpoint_exceedances_of_strongDisorder : (\n∀ {d : ℕ+}\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (_hStrict : 1 < normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p),\n  ∀ ρ : ℝ, 0 < ρ → ∀ U : ℝ, ∃ u : ℝ, 1 < u ∧ U ≤ u ∧\n    ∀ (Ω : Type u) [MeasurableSpace Ω]\n      (P : Measure Ω) [IsProbabilityMeasure P]\n      (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n      (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n      (m : ℕ) (x : LatticeSite d) (_hStrong : StrongDisorder p ν β hExp P ω x),\n      ENNReal.ofReal (Real.rpow u (-1 - ρ)) ≤\n        P {η | ENNReal.ofReal u < ⨆ L : ℕ,\n          normalizedPointToPointPartitionFunctionSupremum p ν β hExp (fun j => ω j η) m L x}\n)",
+  "examples": [],
+  "proof_idea": "An eventual upper bound by a power with exponent strictly below minus one would be integrable and would force a finite expectation of the supremum. Thus arbitrarily large levels satisfy the required lower bound. Equality of the supremum laws makes these levels independent of the deterministic start and the realization of the disorder law.",
+  "construction": null,
+  "comparison": "Manuscript comparison · Related argument",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin",
+      "work": "Endpoint maxima and the strong-disorder threshold",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106",
+      "scope": "For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library adapts Path Overlap proofs for the martingale, truncation, restart and maximum estimates. Retain the companion and upstream credits.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "54b0ba7a087361c1e18dfc4f4034f3bae985fa439b37bfd5ebd2b61926c8d28b",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5bfc15da599d512b8479c898eb3eb3dbc81c09268f7b47f8561f4b0d57bd0335"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.md",
+    "html": "results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.html",
+    "json": "results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+    "DirectedPolymer.logarithmic_short_block_tail_of_strongDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.StrongDisorderGap.B7"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.StrongDisorderGap.B7",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "54b0ba7a087361c1e18dfc4f4034f3bae985fa439b37bfd5ebd2b61926c8d28b",
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, (A.5), p. 29.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, (A.5), p. 29",
+      "relationship": "Direct extension",
+      "reading": "Infinite expectation gives the lower bound at arbitrarily high levels. The same levels work for every deterministic start. To obtain an estimate at every sufficiently high level one needs the restart argument.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Assume strong disorder and σ(β)² G > 1. Under strong disorder with σ(β)² G > 1, for each ε > 0 there are arbitrarily large levels u at which the supremum of the normalized point-to-point partition function over all durations and endpoints strictly exceeds u with probability at least u^(−1−ε). The same levels work for every deterministic start and every independent field with the given law.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.html",
+    "json": "../maps/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.json",
+    "md": "../maps/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.md"
+  },
+  "number": "19.27",
+  "reference": "Theorem 19.27",
+  "topic_number": 19,
+  "ordinal": 27,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.27",
+    "title": "Lower bounds for the tail of the point-to-point supremum at arbitrarily high levels",
+    "reference": "Theorem 19.27",
+    "citation": "[DP, Theorem 19.27]",
+    "citation_latex": "\\cite[Theorem~19.27]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.27",
+    "reference": "Theorem 19.27",
+    "lean_name": "DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder",
+    "title": "Lower bounds for the tail of the point-to-point supremum at arbitrarily high levels",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.md",
+      "html": "results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.html",
+      "json": "results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.B7",
+    "categories": [
+      "manuscript",
+      "method"
+    ],
+    "summary": "Infinite expectation gives the lower bound at arbitrarily high levels. The same levels work for every deterministic start. To obtain an estimate at every sufficiently high level one needs the restart argument.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, (A.5), p. 29",
+      "relationship": "Direct extension",
+      "reading": "Infinite expectation gives the lower bound at arbitrarily high levels. The same levels work for every deterministic start. To obtain an estimate at every sufficiently high level one needs the restart argument.",
+      "posted_version": null
+    }
+  }
+}

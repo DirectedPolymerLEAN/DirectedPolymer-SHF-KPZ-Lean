@@ -1,0 +1,292 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalkVisitWeight_support_and_bound",
+  "kind": "theorem",
+  "title": "Support and bound for a visit coefficient",
+  "group": "Arrival sites and polymer coefficients",
+  "search_terms": [
+    "Arrival sites and polymer coefficients",
+    "polymer chaos",
+    "PC4_1",
+    "Theorem 18.20",
+    "[DP, Theorem 18.20]",
+    "Support and size of a visit coefficient",
+    "Support and bound for a visit coefficient"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+  "lookup": "import DirectedPolymer.Frozen.PolymerChaos.PC4_1\n#check DirectedPolymer.referenceWalkVisitWeight_support_and_bound",
+  "statement": "The absolute value of the visit coefficient is at most the reference walk expectation of the absolute value of g at the endpoint. A nonzero coefficient requires distinct marked arrival times, all satisfying m < t ≤ n. Each path has exactly n − m arrival times.",
+  "setting": [
+    "The visit coefficient in Definition 18.19 sums the reference probabilities of paths that make the prescribed arrivals, each multiplied by g at the endpoint."
+  ],
+  "assumptions": "Assume that g is integrable under the law of the endpoint at time n of the reference walk starting from x at time m.",
+  "qualifications": [
+    "A marked arrival specifies both the time and the position of the walk. The starting time does not count as an arrival.",
+    "Integrability under the endpoint law ensures absolute convergence of the weighted sum over paths."
+  ],
+  "declaration": "theorem referenceWalkVisitWeight_support_and_bound : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (m n : ℕ) (hmn : m ≤ n)\n  (x : LatticeSite d) (g : LatticeSite d → ℝ)\n  (hg : Summable (fun y => (referenceWalkTransitionProbability p m n hmn x y).toReal * |g y|))\n  (A : Finset (ℕ+ × LatticeSite d)),\n  let c := referenceWalkVisitWeight p m n hmn x g A\n  (∀ a : PathIncrements d (n - m), (pathArrivalSites m n hmn x a).card = n - m) ∧\n  Summable (fun a : PathIncrements d (n - m) =>\n    (referencePathProbability p a).toReal * |g (pathPosition m n x a ⟨n, hmn, le_rfl⟩)|) ∧\n  |c| ≤ ∑' y, (referenceWalkTransitionProbability p m n hmn x y).toReal * |g y| ∧\n  (c ≠ 0 → (∀ i ∈ A, m < i.1.val ∧ i.1.val ≤ n) ∧\n    Set.InjOn Prod.fst (↑A : Set (ℕ+ × LatticeSite d)))\n)",
+  "examples": [],
+  "proof_idea": "Bound the visit indicator by one in the expectation of the endpoint function. A path records one arrival at each time after the start through the endpoint. Distinct marked sites with the same time, or marks outside this interval, cannot all be visited.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna, Cottini and Rossi · Alberts, Khanin and Quastel",
+      "work": "Directed polymer expansions",
+      "location": "Caravenna, Sun and Zygouras, Universality, (4.1)–(4.3), pp. 3069–3070, and after (5.7), p. 3075 · Polynomial chaos, §7, (7.4)–(7.5), pp. 46–47, with (3.3)–(3.4) on p. 20 for pinning · Caravenna, Cottini and Rossi, (2.2), p. 2609, and (3.4), p. 2612 · Alberts, Khanin and Quastel, (4)–(6), pp. 1217–1218, and proof of Proposition 5.4, pp. 1241–1242 · Caravenna, Sun and Zygouras, The Dickman subordinator, (3.15), p. 11, and (A.9)–(A.11), pp. 31–32",
+      "scope": "The first article expands the free endpoint sum. In the second, Section 7 conditions on the endpoint. In the third the walk starts at time zero even when the disorder acts later. The library can instead fix the position at the left boundary and include a function of the endpoint. The modified product in (6) gives the exponential model after substitution of the normalized weight from Proposition 5.4. The Dickman article sums squared coefficients for the planar simple walk.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Universality in marginally relevant disordered systems",
+          "url": "https://doi.org/10.1214/17-aap1276",
+          "work_id": "35"
+        },
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=46",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini, Maurizia Rossi",
+          "title": "Quasi-critical fluctuations for 2D directed polymers",
+          "url": "https://doi.org/10.1214/25-aap2182",
+          "work_id": "38"
+        },
+        {
+          "authors": "Tom Alberts, Konstantin Khanin, Jeremy Quastel",
+          "title": "The intermediate disorder regime for directed polymers in dimension 1+1",
+          "url": "https://doi.org/10.1214/13-AOP858",
+          "work_id": "57"
+        },
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The Dickman subordinator, renewal theorems, and disordered systems",
+          "url": "https://doi.org/10.1214/19-EJP353",
+          "work_id": "61"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The polymer coefficients use the general polynomial chaos formalization and the reference walk calculations.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "231f73a6d1efe8e2b5d29e489bf69b514860ab3141f925739c1277f297e47604",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "4167f864cc6c0b3829848106e6714b9685a757f346ee6f3004d4feb6b39a3b76"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.md",
+    "html": "results/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.html",
+    "json": "results/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.referenceWalkVisitWeight",
+    "DirectedPolymer.referenceWalkVisitWeight_eq_prod_transition",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "231f73a6d1efe8e2b5d29e489bf69b514860ab3141f925739c1277f297e47604",
+    "relationship": "Alberts, Khanin and Quastel expand a modified product over arrival times. Their proof of Proposition 5.4 explains how to use the centered exponential weight. Section 7 of Polynomial chaos and scaling limits of disordered systems treats a conditioned endpoint.",
+    "citations": [
+      {
+        "work": "35",
+        "role": "Free endpoint expansion",
+        "version": "journal",
+        "locator": "Definition 2.1, p. 3055, and (4.1)–(4.2), p. 3069",
+        "scope": "In the ordered expansion the marked times are distinct and increasing. In the library this is a necessary condition for a nonzero visit coefficient, including when a function of the endpoint changes sign.",
+        "version_note": "The normalization agrees in both versions. The convention of treating the variance as one is discussed after (5.7), p. 3075 in print and p. 21 in the preprint.",
+        "earlier_version": "arXiv 1510.06287v3",
+        "earlier_locator": "Definition 2.1, p. 5, and (4.1)–(4.2), p. 16",
+        "earlier_url": "https://arxiv.org/pdf/1510.06287v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "38",
+        "role": "Expansion over an interval",
+        "version": "journal",
+        "locator": "(2.2), p. 2609, (3.1)–(3.4), p. 2612, and Remark 3.1, p. 2613",
+        "scope": "A path has exactly one position per arrival time. The ordered sum in (3.4) encodes that support condition. For an integrable function of the endpoint the absolute value of a visit coefficient is at most the expectation of the absolute value of the function.",
+        "version_note": "The first transition in (3.4) runs from time zero in both versions. In the journal Remark 3.1 moves to the following page.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(2.2), p. 7, (3.1)–(3.4) and Remark 3.1, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "57",
+        "role": "Earlier expansion",
+        "version": "journal",
+        "locator": "(4)–(6), p. 1217, with the starting point on p. 1218",
+        "scope": "Each term in (6) has strictly increasing marked times. Here the support condition and the bound by the expectation of the absolute value of the endpoint function hold for arbitrary lattice increments.",
+        "version_note": "The modified product in (4) is expanded in (6) in both editions. The normalized exponential weight enters in the proof of Proposition 5.4.",
+        "earlier_version": "arXiv 1202.4398v3",
+        "earlier_locator": "(4)–(6), pp. 6–7",
+        "earlier_url": "https://arxiv.org/pdf/1202.4398v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47",
+        "scope": "The polymer expansion has a conditioned endpoint. Equations (3.3)–(3.4) concern pinning.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "56",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, (3.13)–(3.19), pp. 348–350",
+        "scope": "Equation (3.15) gives the expansion between two points. Equation (3.19) averages the endpoints. Disorder is sampled only at strictly interior times. The library includes the last arrival unless that layer is excluded.",
+        "version_note": "The equation numbers agree. See pp. 17–18 in the earlier text.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s00222-023-01184-7.pdf#page=24",
+        "earlier_locator": "(3.13)–(3.19)",
+        "earlier_version": "arXiv 2109.03766v3",
+        "earlier_url": "https://arxiv.org/pdf/2109.03766v3"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume that g is integrable under the law of the endpoint at time n of the reference walk starting from x at time m. The absolute value of the visit coefficient is at most the reference walk expectation of the absolute value of g at the endpoint. A nonzero coefficient requires distinct marked arrival times, all satisfying m < t ≤ n. Each path has exactly n − m arrival times.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.html",
+    "json": "../maps/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.json",
+    "md": "../maps/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.md"
+  },
+  "number": "18.20",
+  "reference": "Theorem 18.20",
+  "topic_number": 18,
+  "ordinal": 20,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalkVisitWeight_support_and_bound",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.20",
+    "title": "Support and bound for a visit coefficient",
+    "reference": "Theorem 18.20",
+    "citation": "[DP, Theorem 18.20]",
+    "citation_latex": "\\cite[Theorem~18.20]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.20",
+    "reference": "Theorem 18.20",
+    "lean_name": "DirectedPolymer.referenceWalkVisitWeight_support_and_bound",
+    "title": "Support and bound for a visit coefficient",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.md",
+      "html": "results/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.html",
+      "json": "results/DirectedPolymer.referenceWalkVisitWeight_support_and_bound.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "categories": [
+      "method"
+    ],
+    "summary": "The polymer expansion separates the walk visit coefficients from the centered exponential weights. The cited modified product uses different site variables.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "35",
+        "role": "Free endpoint expansion",
+        "version": "journal",
+        "locator": "Definition 2.1, p. 3055, and (4.1)–(4.2), p. 3069",
+        "scope": "In the ordered expansion the marked times are distinct and increasing. In the library this is a necessary condition for a nonzero visit coefficient, including when a function of the endpoint changes sign.",
+        "version_note": "The normalization agrees in both versions. The convention of treating the variance as one is discussed after (5.7), p. 3075 in print and p. 21 in the preprint.",
+        "earlier_version": "arXiv 1510.06287v3",
+        "earlier_locator": "Definition 2.1, p. 5, and (4.1)–(4.2), p. 16",
+        "earlier_url": "https://arxiv.org/pdf/1510.06287v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "38",
+        "role": "Expansion over an interval",
+        "version": "journal",
+        "locator": "(2.2), p. 2609, (3.1)–(3.4), p. 2612, and Remark 3.1, p. 2613",
+        "scope": "A path has exactly one position per arrival time. The ordered sum in (3.4) encodes that support condition. For an integrable function of the endpoint the absolute value of a visit coefficient is at most the expectation of the absolute value of the function.",
+        "version_note": "The first transition in (3.4) runs from time zero in both versions. In the journal Remark 3.1 moves to the following page.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(2.2), p. 7, (3.1)–(3.4) and Remark 3.1, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "57",
+        "role": "Earlier expansion",
+        "version": "journal",
+        "locator": "(4)–(6), p. 1217, with the starting point on p. 1218",
+        "scope": "Each term in (6) has strictly increasing marked times. Here the support condition and the bound by the expectation of the absolute value of the endpoint function hold for arbitrary lattice increments.",
+        "version_note": "The modified product in (4) is expanded in (6) in both editions. The normalized exponential weight enters in the proof of Proposition 5.4.",
+        "earlier_version": "arXiv 1202.4398v3",
+        "earlier_locator": "(4)–(6), pp. 6–7",
+        "earlier_url": "https://arxiv.org/pdf/1202.4398v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47",
+        "scope": "The polymer expansion has a conditioned endpoint. Equations (3.3)–(3.4) concern pinning.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "56",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, (3.13)–(3.19), pp. 348–350",
+        "scope": "Equation (3.15) gives the expansion between two points. Equation (3.19) averages the endpoints. Disorder is sampled only at strictly interior times. The library includes the last arrival unless that layer is excluded.",
+        "version_note": "The equation numbers agree. See pp. 17–18 in the earlier text.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s00222-023-01184-7.pdf#page=24",
+        "earlier_locator": "(3.13)–(3.19)",
+        "earlier_version": "arXiv 2109.03766v3",
+        "earlier_url": "https://arxiv.org/pdf/2109.03766v3"
+      }
+    ],
+    "relationship": "Alberts, Khanin and Quastel expand a modified product over arrival times. Their proof of Proposition 5.4 explains how to use the centered exponential weight. Section 7 of Polynomial chaos and scaling limits of disordered systems treats a conditioned endpoint.",
+    "featured": false,
+    "search_filters": []
+  }
+}

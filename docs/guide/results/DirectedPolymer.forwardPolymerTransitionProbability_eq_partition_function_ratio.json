@@ -1,0 +1,211 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio",
+  "kind": "theorem",
+  "title": "Forward transitions from partition functions",
+  "group": "Transitions in each direction",
+  "search_terms": [
+    "Transitions in each direction",
+    "Theorem 1.35",
+    "[DP, Theorem 1.35]",
+    "Forward transitions from partition functions"
+  ],
+  "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+  "lookup": "import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio",
+  "statement": "To reach y at time u from x at time s, multiply the partition function between the two points by the partition function from (u,y) to the terminal condition. Divide by the partition function from (s,x) to that condition. If s = u the first segment is empty. Zero mass contributes zero even when the continuation has infinite mass.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Ordered times and positive weights. The relevant path or bridge law must have positive finite mass. Condition only on events of positive probability.",
+  "qualifications": [
+    "The increment law need not be symmetric. For a backward transition keep the original forward direction of the step probability."
+  ],
+  "declaration": "theorem forwardPolymerTransitionProbability_eq_partition_function_ratio : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (s u N : ℕ) (hsu : s ≤ u) (huN : u ≤ N) (x : LatticeSite d) (v : Option (LatticeSite d))\n    (hp : 0 < partitionFunctionWithTerminalCondition p w s N (hsu.trans huN) x v)\n    (hf : partitionFunctionWithTerminalCondition p w s N (hsu.trans huN) x v ≠ ∞)\n    (y : LatticeSite d),\n  forwardPolymerTransitionProbability p w s u N hsu huN x v hp hf y =\n    pointToPointPartitionFunction p w s u hsu x y *\n      partitionFunctionWithTerminalCondition p w u N huN y v /\n      partitionFunctionWithTerminalCondition p w s N (hsu.trans huN) x v\n)",
+  "examples": [],
+  "proof_idea": "Sum the weights of paths passing through the specified site by multiplying the partition functions before and after the visit. Divide by the total mass for the same terminal condition.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "C. Janjigian and F. Rassoul-Agha",
+      "work": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+      "location": "Journal article · §2, (2.1)–(2.3), p. 674",
+      "scope": "Compare the bridge and the backward transition ratio for up-right paths. Their geometry determines the allowed increments. The library keeps the step probabilities explicit and proves conditional identities for countable path laws with free or prescribed endpoints. This comparison concerns the finite path construction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Christopher Janjigian, Firas Rassoul-Agha",
+          "title": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+          "url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+          "work_id": "4"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "b256b3f1528a4a922b18bd1eb795287aa767e85812dc1c9d0bb8026c81fe745f",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "79a5e79896ad3ab0fa1208cec958272610c6ed454fab60f4b85e0c3db9238a56"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.md",
+    "html": "results/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.html",
+    "json": "results/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.pointToPointPartitionFunction_concatenation",
+    "DirectedPolymer.polymerMeasure_endpoint_probability",
+    "DirectedPolymer.pathSegmentIncrements_given_exterior",
+    "DirectedPolymer.polymerMeasure_past_given_future",
+    "DirectedPolymer.forwardPolymerTransitionProbability_one_step"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolymerAndWalkIdentities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerAndWalkIdentities.B3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "b256b3f1528a4a922b18bd1eb795287aa767e85812dc1c9d0bb8026c81fe745f",
+    "relationship": "Comets and Yoshida describe the forward transition through a ratio of future partition functions. Here the ratio includes the reference transition probability. Conditional statements are restricted to the indicated reachable histories.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, before and at (4.1), p. 1756",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Ordered times and positive weights. The relevant path or bridge law must have positive finite mass. Condition only on events of positive probability. To reach y at time u from x at time s, multiply the partition function between the two points by the partition function from (u,y) to the terminal condition. Divide by the partition function from (s,x) to that condition. If s = u the first segment is empty. Zero mass contributes zero even when the continuation has infinite mass.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.html",
+    "json": "../maps/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.json",
+    "md": "../maps/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.md"
+  },
+  "number": "1.35",
+  "reference": "Theorem 1.35",
+  "topic_number": 1,
+  "ordinal": 35,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.35",
+    "title": "Forward transitions from partition functions",
+    "reference": "Theorem 1.35",
+    "citation": "[DP, Theorem 1.35]",
+    "citation_latex": "\\cite[Theorem~1.35]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.35",
+    "reference": "Theorem 1.35",
+    "lean_name": "DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio",
+    "title": "Forward transitions from partition functions",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.md",
+      "html": "results/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.html",
+      "json": "results/DirectedPolymer.forwardPolymerTransitionProbability_eq_partition_function_ratio.json"
+    },
+    "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The forward transition retains the step probability as well as the ratio of partition functions in the comparison with Comets and Yoshida.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, before and at (4.1), p. 1756",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "relationship": "Comets and Yoshida describe the forward transition through a ratio of future partition functions. Here the ratio includes the reference transition probability. Conditional statements are restricted to the indicated reachable histories.",
+    "featured": false,
+    "search_filters": []
+  }
+}

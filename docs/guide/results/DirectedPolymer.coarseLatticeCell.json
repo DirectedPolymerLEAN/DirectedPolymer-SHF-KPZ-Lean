@@ -1,0 +1,167 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.coarseLatticeCell",
+  "kind": "definition",
+  "title": "Half-open lattice cells",
+  "group": "Cells and polynomial displacement bounds",
+  "search_terms": [
+    "Cells and polynomial displacement bounds",
+    "Definition 2.21",
+    "[DP, Definition 2.21]",
+    "Half-open lattice cells"
+  ],
+  "recommended_import": "DirectedPolymer.WalkBounds",
+  "lookup": "import DirectedPolymer.WalkBounds\n#check DirectedPolymer.coarseLatticeCell",
+  "statement": "For an integer side length ℓ ≥ 1 and lattice label y, the cell I_(y) consists of the sites x satisfying ℓy_(b) ≤ x_(b) < ℓ(y_(b) + 1) in every coordinate b. The lower face is included and the upper face is excluded.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For a statement about simple symmetric walk the increments choose uniformly among the nearest neighbours."
+  ],
+  "assumptions": "For the displacement bounds take i < j. The walk distance is the largest absolute coordinate difference. The second moment controlling it uses the Euclidean norm.",
+  "qualifications": [
+    "The simple symmetric step has squared Euclidean length one regardless of the dimension."
+  ],
+  "declaration": "def coarseLatticeCell {d : ℕ+} (l : ℕ+) (y : LatticeSite d) :\n    Set (LatticeSite d) :=\n  {x | ∀ j : Fin d.val, (l.val : ℤ) * y j ≤ x j ∧\n    x j < (l.val : ℤ) * (y j + 1)}",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "R. Durrett",
+      "work": "Probability: Theory and Examples",
+      "location": "Author copy, version 5, 11 January 2019 · §2.5, Theorem 2.5.5 and proof, p. 84 (PDF p. 92)",
+      "scope": "Kolmogoroff’s Satz I and Durrett’s theorem concern independent centered scalar increments with finite variance. Splitting at the first crossing removes the mixed term in expectation. For vectors the mixed term is an inner product. Bounding the largest coordinate by the Euclidean norm avoids a factor for dimension. The one-step calculation for simple symmetric walk follows from symmetry and unit length.",
+      "review": "Author copy checked",
+      "references": [
+        {
+          "authors": "R. Durrett",
+          "title": "Probability: Theory and Examples",
+          "url": "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf#page=92",
+          "work_id": "14"
+        }
+      ]
+    },
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These proofs use the library’s walk estimates and Mathlib probability inequalities. The weighted threshold combines two library comparisons.",
+  "verification": {
+    "axioms": [],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "646d27a61d32e553da0f59342304d8f0ed789d94403b6f9a498bde1c88a04e01",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "0a55bf7060126ff4b768699ae361db5d15a11b19f12d534460554e16d6736288"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.coarseLatticeCell.md",
+    "html": "results/DirectedPolymer.coarseLatticeCell.html",
+    "json": "results/DirectedPolymer.coarseLatticeCell.json"
+  },
+  "topic": "Random walks and collisions",
+  "related": [
+    "DirectedPolymer.referenceWalk_maximal_displacement_le_of_subgaussian",
+    "DirectedPolymer.referenceWalk_displacement_le_of_subgaussian",
+    "DirectedPolymer.referenceWalk_probability_coarseLatticeCell_le",
+    "DirectedPolymer.kolmogorov_maximal_inequality"
+  ],
+  "available_imports": [
+    "DirectedPolymer.WalkBounds"
+  ],
+  "defining_module": "DirectedPolymer.ReferenceWalk.CoarseLatticeCell",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "646d27a61d32e553da0f59342304d8f0ed789d94403b6f9a498bde1c88a04e01",
+    "relationship": "The half-open intervals in each coordinate assign every lattice site to exactly one cell. The width is a positive integer independent of the dimension.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Cell convention",
+        "version": "journal",
+        "locator": "§3 before (3.1), p. 478, and §4 before (4.1), p. 482",
+        "scope": "The intervals have width equal to the square root of the block duration. On the lattice the last integer allowed in each coordinate is one below the excluded upper boundary. The library permits any positive integer side length in any positive dimension.",
+        "version_note": "Both versions use a square block duration.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "§3 before (3.1), p. 7, and §4 before (4.1), p. 12",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1 after (A.7), p. 30. The paper refers to a separate change-of-measure argument. The half-open cells used in its formalization are an auxiliary convention of the library.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1 after (A.7), p. 30",
+      "relationship": "Auxiliary definition",
+      "reading": "The paper refers to a separate change-of-measure argument. The half-open cells used in its formalization are an auxiliary convention of the library.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "For the displacement bounds take i < j. The walk distance is the largest absolute coordinate difference. The second moment controlling it uses the Euclidean norm. For an integer side length ℓ ≥ 1 and lattice label y, the cell I_(y) consists of the sites x satisfying ℓy_(b) ≤ x_(b) < ℓ(y_(b) + 1) in every coordinate b. The lower face is included and the upper face is excluded.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.coarseLatticeCell.html",
+    "json": "../maps/DirectedPolymer.coarseLatticeCell.json",
+    "md": "../maps/DirectedPolymer.coarseLatticeCell.md"
+  },
+  "number": "2.21",
+  "reference": "Definition 2.21",
+  "topic_number": 2,
+  "ordinal": 21,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.coarseLatticeCell.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.coarseLatticeCell",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "2.21",
+    "title": "Half-open lattice cells",
+    "reference": "Definition 2.21",
+    "citation": "[DP, Definition 2.21]",
+    "citation_latex": "\\cite[Definition~2.21]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

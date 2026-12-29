@@ -1,0 +1,172 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum",
+  "kind": "theorem",
+  "title": "One-step transitions in infinite volume",
+  "group": "Transition laws and initial segments",
+  "search_terms": [
+    "Transition laws and initial segments",
+    "infinite volume",
+    "A2",
+    "Theorem 16.9",
+    "[DP, Theorem 16.9]",
+    "One-step transitions in infinite volume"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum",
+  "statement": "Assume weak disorder at one site. Almost surely all starting limits are positive and finite, every transition row sums to one and the zero-duration transition stays at the start. In one step multiply the reference probability by the normalized weight at arrival and the ratio of the arrival limit to the starting limit.",
+  "setting": [
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment.",
+  "qualifications": [
+    "For the infinite-volume polymer use weak disorder. The decomposition of the limiting partition function itself precedes division by a positive limit."
+  ],
+  "declaration": "theorem infiniteVolumePolymerTransitionProbability_one_step_and_sum : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (hWeak : WeakDisorder p ν β hExp P ω x),\n  ∀ᵐ η ∂P,\n    let ξ := fun j => ω j η\n    let W := normalizedPointToPlanePartitionFunctionLowerLimitFrom p ν β hExp ξ\n    let transition := infiniteVolumePolymerTransitionProbability p ν β hExp ξ\n    ∀ (m : ℕ) (y : LatticeSite d),\n      0 < W m y ∧ W m y < ∞ ∧\n      (∀ (n : ℕ) (hmn : m ≤ n), (∑' z, transition m n hmn y z) = 1) ∧\n      (∀ z, transition m m le_rfl y z = if z = y then 1 else 0) ∧\n      (∀ z, transition m (m+1) (Nat.le_succ m) y z =\n        p (z - y) *\n        ENNReal.ofReal (normalizedGibbsFactor ν β hExp ξ (⟨m+1, Nat.succ_pos m⟩, z)).val *\n        W (m+1) z / W m y)\n)",
+  "examples": [],
+  "proof_idea": "Shift weak disorder to each starting time and site and intersect the countably many events of probability one. The decomposition of the limiting partition function now gives a row sum of one after division by the starting limit. Evaluate the empty path and the single step separately.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida",
+      "work": "Infinite-volume polymers",
+      "location": "Comets and Yoshida, (2.3)–(2.4), p. 1751, (4.1)–(4.3), p. 1756, Proposition 4.3 and (4.7), pp. 1757–1758",
+      "scope": "The paper treats simple symmetric walk with stronger moment hypotheses. The uniform prefix estimate and the results on late meetings involve further arguments.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The construction adapts Etienne Marion’s Mathlib measurability argument for trajectory laws. The library supplies the countable path, renewal and overlap steps.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "a8ad83f094191f3b69c2a20adb1af7bddbd0307416e1a03cab85757abac29f55",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "2fe67c9d84263ccda30aa046ba6def1236f740c7d0afe198935e75a18b53a016"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.md",
+    "html": "results/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.html",
+    "json": "results/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.json"
+  },
+  "topic": "Infinite-volume polymer measures",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability_chapmanKolmogorov",
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation",
+    "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InfiniteVolume.A2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "a8ad83f094191f3b69c2a20adb1af7bddbd0307416e1a03cab85757abac29f55",
+    "relationship": "Comets and Yoshida give finite and infinite transition formulas and convergence on fixed initial segments. Here consistency follows by summing over the intervening endpoint. Countably many starts and fixed prefixes can be handled on a common event. Weak disorder permits division by the positive limiting weight.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "The finite-horizon transition and the infinite-volume transition are given separately. Proposition 4.1 concerns a fixed initial segment in weak disorder.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Assume weak disorder at one site. Almost surely all starting limits are positive and finite, every transition row sums to one and the zero-duration transition stays at the start. In one step multiply the reference probability by the normalized weight at arrival and the ratio of the arrival limit to the starting limit.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.html",
+    "json": "../maps/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.json",
+    "md": "../maps/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.md"
+  },
+  "number": "16.9",
+  "reference": "Theorem 16.9",
+  "topic_number": 16,
+  "ordinal": 9,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "16.9",
+    "title": "One-step transitions in infinite volume",
+    "reference": "Theorem 16.9",
+    "citation": "[DP, Theorem 16.9]",
+    "citation_latex": "\\cite[Theorem~16.9]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "16.9",
+    "reference": "Theorem 16.9",
+    "lean_name": "DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum",
+    "title": "One-step transitions in infinite volume",
+    "topic": "Infinite-volume polymer measures",
+    "pages": {
+      "md": "results/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.md",
+      "html": "results/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.html",
+      "json": "results/DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The finite and infinite transition formulas of Comets and Yoshida are the comparison. Countably many starting sites and fixed prefixes may be handled on a common event.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "The finite-horizon transition and the infinite-volume transition are given separately. Proposition 4.1 concerns a fixed initial segment in weak disorder.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "Comets and Yoshida give finite and infinite transition formulas and convergence on fixed initial segments. Here consistency follows by summing over the intervening endpoint. Countably many starts and fixed prefixes can be handled on a common event. Weak disorder permits division by the positive limiting weight.",
+    "featured": false,
+    "search_filters": []
+  }
+}

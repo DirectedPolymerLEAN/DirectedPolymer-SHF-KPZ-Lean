@@ -1,0 +1,53 @@
+module
+public import DirectedPolymer.MixedSecondMomentsAndOverlap.Proofs.B5
+
+public import DirectedPolymer.ReferenceWalk.DifferenceStepDistribution
+public import DirectedPolymer.FiniteVolume.Overlaps
+public import Mathlib.Probability.Moments.Covariance
+public import Mathlib.Probability.Distributions.Gaussian.Real
+public import Mathlib.Analysis.Normed.Group.Int
+public import Mathlib.Analysis.Normed.Group.Constructions
+public import Mathlib.Data.Finset.Range
+
+public import DirectedPolymer.MixedSecondMomentsAndOverlap.D1
+public import DirectedPolymer.MixedSecondMomentsAndOverlap.D2
+public import DirectedPolymer.MixedSecondMomentsAndOverlap.D3
+public import DirectedPolymer.MixedSecondMomentsAndOverlap.D4
+
+set_option autoImplicit false
+set_option linter.unusedVariables false
+open MeasureTheory ProbabilityTheory Filter
+open scoped BigOperators Classical ENNReal NNReal Topology
+universe u
+namespace DirectedPolymer.Internal.MixedSecondMomentsAndOverlap.Providers
+@[expose] public section
+
+theorem expected_full_path_overlap_ge_of_finite_second_moment : (
+∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]
+  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]
+  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)
+  (P : Measure Ω) [IsProbabilityMeasure P]
+  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)
+  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)
+  (x : LatticeSite d) (N : ℕ+),
+  let W : ℕ → Ω → ℝ≥0∞ := fun n η =>
+    normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η) 0 n (Nat.zero_le _) x
+  let w := fun η => gibbsFactor β (fun j => ω j η)
+  let R : Ω → ℝ := fun η =>
+    if hf : pointToPlanePartitionFunction p (w η) 0 N (Nat.zero_le _) x ≠ ∞ then
+      expectedIntervalOverlap p (w η) 0 N (Nat.zero_le _) x hf 1 N
+        (Nat.zero_le _) N.property le_rfl
+    else 0
+  let χ := normalizedDisorderWeightVariance ν β hExp
+  let b := ∫ η, (W N η).toReal ^ 2 ∂P
+  let GN := ∑ k ∈ Finset.Icc 1 (N : ℕ), (referenceWalkCollisionProbability p k).toReal
+  χ < ⊤ →
+  (∀ᵐ η ∂P, 0 < W N η ∧ W N η < ⊤ ∧
+    pointToPlanePartitionFunction p (w η) 0 N (Nat.zero_le _) x ≠ ∞) ∧
+  Integrable R P ∧ Integrable (fun η => (W N η).toReal ^ 2) P ∧ 0 < b ∧
+  GN / ((N : ℝ) * b) ≤ ∫ η, R η ∂P
+) :=
+  @DirectedPolymer.Internal.MixedSecondMomentsAndOverlap.Proofs.expected_full_path_overlap_ge_of_finite_second_moment
+
+end
+end DirectedPolymer.Internal.MixedSecondMomentsAndOverlap.Providers

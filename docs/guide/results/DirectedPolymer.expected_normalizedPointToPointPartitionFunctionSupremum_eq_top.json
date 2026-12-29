@@ -1,0 +1,201 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+  "kind": "theorem",
+  "title": "Infinite expectation of the supremum of normalized point-to-point partition functions",
+  "group": "Comparing the two maxima",
+  "search_terms": [
+    "Comparing the two maxima",
+    "strong disorder gap",
+    "B6",
+    "Theorem 19.26",
+    "[DP, Theorem 19.26]",
+    "Infinite mean of the supremum of the normalized point-to-point partition function over all durations and endpoints"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.B6",
+  "lookup": "import DirectedPolymer.Frozen.StrongDisorderGap.B6\n#check DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+  "statement": "Under strong disorder with σ(β)² G > 1, the supremum of the normalized point-to-point partition function over all durations and all endpoints has infinite expectation for each fixed start.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Assume strong disorder and σ(β)² G > 1.",
+  "qualifications": [
+    "The two suprema range over durations. Only the point-to-point supremum includes optimization over the endpoint."
+  ],
+  "declaration": "theorem expected_normalizedPointToPointPartitionFunctionSupremum_eq_top : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d) (_hStrong : StrongDisorder p ν β hExp P ω x)\n  (_hStrict : 1 < normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p),\n  (∫⁻ η, (⨆ L : ℕ, normalizedPointToPointPartitionFunctionSupremum p ν β hExp (fun j => ω j η) m L x) ∂P) = ∞\n)",
+  "examples": [],
+  "proof_idea": "In strong disorder the all-time supremum of the normalized free-endpoint partition functions has infinite mean. If the corresponding fixed-endpoint supremum had finite mean, the uniform comparison at finite horizons and monotone convergence would contradict this divergence.",
+  "construction": null,
+  "comparison": "Manuscript comparison · Related argument",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin",
+      "work": "Endpoint maxima and the strong-disorder threshold",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106",
+      "scope": "For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library adapts Path Overlap proofs for the martingale, truncation, restart and maximum estimates. Retain the companion and upstream credits.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "12ccf24d31de5bb970127b24cce2882a0125e138b5afdb0b2c03007a8a76cd12",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "dd21bee2251fb143035ea00451012d87c9625ee1cf14d7f78c9a8a35d5265ef7"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.md",
+    "html": "results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.html",
+    "json": "results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds",
+    "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform",
+    "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison",
+    "DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.StrongDisorderGap.B6"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.StrongDisorderGap.B6",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "12ccf24d31de5bb970127b24cce2882a0125e138b5afdb0b2c03007a8a76cd12",
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, paragraph before (A.5), p. 29.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, paragraph before (A.5), p. 29",
+      "relationship": "Direct extension",
+      "reading": "Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Assume strong disorder and σ(β)² G > 1. Under strong disorder with σ(β)² G > 1, the supremum of the normalized point-to-point partition function over all durations and all endpoints has infinite expectation for each fixed start.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.html",
+    "json": "../maps/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.json",
+    "md": "../maps/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.md"
+  },
+  "number": "19.26",
+  "reference": "Theorem 19.26",
+  "topic_number": 19,
+  "ordinal": 26,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.26",
+    "title": "Infinite expectation of the supremum of normalized point-to-point partition functions",
+    "reference": "Theorem 19.26",
+    "citation": "[DP, Theorem 19.26]",
+    "citation_latex": "\\cite[Theorem~19.26]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.26",
+    "reference": "Theorem 19.26",
+    "lean_name": "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+    "title": "Infinite expectation of the supremum of normalized point-to-point partition functions",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.md",
+      "html": "results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.html",
+      "json": "results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.B6",
+    "categories": [
+      "manuscript",
+      "method"
+    ],
+    "summary": "Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, paragraph before (A.5), p. 29",
+      "relationship": "Direct extension",
+      "reading": "Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.",
+      "posted_version": null
+    }
+  }
+}

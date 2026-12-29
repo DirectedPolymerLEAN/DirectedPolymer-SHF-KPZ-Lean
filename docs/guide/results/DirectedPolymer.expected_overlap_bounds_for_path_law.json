@@ -1,0 +1,206 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.expected_overlap_bounds_for_path_law",
+  "kind": "theorem",
+  "title": "Maximal overlap for a countable path law",
+  "group": "Locations of high overlap",
+  "search_terms": [
+    "Locations of high overlap",
+    "Theorem 6.9",
+    "[DP, Theorem 6.9]",
+    "Localization for a countable law on paths",
+    "Maximal overlap for a countable path law"
+  ],
+  "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+  "lookup": "import DirectedPolymer.LocalizationAndBridges\n#check DirectedPolymer.expected_overlap_bounds_for_path_law",
+  "statement": "For a countable path law on a countable state space, the supremum of mean matching probabilities over any set containing its support lies between the expected overlap and its square root. The observation times form a finite nonempty family.",
+  "setting": [
+    "At each observation index the position map sends a path to a state."
+  ],
+  "assumptions": "Use a probability mass function on countably many paths, a countable state space, a finite nonempty set of observation indices and a set of paths containing the support.",
+  "qualifications": [
+    "This is an abstract estimate for a path law. It does not require polymer weights."
+  ],
+  "declaration": "theorem expected_overlap_bounds_for_path_law : (\n∀ {α X ι : Type} [Countable α] [Countable X] [Fintype ι] [Nonempty ι]\n    (μ : PMF α) (position : ι → α → X) (S : Set α) (_hS : μ.support ⊆ S),\n  let r : α → ℝ := fun a =>\n    (∑ k : ι, (PMF.map (position k) μ (position k a)).toReal) / (Fintype.card ι : ℝ)\n  let R : ℝ :=\n    (∑ k : ι, ∑' y : X, (PMF.map (position k) μ y).toReal ^ 2) / (Fintype.card ι : ℝ)\n  (⨆ a : S, r a.val) ^ 2 ≤ R ∧ R ≤ (⨆ a : S, r a.val)\n)",
+  "examples": [],
+  "proof_idea": "The average over paths gives the lower bound for the supremum because the allowed set contains the support. At each time the squared probability of a chosen site is at most the sum of squared marginal probabilities. Cauchy–Schwarz in time gives the upper bound.",
+  "construction": null,
+  "comparison": "Different setting · Manuscript comparison",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These definitions and proofs extend the library’s finite-volume path construction and visit identities.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "3bd88a886afe979380d2303888aa2d3b119a5050efed72a664f635c0ee80de78",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "9818b9297e5ca638a4df73e596111f6ac2c0342774f9c1856706b2a8e9f6cd6c"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.expected_overlap_bounds_for_path_law.md",
+    "html": "results/DirectedPolymer.expected_overlap_bounds_for_path_law.html",
+    "json": "results/DirectedPolymer.expected_overlap_bounds_for_path_law.json"
+  },
+  "topic": "Visits and overlap",
+  "related": [
+    "DirectedPolymer.conditionalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths",
+    "DirectedPolymer.pathSegmentIncrements",
+    "DirectedPolymer.conditionalOverlap_sq_le_expectedIntervalOverlap"
+  ],
+  "available_imports": [
+    "DirectedPolymer.LocalizationAndBridges"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.LocalizationAndBridges.L0",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "3bd88a886afe979380d2303888aa2d3b119a5050efed72a664f635c0ee80de78",
+    "relationship": "Chatterjee compares overlap with the best deterministic target. Here the path law can be countable and the observation times form the specified finite family. Taking a supremum requires no prior existence of a maximizer.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Deterministic overlap comparison",
+        "version": "journal",
+        "locator": "Definition 1.1 and (1.1), p. 704, Proposition 1.4, p. 705, proof pp. 707–708",
+        "scope": "Chatterjee maximizes over the finite nearest-neighbor path space. The library takes a supremum over any set containing the support of a countable law and uses a nonempty finite family of observations. Neither localization at low temperature nor a maximizer is assumed.",
+        "version_note": "The proposition concerns a probability law on paths. The disorder assumptions for Theorem 1.5 play no role.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "Definition 1.1, (1.1) and Proposition 1.4, p. 2, proof p. 6",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (2.2), pp. 3 and 7. The library bounds the supremum over permitted target paths for a countable path law. The paper’s simultaneous choice of a family of favorite paths in Section 5 involves a different requirement.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.11) and (2.2), pp. 3 and 7",
+      "relationship": "Related inequality",
+      "reading": "The library bounds the supremum over permitted target paths for a countable path law. The paper’s simultaneous choice of a family of favorite paths in Section 5 involves a different requirement.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use a probability mass function on countably many paths, a countable state space, a finite nonempty set of observation indices and a set of paths containing the support. For a countable path law on a countable state space, the supremum of mean matching probabilities over any set containing its support lies between the expected overlap and its square root. The observation times form a finite nonempty family.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.expected_overlap_bounds_for_path_law.html",
+    "json": "../maps/DirectedPolymer.expected_overlap_bounds_for_path_law.json",
+    "md": "../maps/DirectedPolymer.expected_overlap_bounds_for_path_law.md"
+  },
+  "number": "6.9",
+  "reference": "Theorem 6.9",
+  "topic_number": 6,
+  "ordinal": 9,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.expected_overlap_bounds_for_path_law.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.expected_overlap_bounds_for_path_law",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "6.9",
+    "title": "Maximal overlap for a countable path law",
+    "reference": "Theorem 6.9",
+    "citation": "[DP, Theorem 6.9]",
+    "citation_latex": "\\cite[Theorem~6.9]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "6.9",
+    "reference": "Theorem 6.9",
+    "lean_name": "DirectedPolymer.expected_overlap_bounds_for_path_law",
+    "title": "Maximal overlap for a countable path law",
+    "topic": "Visits and overlap",
+    "pages": {
+      "md": "results/DirectedPolymer.expected_overlap_bounds_for_path_law.md",
+      "html": "results/DirectedPolymer.expected_overlap_bounds_for_path_law.html",
+      "json": "results/DirectedPolymer.expected_overlap_bounds_for_path_law.json"
+    },
+    "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+    "categories": [
+      "setting",
+      "manuscript"
+    ],
+    "summary": "The path law may be countable. Taking a supremum over paths avoids assuming an optimizing path exists.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "5",
+        "role": "Deterministic overlap comparison",
+        "version": "journal",
+        "locator": "Definition 1.1 and (1.1), p. 704, Proposition 1.4, p. 705, proof pp. 707–708",
+        "scope": "Chatterjee maximizes over the finite nearest-neighbor path space. The library takes a supremum over any set containing the support of a countable law and uses a nonempty finite family of observations. Neither localization at low temperature nor a maximizer is assumed.",
+        "version_note": "The proposition concerns a probability law on paths. The disorder assumptions for Theorem 1.5 play no role.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "Definition 1.1, (1.1) and Proposition 1.4, p. 2, proof p. 6",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Chatterjee compares overlap with the best deterministic target. Here the path law can be countable and the observation times form the specified finite family. Taking a supremum requires no prior existence of a maximizer.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.11) and (2.2), pp. 3 and 7",
+      "relationship": "Related inequality",
+      "reading": "The library bounds the supremum over permitted target paths for a countable path law. The paper’s simultaneous choice of a family of favorite paths in Section 5 involves a different requirement.",
+      "posted_version": null
+    }
+  }
+}

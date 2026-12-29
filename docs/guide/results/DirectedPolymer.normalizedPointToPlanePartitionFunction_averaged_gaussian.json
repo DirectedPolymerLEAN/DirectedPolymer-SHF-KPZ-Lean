@@ -1,0 +1,196 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian",
+  "kind": "theorem",
+  "title": "Moment bounds for partition functions averaged over starting sites in Gaussian disorder",
+  "group": "Convex functions of Gaussian variables",
+  "search_terms": [
+    "Convex functions of Gaussian variables",
+    "gaussian partition function",
+    "P3",
+    "Theorem 15.13",
+    "[DP, Theorem 15.13]",
+    "A Gaussian partition function averaged over starting sites",
+    "Moment bounds for polymers in Gaussian disorder averaged over starting sites"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.GaussianPartitionFunction.P3",
+  "lookup": "import DirectedPolymer.Frozen.GaussianPartitionFunction.P3\n#check DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian",
+  "statement": "For independent Gaussian disorder of any common mean and variance v ≥ 0, the average W over starting sites has mean one and log W has a law of Ehrhard type. The variance and negative moment bounds apply for every real β, with E[W²] ≤ exp((n − m)vβ²) for every walk and starting distribution.",
+  "setting": [
+    "The independent site variables have a common Gaussian distribution. The parameter v is its variance."
+  ],
+  "assumptions": "The distribution of the initial site is fixed independently of the field. The mean of the Gaussian disorder is arbitrary and the variance may be zero.",
+  "qualifications": [
+    "The average over starting sites is taken before the logarithm."
+  ],
+  "declaration": "theorem normalizedPointToPlanePartitionFunction_averaged_gaussian : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p π : PMF (LatticeSite d)) (μ : ℝ) (v : ℝ≥0) (β : ℝ)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P (gaussianReal μ v))\n  (m n : ℕ) (hmn : m ≤ n),\n  let W : Ω → ℝ≥0∞ := fun η =>\n    ∑' x : LatticeSite d, π x * normalizedPointToPlanePartitionFunction p\n      (gaussianReal μ v) β (integrable_exp_mul_gaussianReal β)\n      (fun j => ω j η) m n hmn x\n  let F : Ω → ℝ := fun η => Real.log (W η).toReal\n  AEMeasurable W P ∧ (∀ᵐ η ∂P, 0 < W η ∧ W η < ⊤) ∧\n  Integrable (fun η => (W η).toReal) P ∧ (∫ η, (W η).toReal ∂P) = 1 ∧\n  IsEhrhardType (P.map F) ∧\n  Integrable (fun η => (F η) ^ 2) P ∧\n  Var[F; P] ≤ -2 * (∫ η, F η ∂P) ∧\n  (∀ q : ℝ, 0 ≤ q →\n    Integrable (fun η => (W η).toReal ^ (-q)) P ∧\n    Real.log (∫ η, (W η).toReal ^ (-q) ∂P) ≤\n      -q * (∫ η, F η ∂P) + q ^ 2 / 2 * Var[F; P]) ∧\n  Integrable (fun η => (W η).toReal ^ 2) P ∧\n  (∫ η, (W η).toReal ^ 2 ∂P) ≤ Real.exp (((n - m : ℕ) : ℝ) * (v : ℝ) * β ^ 2) ∧\n  -2 * (∫ η, F η ∂P) ≤ Real.log (∫ η, (W η).toReal ^ 2 ∂P) ∧\n  ∀ q : ℝ, 0 ≤ q → (∫ η, (W η).toReal ^ (-q) ∂P) ≤\n    (∫ η, (W η).toReal ^ 2 ∂P) ^ (q * (q + 1) / 2)\n)",
+  "examples": [],
+  "proof_idea": "Expand the average over starting sites and paths. The mean is one because each normalized path weight has mean one. For finite sums the logarithm is a convex function of finitely many Gaussian coordinates. Pass to the countable sum using closure under weak convergence. For a fixed start two paths can meet at most once per step, giving the second moment bound. Jensen’s inequality preserves it under averaging over starts. Apply the moment bounds for laws of Ehrhard type.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Berger and coauthors · Liu and Xie",
+      "work": "Averaged partition functions in a Gaussian field",
+      "location": "2610.31614v1, (2.4)–(2.5), Lemma 3.2 and §§3.3–3.4 · Liu and Xie, Lemma 3.1",
+      "scope": "The countable starting distribution requires approximation. The statement also covers a degenerate Gaussian field.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=16",
+          "work_id": "24"
+        },
+        {
+          "authors": "Ziyang Liu, Zuodi Xie",
+          "title": "Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC",
+          "url": "https://arxiv.org/pdf/2609.12820v1",
+          "work_id": "39"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Scott Armstrong’s log-sum-exp argument and Gaussian convexity formalization are used together with local approximation and collision estimates.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "f4f3210ae88a1cd6ca323defd9e1a8d6bf8c195270e30878663382f48f5d1a84",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "24e0a9b66b71d674b8f9f81ceae298e2d0bbf1875d349090f0bc2970c10cb7fa"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.isEhrhardType_normalized_moment_bounds",
+    "DirectedPolymer.polymer_collision_exponential_moment_and_full_path_overlap_gaussian",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.GaussianPartitionFunction.P3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GaussianPartitionFunction.P3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "f4f3210ae88a1cd6ca323defd9e1a8d6bf8c195270e30878663382f48f5d1a84",
+    "relationship": "Liu and Xie consider finite sums with positive coefficients. The library also allows a countable average over starting sites, with the endpoint free. Finiteness of the first and second moments follows from the Gaussian model. No additional moment hypothesis on this average is needed.",
+    "citations": [
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 3.1, p. 17 in v1 and v2, and (3.1), p. 17 in v2",
+        "scope": "Version 1 treats dimension two and version 2 states the result in general dimension. The authors use simple symmetric walk and positive inverse temperature. A prescribed endpoint must be reachable to take the logarithm of its partition function. Formula (3.1) in version 2 omits the terminal weight. To match the last weighted arrival here, end their walk one step later and sum over its final site. The last unweighted transition then sums to one.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      },
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "(2.4)–(2.5), Lemma 3.2 and §§3.3–3.4",
+        "scope": "The planar model supplies an example of averaging over initial sites. Here the walk, duration and distribution of the initial site are arbitrary under the stated assumptions."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "The distribution of the initial site is fixed independently of the field. The mean of the Gaussian disorder is arbitrary and the variance may be zero. For independent Gaussian disorder of any common mean and variance v ≥ 0, the average W over starting sites has mean one and log W has a law of Ehrhard type. The variance and negative moment bounds apply for every real β, with E[W²] ≤ exp((n − m)vβ²) for every walk and starting distribution.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.md"
+  },
+  "number": "15.13",
+  "reference": "Theorem 15.13",
+  "topic_number": 15,
+  "ordinal": 13,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.13",
+    "title": "Moment bounds for partition functions averaged over starting sites in Gaussian disorder",
+    "reference": "Theorem 15.13",
+    "citation": "[DP, Theorem 15.13]",
+    "citation_latex": "\\cite[Theorem~15.13]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.13",
+    "reference": "Theorem 15.13",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian",
+    "title": "Moment bounds for partition functions averaged over starting sites in Gaussian disorder",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.GaussianPartitionFunction.P3",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The library allows any starting probability distribution and any finite time interval, including one of length zero. For independent Gaussian disorder it proves the moment bounds uniformly over the walk and starting laws at fixed duration, variance and inverse temperature.",
+    "status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "citations": [
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 3.1, p. 17 in v1 and v2, and (3.1), p. 17 in v2",
+        "scope": "Version 1 treats dimension two and version 2 states the result in general dimension. The authors use simple symmetric walk and positive inverse temperature. A prescribed endpoint must be reachable to take the logarithm of its partition function. Formula (3.1) in version 2 omits the terminal weight. To match the last weighted arrival here, end their walk one step later and sum over its final site. The last unweighted transition then sums to one.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      },
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "(2.4)–(2.5), Lemma 3.2 and §§3.3–3.4",
+        "scope": "The planar model supplies an example of averaging over initial sites. Here the walk, duration and distribution of the initial site are arbitrary under the stated assumptions."
+      }
+    ],
+    "relationship": "Liu and Xie consider finite sums with positive coefficients. The library also allows a countable average over starting sites, with the endpoint free. Finiteness of the first and second moments follows from the Gaussian model. No additional moment hypothesis on this average is needed.",
+    "featured": false,
+    "search_filters": []
+  }
+}

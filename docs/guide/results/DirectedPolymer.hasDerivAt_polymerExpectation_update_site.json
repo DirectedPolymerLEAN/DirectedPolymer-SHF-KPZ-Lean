@@ -1,0 +1,223 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.hasDerivAt_polymerExpectation_update_site",
+  "kind": "theorem",
+  "title": "Single-site derivative of a polymer expectation",
+  "group": "Differentiating at a single site",
+  "search_terms": [
+    "derivative",
+    "sensitivity",
+    "site perturbation",
+    "Differentiating at a single site",
+    "Theorem 1.28",
+    "[DP, Theorem 1.28]",
+    "Differentiating a polymer expectation",
+    "Single-site derivative of a polymer expectation"
+  ],
+  "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+  "lookup": "import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.hasDerivAt_polymerExpectation_update_site",
+  "statement": "For a fixed bounded real function of the path, differentiate its expectation as a single disorder value varies. At each replacement value the derivative is β times the covariance of the function with the visit indicator under the corresponding polymer law. The function itself stays fixed.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Use Gibbs weights and a positive finite partition function under the selected terminal condition. When a coordinate varies all other coordinates and the observable stay fixed.",
+  "qualifications": [
+    "Derivative sums concern arrival times. An overlap interval in the separate definition may also include the initial time."
+  ],
+  "declaration": "theorem hasDerivAt_polymerExpectation_update_site : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (β : ℝ) (ω : ℕ+ × LatticeSite d → ℝ)\n    (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d) (v : Option (LatticeSite d))\n    (hp : 0 < partitionFunctionWithTerminalCondition p (gibbsFactor β ω) m N hmN x v)\n    (hf : partitionFunctionWithTerminalCondition p (gibbsFactor β ω) m N hmN x v ≠ ∞)\n    (k : ℕ+) (hmk : m < (k : ℕ)) (hkN : (k : ℕ) ≤ N) (y : LatticeSite d)\n    (F : PathIncrements d (N - m) → ℝ) (hF : ∃ C : ℝ, ∀ a, |F a| ≤ C),\n  let w := fun r : ℝ => gibbsFactor β (Function.update ω (k, y) r)\n  let hit := fun a : PathIncrements d (N - m) =>\n    pathPosition m N x a ⟨k.val, hmk.le, hkN⟩ = y\n  ∃ (hp' : ∀ r : ℝ, 0 < partitionFunctionWithTerminalCondition p (w r) m N hmN x v)\n    (hf' : ∀ r : ℝ, partitionFunctionWithTerminalCondition p (w r) m N hmN x v ≠ ∞),\n    let μ := fun r : ℝ =>\n      polymerMeasureWithTerminalCondition p (w r) m N hmN x v (hp' r) (hf' r)\n    let E := fun r : ℝ => ∑' a, (μ r a).toReal * F a\n    ∀ r : ℝ, HasDerivAt E\n      (β * ((∑' a, if hit a then (μ r a).toReal * F a else 0) -\n        E r * ∑' a, if hit a then (μ r a).toReal else 0)) r\n)",
+  "examples": [],
+  "proof_idea": "Differentiate the ratio defining the expectation. The numerator contributes the expectation of the observable times the visit indicator. Differentiating the denominator subtracts the product of their expectations, with the same factor of inverse temperature.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    },
+    {
+      "authors": "F. Caravenna, R. Sun and N. Zygouras",
+      "work": "The two-dimensional KPZ equation in the entire subcritical regime",
+      "location": "(1.21)–(1.22), p. 1091 · (2.1), p. 1092 · (3.5)–(3.6), p. 1096 · proof of Lemma 3.3, display after (3.22), p. 1098",
+      "scope": "Caravenna, Sun and Zygouras count meetings at the sites where disorder acts. To observe only part of a path under the full law, keep every weight and select the gradient components in the interval. The squared gradient sum gives the expected meeting count times the square of the inverse temperature. Divide the count by the number of times to obtain the expected fraction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The two-dimensional KPZ equation in the entire subcritical regime",
+          "url": "https://doi.org/10.1214/19-aop1383",
+          "work_id": "6"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "57a6c2e1809e885f855d29441db18e9fdfb32146e9ff916b2a7d71d4c38e72af",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "631f1dd86b3659525618a744e3a206fed96e29d02bec70737efe5e031592d384"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.md",
+    "html": "results/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.html",
+    "json": "results/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.partitionFunction_mul_site_weight",
+    "DirectedPolymer.expectedIntervalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths",
+    "DirectedPolymer.hasDerivAt_log_partitionFunction_update_site",
+    "DirectedPolymer.sum_sq_deriv_log_partitionFunction_eq_sum_sq_visit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolymerAndWalkIdentities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerAndWalkIdentities.A5",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "57a6c2e1809e885f855d29441db18e9fdfb32146e9ff916b2a7d71d4c38e72af",
+    "relationship": "The path observable is held fixed when differentiating. Visit indicators are a special case.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Site differentiation",
+        "version": "journal",
+        "locator": "§1.2, p. 705, proof of Lemma 2.6, pp. 712–713, and proof of Lemma 2.7, p. 713",
+        "scope": "The visit indicator gives the derivative in Lemma 2.6 as a special case. For any fixed bounded path observable the library obtains the covariance with the visit indicator times the inverse temperature. If the observable also varies, as in the weighted sum in Lemma 2.7, its own derivative must be added.",
+        "version_note": "The displayed visit derivative appears in the proof of Lemma 2.6.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§1.2, p. 3, proof of Lemma 2.6, p. 11, and proof of Lemma 2.7, p. 12",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Differentiation at one site",
+        "version": "journal",
+        "locator": "(2.1), p. 1092, and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "Differentiating a normalized expectation requires differentiating both numerator and denominator. For a fixed bounded observable the result is the inverse temperature times its covariance with the visit indicator. The paper differentiates the logarithm of the partition function.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(2.1), p. 7, and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use Gibbs weights and a positive finite partition function under the selected terminal condition. When a coordinate varies all other coordinates and the observable stay fixed. For a fixed bounded real function of the path, differentiate its expectation as a single disorder value varies. At each replacement value the derivative is β times the covariance of the function with the visit indicator under the corresponding polymer law. The function itself stays fixed.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.html",
+    "json": "../maps/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.json",
+    "md": "../maps/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.md"
+  },
+  "number": "1.28",
+  "reference": "Theorem 1.28",
+  "topic_number": 1,
+  "ordinal": 28,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.hasDerivAt_polymerExpectation_update_site",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.28",
+    "title": "Single-site derivative of a polymer expectation",
+    "reference": "Theorem 1.28",
+    "citation": "[DP, Theorem 1.28]",
+    "citation_latex": "\\cite[Theorem~1.28]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.28",
+    "reference": "Theorem 1.28",
+    "lean_name": "DirectedPolymer.hasDerivAt_polymerExpectation_update_site",
+    "title": "Single-site derivative of a polymer expectation",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.md",
+      "html": "results/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.html",
+      "json": "results/DirectedPolymer.hasDerivAt_polymerExpectation_update_site.json"
+    },
+    "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+    "categories": [
+      "method"
+    ],
+    "summary": "The differentiation in the cited work concerns the Gibbs weights. Here the dependence on a single disorder variable is isolated before any averaging.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "5",
+        "role": "Site differentiation",
+        "version": "journal",
+        "locator": "§1.2, p. 705, proof of Lemma 2.6, pp. 712–713, and proof of Lemma 2.7, p. 713",
+        "scope": "The visit indicator gives the derivative in Lemma 2.6 as a special case. For any fixed bounded path observable the library obtains the covariance with the visit indicator times the inverse temperature. If the observable also varies, as in the weighted sum in Lemma 2.7, its own derivative must be added.",
+        "version_note": "The displayed visit derivative appears in the proof of Lemma 2.6.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§1.2, p. 3, proof of Lemma 2.6, p. 11, and proof of Lemma 2.7, p. 12",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Differentiation at one site",
+        "version": "journal",
+        "locator": "(2.1), p. 1092, and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "Differentiating a normalized expectation requires differentiating both numerator and denominator. For a fixed bounded observable the result is the inverse temperature times its covariance with the visit indicator. The paper differentiates the logarithm of the partition function.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(2.1), p. 7, and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "The path observable is held fixed when differentiating. Visit indicators are a special case.",
+    "featured": false,
+    "search_filters": []
+  }
+}

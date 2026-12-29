@@ -1,0 +1,163 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weightWithoutTimeLayer",
+  "kind": "definition",
+  "title": "Removal of one time layer",
+  "group": "Removing a time layer",
+  "search_terms": [
+    "Removing a time layer",
+    "Definition 6.19",
+    "[DP, Definition 6.19]",
+    "Removing one time layer",
+    "Removal of one time layer"
+  ],
+  "recommended_import": "DirectedPolymer.OverlapAndLayerRemoval",
+  "lookup": "import DirectedPolymer.OverlapAndLayerRemoval\n#check DirectedPolymer.weightWithoutTimeLayer",
+  "statement": "At positive time k replace every site weight by one. At all other times keep the original weight. The number and order of the walk increments stay fixed.",
+  "setting": [
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."
+  ],
+  "assumptions": "Fix any positive weights and a positive integer time.",
+  "qualifications": [
+    "The walk still takes its step at that time. This entry defines an operation. It supplies no estimate on its own."
+  ],
+  "declaration": "noncomputable def weightWithoutTimeLayer {d : ℕ+}\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r}) (k : ℕ+) :\n    ℕ+ × LatticeSite d → {r : ℝ // 0 < r} :=\n  fun j => if j.1 = k then ⟨1, zero_lt_one⟩ else w j",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "Q. Liu and F. Watbled",
+      "work": "Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment",
+      "location": "Stochastic Processes and their Applications 119 · Theorem 1.4, p. 3105 · Theorem 6.1, (6.4)–(6.5), p. 3120 · Lemma 6.4 and proof, pp. 3121–3122",
+      "scope": "For simple random walk, Liu and Watbled remove one time layer to bound a conditional exponential moment. In print, (6.9) is the martingale decomposition and (6.10) is the conditional estimate. The paper assumes the full two-sided moment. The library allows a smaller exponent in the opposite direction. The maximum bound follows by summing over signs and intervals.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Quansheng Liu, Frédérique Watbled",
+          "title": "Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment",
+          "url": "https://doi.org/10.1016/j.spa.2009.05.001",
+          "work_id": "18"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "This definition belongs to the library’s work on time layers. Compare the distinct role of omission in the cited concentration proof.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "074eea643668e80deef65fcf292ec3b7a714511e15ee6f3ae7c17ab79370784d",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "3fb921bd34163e2e682a9e5aa982ceafed30a7438092d7a502e3b2dc28a8a20d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weightWithoutTimeLayer.md",
+    "html": "results/DirectedPolymer.weightWithoutTimeLayer.html",
+    "json": "results/DirectedPolymer.weightWithoutTimeLayer.json"
+  },
+  "topic": "Visits and overlap",
+  "related": [
+    "DirectedPolymer.pathWeight",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.OverlapAndLayerRemoval"
+  ],
+  "defining_module": "DirectedPolymer.OverlapAndLayerRemoval.WeightWithoutTimeLayer",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "074eea643668e80deef65fcf292ec3b7a714511e15ee6f3ae7c17ab79370784d",
+    "relationship": "The layer removal step is part of the martingale argument in Liu and Watbled. A path uses one site in the removed layer. Restoring the layer therefore amounts to taking a weighted mean.",
+    "citations": [
+      {
+        "work": "18",
+        "role": "Removal of a layer",
+        "version": "journal",
+        "locator": "Proof of Lemma 6.4, (6.13)–(6.16), pp. 3121–3122",
+        "scope": "The factor at one arrival time is omitted, while all steps of the walk are retained. Restoring the layer gives a probability-weighted sum of its site weights. The earlier proof of Comets, Shiga and Yoshida also removes a layer.",
+        "version_note": "The logarithmic ratio in preprint (6.12) is (6.14) in print.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "Proof of Lemma 6.4, (6.12) and the following weighted sum, p. 17",
+        "earlier_version": "arXiv 0812.1719v1",
+        "earlier_url": "https://arxiv.org/pdf/0812.1719v1"
+      },
+      {
+        "work": "11",
+        "role": "Earlier simple walk comparison",
+        "version": "journal",
+        "locator": "Proposition 2.5, p. 710, and §6, pp. 720–721",
+        "scope": "The proof removes the time layer in a martingale difference and restores it by a weighted sum. The comparison here is the removal step.",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, before (3.15) and in (3.17), pp. 13–14. A missing layer contributes the factor one, including removal of its normalization. The original path still takes a step at that time.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Lemma 3.3, before (3.15) and in (3.17), pp. 13–14",
+      "relationship": "Definition",
+      "reading": "A missing layer contributes the factor one, including removal of its normalization. The original path still takes a step at that time.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Fix any positive weights and a positive integer time. At positive time k replace every site weight by one. At all other times keep the original weight. The number and order of the walk increments stay fixed.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weightWithoutTimeLayer.html",
+    "json": "../maps/DirectedPolymer.weightWithoutTimeLayer.json",
+    "md": "../maps/DirectedPolymer.weightWithoutTimeLayer.md"
+  },
+  "number": "6.19",
+  "reference": "Definition 6.19",
+  "topic_number": 6,
+  "ordinal": 19,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weightWithoutTimeLayer.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weightWithoutTimeLayer",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "6.19",
+    "title": "Removal of one time layer",
+    "reference": "Definition 6.19",
+    "citation": "[DP, Definition 6.19]",
+    "citation_latex": "\\cite[Definition~6.19]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+  "kind": "theorem",
+  "title": "Expansion of weighted sums of products",
+  "group": "Products indexed by sets",
+  "search_terms": [
+    "Products indexed by sets",
+    "polynomial chaos",
+    "PC3_1",
+    "Theorem 18.15",
+    "[DP, Theorem 18.15]",
+    "Expanding weighted sums of products",
+    "Expansion of weighted sums of products"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC3_1",
+  "lookup": "import DirectedPolymer.Frozen.PolynomialChaos.PC3_1\n#check DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+  "statement": "Weight each finite set S by a real coefficient c and multiply the factors 1 + ξ_i over S. If the sum of |c| times the product of √(1 + v_i) over S is finite, the series converges absolutely almost surely. Its coefficient at A sums c over sets containing A, and its mean is the sum of c.",
+  "setting": [
+    "An inclusion coefficient sums the weights of sets containing the specified finite set."
+  ],
+  "assumptions": "Use independent centered square-integrable coordinates. The absolute weight of each set, multiplied by the product over its coordinates of the square roots of one plus their variances, must be summable over the family. The family is indexed, so sets may repeat and the coefficients may have either sign.",
+  "qualifications": [
+    "The sets may overlap. The coefficient of the empty set is the sum of the weights and gives the mean."
+  ],
+  "declaration": "theorem hasPolynomialChaos_sum_prod_one_add : (\n∀ {ι : Type uι} [DecidableEq ι] {Ω : Type uΩ} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P] (ξ : ι → Ω → ℝ)\n  (hi : iIndepFun ξ P) (h₂ : ∀ i, MemLp (ξ i) 2 P)\n  (h₀ : ∀ i, ∫ η, ξ i η ∂P = 0)\n  {α : Type uα} (c : α → ℝ) (S : α → Finset ι)\n  (hc : Summable (fun a => |c a| * ∏ i ∈ S a, Real.sqrt (1 + ∫ η, (ξ i η) ^ 2 ∂P))),\n  let ψ := fun A : Finset ι => ∑' a, if A ⊆ S a then c a else 0\n  let W := fun a η => c a * ∏ i ∈ S a, (1 + ξ i η)\n  (∀ A : Finset ι, Summable (fun a => if A ⊆ S a then c a else 0)) ∧\n  (∀ᵐ η ∂P, Summable (fun a => W a η)) ∧\n  HasPolynomialChaos P ξ ψ (fun η => ∑' a, W a η) ∧\n  (∫ η, ∑' a, W a η ∂P) = ∑' a, c a\n)",
+  "examples": [],
+  "proof_idea": "The sum of the mean-square norms of the weighted products is finite. Their series converges absolutely almost surely and converges in mean square. Expand finite sums first, then pass to the mean-square limit. For each fixed monomial, sum the coefficients over all sets containing its indices.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini",
+      "work": "Polynomial chaos and orthogonal expansions",
+      "location": "Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4",
+      "scope": "Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=12",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini",
+          "title": "Gaussian limits for subcritical chaos",
+          "url": "https://doi.org/10.1214/22-ejp798",
+          "work_id": "46"
+        },
+        {
+          "authors": "Francesco Caravenna, Anna Donadini",
+          "title": "Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow",
+          "url": "https://arxiv.org/pdf/2507.10379v2#page=16",
+          "work_id": "47"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The general expansion, projections and resampling use the library’s countable product and mean-square arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "b9b035840363197a0490ceb4a4e52725996677c0a0c4adb42d8f7ab7f3d006b7",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "d3f27b35e77810361bf74c8fac97079bd156abfc57ec49e7f27c989f4489d38d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.md",
+    "html": "results/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.html",
+    "json": "results/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.sum_inclusion_mul_eq_sum_inter",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolynomialChaos.PC3_1",
+    "DirectedPolymer.PolymerChaos.PathArrivalSites",
+    "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_3",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_2",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolynomialChaos.PC3_1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "b9b035840363197a0490ceb4a4e52725996677c0a0c4adb42d8f7ab7f3d006b7",
+    "relationship": "Expand the finite products and group by the marked subset. The common marks determine the cross term. Passing to countable weighted families uses the displayed summability assumptions.",
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use independent centered square-integrable coordinates. The absolute weight of each set, multiplied by the product over its coordinates of the square roots of one plus their variances, must be summable over the family. The family is indexed, so sets may repeat and the coefficients may have either sign. Weight each finite set S by a real coefficient c and multiply the factors 1 + ξ_i over S. If the sum of |c| times the product of √(1 + v_i) over S is finite, the series converges absolutely almost surely. Its coefficient at A sums c over sets containing A, and its mean is the sum of c.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.html",
+    "json": "../maps/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.json",
+    "md": "../maps/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.md"
+  },
+  "number": "18.15",
+  "reference": "Theorem 18.15",
+  "topic_number": 18,
+  "ordinal": 15,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.15",
+    "title": "Expansion of weighted sums of products",
+    "reference": "Theorem 18.15",
+    "citation": "[DP, Theorem 18.15]",
+    "citation_latex": "\\cite[Theorem~18.15]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.15",
+    "reference": "Theorem 18.15",
+    "lean_name": "DirectedPolymer.hasPolynomialChaos_sum_prod_one_add",
+    "title": "Expansion of weighted sums of products",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.md",
+      "html": "results/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.html",
+      "json": "results/DirectedPolymer.hasPolynomialChaos_sum_prod_one_add.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC3_1",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Expand the products and sum over marked subsets. Passing to countable weighted families requires the indicated summability.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      }
+    ],
+    "relationship": "Expand the finite products and group by the marked subset. The common marks determine the cross term. Passing to countable weighted families uses the displayed summability assumptions.",
+    "featured": false,
+    "search_filters": []
+  }
+}

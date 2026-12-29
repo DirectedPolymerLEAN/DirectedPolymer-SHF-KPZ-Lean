@@ -1,0 +1,205 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weakDisorder_of_inverseTemperature_le",
+  "kind": "theorem",
+  "title": "Weak disorder at lower inverse temperatures",
+  "group": "The phase threshold",
+  "search_terms": [
+    "The phase threshold",
+    "Theorem 3.9",
+    "[DP, Theorem 3.9]",
+    "Weak disorder at lower inverse temperatures"
+  ],
+  "recommended_import": "DirectedPolymer.CriticalInverseTemperature",
+  "lookup": "import DirectedPolymer.CriticalInverseTemperature\n#check DirectedPolymer.weakDisorder_of_inverseTemperature_le",
+  "statement": "If weak disorder holds at an admissible b ≥ 0, every β in [0,b] is admissible and in weak disorder for the same walk and disorder law.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "Weak disorder means an almost surely positive finite limit from time zero at the indicated site. Strong disorder means the limit is zero almost surely."
+  ],
+  "assumptions": "The threshold uses nonnegative β. The phase comparison uses independent field coordinates of common law ν, apart from the deterministic special case at zero.",
+  "qualifications": [
+    "The below-threshold assertion supplies admissibility. Above the threshold the theorem assumes it. Neither conclusion assigns the phase at equality."
+  ],
+  "declaration": "theorem weakDisorder_of_inverseTemperature_le : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β₁ β₂ : ℝ) (h₁ : 0 ≤ β₁) (h₁₂ : β₁ ≤ β₂)\n  (hExp₂ : Integrable (fun r : ℝ => Real.exp (β₂ * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  let hExp₁ := integrable_exp_mul_of_nonneg_of_le (X := id) hExp₂ h₁ h₁₂\n  WeakDisorder p ν β₂ hExp₂ P ω x → WeakDisorder p ν β₁ hExp₁ P ω x\n)",
+  "examples": [],
+  "proof_idea": "Finiteness of the exponential moment extends to smaller nonnegative parameters. If strong disorder held at a smaller parameter, monotonicity would force the truncated means to tend to zero at the larger one too, contradicting weak disorder.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Earlier companion arguments on one crossing and finite products informed the monotonicity proof.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "3a834a37f7eee4faca04653a29d8056e2fd557b1e96780c31f4bf5e20275cfa9",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "f1bdbda05cb10dd362ba45312714f4e6773e34e7280fe2e003472efe9565d6ba"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weakDisorder_of_inverseTemperature_le.md",
+    "html": "results/DirectedPolymer.weakDisorder_of_inverseTemperature_le.html",
+    "json": "results/DirectedPolymer.weakDisorder_of_inverseTemperature_le.json"
+  },
+  "topic": "Martingales and disorder phases",
+  "related": [
+    "DirectedPolymer.WeakDisorder",
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature",
+    "DirectedPolymer.l2CriticalInverseTemperature_le_criticalInverseTemperature",
+    "DirectedPolymer.weakDisorder_zero",
+    "DirectedPolymer.strongDisorder_of_inverseTemperature_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CriticalInverseTemperature"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CriticalInverseTemperature.B3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "3a834a37f7eee4faca04653a29d8056e2fd557b1e96780c31f4bf5e20275cfa9",
+    "relationship": "Comets and Yoshida, Theorem 3.2 and Lemma 3.3, treat phase monotonicity in the simple walk model. The library uses admissibility at the upper parameter and truncated expectations to pass to general step laws. A supremum alone leaves equality undecided.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 3.2, pp. 1753–1754, Lemma 3.3, p. 1754, and the argument on p. 1755",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The threshold uses nonnegative β. The phase comparison uses independent field coordinates of common law ν, apart from the deterministic special case at zero. If weak disorder holds at an admissible b ≥ 0, every β in [0,b] is admissible and in weak disorder for the same walk and disorder law.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weakDisorder_of_inverseTemperature_le.html",
+    "json": "../maps/DirectedPolymer.weakDisorder_of_inverseTemperature_le.json",
+    "md": "../maps/DirectedPolymer.weakDisorder_of_inverseTemperature_le.md"
+  },
+  "number": "3.9",
+  "reference": "Theorem 3.9",
+  "topic_number": 3,
+  "ordinal": 9,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weakDisorder_of_inverseTemperature_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weakDisorder_of_inverseTemperature_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "3.9",
+    "title": "Weak disorder at lower inverse temperatures",
+    "reference": "Theorem 3.9",
+    "citation": "[DP, Theorem 3.9]",
+    "citation_latex": "\\cite[Theorem~3.9]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "3.9",
+    "reference": "Theorem 3.9",
+    "lean_name": "DirectedPolymer.weakDisorder_of_inverseTemperature_le",
+    "title": "Weak disorder at lower inverse temperatures",
+    "topic": "Martingales and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.weakDisorder_of_inverseTemperature_le.md",
+      "html": "results/DirectedPolymer.weakDisorder_of_inverseTemperature_le.html",
+      "json": "results/DirectedPolymer.weakDisorder_of_inverseTemperature_le.json"
+    },
+    "recommended_import": "DirectedPolymer.CriticalInverseTemperature",
+    "categories": [
+      "setting"
+    ],
+    "summary": "Comets and Yoshida compare phases for simple symmetric walk. The truncation argument permits general lattice increments at admissible parameters. The value at the critical point requires a separate argument.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 3.2, pp. 1753–1754, Lemma 3.3, p. 1754, and the argument on p. 1755",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Comets and Yoshida, Theorem 3.2 and Lemma 3.3, treat phase monotonicity in the simple walk model. The library uses admissibility at the upper parameter and truncated expectations to pass to general step laws. A supremum alone leaves equality undecided.",
+    "featured": false,
+    "search_filters": []
+  }
+}

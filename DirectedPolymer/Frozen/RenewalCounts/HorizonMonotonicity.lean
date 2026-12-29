@@ -1,0 +1,32 @@
+-- FROZEN_ANCHOR_PREFIX_BEGIN
+module
+
+public import Mathlib.Probability.ProbabilityMassFunction.Basic
+public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.PNat.Basic
+
+public import DirectedPolymer.Renewal.RenewalCountLaplaceTransform
+import DirectedPolymer.RenewalCounts.Providers.HorizonMonotonicity
+
+set_option autoImplicit false
+
+open scoped BigOperators Classical ENNReal Topology
+open Filter
+namespace DirectedPolymer
+public section
+
+theorem renewalCountLaplaceTransform_antitone_horizon : (
+∀ (K : PMF ℕ+) (a : ℝ), 0 ≤ a →
+  Antitone (renewalCountLaplaceTransform K a)
+) :=
+-- FROZEN_ANCHOR_PROOF_BEGIN
+by exact DirectedPolymer.Internal.RenewalCounts.renewalCountLaplaceTransform_antitone_horizon
+-- FROZEN_ANCHOR_PROOF_END
+-- FROZEN_ANCHOR_SUFFIX_BEGIN
+
+end
+end DirectedPolymer
+-- FROZEN_ANCHOR_SUFFIX_END

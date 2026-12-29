@@ -1,0 +1,254 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap",
+  "kind": "theorem",
+  "title": "Average endpoint overlap criterion for negative normalized free energy",
+  "group": "Visit probabilities and overlap",
+  "search_terms": [
+    "Visit probabilities and overlap",
+    "endpoint overlap and weak disorder",
+    "A5",
+    "Theorem 14.3",
+    "[DP, Theorem 14.3]",
+    "Negative free energy and average endpoint overlap",
+    "Average endpoint overlap criterion for negative normalized free energy"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A5",
+  "lookup": "import DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A5\n#check DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap",
+  "statement": "Assume the normalized site weight Y differs from one with positive probability, E[Y²] < ∞ and E[exp(−δβω)] < ∞ for some 0 < δ ≤ 1. The disorder is then integrable. Almost surely, the normalized free energy is negative exactly when the average of I_n over n from 1 to N has positive lower limit as N grows. The same criterion holds for the average of R_(n,n).",
+  "setting": [
+    "For two independent paths under the polymer law in the same environment, R_(N,k) is the probability of a meeting at time k with terminal time N. It is the sum of squared visit probabilities. R_N is its average over times 1 through N.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "Y denotes a normalized site weight and ω the disorder at that site. For n ≥ 1, I_n is the sum of squared probabilities for the predicted location at n before applying the weight at n. R_(n,n) uses the endpoint law after that weight is applied."
+  ],
+  "assumptions": "Fix the walk, starting site and admissible β. Require nonconstant normalized weights, a finite second moment of Y and a finite exponential moment of the disorder at −δβ for some 0 < δ ≤ 1.",
+  "qualifications": [
+    "For each n the prediction and the weighted endpoint both refer to the step arriving at n. The formal sums start at index zero, which represents the first step.",
+    "At β = 0 every normalized weight is one. The result excludes this case, even for nonconstant disorder.",
+    "The terminal time changes with the summation index. This criterion concerns endpoint overlap. Full-path overlap instead uses one terminal time for all the visits in the average."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν),\n  let Y : ℝ → ℝ := fun r => (normalizedDisorderWeight ν β hExp r).val\n  (¬ (∀ᵐ r ∂ν, Y r = 1)) →\n  Integrable (fun r => Y r ^ 2) ν →\n  (∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧\n    Integrable (fun r : ℝ => Real.exp ((-δ * β) * r)) ν) →\n  ∃ hAbs : Integrable (fun r : ℝ => |r|) ν,\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  let I : ℕ → Ω → ℝ := fun n η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 n (Nat.zero_le n) x ≠ ∞ then\n      predictiveEndpointOverlap p w 0 (n + 1) (Nat.zero_lt_succ n) x h\n    else 0\n  let R : ℕ → Ω → ℝ := fun n η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 (n + 1) (Nat.zero_le _) x ≠ ∞ then\n      expectedIntervalOverlap p w 0 (n + 1) (Nat.zero_le _) x h\n        (n + 1) (n + 1) (Nat.zero_le _) le_rfl le_rfl\n    else 0\n  let F := normalizedFreeEnergy p ν β hExp hAbs\n  ∀ᵐ η ∂P,\n    (F < 0 ↔ 0 < Filter.liminf\n      (fun N : ℕ => (∑ n ∈ Finset.range N, I n η) / (N : ℝ)) atTop) ∧\n    (F < 0 ↔ 0 < Filter.liminf\n      (fun N : ℕ => (∑ n ∈ Finset.range N, R n η) / (N : ℝ)) atTop)\n)",
+  "examples": [],
+  "proof_idea": "When the partition function tends to zero, its negative logarithm is eventually bounded above and below by positive multiples of the cumulative predictive overlap. Divide by the duration and use the almost sure free energy limit. When the partition function has a positive limit, the predictive overlaps are summable and the normalized free energy vanishes. The predictive overlap is bounded above and below by positive multiples of the preceding endpoint overlap, so the two averages have positive lower limits in exactly the same cases.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Carmona and Hu · Comets, Shiga and Yoshida · Comets",
+      "work": "Endpoint overlap and disorder",
+      "location": "Carmona and Hu (2002), p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 · Comets, Shiga and Yoshida, Theorem 2.1 and Corollary 2.2, pp. 708–709 · math/0603390v1, Theorem 6.2 and Corollary 6.3, pp. 16–17",
+      "scope": "For simple symmetric walk and standard Gaussian disorder at positive inverse temperature, Carmona and Hu characterize weak disorder by almost sure summability of the weighted endpoint overlaps. Each term uses its own terminal time. Comets, Shiga and Yoshida use the predictive endpoint before applying the current weights. Comets defines localization by a positive lower limit of averages of the largest predictive mass. The predictive overlap lies between the square of that mass and the mass itself. Weighted endpoints and uniform estimates over later horizons require separate arguments.",
+      "review": "Comparison of endpoint conventions",
+      "references": [
+        {
+          "authors": "Philippe Carmona, Yueyun Hu",
+          "title": "On the partition function of a directed polymer in a Gaussian random environment",
+          "url": "https://link.springer.com/article/10.1007/s004400200213",
+          "work_id": "37"
+        },
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        },
+        {
+          "authors": "Francis Comets",
+          "title": "Weak disorder for low dimensional polymers: The model of stable laws",
+          "url": "https://arxiv.org/pdf/math/0603390v1#page=16",
+          "work_id": "21"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses earlier endpoint, predictive overlap and layer removal calculations.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "61f23cbdacb4cfdcb1447abafd4b8eedccd9830cb1f596bce0b9f80fca7b908f",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "73be6feae9730d41c8f06843d5134ceed548f89a8a7a7c871ce0b41aa7d4112d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.json"
+  },
+  "topic": "Delocalization and removal of a layer",
+  "related": [
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_lt_criticalInverseTemperature",
+    "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A5"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A5",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "61f23cbdacb4cfdcb1447abafd4b8eedccd9830cb1f596bce0b9f80fca7b908f",
+    "relationship": "Comets, Shiga and Yoshida, Corollary 2.2 in the journal edition, give a related predictive criterion when the normalizing sequence equals the duration. Comets compares free energy with the largest predictive mass. Here the positive lower limit of the averages is characterized for both predictive and weighted endpoint overlaps.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Predictive overlap",
+        "version": "journal",
+        "locator": "Corollary 2.2, (2.4)–(2.5), pp. 708–709",
+        "scope": "Take the deterministic normalizing sequence equal to the duration. Identification with free energy and passage from the predictive law to the weighted endpoint law are additional steps.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Corollary 1.2, (1.14)–(1.15), p. 5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "21",
+        "role": "Localization and average overlap",
+        "version": "preprint",
+        "locator": "pp. 8 and 16–17 · Proposition 3.1, Theorem 6.2 (6.27), Definition 6.1 and Corollary 6.3",
+        "scope": "Comets assumes a walk in the domain of attraction of a full-dimensional stable law and nonconstant disorder with all exponential moments. Corollary 6.3 uses the largest predictive mass. Its square bounds the predictive overlap from below and the mass itself bounds it from above. Averaging and applying Jensen gives the same positivity criterion for the lower limit. Passing to weighted endpoints needs the separate one-step comparison.",
+        "version_note": "Use the numbering of arXiv math/0603390v1 only. The published passage remains to be checked."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Fix the walk, starting site and admissible β. Require nonconstant normalized weights, a finite second moment of Y and a finite exponential moment of the disorder at −δβ for some 0 < δ ≤ 1. Assume the normalized site weight Y differs from one with positive probability, E[Y²] < ∞ and E[exp(−δβω)] < ∞ for some 0 < δ ≤ 1. The disorder is then integrable. Almost surely, the normalized free energy is negative exactly when the average of I_n over n from 1 to N has positive lower limit as N grows. The same criterion holds for the average of R_(n,n).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.md"
+  },
+  "number": "14.3",
+  "reference": "Theorem 14.3",
+  "topic_number": 14,
+  "ordinal": 3,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-14.3.bib",
+    "number": "14.3",
+    "title": "Average endpoint overlap criterion for negative normalized free energy",
+    "reference": "Theorem 14.3",
+    "citation": "[DP, Theorem 14.3]",
+    "citation_latex": "\\cite[Theorem~14.3]{DirectedPolymer010}",
+    "prose": "For the characterization by the time averages of endpoint overlaps we use [DP, Theorem 14.3]. Compare the predictive criterion in Comets, Shiga and Yoshida (2003, Corollary 2.2).",
+    "latex": "For the characterization by the time averages of endpoint overlaps we use~\\cite[Theorem~14.3]{DirectedPolymer010}. Compare the predictive criterion in Comets, Shiga and Yoshida~\\cite[Corollary 2.2]{CometsShigaYoshida2003}.",
+    "article_bibtex": "@article{CometsShigaYoshida2003,\n  author = {Francis Comets and Tokuzo Shiga and Nobuo Yoshida},\n  title = {{Directed polymers in a random environment: path localization and strong disorder}},\n  journal = {Bernoulli},\n  volume = {9},\n  number = {4},\n  year = {2003},\n  pages = {705--723},\n  doi = {10.3150/bj/1066223275}\n}",
+    "theorem_citation": "[DP, Theorem 14.3]",
+    "theorem_latex": "\\cite[Theorem~14.3]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "11",
+    "authors": "Comets, Shiga and Yoshida (2003)",
+    "locator": "Corollary 2.2",
+    "category": "Different hypotheses or conclusions",
+    "published_url": "https://doi.org/10.3150/bj/1066223275",
+    "title": "Different hypotheses or conclusions",
+    "comparison": "With the duration as normalizing sequence the cited comparison concerns predictive overlap. Identifying the limit with normalized free energy and comparing successive endpoint laws gives the criterion for weighted endpoint overlaps as well. The positive lower limit concerns averages in time.",
+    "source_scope": "Take the deterministic normalizing sequence equal to the duration. Identification with free energy and passage from the predictive law to the weighted endpoint law are additional steps.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "14.3",
+    "reference": "Theorem 14.3",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap",
+    "title": "Average endpoint overlap criterion for negative normalized free energy",
+    "topic": "Delocalization and removal of a layer",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.A5",
+    "categories": [
+      "different"
+    ],
+    "summary": "The predictive criterion has a counterpart in Comets, Shiga and Yoshida. Here the characterization also uses averages of the weighted endpoint overlaps.",
+    "status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "citations": [
+      {
+        "work": "11",
+        "role": "Predictive overlap",
+        "version": "journal",
+        "locator": "Corollary 2.2, (2.4)–(2.5), pp. 708–709",
+        "scope": "Take the deterministic normalizing sequence equal to the duration. Identification with free energy and passage from the predictive law to the weighted endpoint law are additional steps.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Corollary 1.2, (1.14)–(1.15), p. 5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "21",
+        "role": "Localization and average overlap",
+        "version": "preprint",
+        "locator": "pp. 8 and 16–17 · Proposition 3.1, Theorem 6.2 (6.27), Definition 6.1 and Corollary 6.3",
+        "scope": "Comets assumes a walk in the domain of attraction of a full-dimensional stable law and nonconstant disorder with all exponential moments. Corollary 6.3 uses the largest predictive mass. Its square bounds the predictive overlap from below and the mass itself bounds it from above. Averaging and applying Jensen gives the same positivity criterion for the lower limit. Passing to weighted endpoints needs the separate one-step comparison.",
+        "version_note": "Use the numbering of arXiv math/0603390v1 only. The published passage remains to be checked."
+      }
+    ],
+    "relationship": "Comets, Shiga and Yoshida, Corollary 2.2 in the journal edition, give a related predictive criterion when the normalizing sequence equals the duration. Comets compares free energy with the largest predictive mass. Here the positive lower limit of the averages is characterized for both predictive and weighted endpoint overlaps.",
+    "featured": true,
+    "search_filters": [],
+    "work": "11",
+    "locator": "Corollary 2.2",
+    "authors": "Comets, Shiga and Yoshida (2003)",
+    "comparison": "With the duration as normalizing sequence the cited comparison concerns predictive overlap. Identifying the limit with normalized free energy and comparing successive endpoint laws gives the criterion for weighted endpoint overlaps as well. The positive lower limit concerns averages in time.",
+    "bibliography": "citations/theorem-14.3.bib"
+  }
+}

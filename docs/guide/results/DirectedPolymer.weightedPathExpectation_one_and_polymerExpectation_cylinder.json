@@ -1,0 +1,205 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder",
+  "kind": "theorem",
+  "title": "Probabilities of initial segments under the finite-volume polymer law",
+  "group": "Replacing the initial increments",
+  "search_terms": [
+    "Replacing the initial increments",
+    "invariance principle",
+    "A4",
+    "Theorem 17.11",
+    "[DP, Theorem 17.11]",
+    "Cylinder functions and the finite-volume polymer law"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder",
+  "statement": "Form the normalized exponential weights. Almost surely, for every terminal time N, the denominator in the polymer expectation is positive and equals the normalized partition function. For every n ≤ N, the polymer expectation of the indicator of a prescribed initial segment of length n equals its probability under the finite-volume polymer law.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Fix the walk law, the starting site and β. Assume the disorder variables are independent and identically distributed with a finite exponential moment at β.",
+  "qualifications": [
+    "A cylinder event is determined by finitely many initial increments."
+  ],
+  "declaration": "theorem weightedPathExpectation_one_and_polymerExpectation_cylinder : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  ∀ᵐ η ∂P,\n    let ξ := fun j => ω j η\n    let w := fun j => (normalizedGibbsFactor ν β hExp ξ j).val\n    ∀ (N : ℕ),\n      0 < weightedPathExpectation p w x N (fun _ => 1) ∧\n      ENNReal.ofReal (weightedPathExpectation p w x N (fun _ => 1)) =\n        normalizedPointToPlanePartitionFunction p ν β hExp ξ 0 N (Nat.zero_le _) x ∧\n      ∀ (n : ℕ) (hnN : n ≤ N) (a : PathIncrements d (n - 0)),\n        ∃ hf : pointToPlanePartitionFunction p (gibbsFactor β ξ)\n          0 N ((Nat.zero_le n).trans hnN) x ≠ ∞,\n        ENNReal.ofReal (polymerExpectation p w x N\n          ({b | ∀ i : Fin (n - 0), b i.val = a i}.indicator (fun _ => 1))) =\n          polymerPrefixProbability p (gibbsFactor β ξ) 0 n N (Nat.zero_le _) hnN x hf a\n)",
+  "examples": [],
+  "proof_idea": "Sum the weighted reference path probabilities, first over all paths and then over those with a specified prefix. The first sum gives the positive normalizing denominator. Dividing the restricted sum by it gives the finite-volume prefix probability.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Lacoin · Berger · Comets and Yoshida",
+      "work": "Transferring reference walk limits",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Q. Berger",
+          "title": "Random polymers in random environment: an introduction to disordered systems",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "work_id": "16"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The product correlation estimate uses the general Harris inequality retained from Critical2DKPZ, with earlier Lattice-Probability credit to Ahmed Bou-Rabee and the formal-math contributors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "c2f08f26c17af6bbd858ea7a801cc2af06de5017b91802731b4a8f140adbf10b",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "351455b687c679da22caf8521c94a514a8ebb7f152529408e801a20321bc0496"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.md",
+    "html": "results/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.html",
+    "json": "results/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.weightedPathExpectation_increment_mono",
+    "DirectedPolymer.abs_weightedPathExpectation_sub_mean_le",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InvariancePrinciple.A4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "c2f08f26c17af6bbd858ea7a801cc2af06de5017b91802731b4a8f140adbf10b",
+    "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
+    "citations": [
+      {
+        "work": "43",
+        "role": "Path convention",
+        "version": "journal",
+        "locator": "§§1.1–1.2, (1.1)–(1.3), pp. 1–2",
+        "scope": "Lacoin uses a simple symmetric walk with nonnegative, independent, identically distributed mean-one weights. The horizon determines which layers are weighted. General increments require centering when the walk has drift.",
+        "version_note": "The journal numbers equations by section. The path topology is unchanged.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§1.1 and §1.2, p. 1"
+      },
+      {
+        "work": "16",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "Theorem 2.24 and Lemma 2.25",
+        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix the walk law, the starting site and β. Assume the disorder variables are independent and identically distributed with a finite exponential moment at β. Form the normalized exponential weights. Almost surely, for every terminal time N, the denominator in the polymer expectation is positive and equals the normalized partition function. For every n ≤ N, the polymer expectation of the indicator of a prescribed initial segment of length n equals its probability under the finite-volume polymer law.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.html",
+    "json": "../maps/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.json",
+    "md": "../maps/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.md"
+  },
+  "number": "17.11",
+  "reference": "Theorem 17.11",
+  "topic_number": 17,
+  "ordinal": 11,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.11",
+    "title": "Probabilities of initial segments under the finite-volume polymer law",
+    "reference": "Theorem 17.11",
+    "citation": "[DP, Theorem 17.11]",
+    "citation_latex": "\\cite[Theorem~17.11]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.11",
+    "reference": "Theorem 17.11",
+    "lean_name": "DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder",
+    "title": "Probabilities of initial segments under the finite-volume polymer law",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.md",
+      "html": "results/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.html",
+      "json": "results/DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "method"
+    ],
+    "summary": "The comparison with Lacoin and Berger uses replacement of initial increments. The passage from a weighted path expectation to a normalized one needs its own bound.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "43",
+        "role": "Path convention",
+        "version": "journal",
+        "locator": "§§1.1–1.2, (1.1)–(1.3), pp. 1–2",
+        "scope": "Lacoin uses a simple symmetric walk with nonnegative, independent, identically distributed mean-one weights. The horizon determines which layers are weighted. General increments require centering when the walk has drift.",
+        "version_note": "The journal numbers equations by section. The path topology is unchanged.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§1.1 and §1.2, p. 1"
+      },
+      {
+        "work": "16",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "Theorem 2.24 and Lemma 2.25",
+        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+      }
+    ],
+    "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
+    "featured": false,
+    "search_filters": []
+  }
+}

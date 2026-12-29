@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Crossings and moments in weak disorder · Directed Polymer, SHF and KPZ</title><style>
+.skip{position:absolute;top:.75rem;left:.75rem;z-index:10;transform:translateY(-180%);
+  max-width:calc(100% - 1.5rem);padding:.65rem 1rem;background:white;color:#183d71;
+  border:2px solid currentColor;border-radius:5px;font-weight:600}
+.skip:focus{transform:none}
+main:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+*{box-sizing:border-box}html{scroll-padding:1rem}body{margin:0;background:#faf9f5;color:#172f36;font:17px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+nav{background:#113b3e;color:white;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between;padding:16px max(5vw,calc((100vw - 1020px)/2));align-items:center}nav a{color:#d9f4ea;text-decoration:none;font-size:15px}nav>a{color:white;font-weight:700;font-size:18px}
+main,footer{width:min(1020px,90vw);margin:0 auto;padding:38px 0}footer{font-size:11px;letter-spacing:1.5px;border-top:1px solid #bdceca}
+a{color:#03665d;text-underline-offset:3px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d8934b;outline-offset:4px}
+nav div,.row{display:flex;gap:6px 19px;align-items:center;flex-wrap:wrap}.row{font-size:15px}
+h1,h2,h3,.reading{font:normal 42px/1.17 Georgia,serif;letter-spacing:-.02em}h1{margin:10px 0 16px;font-size:clamp(34px,4.3vw,51px)}h2{font-size:28px;margin:32px 0 14px}h3{font-size:21px;margin:8px 0}p{margin:8px 0 14px}li{margin:7px 0}ul{padding-left:22px}
+.over{color:#116d60;font-size:12px;font-weight:700;letter-spacing:1.45px;text-transform:uppercase}.muted,small{color:#456167;font-size:14px}.lead{max-width:770px;font-size:18px}
+section{border-top:1px solid #c4d3ce;margin-top:27px}section h2{margin-top:20px}
+.main{background:#e9f3ef;border-left:4px solid #1d7a69;padding:19px 24px;margin:22px 0}.reading{font-size:23px;line-height:1.45;margin-bottom:2px}
+code,pre,.identifier{font:14px/1.6 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}pre{background:#132f39;color:#fafaf1;padding:18px 21px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;margin:15px 0}pre code{font:inherit}
+.look{padding:21px 24px;margin:25px 0;background:#113e40;border-radius:11px;color:#f9fcf5}.look a{color:#bcf4e3}.look h2{margin:7px 0 11px}.look .over{color:#b1e8d4}.look p{max-width:830px}
+.select{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin:20px 0 10px}
+input{border:1px solid #90a8a4;color:#173e3d;background:white;border-radius:6px;padding:11px;font:inherit;flex:1;min-width:min(330px,100%)}label{font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:white;border:1px solid #cad8d3;border-radius:7px;padding:15px 18px;min-width:0}.tile .identifier{display:block;margin:6px 0 9px;line-height:1.4;font-size:12px}.tile .row{font-size:13px}.tile h3{margin:2px 0 8px;line-height:1.25}.tile h3 a{color:#154e49}.tile .over{font-size:10px}
+summary{cursor:pointer;font-weight:600;color:#11564f}details{margin:8px 0;background:white;padding:13px 17px;border:1px solid #d4deda;border-radius:7px}
+.sides{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:25px}.sides h2{margin-top:15px}.notes{padding:3px 18px 12px;background:#fbf0df;border-radius:8px}.sides p,.sides li{font-size:16px}
+[hidden]{display:none!important}@media(max-width:730px){.grid,.sides{grid-template-columns:1fr;gap:10px}main{padding-top:22px}.reading{font-size:20px}nav div{gap:5px 12px}nav a{font-size:14px}.look,.main{padding:16px}pre{padding:12px;font-size:13px}.select{display:block}input{display:block;width:100%;margin:6px 0}h2{font-size:24px}.tile{padding:12px}body{font-size:16px}}
+
+body{font-size:16.5px}.row{gap:7px 16px}.row a{display:inline-block}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.topic,.tile{background:#fff;border:1px solid #c8d5ce;border-radius:8px;padding:17px 19px;min-width:0}
+.topic{display:flex;flex-direction:column;border-top:3px solid #26796b}
+.topic h3{font-size:23px;line-height:1.2;margin:.4em 0}.topic p{font-size:15px;color:#425a5b}
+.topic a{color:#124c48}.topic .muted{margin-top:auto}.topic .over{font-size:11px}
+.tile a{color:#125048}.tile .over{font-size:10px}.tile .identifier{overflow-wrap:anywhere}
+.tile h3{margin:6px 0}.tile p{font-size:15px}.over{line-height:1.55}
+.tile .row{margin-top:8px}.notes .row{margin-top:12px}
+.hero{margin-bottom:24px}.select{padding:13px 17px;background:#113e40;border-radius:8px;color:#fff}.select input{min-width:min(280px,100%);font-size:17px}
+#found{font-size:14px}.select label{font-size:16px}
+button{border:1px solid #9eb3ad;background:white;color:#174441;border-radius:5px;cursor:pointer;padding:8px 13px;font:inherit;font-size:14px}
+button:hover{background:#e9f3ef}button:focus-visible{outline:3px solid #d8934b}
+#hits{margin:12px 0}.tag{font:12px ui-monospace,monospace;color:#476b62}
+.topics+.row{margin-top:18px}h2{scroll-margin:14px}.hint{max-width:81ch}
+.snippet{position:relative}.snippet button{position:absolute;right:7px;top:7px;padding:4px 9px;background:#e4efe9}
+.snippet pre{padding-top:40px}.snips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+a{overflow-wrap:anywhere}.notes{min-width:0}summary{font-size:15px}sup,sub{line-height:0}li{max-width:85ch}
+@media(max-width:900px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.topics{grid-template-columns:1fr}main{padding-top:21px}.select input{width:100%;min-width:0}.select label{display:block;margin-bottom:6px}#found{display:block;margin-top:4px}.topic{padding:14px}.row{gap:7px 13px}.topic p{margin:0 0 8px}nav div{gap:6px 14px}}
+
+.scholar{margin:1rem 0;padding:.2rem 1rem;border-inline-start:3px solid #7698b2;overflow-wrap:anywhere}.scholar p{margin:.45rem 0}.scholar details{margin:.6rem 0}
+
+/* Optional palette. Kept separate so the reviewed site can still be reproduced. */
+body { background:#f8faff; color:#172941 }
+nav { background:#192f4e; color:#e3efff; box-shadow:inset 0 -1px #192f4e }
+nav a { color:#e3efff }
+nav>a { color:#fff }
+a,summary { color:#254f97 }
+.topic a,.tile h3 a,.tile a { color:#1c3962 }
+.over { color:#345fa4 }
+.tag,small,.muted,.topic p { color:#475b76 }
+section,footer,details,.topic,.tile { border-color:#c9d6ea }
+.topic { border-top-color:#345fa4 }
+.main { background:#eaf1fd; border-left-color:#345fa4 }
+.notes { background:#fff6e5 }
+pre { color:#f8faff; background:#12243c }
+.look,.select { background:#24487a; color:#fff }
+.look .over,.look a { color:#b9d4ff }
+input,button { color:#1c3962; border-color:#475b76 }
+input::placeholder { color:#475b76; opacity:1 }
+button:hover,.snippet button { background:#eaf1fd }
+button:focus-visible,summary:focus-visible,input:focus-visible,a:focus-visible {
+  outline-color:#3473c4; box-shadow:0 0 0 4px #fff
+}
+nav a:focus-visible,.look a:focus-visible { outline-color:#ffca80; box-shadow:none }
+
+/* Formulas are embedded as native MathML. The original text is always in the page. */
+math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math;font-style:normal;
+     font-weight:normal;font-size:1.09em;letter-spacing:normal;text-transform:none}
+.equation.inline{white-space:nowrap}
+.punctuated{white-space:nowrap}
+body:has(#plain:checked) .punctuated{display:inline-block}
+code.literal-term{white-space:normal;overflow-wrap:anywhere}
+.equation.display,.equation.cases{display:flex;justify-content:center;align-items:center;
+    flex-wrap:wrap;gap:10px .15em;margin:17px auto;max-width:100%;font-size:1.07em;line-height:1.3}
+.equation.cases{column-gap:.4em}
+.equation.display:has(math[displaystyle]){display:block;text-align:center;line-height:1.6}
+.equation.display math[displaystyle]{font-size:1em}
+.equation math[display="block"]{font-size:1em;margin:0}
+.reading{line-height:1.55}
+.reading .cases{margin:22px auto}
+.unformatted,.notation{display:none}
+@supports selector(body:has(input:checked)){
+  .notation{display:inline-flex;align-items:center;flex:none;padding:3px;background:#e2eaf7;
+            border-radius:7px;gap:3px;margin-left:auto}
+  .notation label{font-size:13px;line-height:1.5;font-weight:500;position:relative;padding:5px 11px;
+            color:#324968;cursor:pointer;border-radius:5px;white-space:nowrap}
+  .notation label:has(:checked){color:#183d71;background:white;box-shadow:0 1px 4px #11244422}
+  .notation label:has(:focus-visible){outline:3px solid #3962a3;outline-offset:2px}
+  .notation input{position:absolute;opacity:0;width:1px;height:1px;min-width:0;padding:0;margin:0}
+  body:has(#plain:checked) .equation{display:none}
+  body:has(#plain:checked) .unformatted{display:inline}
+}
+.instruments{display:flex;gap:10px 14px;flex-wrap:wrap;align-items:center}
+.instruments+.main{margin-top:14px}
+.example-statement{margin-top:14px}
+.example-statement .reading{font-size:20px}
+.excerpt{max-width:100%}
+@media(max-width:720px){
+  .instruments .notation{margin-left:0}
+  .equation.display,.equation.cases{font-size:clamp(16px,5.15vw,22px)}
+  .reading .cases{margin:16px auto}
+  .example-statement .reading{font-size:18px}
+}
+@media(max-width:600px){.cases{flex-direction:column}}
+
+@media(min-width:850px){
+  .hero .instruments{float:right}
+  .hero::after{display:block;content:"";clear:both}
+}
+@media(max-width:849px){.hero .instruments{margin:8px 0 12px}.hero .notation{margin-left:0}}
+</style><style>
+.dpnum{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9em;font-weight:650;color:#365b85}
+.over .ref{font-weight:750;color:#123e71;text-decoration:underline;text-underline-offset:.2em}
+.refline{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.25rem;margin:1rem 0}
+.refline strong{font:600 1.32rem Georgia,serif;color:#163a68}
+.refline button{font:600 14px system-ui;padding:.54rem .9rem;color:#173f77;background:white;border:1px solid #94acc8;border-radius:6px;cursor:pointer}
+.refline code{white-space:normal;overflow-wrap:anywhere}
+#cite{border:1px solid #b4c8df;background:#f4f8fc;border-radius:12px;padding:clamp(14px,3vw,28px)}
+#cite h2{margin-top:0}
+#cite button:hover{background:#e3eefc;color:#143669}#cite [hidden]{display:none}
+#cite [role=status]{font-size:.9em}
+nav>div{flex-wrap:wrap}h1 sup,h3 sup{line-height:0}
+</style><style data-site="navigation">/* Shared with the index, dependency diagrams and the original numbered pages. */
+header.dp-head,.dp-end,.dp-skip{box-sizing:border-box;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
+.dp-head *,.dp-end *{box-sizing:border-box}
+a.dp-skip{position:fixed;top:10px;left:10px;transform:translateY(-180%);background:white;padding:10px 16px;z-index:50;color:#193855}
+a.dp-skip:focus{transform:none;outline:3px solid #306db4}
+header.dp-head{display:block;padding:0;margin:0;border:none;background:#172f50;color:white}
+.dp-head .dp-bar,.dp-head .dp-group,.dp-head a,.dp-head .dp-meta,.dp-end .dp-links,.dp-end .dp-version{display:flex;align-items:center}
+.dp-head .dp-bar,.dp-end .dp-links,.dp-end .dp-version{width:min(1110px,90%);margin-inline:auto}
+.dp-head .dp-bar{justify-content:space-between;min-height:74px;gap:22px}
+.dp-head a{color:#e7f0ff;font-size:15px;font-weight:400;line-height:1.25;text-decoration:none}
+.dp-head a:focus-visible{outline:3px solid #ffca87;outline-offset:3px;box-shadow:none}
+.dp-head .dp-brand{gap:11px;font:25px/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.55px;color:white;white-space:nowrap}
+.dp-head .dp-group{gap:clamp(18px,2.3vw,34px);align-self:stretch;align-items:stretch}
+.dp-group a{position:relative}
+.dp-group a:hover,.dp-group a[aria-current]{color:white}
+.dp-group a:after{position:absolute;content:'';height:3px;background:#efac78;inset:auto 0 0;opacity:0}
+.dp-group a:hover:after,.dp-group a[aria-current]:after{opacity:1}
+.dp-meta{gap:16px}
+.dp-head .dp-jump{justify-content:center;width:33px;height:36px}
+.dp-head .dp-jump:hover{color:#ffca87}
+.dp-edition{font-size:13px;color:#d9e6f8;border:1px solid #70849e;border-radius:3px;white-space:nowrap;padding:2px 10px}
+.dp-end{background:#f0f5fc;border-top:1px solid #cddae8;padding:25px 0}
+.dp-end .dp-links,.dp-end .dp-version{flex-wrap:wrap;gap:10px 24px;font-size:15px}
+.dp-end .dp-version{justify-content:space-between;border-top:1px solid #cddae8;margin-top:21px;padding-top:16px;color:#506480;font-size:14px}
+.dp-end a{color:#23568f;text-decoration:underline;text-underline-offset:4px}
+.dp-end a:focus-visible{outline:3px solid #306db4;outline-offset:4px}
+.dp-end a[aria-current]{font-weight:650}
+@media(max-width:1050px){
+ .dp-head .dp-bar{width:92%;gap:12px}.dp-head .dp-group{gap:15px}.dp-group a{font-size:14px}.dp-head .dp-brand{font-size:22px}
+}
+@media(max-width:930px){
+ .dp-head .dp-bar{flex-wrap:wrap;gap:0;min-height:0;padding-top:13px}
+ .dp-head .dp-group{order:3;flex-basis:100%;min-height:43px;justify-content:space-between;flex-wrap:wrap}
+ .dp-group a{font-size:15px;min-height:42px}
+}
+@media(max-width:590px){
+ .dp-head .dp-bar{width:90%}.dp-edition{padding:1px 6px;font-size:12px}
+ .dp-head .dp-brand{gap:8px;font-size:21px}.dp-brand svg{width:29px}
+ .dp-head .dp-group{gap:2px 10px;min-height:46px}
+ .dp-group a{font-size:14px}.dp-group a:last-child{display:none}.dp-meta{gap:9px}
+}
+@media(max-width:390px){
+ .dp-group a{font-size:13px}.dp-meta{gap:4px}.dp-head .dp-brand{font-size:19px}.dp-brand svg{width:25px}.dp-edition{font-size:11px}
+ .dp-head .dp-group{gap:3px 8px}
+}
+@media(max-width:360px){
+ .dp-edition{padding-inline:4px;font-size:10px}.dp-head .dp-brand{gap:4px;font-size:17px}.dp-brand svg{width:21px}
+ .dp-group a{font-size:12.5px}.dp-meta{gap:0}.dp-head .dp-jump{width:28px}
+}
+@media print{header.dp-head,.dp-end,a.dp-skip{display:none}}</style><style data-site="library-title">
+.dp-head .dp-brand{font-size:clamp(21px,2vw,25px);flex:none}
+.dp-head .dp-group a{white-space:nowrap}
+@media(min-width:1121px){.dp-head .dp-brand span{max-width:8.3em}}
+.dp-head .dp-brand span{white-space:normal;text-wrap:balance;letter-spacing:-.025em}
+.dp-head .dp-brand svg{flex:none}
+@media(min-width:931px) and (max-width:1120px){
+ .dp-head .dp-bar{flex-wrap:wrap;gap:0;min-height:0;padding-top:13px}
+ .dp-head .dp-group{order:3;flex-basis:100%;min-height:43px;justify-content:space-between}
+}
+@media(max-width:555px){
+ .dp-head .dp-brand{font-size:clamp(17px,4.9vw,21px)}
+ .dp-head .dp-brand span{max-width:8.1em}
+}
+</style><style data-site="logo">
+.dp-head .dp-brand svg.dp-logo{display:block;width:60px;height:auto;flex:none}
+@media(max-width:650px){
+ .dp-head .dp-bar{width:94%}
+ .dp-head .dp-brand svg.dp-logo{width:50px}
+}
+@media(max-width:374px){.dp-head .dp-brand svg.dp-logo{width:42px}}
+</style><style data-site="related">#related{margin-block:1.6em}
+#related h2{margin-bottom:.4em}
+#related>p{margin:.25em 0 .85em;color:#405770;font-size:.94em}
+#related details{margin:0;background:transparent;border:0;border-top:1px solid #d6e1ed;border-radius:0;padding:0}
+#related details:last-child{border-bottom:1px solid #d6e1ed}
+#related summary{display:list-item;padding:.73em .4em;cursor:pointer;color:#1b456e;font-weight:550;line-height:1.4}
+#related summary small{font-weight:400;font-variant-numeric:tabular-nums;color:#485e76;white-space:nowrap}
+#related summary::marker{color:#1a6574}
+#related details[open]>summary,#related summary:hover{background:#eef4f8}
+#related ul{margin:.4em 0 .9em;padding-left:1.5em;list-style:none}
+#related li{margin:0;padding:7px 0;line-height:1.5}
+#related .dp-entry{text-underline-offset:3px}
+#related .dp-entry strong{font-size:.92em;color:#165f70;white-space:nowrap;margin-right:.33em}
+#related .dp-entry:target{background:#fff1d5}
+#related summary:focus-visible,#related .dp-entry:focus-visible{outline:3px solid #9a5a04;outline-offset:2px}
+#related .muted{font-size:.9em;color:#495f78}
+@media(max-width:540px){#related ul{padding-left:.5em}#related li{padding-block:.55em}}
+@media print{#related details::details-content{display:block;content-visibility:visible}}</style></head>
+<body><a class="dp-skip" href="#main">Skip to main content</a>
+<header class="dp-head"><div class="dp-bar" role="navigation" aria-label="Main">
+<a class="dp-brand" href="../index.html"><svg xmlns="http://www.w3.org/2000/svg" class="dp-logo" aria-hidden="true" focusable="false" width="60" height="44" viewBox="10 34 180 132">
+<rect x="10" y="34" width="180" height="132" rx="17" fill="#172F50"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#4D81A3" stroke-width="1.2" d="M100 150L180 50M100 150L20 50M92 140L164 50M108 140L36 50M84 130L148 50M116 130L52 50M76 120L132 50M124 120L68 50M68 110L116 50M132 110L84 50M60 100L100 50M140 100L100 50M52 90L84 50M148 90L116 50M44 80L68 50M156 80L132 50M36 70L52 50M164 70L148 50M28 60L36 50M172 60L164 50"/>
+<path stroke="#84BDDD" stroke-width="1.4" d="M20 50H180"/>
+<path stroke="#94E5FF" opacity=".13" stroke-width="10.5" d="M108 120h0M76 100h0M116 90h0M148 90h0M124 80h0M148 70h0M28 60h0M44 60h0M108 60h0M68 50h0M116 130h0M68 110h0M116 110h0M140 100h0M52 90h0M132 70h0M164 70h0M52 50h0M84 50h0M164 50h0M156 60h0M20 50h0M148 50h0M92 100h0M100 50h0"/>
+<path stroke="#4C809E" stroke-width="3.1" d="M124 120h0M84 110h0M44 80h0M76 80h0M52 70h0M132 50h0"/>
+<path stroke="#608EBA" stroke-width="3.6" d="M60 100h0M36 70h0M100 70h0M76 60h0M180 50h0"/>
+<path stroke="#78B9D3" stroke-width="4.4" d="M84 130h0M132 110h0M124 100h0M84 90h0M60 80h0M156 80h0M140 60h0M36 50h0"/>
+<path stroke="#84DBDF" stroke-width="5.4" d="M108 120h0M76 100h0M116 90h0M148 90h0M124 80h0M148 70h0M28 60h0M44 60h0M108 60h0M68 50h0"/>
+<path stroke="#97F4E7" stroke-width="6.4" d="M116 130h0M68 110h0M116 110h0M140 100h0M52 90h0M132 70h0M164 70h0M52 50h0M84 50h0M164 50h0"/>
+<path stroke="#697CB2" stroke-width="3.2" d="M76 120h0M92 80h0M60 60h0"/>
+<path stroke="#838ECD" stroke-width="4" d="M92 140h0M68 90h0M140 80h0M84 70h0M92 60h0M172 60h0"/>
+<path stroke="#A3ADEA" stroke-width="4.7" d="M132 90h0M68 70h0"/>
+<path stroke="#B8C6FF" stroke-width="5.8" d="M156 60h0M20 50h0M148 50h0"/>
+<path stroke="#D4D4FF" stroke-width="6.3" d="M92 100h0M100 50h0"/>
+<path stroke="#172F50" stroke-width="8.3" d="M100 150 108 140 100 130 92 120 100 110 108 100 100 90 108 80 116 70 124 60 116 50"/>
+<path stroke="#FFD679" stroke-width="4.9" d="M100 150 108 140 100 130 92 120 100 110 108 100 100 90 108 80 116 70 124 60 116 50"/>
+<circle cx="100" cy="150" r="5.1" stroke="#FFD679" stroke-width="3.2" fill="#172F50"/>
+</g>
+<path fill="#FFD679" d="M109.1 41.4 128.2 50.1 119.6 54.5 113.2 61.4Z"/>
+</svg><span>Directed Polymer, SHF and KPZ</span></a>
+<div class="dp-group"><a href="../index.html">Home</a><a href="../about.html">About the library</a><a href="../getting-started.html">Getting started</a><a href="../index.html#topics">Topics</a><a href="../numbers.html">Numbered index</a></div>
+<div class="dp-meta"><a class="dp-jump" aria-label="Search the library" href="../index.html#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a><span class="dp-edition">v0.1.0</span></div>
+</div></header><main id="main" tabindex="-1"><span class="over">Topic 12 of 19 &nbsp; / &nbsp; 15 entries</span><h1>Crossings and moments in weak disorder</h1><p class="lead">Check whether a bound is uniform over durations or for a fixed horizon. Compare positive moments, negative moments and logarithms.</p><div class="instruments"><div class="row"><a href="../numbers.html#topic-12">In numerical order</a><a href="../comparisons.html#topic-12">Compare with the literature</a><a href="crossings.md">Markdown index</a><a href="#related">Related results</a><a href="../index.html#search">Search all topics</a></div><div class="notation" role="group" aria-label="Mathematical notation">
+<label><input type="radio" name="notation" id="formatted" checked>Typeset</label>
+<label><input type="radio" name="notation" id="plain">Plain text</label>
+</div></div><div class="main"><span class="over">Start here</span><ul><li><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html"><span class="dpnum">12.1</span> · Weak disorder criterion via a uniform moment bound of order 1 &lt; <i>p</i> &lt; 2</a></li><li><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.html"><span class="dpnum">12.2</span> · Weak disorder criterion via a uniform negative moment bound</a></li><li><a href="../results/DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment.html"><span class="dpnum">12.3</span> · First downward crossing criterion for a fixed negative moment</a></li></ul></div><details class="example-statement"><summary>Sample statement · Theorem 12.1 · Weak disorder criterion via a uniform moment bound of order 1 &lt; p &lt; 2</summary><p>Assume a finite exponential moment at 2<span class="equation inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="unformatted">β</span> and independent disorder of the given law. This also gives the normalization at <span class="punctuated"><span class="equation inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="unformatted">β</span>.</span></p><p class="reading">Fix the walk law and starting site. Use independent disorder variables with a common law. With a finite exponential moment at 2<span class="punctuated"><span class="equation inline"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>β</mi></mrow><annotation encoding="application/x-tex">\beta</annotation></semantics></math></span><span class="unformatted">β</span>,</span> weak disorder is equivalent to a uniform moment bound at some order strictly between one and two.</p><p><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html">Read the assumptions and the Lean declaration</a></p></details><section id="related"><h2>Related results from other topics</h2><p>Each entry keeps its original number. Follow a title to read the assumptions and the full statement.</p><details class="dp-related"><summary>Moments of the limit and of the supremum <small>· 9 entries</small></summary><ul><li><a class="dp-entry" id="also-3.24" href="../results/DirectedPolymer.normalizedPointToPlanePartitionFunction_fractional_moments_tendsto.html" aria-label="Theorem 3.24 · Convergence of fractional moments of the normalized partition function"><strong>Theorem 3.24</strong> <span>Convergence of fractional moments of the normalized partition function</span></a> <span class="muted">· Martingales and disorder phases</span></li><li><a class="dp-entry" id="also-3.25" href="../results/DirectedPolymer.normalizedPointToPlanePartitionFunction_strong_disorder_consequences.html" aria-label="Theorem 3.25 · Maximal and fractional moments in strong disorder"><strong>Theorem 3.25</strong> <span>Maximal and fractional moments in strong disorder</span></a> <span class="muted">· Martingales and disorder phases</span></li><li><a class="dp-entry" id="also-4.15" href="../results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.html" aria-label="Theorem 4.15 · Second moment of the limit in the L² regime"><strong>Theorem 4.15</strong> <span>Second moment of the limit in the <i>L</i><sup>2</sup> regime</span></a> <span class="muted">· Second moments and convergence</span></li><li><a class="dp-entry" id="also-4.16" href="../results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_eq_top_of_weakDisorder.html" aria-label="Theorem 4.16 · Infinite second moment of the limit outside the L² regime in weak disorder"><strong>Theorem 4.16</strong> <span>Infinite second moment of the limit outside the <i>L</i><sup>2</sup> regime in weak disorder</span></a> <span class="muted">· Second moments and convergence</span></li><li><a class="dp-entry" id="also-11.16" href="../results/DirectedPolymer.weakDisorder_iff_lintegral_iSup_lt_top.html" aria-label="Theorem 11.16 · Weak disorder and integrability of the all-time supremum of Wₙ"><strong>Theorem 11.16</strong> <span>Weak disorder and integrability of the all-time supremum of <i>W</i><sub><i>n</i></sub></span></a> <span class="muted">· Convex order and disorder phases</span></li><li><a class="dp-entry" id="also-19.24" href="../results/DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform.html" aria-label="Theorem 19.24 · Uniform comparison of expected point-to-plane and point-to-point suprema"><strong>Theorem 19.24</strong> <span>Uniform comparison of expected point-to-plane and point-to-point suprema</span></a> <span class="muted">· Changes of measure and negative free energy</span></li><li><a class="dp-entry" id="also-19.25" href="../results/DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison.html" aria-label="Theorem 19.25 · Comparison of expected partition function suprema for a fixed walk"><strong>Theorem 19.25</strong> <span>Comparison of expected partition function suprema for a fixed walk</span></a> <span class="muted">· Changes of measure and negative free energy</span></li><li><a class="dp-entry" id="also-19.26" href="../results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.html" aria-label="Theorem 19.26 · Infinite expectation of the supremum of normalized point-to-point partition functions"><strong>Theorem 19.26</strong> <span>Infinite expectation of the supremum of normalized point-to-point partition functions</span></a> <span class="muted">· Changes of measure and negative free energy</span></li><li><a class="dp-entry" id="also-19.27" href="../results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.html" aria-label="Theorem 19.27 · Lower bounds for the tail of the point-to-point supremum at arbitrarily high levels"><strong>Theorem 19.27</strong> <span>Lower bounds for the tail of the point-to-point supremum at arbitrarily high levels</span></a> <span class="muted">· Changes of measure and negative free energy</span></li></ul></details><details class="dp-related"><summary>Moment bounds and the integrability exponent <small>· 6 entries</small></summary><ul><li><a class="dp-entry" id="also-11.17" href="../results/DirectedPolymer.partitionFunctionIntegrabilityExponent.html" aria-label="Definition 11.17 · Integrability exponent of the normalized partition function"><strong>Definition 11.17</strong> <span>Integrability exponent of the normalized partition function</span></a> <span class="muted">· Convex order and disorder phases</span></li><li><a class="dp-entry" id="also-11.18" href="../results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder.html" aria-label="Theorem 11.18 · Comparison of integrability exponents by convex order"><strong>Theorem 11.18</strong> <span>Comparison of integrability exponents by convex order</span></a> <span class="muted">· Convex order and disorder phases</span></li><li><a class="dp-entry" id="also-11.19" href="../results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.html" aria-label="Theorem 11.19 · Integrability exponent as a function of inverse temperature"><strong>Theorem 11.19</strong> <span>Integrability exponent as a function of inverse temperature</span></a> <span class="muted">· Convex order and disorder phases</span></li><li><a class="dp-entry" id="also-13.17" href="../results/DirectedPolymer.polymer_collision_exponential_moment_le_of_inverse_moment.html" aria-label="Theorem 13.17 · Exponential collision bound from a negative moment"><strong>Theorem 13.17</strong> <span>Exponential collision bound from a negative moment</span></a> <span class="muted">· Spatial covariance and meetings of two paths</span></li><li><a class="dp-entry" id="also-15.1" href="../results/DirectedPolymer.normalizedDisorderWeight_real_moment.html" aria-label="Theorem 15.1 · Real moments of a normalized site weight"><strong>Theorem 15.1</strong> <span>Real moments of a normalized site weight</span></a> <span class="muted">· Site weights, Gaussian disorder and concentration</span></li><li><a class="dp-entry" id="also-10.13" href="../results/DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one.html" aria-label="Theorem 10.13 · A uniform moment bound of some order above one up to the L² boundary for simple symmetric walk"><strong>Theorem 10.13</strong> <span>A uniform moment bound of some order above one up to the <i>L</i><sup>2</sup> boundary for simple symmetric walk</span></a> <span class="muted">· Collision and entropy criteria</span></li></ul></details><details class="dp-related"><summary>Restarting at a first crossing <small>· 3 entries</small></summary><ul><li><a class="dp-entry" id="also-19.19" href="../results/DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart.html" aria-label="Theorem 19.19 · Restarting when a normalized point-to-point partition function exceeds a threshold"><strong>Theorem 19.19</strong> <span>Restarting when a normalized point-to-point partition function exceeds a threshold</span></a> <span class="muted">· Changes of measure and negative free energy</span></li><li><a class="dp-entry" id="also-19.20" href="../results/DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart_pow.html" aria-label="Theorem 19.20 · Iteration of the restart bound for normalized point-to-point partition functions"><strong>Theorem 19.20</strong> <span>Iteration of the restart bound for normalized point-to-point partition functions</span></a> <span class="muted">· Changes of measure and negative free energy</span></li><li><a class="dp-entry" id="also-19.21" href="../results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.html" aria-label="Theorem 19.21 · Short-block tail bounds from large values of point-to-point partition functions"><strong>Theorem 19.21</strong> <span>Short-block tail bounds from large values of point-to-point partition functions</span></a> <span class="muted">· Changes of measure and negative free energy</span></li></ul></details><details class="dp-further"><summary>Further reading <small>· 2 entries</small></summary><ul><li><a class="dp-entry" id="also-10.2" href="../results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.html" aria-label="Theorem 10.2 · Entropy criterion for strong disorder"><strong>Theorem 10.2</strong> <span>Entropy criterion for strong disorder</span></a> <span class="muted">· Collision and entropy criteria</span></li><li><a class="dp-entry" id="also-13.23" href="../results/DirectedPolymer.uniform_exponential_moment_collisions_and_full_path_overlap.html" aria-label="Theorem 13.23 · Uniform exponential moments of the meeting count and its conditional mean"><strong>Theorem 13.23</strong> <span>Uniform exponential moments of the meeting count and its conditional mean</span></a> <span class="muted">· Spatial covariance and meetings of two paths</span></li></ul></details></section><section><h2>The first upward crossing</h2><div class="grid"><div class="tile"><span class="over">definition</span><h3><a href="../results/DirectedPolymer.firstCrossingTime.html"><span class="dpnum">12.4</span> · First crossing time after time zero</a></h3><span class="identifier">DirectedPolymer.firstCrossingTime</span><div class="row"><a href="../results/DirectedPolymer.firstCrossingTime.md" aria-label="Markdown for Definition 12.4 · First crossing time after time zero">Markdown</a><a href="../results/DirectedPolymer.firstCrossingTime.json" aria-label="JSON for Definition 12.4 · First crossing time after time zero">JSON</a><a href="../maps/DirectedPolymer.firstCrossingTime.html" aria-label="Dependency map for Definition 12.4 · First crossing time after time zero">Map</a></div></div><div class="tile"><span class="over">definition</span><h3><a href="../results/DirectedPolymer.valueAtFirstCrossing.html"><span class="dpnum">12.5</span> · Value at the first crossing</a></h3><span class="identifier">DirectedPolymer.valueAtFirstCrossing</span><div class="row"><a href="../results/DirectedPolymer.valueAtFirstCrossing.md" aria-label="Markdown for Definition 12.5 · Value at the first crossing">Markdown</a><a href="../results/DirectedPolymer.valueAtFirstCrossing.json" aria-label="JSON for Definition 12.5 · Value at the first crossing">JSON</a><a href="../maps/DirectedPolymer.valueAtFirstCrossing.html" aria-label="Dependency map for Definition 12.5 · Value at the first crossing">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing.html"><span class="dpnum">12.6</span> · Characterization of the first crossing time</a></h3><span class="identifier">DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing</span><div class="row"><a href="../results/DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing.md" aria-label="Markdown for Theorem 12.6 · Characterization of the first crossing time">Markdown</a><a href="../results/DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing.json" aria-label="JSON for Theorem 12.6 · Characterization of the first crossing time">JSON</a><a href="../maps/DirectedPolymer.firstCrossingTime_and_valueAtFirstCrossing.html" aria-label="Dependency map for Theorem 12.6 · Characterization of the first crossing time">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane.html"><span class="dpnum">12.7</span> · The first crossing is a stopping time</a></h3><span class="identifier">DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane</span><div class="row"><a href="../results/DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane.md" aria-label="Markdown for Theorem 12.7 · The first crossing is a stopping time">Markdown</a><a href="../results/DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane.json" aria-label="JSON for Theorem 12.7 · The first crossing is a stopping time">JSON</a><a href="../maps/DirectedPolymer.isStoppingTime_firstCrossingTime_normalizedPointToPlane.html" aria-label="Dependency map for Theorem 12.7 · The first crossing is a stopping time">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.normalizedPointToPlane_first_crossing_decomposition.html"><span class="dpnum">12.8</span> · Decomposition of the mean at the first crossing</a></h3><span class="identifier">DirectedPolymer.normalizedPointToPlane_first_crossing_decomposition</span><div class="row"><a href="../results/DirectedPolymer.normalizedPointToPlane_first_crossing_decomposition.md" aria-label="Markdown for Theorem 12.8 · Decomposition of the mean at the first crossing">Markdown</a><a href="../results/DirectedPolymer.normalizedPointToPlane_first_crossing_decomposition.json" aria-label="JSON for Theorem 12.8 · Decomposition of the mean at the first crossing">JSON</a><a href="../maps/DirectedPolymer.normalizedPointToPlane_first_crossing_decomposition.html" aria-label="Dependency map for Theorem 12.8 · Decomposition of the mean at the first crossing">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.normalizedPointToPlane_first_crossing_identity_and_probability_le.html"><span class="dpnum">12.9</span> · Limiting mean identity and crossing probability bound</a></h3><span class="identifier">DirectedPolymer.normalizedPointToPlane_first_crossing_identity_and_probability_le</span><div class="row"><a href="../results/DirectedPolymer.normalizedPointToPlane_first_crossing_identity_and_probability_le.md" aria-label="Markdown for Theorem 12.9 · Limiting mean identity and crossing probability bound">Markdown</a><a href="../results/DirectedPolymer.normalizedPointToPlane_first_crossing_identity_and_probability_le.json" aria-label="JSON for Theorem 12.9 · Limiting mean identity and crossing probability bound">JSON</a><a href="../maps/DirectedPolymer.normalizedPointToPlane_first_crossing_identity_and_probability_le.html" aria-label="Dependency map for Theorem 12.9 · Limiting mean identity and crossing probability bound">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.disorderPhases_iff_first_crossing_mean.html"><span class="dpnum">12.10</span> · Disorder phases from the mean at the first crossing</a></h3><span class="identifier">DirectedPolymer.disorderPhases_iff_first_crossing_mean</span><div class="row"><a href="../results/DirectedPolymer.disorderPhases_iff_first_crossing_mean.md" aria-label="Markdown for Theorem 12.10 · Disorder phases from the mean at the first crossing">Markdown</a><a href="../results/DirectedPolymer.disorderPhases_iff_first_crossing_mean.json" aria-label="JSON for Theorem 12.10 · Disorder phases from the mean at the first crossing">JSON</a><a href="../maps/DirectedPolymer.disorderPhases_iff_first_crossing_mean.html" aria-label="Dependency map for Theorem 12.10 · Disorder phases from the mean at the first crossing">Map</a></div></div></div></section><section><h2>Positive moments</h2><div class="grid"><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow.html"><span class="dpnum">12.11</span> · Finite-time moment bound from a single site</a></h3><span class="identifier">DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow</span><div class="row"><a href="../results/DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow.md" aria-label="Markdown for Theorem 12.11 · Finite-time moment bound from a single site">Markdown</a><a href="../results/DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow.json" aria-label="JSON for Theorem 12.11 · Finite-time moment bound from a single site">JSON</a><a href="../maps/DirectedPolymer.normalizedPointToPlane_moment_le_single_site_moment_pow.html" aria-label="Dependency map for Theorem 12.11 · Finite-time moment bound from a single site">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html"><span class="dpnum">12.1</span> · Weak disorder criterion via a uniform moment bound of order 1 &lt; <i>p</i> &lt; 2</a></h3><span class="identifier">DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound</span><div class="row"><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.md" aria-label="Markdown for Theorem 12.1 · Weak disorder criterion via a uniform moment bound of order 1 &lt; p &lt; 2">Markdown</a><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.json" aria-label="JSON for Theorem 12.1 · Weak disorder criterion via a uniform moment bound of order 1 &lt; p &lt; 2">JSON</a><a href="../maps/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.html" aria-label="Dependency map for Theorem 12.1 · Weak disorder criterion via a uniform moment bound of order 1 &lt; p &lt; 2">Map</a></div></div></div></section><section><h2>Downward crossings and negative moments</h2><div class="grid"><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.html"><span class="dpnum">12.2</span> · Weak disorder criterion via a uniform negative moment bound</a></h3><span class="identifier">DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound</span><div class="row"><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.md" aria-label="Markdown for Theorem 12.2 · Weak disorder criterion via a uniform negative moment bound">Markdown</a><a href="../results/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.json" aria-label="JSON for Theorem 12.2 · Weak disorder criterion via a uniform negative moment bound">JSON</a><a href="../maps/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.html" aria-label="Dependency map for Theorem 12.2 · Weak disorder criterion via a uniform negative moment bound">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment.html"><span class="dpnum">12.3</span> · First downward crossing criterion for a fixed negative moment</a></h3><span class="identifier">DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment</span><div class="row"><a href="../results/DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment.md" aria-label="Markdown for Theorem 12.3 · First downward crossing criterion for a fixed negative moment">Markdown</a><a href="../results/DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment.json" aria-label="JSON for Theorem 12.3 · First downward crossing criterion for a fixed negative moment">JSON</a><a href="../maps/DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment.html" aria-label="Dependency map for Theorem 12.3 · First downward crossing criterion for a fixed negative moment">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.normalizedPointToPlane_negative_moment_limit_and_supremum.html"><span class="dpnum">12.12</span> · Monotone convergence of negative moments</a></h3><span class="identifier">DirectedPolymer.normalizedPointToPlane_negative_moment_limit_and_supremum</span><div class="row"><a href="../results/DirectedPolymer.normalizedPointToPlane_negative_moment_limit_and_supremum.md" aria-label="Markdown for Theorem 12.12 · Monotone convergence of negative moments">Markdown</a><a href="../results/DirectedPolymer.normalizedPointToPlane_negative_moment_limit_and_supremum.json" aria-label="JSON for Theorem 12.12 · Monotone convergence of negative moments">JSON</a><a href="../maps/DirectedPolymer.normalizedPointToPlane_negative_moment_limit_and_supremum.html" aria-label="Dependency map for Theorem 12.12 · Monotone convergence of negative moments">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.measure_inf_normalizedPointToPlane_le.html"><span class="dpnum">12.13</span> · Lower tail of the all-time infimum of the normalized partition function</a></h3><span class="identifier">DirectedPolymer.measure_inf_normalizedPointToPlane_le</span><div class="row"><a href="../results/DirectedPolymer.measure_inf_normalizedPointToPlane_le.md" aria-label="Markdown for Theorem 12.13 · Lower tail of the all-time infimum of the normalized partition function">Markdown</a><a href="../results/DirectedPolymer.measure_inf_normalizedPointToPlane_le.json" aria-label="JSON for Theorem 12.13 · Lower tail of the all-time infimum of the normalized partition function">JSON</a><a href="../maps/DirectedPolymer.measure_inf_normalizedPointToPlane_le.html" aria-label="Dependency map for Theorem 12.13 · Lower tail of the all-time infimum of the normalized partition function">Map</a></div></div></div></section><section><h2>Logarithms of the partition function</h2><div class="grid"><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top.html"><span class="dpnum">12.14</span> · Positive moments of the supremum of |log <i>W</i><sub><i>n</i></sub>|</a></h3><span class="identifier">DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top</span><div class="row"><a href="../results/DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top.md" aria-label="Markdown for Theorem 12.14 · Positive moments of the supremum of |log Wₙ|">Markdown</a><a href="../results/DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top.json" aria-label="JSON for Theorem 12.14 · Positive moments of the supremum of |log Wₙ|">JSON</a><a href="../maps/DirectedPolymer.normalizedPointToPlane_log_maximal_moment_lt_top.html" aria-label="Dependency map for Theorem 12.14 · Positive moments of the supremum of |log Wₙ|">Map</a></div></div><div class="tile"><span class="over">theorem</span><h3><a href="../results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.html"><span class="dpnum">12.15</span> · Almost sure and <i>L</i><sup><i>p</i></sup> convergence of log <i>W</i><sub><i>n</i></sub> for every <i>p</i> &gt; 0</a></h3><span class="identifier">DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp</span><div class="row"><a href="../results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.md" aria-label="Markdown for Theorem 12.15 · Almost sure and Lᵖ convergence of log Wₙ for every p &gt; 0">Markdown</a><a href="../results/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.json" aria-label="JSON for Theorem 12.15 · Almost sure and Lᵖ convergence of log Wₙ for every p &gt; 0">JSON</a><a href="../maps/DirectedPolymer.normalizedPointToPlane_log_tendsto_Lp.html" aria-label="Dependency map for Theorem 12.15 · Almost sure and Lᵖ convergence of log Wₙ for every p &gt; 0">Map</a></div></div></div></section></main><div class="dp-end"><div class="dp-links" role="navigation" aria-label="Further reading"><a href="../numbers.html">Numbered index</a><a href="../examples.html">31 worked examples</a><a href="../comparisons.html">Literature comparisons</a><a href="../maps.html">Dependency maps</a><a href="../sources.html">Sources</a><a href="../guide.html">Agent guide</a><a href="../companion.html">Path Overlap</a><a href="../licensing.html">Licensing and artwork</a></div></div><footer>READER’S GUIDE &nbsp; / &nbsp; SOURCE CHECKS OF 25 DECEMBER 2026 &nbsp; · &nbsp; LEAN 4.35.0 &nbsp; · &nbsp; Directed Polymer, SHF and KPZ · 0.1.0</footer><script>(()=>{
+ function reveal(){
+   const item=document.getElementById(location.hash.slice(1));
+   if(!item?.matches('#related .dp-entry'))return;
+   item.closest('details').open=true;
+   item.focus({preventScroll:true});
+   item.scrollIntoView({block:'center'});
+ }
+ window.addEventListener('hashchange',reveal);
+ reveal();
+})();</script></body></html>

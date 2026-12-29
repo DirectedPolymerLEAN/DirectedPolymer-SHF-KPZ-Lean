@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.truncatedCollisionGreenFunction_identities",
+  "kind": "theorem",
+  "title": "Identities for the truncated collision Green function",
+  "group": "Comparing the two maxima",
+  "search_terms": [
+    "Comparing the two maxima",
+    "strong disorder gap",
+    "B1",
+    "Theorem 19.23",
+    "[DP, Theorem 19.23]",
+    "Identities for the truncated collision Green function"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.truncatedCollisionGreenFunction_identities",
+  "statement": "The truncated collision Green function is symmetric in the starting sites. Each row sums to the cutoff and all diagonal entries are equal. Taking the supremum over cutoffs gives the full Green function, with value G on the diagonal.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step."
+  ],
+  "assumptions": "Use two independent copies of the same walk with the starting sites specified in the formula.",
+  "qualifications": [
+    "The time-zero meeting probability is defined separately. Accumulated collision counts in the library start at positive times."
+  ],
+  "declaration": "theorem truncatedCollisionGreenFunction_identities : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (n₀ : ℕ) (x y : LatticeSite d),\n  let G := truncatedCollisionGreenFunction p\n  G n₀ x y = G n₀ y x ∧ (∑' z : LatticeSite d, G n₀ x z) = (n₀ : ℝ≥0∞) ∧\n  G n₀ x x = G n₀ 0 0 ∧\n  (⨆ k : ℕ, G k x y) = referenceWalkCollisionGreenFunctionFromSites p x y ∧\n  (⨆ k : ℕ, G k x x) = referenceWalkCollisionGreenFunction p\n)",
+  "examples": [],
+  "proof_idea": "Write each meeting probability as a sum of products of two transition probabilities. Exchanging the walks gives symmetry. Summing over the second starting site gives one at each time. Translation gives the common diagonal, and increasing the cutoff recovers the full sum.",
+  "construction": null,
+  "comparison": "Manuscript comparison · Related argument",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin",
+      "work": "Endpoint maxima and the strong-disorder threshold",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106",
+      "scope": "For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library adapts Path Overlap proofs for the martingale, truncation, restart and maximum estimates. Retain the companion and upstream credits.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "45b5d0818af94d3f2ab317ff9464fb7623f8f641ab57a6c7072451dd386372c7",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "f34c079f5255a2b154f540e7e164b99fb5e5659b880c067aa46e4dfab0cbc3fb"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.truncatedCollisionGreenFunction_identities.md",
+    "html": "results/DirectedPolymer.truncatedCollisionGreenFunction_identities.html",
+    "json": "results/DirectedPolymer.truncatedCollisionGreenFunction_identities.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.truncatedCollisionGreenFunction",
+    "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.RecurrentCollisions.A2",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A3",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A4",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.StrongDisorderGap.B1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "45b5d0818af94d3f2ab317ff9464fb7623f8f641ab57a6c7072451dd386372c7",
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equations (A.2), (A.16) and (A.19), pp. 28, 31 and 32.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (A.2), (A.16) and (A.19), pp. 28, 31 and 32",
+      "relationship": "Generalization of identities",
+      "reading": "The library uses two independent walks to obtain symmetry, row sums and the limiting collision kernel. The manuscript applies the truncated kernel to a quadratic form.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use two independent copies of the same walk with the starting sites specified in the formula. The truncated collision Green function is symmetric in the starting sites. Each row sums to the cutoff and all diagonal entries are equal. Taking the supremum over cutoffs gives the full Green function, with value G on the diagonal.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.truncatedCollisionGreenFunction_identities.html",
+    "json": "../maps/DirectedPolymer.truncatedCollisionGreenFunction_identities.json",
+    "md": "../maps/DirectedPolymer.truncatedCollisionGreenFunction_identities.md"
+  },
+  "number": "19.23",
+  "reference": "Theorem 19.23",
+  "topic_number": 19,
+  "ordinal": 23,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.truncatedCollisionGreenFunction_identities.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.truncatedCollisionGreenFunction_identities",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.23",
+    "title": "Identities for the truncated collision Green function",
+    "reference": "Theorem 19.23",
+    "citation": "[DP, Theorem 19.23]",
+    "citation_latex": "\\cite[Theorem~19.23]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.23",
+    "reference": "Theorem 19.23",
+    "lean_name": "DirectedPolymer.truncatedCollisionGreenFunction_identities",
+    "title": "Identities for the truncated collision Green function",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.truncatedCollisionGreenFunction_identities.md",
+      "html": "results/DirectedPolymer.truncatedCollisionGreenFunction_identities.html",
+      "json": "results/DirectedPolymer.truncatedCollisionGreenFunction_identities.json"
+    },
+    "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+    "categories": [
+      "manuscript",
+      "method"
+    ],
+    "summary": "The library uses two independent walks to obtain symmetry, row sums and the limiting collision kernel. The manuscript applies the truncated kernel to a quadratic form.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (A.2), (A.16) and (A.19), pp. 28, 31 and 32",
+      "relationship": "Generalization of identities",
+      "reading": "The library uses two independent walks to obtain symmetry, row sums and the limiting collision kernel. The manuscript applies the truncated kernel to a quadratic form.",
+      "posted_version": null
+    }
+  }
+}

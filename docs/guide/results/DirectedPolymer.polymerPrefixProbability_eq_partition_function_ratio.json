@@ -1,0 +1,172 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio",
+  "kind": "theorem",
+  "title": "Finite-volume initial segment probability as a partition function ratio",
+  "group": "Transition laws and initial segments",
+  "search_terms": [
+    "Transition laws and initial segments",
+    "infinite volume",
+    "A5",
+    "Theorem 16.12",
+    "[DP, Theorem 16.12]",
+    "Finite prefix probability as a partition function ratio",
+    "Finite-volume initial segment probability as a partition function ratio"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio",
+  "statement": "Fix the environment and suppose the full Gibbs partition function is finite. For m ≤ n ≤ N, multiply the reference probability of the specified initial segment by its normalized site weights and the remaining normalized partition function from its endpoint to N. Divide by the full normalized partition function. No weak disorder assumption is needed.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Use a fixed real environment with Gibbs weights at an admissible β. The full partition function is finite. Choose m ≤ n ≤ N.",
+  "qualifications": [
+    "Only the initial segment is specified. The terminal site is free."
+  ],
+  "declaration": "theorem polymerPrefixProbability_eq_partition_function_ratio : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  (ξ : ℕ+ × LatticeSite d → ℝ)\n  (m n N : ℕ) (hmn : m ≤ n) (hnN : n ≤ N) (x : LatticeSite d)\n  (hf : pointToPlanePartitionFunction p (gibbsFactor β ξ) m N (hmn.trans hnN) x ≠ ∞)\n  (a : PathIncrements d (n - m)),\n  polymerPrefixProbability p (gibbsFactor β ξ) m n N hmn hnN x hf a =\n    unnormalizedPolymerWeight p (normalizedGibbsFactor ν β hExp ξ) m n hmn x a *\n      normalizedPointToPlanePartitionFunction p ν β hExp ξ n N hnN\n        (pathPosition m n x a ⟨n, hmn, le_rfl⟩) /\n      normalizedPointToPlanePartitionFunction p ν β hExp ξ m N (hmn.trans hnN) x\n)",
+  "examples": [],
+  "proof_idea": "Keep the initial increments fixed and sum the remaining path weights starting at their endpoint. The initial factors come out of this sum. Divide by the full partition function. The argument takes place in a fixed environment at finite duration.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida",
+      "work": "Infinite-volume polymers",
+      "location": "Comets and Yoshida, (2.3)–(2.4), p. 1751, (4.1)–(4.3), p. 1756, Proposition 4.3 and (4.7), pp. 1757–1758",
+      "scope": "The paper treats simple symmetric walk with stronger moment hypotheses. The uniform prefix estimate and the results on late meetings involve further arguments.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The construction adapts Etienne Marion’s Mathlib measurability argument for trajectory laws. The library supplies the countable path, renewal and overlap steps.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "cb223c9052d8a9f6056f60613026dc0c277e2d8e8ad3212fa02ca4d874583dd8",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "f1489bd224ff295b7557a8f3e0d03eee620af67508922ca8f207336270b76a49"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.md",
+    "html": "results/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.html",
+    "json": "results/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.json"
+  },
+  "topic": "Infinite-volume polymer measures",
+  "related": [
+    "DirectedPolymer.infiniteVolumePolymerPrefixProbability_consistent",
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation",
+    "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InfiniteVolume.A5",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "cb223c9052d8a9f6056f60613026dc0c277e2d8e8ad3212fa02ca4d874583dd8",
+    "relationship": "Comets and Yoshida give finite and infinite transition formulas and convergence on fixed initial segments. Here consistency follows by summing over the intervening endpoint. Countably many starts and fixed prefixes can be handled on a common event. Weak disorder permits division by the positive limiting weight.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "The finite-horizon transition and the infinite-volume transition are given separately. Proposition 4.1 concerns a fixed initial segment in weak disorder.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use a fixed real environment with Gibbs weights at an admissible β. The full partition function is finite. Choose m ≤ n ≤ N. Fix the environment and suppose the full Gibbs partition function is finite. For m ≤ n ≤ N, multiply the reference probability of the specified initial segment by its normalized site weights and the remaining normalized partition function from its endpoint to N. Divide by the full normalized partition function. No weak disorder assumption is needed.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.html",
+    "json": "../maps/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.json",
+    "md": "../maps/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.md"
+  },
+  "number": "16.12",
+  "reference": "Theorem 16.12",
+  "topic_number": 16,
+  "ordinal": 12,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "16.12",
+    "title": "Finite-volume initial segment probability as a partition function ratio",
+    "reference": "Theorem 16.12",
+    "citation": "[DP, Theorem 16.12]",
+    "citation_latex": "\\cite[Theorem~16.12]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "16.12",
+    "reference": "Theorem 16.12",
+    "lean_name": "DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio",
+    "title": "Finite-volume initial segment probability as a partition function ratio",
+    "topic": "Infinite-volume polymer measures",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.md",
+      "html": "results/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.html",
+      "json": "results/DirectedPolymer.polymerPrefixProbability_eq_partition_function_ratio.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The finite and infinite transition formulas of Comets and Yoshida are the comparison. Countably many starting sites and fixed prefixes may be handled on a common event.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "The finite-horizon transition and the infinite-volume transition are given separately. Proposition 4.1 concerns a fixed initial segment in weak disorder.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "Comets and Yoshida give finite and infinite transition formulas and convergence on fixed initial segments. Here consistency follows by summing over the intervening endpoint. Countably many starts and fixed prefixes can be handled on a common event. Weak disorder permits division by the positive limiting weight.",
+    "featured": false,
+    "search_filters": []
+  }
+}

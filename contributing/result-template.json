@@ -1,0 +1,20 @@
+{
+  "kind": "result",
+  "edition": "",
+  "reason": "",
+  "statement": "",
+  "assumptions": "",
+  "uniformity": "",
+  "example": "",
+  "references": [
+    {"work": "", "version": "", "locator": "", "scope": ""}
+  ],
+  "comparison": "",
+  "proof_method": "",
+  "lean_name": "",
+  "import": "",
+  "application": "",
+  "reuse": "",
+  "implementation_credit": "",
+  "permission": ""
+}

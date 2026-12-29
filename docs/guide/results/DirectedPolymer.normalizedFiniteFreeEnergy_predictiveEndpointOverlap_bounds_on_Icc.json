@@ -1,0 +1,208 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc",
+  "kind": "theorem",
+  "title": "Uniform bounds on free energy via predictive overlap",
+  "group": "Predicting the next endpoint",
+  "search_terms": [
+    "uniform comparison",
+    "closed temperature interval",
+    "finite free energy",
+    "predictive overlap",
+    "Predicting the next endpoint",
+    "Theorem 4.34",
+    "[DP, Theorem 4.34]",
+    "One comparison throughout a temperature interval",
+    "Uniform bounds on free energy via predictive overlap"
+  ],
+  "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+  "lookup": "import DirectedPolymer.PredictiveOverlapAndSecondMoments\n#check DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc",
+  "statement": "Assume ν is nonconstant. Fix a closed interval with endpoints 0 < β_min ≤ β_max. Require finite E[exp(2β_max ω)] and finite E[(max(0,−ω))²]. The single-site disorder has finite first absolute moment. For each β in the closed interval the weights are defined, each predictive overlap is integrable and c A_N ≤ −F_N ≤ C A_N for every N ≥ 1.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "At each β in the stated interval, normalize exp(βω) by its expectation. The theorem supplies finiteness of that expectation.",
+    "From time zero at x, W_N is the free partition function with normalized arrival weights. F_N = E[log W_N]/N. A_N averages the expected predictive overlaps at steps 1 through N, for N ≥ 1.",
+    "For each step convolve the previous endpoint law with p, then sum its squared probabilities before weighting the new layer. Lean uses zero on the exceptional event that the previous partition function is infinite."
+  ],
+  "assumptions": "Assume ν is nonconstant. Fix a closed interval with endpoints 0 < β_min ≤ β_max. Require finite E[exp(2β_max ω)] and finite E[(max(0,−ω))²].",
+  "qualifications": [
+    "The positive constants depend only on ν and the two endpoints. They apply simultaneously to all temperatures in this interval, dimensions, step laws, fields with this law, starting sites and positive lengths. The positive lower endpoint matters."
+  ],
+  "declaration": "theorem normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (hNonconstant : ∀ b : ℝ, ¬ (∀ᵐ r ∂ν, r = b))\n  (βMin βMax : ℝ) (hPos : 0 < βMin) (hInterval : βMin ≤ βMax)\n  (hTwo : Integrable (fun r : ℝ => Real.exp ((2 * βMax) * r)) ν)\n  (hNeg : Integrable (fun r : ℝ => (max 0 (-r)) ^ 2) ν),\n  ∃ hAbs : Integrable (fun r : ℝ => |r|) ν,\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n  ∀ β ∈ Set.Icc βMin βMax, ∃ hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν,\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (N : ℕ+),\n  let I : ℕ → Ω → ℝ := fun k η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 k (Nat.zero_le k) x ≠ ∞ then\n      predictiveEndpointOverlap p w 0 (k + 1) (Nat.zero_lt_succ k) x h\n    else 0\n  let A : ℝ := (∑ k ∈ Finset.range (N : ℕ), ∫ η, I k η ∂P) / (N : ℝ)\n  let F := normalizedFiniteFreeEnergy p ν β hExp hAbs P ω hLaw hIndep x N\n  (∀ k, Integrable (I k) P) ∧ c * A ≤ -F ∧ -F ≤ C * A\n)",
+  "examples": [],
+  "proof_idea": "Write Y for the normalized site weight. The two moment assumptions give common integrable bounds for its square and the square of the negative part of its logarithm. The expectation of the positive part of Y − 1 is continuous in the inverse temperature and strictly positive at each point of the closed interval. Its minimum is therefore positive. The same constants in the predictive overlap comparison now work throughout the interval and for every positive duration.",
+  "construction": null,
+  "comparison": "Uniformity · Different setting",
+  "literature": [
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These proofs are part of the library. The polymer application uses earlier library results on endpoint probabilities and free energy.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "b844789ac334f59779b57bf8b1b475cc8ae7c26ff5da414888f3f10bfa97a388",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "3deb1f690723e9ded86691b195d2689deb5bafd97f61567e3ac2aba55e3f007f"
+  },
+  "related": [
+    "DirectedPolymer.weightedMean_neg_log_expectation_ge",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds",
+    "DirectedPolymer.normalizedPointToPlane_uniform_small_beta_and_weakDisorder"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PredictiveOverlapAndSecondMoments.A6",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.md",
+    "html": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.html",
+    "json": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "b844789ac334f59779b57bf8b1b475cc8ae7c26ff5da414888f3f10bfa97a388",
+    "relationship": "Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Weighted sums and logarithms",
+        "version": "journal",
+        "locator": "Lemma 3.1, (3.1)–(3.3), p. 711, and (3.8)–(3.11), pp. 712–713",
+        "scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Lemma 2.1, (2.1)–(2.3), p. 7, and (2.8)–(2.11), p. 9"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume ν is nonconstant. Fix a closed interval with endpoints 0 < β_min ≤ β_max. Require finite E[exp(2β_max ω)] and finite E[(max(0,−ω))²]. The single-site disorder has finite first absolute moment. For each β in the closed interval the weights are defined, each predictive overlap is integrable and c A_N ≤ −F_N ≤ C A_N for every N ≥ 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.html",
+    "json": "../maps/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.json",
+    "md": "../maps/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.md"
+  },
+  "number": "4.34",
+  "reference": "Theorem 4.34",
+  "topic_number": 4,
+  "ordinal": 34,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-4.34.bib",
+    "number": "4.34",
+    "title": "Uniform bounds on free energy via predictive overlap",
+    "reference": "Theorem 4.34",
+    "citation": "[DP, Theorem 4.34]",
+    "citation_latex": "\\cite[Theorem~4.34]{DirectedPolymer010}",
+    "prose": "For bounds in terms of predictive overlap uniform on the specified closed interval of positive inverse temperatures, see [DP, Theorem 4.34]. Compare Comets, Shiga and Yoshida (2003, Lemma 3.1 and equations (3.8)–(3.11)).",
+    "latex": "For bounds in terms of predictive overlap uniform on the specified closed interval of positive inverse temperatures, see~\\cite[Theorem~4.34]{DirectedPolymer010}. Compare Comets, Shiga and Yoshida~\\cite[Lemma 3.1 and equations (3.8)--(3.11)]{CometsShigaYoshida2003}.",
+    "article_bibtex": "@article{CometsShigaYoshida2003,\n  author = {Francis Comets and Tokuzo Shiga and Nobuo Yoshida},\n  title = {{Directed polymers in a random environment: path localization and strong disorder}},\n  journal = {Bernoulli},\n  volume = {9},\n  number = {4},\n  year = {2003},\n  pages = {705--723},\n  doi = {10.3150/bj/1066223275}\n}",
+    "theorem_citation": "[DP, Theorem 4.34]",
+    "theorem_latex": "\\cite[Theorem~4.34]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "11",
+    "authors": "Comets, Shiga and Yoshida (2003)",
+    "locator": "Lemma 3.1 and equations (3.8)–(3.11)",
+    "category": "Uniformity",
+    "published_url": "https://doi.org/10.3150/bj/1066223275",
+    "title": "Uniformity",
+    "comparison": "Comets, Shiga and Yoshida give the comparison for a weighted mean under their moment hypotheses. Here the constants in both free energy bounds work for all positive durations and the entire specified interval. The exponential moment is imposed at twice the upper endpoint and the negative part of the disorder has finite second moment.",
+    "source_scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "4.34",
+    "reference": "Theorem 4.34",
+    "lean_name": "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc",
+    "title": "Uniform bounds on free energy via predictive overlap",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.md",
+      "html": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.html",
+      "json": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc.json"
+    },
+    "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+    "categories": [
+      "uniformity",
+      "setting"
+    ],
+    "summary": "The constants for the two bounds work on a whole closed interval of positive inverse temperatures, uniformly over positive durations. The cited one-step estimate has its own moment assumptions.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "11",
+        "role": "Weighted sums and logarithms",
+        "version": "journal",
+        "locator": "Lemma 3.1, (3.1)–(3.3), p. 711, and (3.8)–(3.11), pp. 712–713",
+        "scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Lemma 2.1, (2.1)–(2.3), p. 7, and (2.8)–(2.11), p. 9"
+      }
+    ],
+    "relationship": "Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.",
+    "featured": true,
+    "search_filters": [],
+    "work": "11",
+    "locator": "Lemma 3.1 and equations (3.8)–(3.11)",
+    "authors": "Comets, Shiga and Yoshida (2003)",
+    "comparison": "Comets, Shiga and Yoshida give the comparison for a weighted mean under their moment hypotheses. Here the constants in both free energy bounds work for all positive durations and the entire specified interval. The exponential moment is imposed at twice the upper endpoint and the negative part of the disorder has finite second moment.",
+    "bibliography": "citations/theorem-4.34.bib"
+  }
+}

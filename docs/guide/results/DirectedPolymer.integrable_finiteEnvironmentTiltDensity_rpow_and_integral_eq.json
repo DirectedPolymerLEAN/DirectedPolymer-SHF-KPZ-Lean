@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq",
+  "kind": "theorem",
+  "title": "Moments of the product density for exponential tilting",
+  "group": "Independent exponential tilts",
+  "search_terms": [
+    "Independent exponential tilts",
+    "Theorem 5.8",
+    "[DP, Theorem 5.8]",
+    "Moments of the product density",
+    "Moments of the product density for exponential tilting"
+  ],
+  "recommended_import": "DirectedPolymer.EnvironmentTilts",
+  "lookup": "import DirectedPolymer.EnvironmentTilts\n#check DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq",
+  "statement": "Write D for the product density for independent coordinates and λⱼ(t) for the logarithm of the exponential moment at t of coordinate j. For any real q, assume these moments are finite at tⱼ and qtⱼ for each selected j. Then D^q is integrable and log E[D^q] is the sum of λⱼ(qtⱼ) − qλⱼ(tⱼ) over the selected coordinates.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Tilting changes the probability law by multiplying by a density. For a finite tilt keep track of the set of coordinates that change."
+  ],
+  "assumptions": "Tilt finitely many coordinates. For the joint-law calculations use independent variables with their prescribed marginal laws. The density is taken with respect to the original probability law.",
+  "qualifications": [
+    "A negative moment needs an exponential moment in the opposite direction. The uniform quadratic estimate has its own two-sided hypothesis."
+  ],
+  "declaration": "theorem integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq : (\n∀ {ι : Type u} {Ω : Type v} [MeasurableSpace Ω]\n  (ν : ι → Measure ℝ) [∀ j, IsProbabilityMeasure (ν j)]\n  (A : Finset ι) (t : ι → ℝ)\n  (hExp : ∀ j ∈ A, Integrable (fun x : ℝ => Real.exp (t j * x)) (ν j))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : ι → Ω → ℝ) (hIndep : iIndepFun ω P)\n  (hLaw : ∀ j, IdentDistrib (ω j) id P (ν j)),\n  ∀ (q : ℝ)\n    (hqExp : ∀ j ∈ A,\n      Integrable (fun x : ℝ => Real.exp ((q * t j) * x)) (ν j)),\n  Integrable (fun η => Real.rpow (finiteEnvironmentTiltDensity ν A t hExp (fun j => ω j η)) q) P ∧\n  (∫ η, Real.rpow (finiteEnvironmentTiltDensity ν A t hExp (fun j => ω j η)) q ∂P) =\n    Real.exp (∑ j ∈ A, (cgf id (ν j) (q * t j) - q * cgf id (ν j) (t j)))\n)",
+  "examples": [],
+  "proof_idea": "Raising the product density to a real power multiplies each tilt parameter in the numerator by that power. Factor the expectation over the independent coordinates and retain the original normalizing constants raised to the same power.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Earlier single-site tilts and estimates of the cumulant near zero from the companion were adapted here. See the source notes for the precise changes.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "da64b36f54b481929389b4d8b46e24a657f0e4531c9d349cb0c024b0fab9ada0",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "e0b40884f38e7d1ec20bcdec79186df0532d163648c4f419dc892fb8ef8fbc32"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.md",
+    "html": "results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.html",
+    "json": "results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "Critical2DKPZ.logMGFRatio",
+    "DirectedPolymer.integrable_rpow_and_integral_rpow_le_change_of_measure",
+    "DirectedPolymer.pathTiltedDisorderMeasure",
+    "DirectedPolymer.identDistrib_restrict_finite_environment_tilt",
+    "DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt",
+    "DirectedPolymer.exists_uniform_finite_environment_tilt_cost_bound"
+  ],
+  "available_imports": [
+    "DirectedPolymer.EnvironmentTilts"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EnvironmentTilts.DensityMoments",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "da64b36f54b481929389b4d8b46e24a657f0e4531c9d349cb0c024b0fab9ada0",
+    "relationship": "Lacoin and Birkner and Sun use particular changes of law. The library computes the density for a finite collection of coordinates. Its moment cost and the estimate obtained by Hölder’s inequality are separate steps.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Finite exponential tilt",
+        "version": "journal",
+        "locator": "(1.4), p. 472, (3.6)–(3.8), p. 479, and (3.19)–(3.21), p. 481",
+        "scope": "The cost in (3.20) uses a particular negative power of the density. The library computes any real power when both the tilt and the tilt multiplied by the power have finite exponential moments.",
+        "version_note": "The negative tilt in (3.19) requires a negative exponential moment. The positive parameters in (1.4) alone do not guarantee it.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(1.4), p. 1, (3.6)–(3.8), pp. 8–9, and (3.19)–(3.21), pp. 10–11",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.14), p. 430",
+        "scope": "The authors use Hölder’s inequality with a specific change of law for a walk. Here the density is constructed for a finite collection of coordinates. The finite tilt and moment assumptions are stated separately.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Tilt finitely many coordinates. For the joint-law calculations use independent variables with their prescribed marginal laws. The density is taken with respect to the original probability law. Write D for the product density for independent coordinates and λⱼ(t) for the logarithm of the exponential moment at t of coordinate j. For any real q, assume these moments are finite at tⱼ and qtⱼ for each selected j. Then D^q is integrable and log E[D^q] is the sum of λⱼ(qtⱼ) − qλⱼ(tⱼ) over the selected coordinates.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.html",
+    "json": "../maps/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.json",
+    "md": "../maps/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.md"
+  },
+  "number": "5.8",
+  "reference": "Theorem 5.8",
+  "topic_number": 5,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.8",
+    "title": "Moments of the product density for exponential tilting",
+    "reference": "Theorem 5.8",
+    "citation": "[DP, Theorem 5.8]",
+    "citation_latex": "\\cite[Theorem~5.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.8",
+    "reference": "Theorem 5.8",
+    "lean_name": "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq",
+    "title": "Moments of the product density for exponential tilting",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.md",
+      "html": "results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.html",
+      "json": "results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq.json"
+    },
+    "recommended_import": "DirectedPolymer.EnvironmentTilts",
+    "categories": [
+      "method"
+    ],
+    "summary": "The cited changes of measure motivate a product density on finitely many coordinates. Its law, its moments and the cost in the fractional moment bound are separate steps.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "15",
+        "role": "Finite exponential tilt",
+        "version": "journal",
+        "locator": "(1.4), p. 472, (3.6)–(3.8), p. 479, and (3.19)–(3.21), p. 481",
+        "scope": "The cost in (3.20) uses a particular negative power of the density. The library computes any real power when both the tilt and the tilt multiplied by the power have finite exponential moments.",
+        "version_note": "The negative tilt in (3.19) requires a negative exponential moment. The positive parameters in (1.4) alone do not guarantee it.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(1.4), p. 1, (3.6)–(3.8), pp. 8–9, and (3.19)–(3.21), pp. 10–11",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.14), p. 430",
+        "scope": "The authors use Hölder’s inequality with a specific change of law for a walk. Here the density is constructed for a finite collection of coordinates. The finite tilt and moment assumptions are stated separately.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "relationship": "Lacoin and Birkner and Sun use particular changes of law. The library computes the density for a finite collection of coordinates. Its moment cost and the estimate obtained by Hölder’s inequality are separate steps.",
+    "featured": false,
+    "search_filters": []
+  }
+}

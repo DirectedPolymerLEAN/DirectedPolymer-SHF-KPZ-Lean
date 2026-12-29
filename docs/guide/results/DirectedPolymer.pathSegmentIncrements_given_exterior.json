@@ -1,0 +1,246 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.pathSegmentIncrements_given_exterior",
+  "kind": "theorem",
+  "title": "Bridge law of a segment given the exterior",
+  "group": "Conditioning and bridges",
+  "search_terms": [
+    "bridge",
+    "pinned endpoint",
+    "conditioning",
+    "Conditioning and bridges",
+    "Theorem 6.18",
+    "[DP, Theorem 6.18]",
+    "The middle segment given the exterior",
+    "Bridge law of a segment given the exterior"
+  ],
+  "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+  "lookup": "import DirectedPolymer.LocalizationAndBridges\n#check DirectedPolymer.pathSegmentIncrements_given_exterior",
+  "statement": "Given the exterior increments and both boundary sites, the middle segment has the corresponding bridge law. The conditioning event must have positive probability. This applies to free and prescribed endpoints.",
+  "setting": [
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."
+  ],
+  "assumptions": "Keep fixed positive weights and ordered times. For each path probability use the positive finite normalizer for that terminal condition. Conditioning requires a positive-probability event.",
+  "qualifications": [
+    "The endpoint mass of a bridge may be finite when the unrestricted sum is infinite. A site of zero reference probability remains unreachable."
+  ],
+  "declaration": "theorem pathSegmentIncrements_given_exterior : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d)\n    (μ : PMF (PathIncrements d (n - m)))\n    (_hμ : (∃ hf : pointToPlanePartitionFunction p w m n hmn x ≠ ∞,\n              μ = polymerMeasure p w m n hmn x hf) ∨\n          (∃ (v : LatticeSite d) (hp : 0 < pointToPointPartitionFunction p w m n hmn x v)\n             (hf : pointToPointPartitionFunction p w m n hmn x v ≠ ∞),\n              μ = pointToPointPolymerMeasure p w m n hmn x v hp hf))\n    (s u : ℕ) (hms : m ≤ s) (hsu : s ≤ u) (hun : u ≤ n)\n    (y z : LatticeSite d)\n    (left : PathIncrements d (s - m)) (right : PathIncrements d (n - u)),\n  let E : Set (PathIncrements d (n - m)) := {a |\n    pathPosition m n x a ⟨s, hms, hsu.trans hun⟩ = y ∧\n    pathPosition m n x a ⟨u, hms.trans hsu, hun⟩ = z ∧\n    pathSegmentIncrements m n m s le_rfl hms (hsu.trans hun) a = left ∧\n    pathSegmentIncrements m n u n (hms.trans hsu) hun le_rfl a = right}\n  ∀ h : ∃ a ∈ E, a ∈ μ.support,\n    ∃ (hp : 0 < pointToPointPartitionFunction p w s u hsu y z)\n      (hf : pointToPointPartitionFunction p w s u hsu y z ≠ ∞),\n      PMF.map (pathSegmentIncrements m n s u hms hsu hun) (μ.filter E h) =\n        pointToPointPolymerMeasure p w s u hsu y z hp hf\n)",
+  "examples": [],
+  "proof_idea": "Fix the exterior increments and the two boundary sites. The exterior weights are then common to every allowed middle segment and cancel under conditioning. Only the bridge weight between the boundary sites remains.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "C. Janjigian and F. Rassoul-Agha",
+      "work": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+      "location": "Journal article · §2, (2.1)–(2.3), p. 674",
+      "scope": "Compare the bridge and the backward transition ratio for up-right paths. Their geometry determines the allowed increments. The library keeps the step probabilities explicit and proves conditional identities for countable path laws with free or prescribed endpoints. This comparison concerns the finite path construction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Christopher Janjigian, Firas Rassoul-Agha",
+          "title": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+          "url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+          "work_id": "4"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These definitions and proofs extend the library’s finite-volume path construction and visit identities.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "d27fe7b53d27b819cd881defe05ac4dd6be0585a41982ef2456a07d34cdd7527",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "ff7301229cab8255dafc66c4b16ee3513bda2ac51c08dfa158c855a936640b3f"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.pathSegmentIncrements_given_exterior.md",
+    "html": "results/DirectedPolymer.pathSegmentIncrements_given_exterior.html",
+    "json": "results/DirectedPolymer.pathSegmentIncrements_given_exterior.json"
+  },
+  "topic": "Visits and overlap",
+  "related": [
+    "DirectedPolymer.pointToPointPartitionFunction_concatenation",
+    "DirectedPolymer.polymerMeasure_future_given_past",
+    "DirectedPolymer.polymerMeasure_past_given_future",
+    "DirectedPolymer.pointToPointPolymerMeasure_filter_two_positions"
+  ],
+  "available_imports": [
+    "DirectedPolymer.LocalizationAndBridges"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.LocalizationAndBridges.B8",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "d27fe7b53d27b819cd881defe05ac4dd6be0585a41982ef2456a07d34cdd7527",
+    "relationship": "Compare the backward Markov description and its telescoping proof for up-right polymers. The library cuts the path at one or two times and identifies the bridge on the middle segment, with the stated restrictions on the conditioning event.",
+    "citations": [
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      },
+      {
+        "work": "4",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, (2.1)–(2.3), p. 674",
+        "scope": "The up-right paths weight each arrival, including the last. In the backward transition the weight is at the current site. The library includes the reference step probabilities explicitly.",
+        "version_note": "The published display (2.3) specifies the backward transition.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+        "earlier_locator": "(2.1)–(2.2) and backward Markov description, pp. 2–3",
+        "earlier_version": "arXiv 1812.08864v2",
+        "earlier_url": "https://arxiv.org/pdf/1812.08864v2"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Keep fixed positive weights and ordered times. For each path probability use the positive finite normalizer for that terminal condition. Conditioning requires a positive-probability event. Given the exterior increments and both boundary sites, the middle segment has the corresponding bridge law. The conditioning event must have positive probability. This applies to free and prescribed endpoints.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.pathSegmentIncrements_given_exterior.html",
+    "json": "../maps/DirectedPolymer.pathSegmentIncrements_given_exterior.json",
+    "md": "../maps/DirectedPolymer.pathSegmentIncrements_given_exterior.md"
+  },
+  "number": "6.18",
+  "reference": "Theorem 6.18",
+  "topic_number": 6,
+  "ordinal": 18,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.pathSegmentIncrements_given_exterior.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.pathSegmentIncrements_given_exterior",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "6.18",
+    "title": "Bridge law of a segment given the exterior",
+    "reference": "Theorem 6.18",
+    "citation": "[DP, Theorem 6.18]",
+    "citation_latex": "\\cite[Theorem~6.18]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "6.18",
+    "reference": "Theorem 6.18",
+    "lean_name": "DirectedPolymer.pathSegmentIncrements_given_exterior",
+    "title": "Bridge law of a segment given the exterior",
+    "topic": "Visits and overlap",
+    "pages": {
+      "md": "results/DirectedPolymer.pathSegmentIncrements_given_exterior.md",
+      "html": "results/DirectedPolymer.pathSegmentIncrements_given_exterior.html",
+      "json": "results/DirectedPolymer.pathSegmentIncrements_given_exterior.json"
+    },
+    "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The bridge formulas use arrival weights and condition only on events of positive probability. With fixed endpoints the change from departure weights cancels, as in the comparison with the up-right model.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      },
+      {
+        "work": "4",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, (2.1)–(2.3), p. 674",
+        "scope": "The up-right paths weight each arrival, including the last. In the backward transition the weight is at the current site. The library includes the reference step probabilities explicitly.",
+        "version_note": "The published display (2.3) specifies the backward transition.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+        "earlier_locator": "(2.1)–(2.2) and backward Markov description, pp. 2–3",
+        "earlier_version": "arXiv 1812.08864v2",
+        "earlier_url": "https://arxiv.org/pdf/1812.08864v2"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "relationship": "Compare the backward Markov description and its telescoping proof for up-right polymers. The library cuts the path at one or two times and identifies the bridge on the middle segment, with the stated restrictions on the conditioning event.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,5 @@
+module
+
+public import DirectedPolymer.Frozen.ReferenceWalkExtensions.CollisionTwoSided
+public import DirectedPolymer.Frozen.ReferenceWalkExtensions.GaussianUpper
+public import DirectedPolymer.Frozen.ReferenceWalkExtensions.MaximalDisplacement

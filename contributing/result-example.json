@@ -1,0 +1,31 @@
+{
+  "kind": "result",
+  "edition": "0.1.0",
+  "reason": "Illustrative proposal only. A reader proving a uniform second moment bound may want the equivalence in Theorem 4.1 without its other three conclusions. The guide already shows how to extract it. A maintainer could decide that the existing example is sufficient.",
+  "statement": "Write Wₙ for the normalized partition function of a polymer of duration n with a free endpoint. The second moments E[Wₙ²] are bounded uniformly in n if and only if σ(β)² G < 1. Here σ(β)² is the variance of one normalized site weight and G is the expected number of meetings at strictly positive times of two independent reference walks started together.",
+  "assumptions": "The dimension d is a positive integer. The increments are independent with common law p on the integer lattice. The disorder variables at distinct space-time sites are independent and each has law ν. Fix a real β with finite exponential moment E[exp(βω)] for a site variable ω of law ν. Its normalized weight is exp(βω) divided by this expectation. The variance and G may be infinite. The product uses the convention that zero times infinity is zero.",
+  "uniformity": "Fix p, ν, β, the starting time m and the starting site x. Take expectation over the disorder for each duration n, then the supremum over all integers n ≥ 0. The claim does not put a supremum over starts or durations inside the expectation.",
+  "example": "At σ(β)² G = 1 the second moments are unbounded. If σ(β)² = 0, they are all one, even when G is infinite.",
+  "references": [
+    {
+      "work": "Directed Polymer, SHF and KPZ",
+      "version": "0.1.0, numbered reader’s guide",
+      "locator": "Theorem 4.1, final equivalence and the example ‘Extract the criterion for bounded second moments’",
+      "scope": "Direct source for this proposal. The equivalence already holds under exactly these assumptions. The guide records open questions about earlier sources."
+    },
+    {
+      "work": "Renming Song and Xian Yin Zhou, A remark on diffusion of directed polymers in random environments",
+      "version": "Journal of Statistical Physics 85 (1996), 277–289. DOI 10.1007/bf02175566. Consulted indirectly through the guide to Theorem 4.1.",
+      "locator": "Lemma 1 and its proof, pp. 282–283, as cited in the guide",
+      "scope": "According to the guide this gives sufficiency for simple symmetric walk in dimension greater than two. I have not independently checked the article. I do not attribute the general equivalence or its necessity to this passage."
+    }
+  ],
+  "comparison": "This is the last conclusion of Theorem 4.1 with its original assumptions. There is no new mathematical claim. The proposed change would give that conclusion a separate Lean name.",
+  "proof_method": "Use the example accompanying Theorem 4.1. If h denotes the four conclusions together, h.2.2.2 selects the equivalence. The underlying second moment argument uses the collision recurrence.",
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_uniform_second_moment_iff",
+  "import": "DirectedPolymer.SharpSecondMoments",
+  "application": "Illustration only, uncompiled. With the variables of the guide’s example and a proof hρ of the strict inequality, the proposed application would be (DirectedPolymer.normalizedPointToPlane_uniform_second_moment_iff p ν β hExp P ω hIndep hLaw m x).mpr hρ. The proposed name is not an advertised theorem.",
+  "reuse": "Use DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion with the existing model and pins. I checked the guide example only. A search for other implementations, a name check in Lean and a client application remain outstanding. No new dependency is proposed.",
+  "implementation_credit": "The example in the reader’s guide already extracts the equivalence. The library credits earlier work on measurable versions of the field and reuses its collision recurrence. This form supplies no new implementation and claims no credit for that work.",
+  "permission": "Illustration only. No permission to distribute or to add a result is asserted. The maintainers would need to verify attribution, reuse conditions and any required permissions before accepting an actual contribution."
+}

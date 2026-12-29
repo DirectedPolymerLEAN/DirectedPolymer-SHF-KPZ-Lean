@@ -1,0 +1,188 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "Critical2DKPZ.logMGFRatio",
+  "kind": "definition",
+  "title": "Ratio of the log moment generating function to its argument",
+  "group": "A logarithmic moment convention",
+  "search_terms": [
+    "logarithmic ratio",
+    "log mgf",
+    "logarithmic moment",
+    "moment generating function",
+    "cumulant",
+    "exponential moment",
+    "log mgf ratio",
+    "Gaussian",
+    "parameter zero",
+    "q zero",
+    "continuity",
+    "A logarithmic moment convention",
+    "Definition 8.1",
+    "[DP, Definition 8.1]",
+    "Logarithm of the exponential moment divided by its parameter",
+    "Ratio of the log moment generating function to its argument"
+  ],
+  "recommended_import": "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio",
+  "lookup": "import DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio\n#check Critical2DKPZ.logMGFRatio",
+  "statement": "For a random variable F, divide log E[exp(qF)] by q when q ≠ 0. At q = 0 use the mean of F. Check finiteness of the relevant integrals when applying this definition.",
+  "setting": [
+    "Here F is a real random variable and q is the parameter of the exponential moment. This entry fixes a convention at q = 0."
+  ],
+  "assumptions": "For a probabilistic reading take a probability measure μ. At q = 0 assume F is integrable. At other q require a positive finite integral of exp(qF).",
+  "qualifications": [
+    "This selection includes only the definition. The candidate uses the namespace Critical2DKPZ. There is no claim here about Gaussian convexity or convergence at zero.",
+    "To compare the definitions, take the same one-site law ν and the identity random variable. At zero the logarithmic ratio is the mean, while annealed free energy is zero. For q ≠ 0 with finite exponential moment the ratio equals the annealed free energy divided by q.",
+    "In Lean compare Critical2DKPZ.logMGFRatio ν id q with q⁻¹ * (DirectedPolymer.annealedFreeEnergy ν q).toReal for q ≠ 0. Prove that the exponential integral is positive and finite, identify the real and extended integrals and convert the logarithm to a real value. If the random variable lives on another space, first transfer its integral to its law. This is a guide to the conversion. No theorem performing it is supplied here."
+  ],
+  "declaration": "def logMGFRatio {E : Type*} [MeasurableSpace E] (μ : Measure E) (F : E → ℝ) (q : ℝ) : ℝ :=\n  if q = 0 then ∫ x, F x ∂μ else q⁻¹ * Real.log (∫ x, Real.exp (q * F x) ∂μ)",
+  "examples": [
+    {
+      "title": "Evaluate the logarithmic ratio at zero",
+      "explanation": "Open the namespace of this particular definition. The branch at zero uses the integral directly.",
+      "imports": [
+        "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio"
+      ],
+      "code": "import DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio\n\nopen MeasureTheory\n\nexample {E : Type} [MeasurableSpace E] (μ : Measure E) (F : E → ℝ) :\n    Critical2DKPZ.logMGFRatio μ F 0 = ∫ x, F x ∂μ := by\n  simp [Critical2DKPZ.logMGFRatio]\n"
+    }
+  ],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "Q. Berger and coauthors",
+      "work": "The Critical 2D KPZ Process",
+      "location": "2610.31614v1 · §3.1, (3.1) and Theorem 3.1, p. 16",
+      "scope": "The definition gives the logarithmic ratio and its value at zero. The convexity theorem concerns a convex function of a finite-dimensional Gaussian vector with exponential moments of all positive orders. The library selection here contains only the definition, for a general measure.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=16",
+          "work_id": "24"
+        }
+      ]
+    },
+    {
+      "authors": "W.-K. Chen",
+      "work": "A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses",
+      "location": "Theorem 1, p. 195",
+      "scope": "Chen defines the value at zero as the mean. The convexity assertion assumes a convex function of a standard Gaussian vector and all positive exponential moments. The definition here is more general.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Wei-Kuo Chen",
+          "title": "A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses",
+          "url": "https://doi.org/10.1214/24-aihp1527",
+          "work_id": "25"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "This definition comes from Scott Armstrong’s Critical2DKPZ formalization, revision f1c98dacb2a83737096bd976019dfa2c5986ee5a. The source inventory records no changes. See the original citation file for the formalization, paper and note.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "1d7ce8fe982aeded2d22a9c20e1731a9793c7e0be4819ab6b85b3836bd8e800f",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c2abc412c85ed47ece5f4bc73b4a3cb79436d125668850e76ade3de3642ef168"
+  },
+  "pages": {
+    "md": "results/Critical2DKPZ.logMGFRatio.md",
+    "html": "results/Critical2DKPZ.logMGFRatio.html",
+    "json": "results/Critical2DKPZ.logMGFRatio.json"
+  },
+  "topic": "Gaussian disorder and logarithms",
+  "related": [
+    "DirectedPolymer.annealedFreeEnergy",
+    "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq"
+  ],
+  "available_imports": [
+    "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio"
+  ],
+  "defining_module": "DirectedPolymer.GaussianConvexity.Critical2DKPZ.Definitions.LogMGFRatio",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "1d7ce8fe982aeded2d22a9c20e1731a9793c7e0be4819ab6b85b3836bd8e800f",
+    "relationship": "This definition records how the logarithm of an exponential moment is divided by the parameter, including its value at zero. Convexity of that function needs further hypotheses.",
+    "citations": [
+      {
+        "work": "24",
+        "role": "Convention",
+        "version": "preprint",
+        "locator": "§3.1, (3.1) and Theorem 3.1, p. 16",
+        "scope": "Equation (3.1) gives the ratio and its value at zero. The convexity assertion of Theorem 3.1 requires additional hypotheses."
+      },
+      {
+        "work": "25",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "Theorem 1, p. 195",
+        "scope": "The ratio at zero is defined as the mean. Chen proves convexity for a convex function of a standard Gaussian vector with all positive exponential moments. The library definition alone imposes none of those hypotheses.",
+        "version_note": "The definition and the hypotheses agree in the two editions.",
+        "earlier_version": "arXiv 2311.08351v2",
+        "earlier_locator": "Theorem 1, pp. 1–2",
+        "earlier_url": "https://arxiv.org/pdf/2311.08351v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "For a probabilistic reading take a probability measure μ. At q = 0 assume F is integrable. At other q require a positive finite integral of exp(qF). For a random variable F, divide log E[exp(qF)] by q when q ≠ 0. At q = 0 use the mean of F. Check finiteness of the relevant integrals when applying this definition.",
+  "dependency_map": {
+    "html": "../maps/Critical2DKPZ.logMGFRatio.html",
+    "json": "../maps/Critical2DKPZ.logMGFRatio.json",
+    "md": "../maps/Critical2DKPZ.logMGFRatio.md"
+  },
+  "number": "8.1",
+  "reference": "Definition 8.1",
+  "topic_number": 8,
+  "ordinal": 1,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/Critical2DKPZ.logMGFRatio.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "Critical2DKPZ.logMGFRatio",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "8.1",
+    "title": "Ratio of the log moment generating function to its argument",
+    "reference": "Definition 8.1",
+    "citation": "[DP, Definition 8.1]",
+    "citation_latex": "\\cite[Definition~8.1]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

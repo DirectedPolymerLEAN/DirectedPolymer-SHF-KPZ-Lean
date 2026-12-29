@@ -1,0 +1,212 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalk_total_collisions_geometric",
+  "kind": "theorem",
+  "title": "Distribution of the total number of meetings",
+  "group": "The total number of meetings",
+  "search_terms": [
+    "The total number of meetings",
+    "Theorem 1.48",
+    "[DP, Theorem 1.48]",
+    "The distribution of the total number of meetings",
+    "Distribution of the total number of meetings"
+  ],
+  "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+  "lookup": "import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.referenceWalk_total_collisions_geometric",
+  "statement": "For two independent sequences of independent steps of law p, the total count is measurable. For every integer k ≥ 0 the probability of at least k meetings is π(p)ᵏ. If π(p) < 1 the count has the geometric law on the nonnegative integers with probability (1 − π(p))π(p)ᵏ at k. If π(p) = 1 the count is infinite almost surely.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "Meetings concern the two walks at the same time. A further meeting excludes the start."
+  ],
+  "assumptions": "Both walks start at the origin. Write π(p) for the probability of another meeting at a strictly positive time.",
+  "qualifications": [
+    "When π(p) = 1 the total count is infinite almost surely. The definition of G excludes the initial meeting."
+  ],
+  "declaration": "theorem referenceWalk_total_collisions_geometric : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)),\n  let P : Measure (ℕ → LatticeSite d) := Measure.infinitePi (fun _ : ℕ => p.toMeasure)\n  let L := fun z : (ℕ → LatticeSite d) × (ℕ → LatticeSite d) =>\n    ⨆ n : ℕ, (pathCollisionLocalTime n (fun i => z.1 i.val) (fun i => z.2 i.val) : ℝ≥0∞)\n  Measurable L ∧\n  (∀ k : ℕ, P.prod P {z | (k : ℝ≥0∞) ≤ L z} = referenceWalkMeetingProbability p ^ k ∧\n    P.prod P {z | L z = (k : ℝ≥0∞)} =\n      referenceWalkMeetingProbability p ^ k * (1 - referenceWalkMeetingProbability p)) ∧\n  P.prod P {z | L z = ∞} = if referenceWalkMeetingProbability p = 1 then 1 else 0\n)",
+  "examples": [],
+  "proof_idea": "For each fixed count, the event of reaching it is the increasing union of the corresponding events over finite horizons. Pass to the limit in their probabilities. Consecutive tails give the finite masses and the limit of the tails gives the mass at infinity.",
+  "construction": null,
+  "comparison": "Choice of convention",
+  "literature": [
+    {
+      "authors": "M. Birkner",
+      "work": "A condition for weak disorder for directed polymers in random environment",
+      "location": "Electronic Communications in Probability 9 (2004), 22–25 · p. 23, discussion following Proposition 1 and p. 24, Lemma 1 · DOI 10.1214/ECP.v9-1104",
+      "scope": "For a transient difference walk, the paragraph after Proposition 1 gives the ordinary second-moment criterion in terms of positive-time meetings. Proposition 1 itself conditions on one of the two walks and gives a sufficient condition for weak disorder. Birkner uses a translation-invariant irreducible walk and assumes all real exponential moments of the disorder are finite. If the normalized weight is constant, the second moment is one even for a recurrent difference walk. Lemma 1 constructs the size-biased partition function in distribution by replacing weights along one reference path. Statements about the joint law of the path and the entire field require further arguments.",
+      "review": "Comparison with the journal article",
+      "references": [
+        {
+          "authors": "M. Birkner",
+          "title": "A condition for weak disorder for directed polymers in random environment",
+          "url": "https://doi.org/10.1214/ECP.v9-1104",
+          "work_id": "9"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is our Wₙ times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "a742ce095cef23b556eccd9fa7d6971e9db796b5fadf644008db9f5914755c27",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c29e6f72505d8f9bc8a494f62f3b9b480a672052d2c3567a9e94fb8d84bda53d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalk_total_collisions_geometric.md",
+    "html": "results/DirectedPolymer.referenceWalk_total_collisions_geometric.html",
+    "json": "results/DirectedPolymer.referenceWalk_total_collisions_geometric.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.referenceWalkMeetingProbability",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup",
+    "DirectedPolymer.tendsto_referenceWalk_collision_probabilities",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_meeting_probability_div"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolymerAndWalkIdentities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerAndWalkIdentities.C6",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "a742ce095cef23b556eccd9fa7d6971e9db796b5fadf644008db9f5914755c27",
+    "relationship": "The geometric series comes from successive returns to the common site of the difference walk. Comets and Liu count the meeting at the initial time. Birkner’s conditional comparison has a different conditioning law.",
+    "citations": [
+      {
+        "work": "9",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Proposition 1 and following paragraph, p. 23, and (4)–(5)",
+        "scope": "The conditional criterion and the ordinary second-moment criterion have different hypotheses.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=2"
+      },
+      {
+        "work": "8",
+        "role": "Simple walk comparison",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (8) and (10), pp. 314–315",
+        "scope": "For simple symmetric walk in dimension at least three the difference of two independent walks has the law of one walk at even times. The initial meeting is certain. Subtract it to count only positive-time meetings. For general increments use the difference walk.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Both walks start at the origin. Write π(p) for the probability of another meeting at a strictly positive time. For two independent sequences of independent steps of law p, the total count is measurable. For every integer k ≥ 0 the probability of at least k meetings is π(p)ᵏ. If π(p) < 1 the count has the geometric law on the nonnegative integers with probability (1 − π(p))π(p)ᵏ at k. If π(p) = 1 the count is infinite almost surely.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalk_total_collisions_geometric.html",
+    "json": "../maps/DirectedPolymer.referenceWalk_total_collisions_geometric.json",
+    "md": "../maps/DirectedPolymer.referenceWalk_total_collisions_geometric.md"
+  },
+  "number": "1.48",
+  "reference": "Theorem 1.48",
+  "topic_number": 1,
+  "ordinal": 48,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalk_total_collisions_geometric.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalk_total_collisions_geometric",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.48",
+    "title": "Distribution of the total number of meetings",
+    "reference": "Theorem 1.48",
+    "citation": "[DP, Theorem 1.48]",
+    "citation_latex": "\\cite[Theorem~1.48]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.48",
+    "reference": "Theorem 1.48",
+    "lean_name": "DirectedPolymer.referenceWalk_total_collisions_geometric",
+    "title": "Distribution of the total number of meetings",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalk_total_collisions_geometric.md",
+      "html": "results/DirectedPolymer.referenceWalk_total_collisions_geometric.html",
+      "json": "results/DirectedPolymer.referenceWalk_total_collisions_geometric.json"
+    },
+    "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+    "categories": [
+      "convention"
+    ],
+    "summary": "The geometric law counts meetings after time zero. Comets and Liu include the initial meeting, which shifts the count by one.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "9",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Proposition 1 and following paragraph, p. 23, and (4)–(5)",
+        "scope": "The conditional criterion and the ordinary second-moment criterion have different hypotheses.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=2"
+      },
+      {
+        "work": "8",
+        "role": "Simple walk comparison",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (8) and (10), pp. 314–315",
+        "scope": "For simple symmetric walk in dimension at least three the difference of two independent walks has the law of one walk at even times. The initial meeting is certain. Subtract it to count only positive-time meetings. For general increments use the difference walk.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "relationship": "The geometric series comes from successive returns to the common site of the difference walk. Comets and Liu count the meeting at the initial time. Birkner’s conditional comparison has a different conditioning law.",
+    "featured": false,
+    "search_filters": []
+  }
+}

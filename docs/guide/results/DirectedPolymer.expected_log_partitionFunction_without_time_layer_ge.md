@@ -1,0 +1,125 @@
+# Theorem 14.11 · Expected log of the normalized partition function after removing one layer
+
+[Numbered index](../numbers.html#n14.11) · [DP, Theorem 14.11]
+
+Reader’s guide · Delocalization and removal of a layer · theorem · Source checks of 25 December 2026
+
+```lean
+import DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3
+#check DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge
+```
+
+[Dependency map](../maps/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.html) · [Text](../maps/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.md) · [Data](../maps/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.json)
+
+## Mathematical statement
+
+**Assumptions**
+
+Use integrable disorder, an admissible β and a time strictly after the initial time and no later than the terminal time.
+
+For m < k ≤ n, assume E|ω| and E[exp(βω)] are finite. Removing layer k from the normalized partition function from (m,x) to n gives an integrable logarithm whose expectation is at least the expected log of the normalized partition function from (m,x) to n − 1.
+
+## Comparison with the literature
+
+**Manuscript comparison**
+
+The paper credits Junk’s Corollary 1 for the comparison. Condition on the omitted increment, translate later layers and apply Jensen’s inequality. The library allows general increments and integrable disorder at an admissible inverse temperature.
+
+**Outstanding reference question**
+
+- Check the numbering and pages against the posted arXiv version when it appears.
+
+[Compare by topic](../comparisons.html#n14.11)
+
+## Setting and notation
+
+- The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.
+
+## Scope
+
+- The comparison is for the expectation of the logarithm.
+
+## Import paths
+
+Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.
+
+Defining module — DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3
+
+Documented imports. Choose one. Other routes may exist.
+
+```lean
+import DirectedPolymer.Frozen.OverlapAndLayerRemoval.B3
+```
+
+## Exact Lean declaration
+
+This excerpt uses the original namespace. Use the displayed import and lookup in your own project.
+
+```lean
+theorem expected_log_partitionFunction_without_time_layer_ge : (
+∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)
+  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)
+  (hAbs : Integrable (fun r : ℝ => |r|) ν)
+  {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))
+  (P : Measure Ω) [IsProbabilityMeasure P]
+  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)
+  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)
+  (x : LatticeSite d) (m n : ℕ) (k : ℕ+) (hmk : m < (k : ℕ)) (hkn : (k : ℕ) ≤ n),
+  let hmn := hmk.le.trans hkn
+  let hPrev := Nat.le_sub_one_of_lt (hmk.trans_le hkn)
+  let W : ∀ l : ℕ, m ≤ l → Ω → ℝ≥0∞ := fun l h η =>
+    normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η) m l h x
+  let U : Ω → ℝ≥0∞ := fun η =>
+    pointToPlanePartitionFunction p
+      (weightWithoutTimeLayer (normalizedGibbsFactor ν β hExp (fun j => ω j η)) k)
+      m n hmn x
+  (∀ᵐ η ∂P, 0 < U η ∧ U η < ∞) ∧
+  Integrable (fun η => Real.log (U η).toReal) P ∧
+  Integrable (fun η => Real.log (W (n - 1) hPrev η).toReal) P ∧
+  (∫ η, Real.log (W (n - 1) hPrev η).toReal ∂P) ≤ ∫ η, Real.log (U η).toReal ∂P
+)
+```
+
+## Related results
+
+- [Theorem 14.10 · Predictive endpoint law after removing the last layer](../results/DirectedPolymer.polymerVisitProbability_without_terminal_layer_eq_predictiveEndpointProbability.md) · Delocalization and removal of a layer
+- [Theorem 14.12 · Overlap after reweighting a countable probability vector](../results/DirectedPolymer.expected_overlap_after_reweighting_ge.md) · Delocalization and removal of a layer
+- [Theorem 14.1 · Delocalization in weak disorder via the expected supremum of visit probabilities](../results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.md) · Delocalization and removal of a layer
+- [Theorem 14.2 · Vanishing mean maximal overlap on macroscopic intervals in weak disorder](../results/DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder.md) · Delocalization and removal of a layer
+- [Theorem 14.3 · Average endpoint overlap criterion for negative normalized free energy](../results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.md) · Delocalization and removal of a layer
+
+## Cite this result
+
+[DP, Theorem 14.11] · `\cite[Theorem~14.11]{DirectedPolymer010}` · [Library BibTeX](../citations/library.bib)
+
+Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathematical sources for their contributions.
+
+## Mathematical sources
+
+The Path Overlap manuscript motivates removing one layer. The ratio after restoring the layer is a weighted mean. At the terminal time the law before restoration is the predictive endpoint law.
+
+Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, (3.15), p. 13. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.
+
+**Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper.
+
+## Other comparisons for the topic
+
+These references concern the topic. See the comparison above for this theorem.
+
+**Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang**. Full-path overlap and removal of a time layer. Li, Sun, Wei and Zhang, submission copy, Section 3.2, Lemmas 3.3 and 3.5 and Remark 3.4, pp. 12–15. Comparison with the accompanying manuscript. The paper removes a time layer and compares the overlap before and after restoration. The library extends the temperature range and gives a separate reweighting inequality for dependent weights.
+
+[Path Overlap companion](../companion.md) · Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026.
+
+## Proof idea
+
+Condition the path sum on the increment at the deleted layer. For each possible increment, omit that step and translate the subsequent layers. Each shorter partition function has the original law for the shorter duration. Apply concavity of the logarithm to the mixture.
+
+## Lean implementation
+
+The library and the Path Overlap companion share the layer and reweighting calculations. The library covers countable probability vectors.
+
+Axioms reported for this declaration and its dependencies — Classical.choice, Quot.sound, propext.
+
+Directed Polymer, SHF and KPZ · 0.1.0 · Lean 4.35.0 · Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.
+
+[Topic index](../topics/delocalization.md) · [All topics](../INDEX.md) · [Agent guide](../AGENT-GUIDE.md) · [Structured record](DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.json)

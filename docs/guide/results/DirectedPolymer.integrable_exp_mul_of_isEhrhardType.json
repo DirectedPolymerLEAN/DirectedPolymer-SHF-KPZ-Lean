@@ -1,0 +1,208 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.integrable_exp_mul_of_isEhrhardType",
+  "kind": "theorem",
+  "title": "Negative exponential moments of laws of Ehrhard type",
+  "group": "Convex functions of Gaussian variables",
+  "search_terms": [
+    "Convex functions of Gaussian variables",
+    "gaussian convexity",
+    "G4",
+    "Theorem 15.11",
+    "[DP, Theorem 15.11]",
+    "Finiteness of negative exponential moments",
+    "Negative exponential moments of laws of Ehrhard type"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.G4",
+  "lookup": "import DirectedPolymer.Frozen.GaussianConvexity.G4\n#check DirectedPolymer.integrable_exp_mul_of_isEhrhardType",
+  "statement": "If X has a law of Ehrhard type, E[exp(qX)] is finite for every q ≤ 0.",
+  "setting": [
+    "A law of Ehrhard type is described by its distribution function relative to the standard normal distribution, with point masses allowed."
+  ],
+  "assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement.",
+  "qualifications": [
+    "Check the moment normalization separately. These results concern the law of a real variable and do not require a polymer."
+  ],
+  "declaration": "theorem integrable_exp_mul_of_isEhrhardType : (\n∀ {ν : Measure ℝ}, IsEhrhardType ν →\n  ∀ {q : ℝ}, q ≤ 0 → Integrable (fun x => Real.exp (q * x)) ν\n)",
+  "examples": [],
+  "proof_idea": "Write the variable as a convex function of a standard normal variable. Bound the function below by an affine function. Multiplying by a nonpositive parameter gives an upper bound, whose exponential has finite Gaussian mean.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Berger and coauthors · Chen · Liu and Xie · Fernández-Unzueta, Melbourne and Palafox-Castillo",
+      "work": "Convex functions of Gaussian vectors and Ehrhard’s inequality",
+      "location": "2610.31614v1, §§3.1–3.3 · Chen, Theorem 1, p. 195, and Theorem 2, part 1, (1), p. 196 · Liu and Xie, §§2–3 · Fernández-Unzueta, Melbourne and Palafox-Castillo, 2510.06676v1, for the distribution function comparison",
+      "scope": "Check the convention for point masses and the interval of finite exponential moments. For the centered bound on the negative half-line, Chen assumes square integrability of a convex function of a Gaussian vector. The remaining bounds use the library’s hypotheses on the law.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=16",
+          "work_id": "24"
+        },
+        {
+          "authors": "Wei-Kuo Chen",
+          "title": "A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses",
+          "url": "https://doi.org/10.1214/24-aihp1527",
+          "work_id": "25"
+        },
+        {
+          "authors": "Ziyang Liu, Zuodi Xie",
+          "title": "Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC",
+          "url": "https://arxiv.org/pdf/2609.12820v1#page=15",
+          "work_id": "39"
+        },
+        {
+          "authors": "Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo",
+          "title": "On Convex Functions of Gaussian Variables",
+          "url": "https://arxiv.org/pdf/2510.06676v1",
+          "work_id": "40"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Scott Armstrong’s Critical2DKPZ implementation supplies the Gaussian convexity proofs. The library adapted imports and provided interfaces. The underlying notices and inherited credits remain applicable.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "1bb3ccaea9d49882ac7470b3bfa9806006ecb14e59cb5c1a0da5065b29ca0c58",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "b133bca0223edddcabffcc85a4f3198b4af73170cf29d61ad65492de483d9da2"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.md",
+    "html": "results/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.html",
+    "json": "results/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.isEhrhardType_of_tendsto",
+    "DirectedPolymer.isEhrhardType_normalized_moment_bounds",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.GaussianConvexity.G4"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GaussianConvexity.G4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "1bb3ccaea9d49882ac7470b3bfa9806006ecb14e59cb5c1a0da5065b29ca0c58",
+    "relationship": "A supporting affine function bounds the convex function below. Integrating the exponential of this affine bound against the Gaussian law gives all negative exponential moments. At zero the moment equals one.",
+    "citations": [
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 2.5, pp. 12–14 in v1 and pp. 13–15 in v2",
+        "scope": "The lemma treats negative orders in their class. At order zero the integral equals one. For a constant variable the exponential moment is finite at every real parameter.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      },
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Definition 3.5 and Lemma 3.6, p. 18",
+        "scope": "The nondecreasing convex representation includes constants. A supporting affine function gives the required lower bound."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use a probability measure on the real line. For a limit use weak convergence to a probability law. For a moment bound impose the Ehrhard property and the normalization in the statement. If X has a law of Ehrhard type, E[exp(qX)] is finite for every q ≤ 0.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.html",
+    "json": "../maps/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.json",
+    "md": "../maps/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.md"
+  },
+  "number": "15.11",
+  "reference": "Theorem 15.11",
+  "topic_number": 15,
+  "ordinal": 11,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.integrable_exp_mul_of_isEhrhardType",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.11",
+    "title": "Negative exponential moments of laws of Ehrhard type",
+    "reference": "Theorem 15.11",
+    "citation": "[DP, Theorem 15.11]",
+    "citation_latex": "\\cite[Theorem~15.11]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.11",
+    "reference": "Theorem 15.11",
+    "lean_name": "DirectedPolymer.integrable_exp_mul_of_isEhrhardType",
+    "title": "Negative exponential moments of laws of Ehrhard type",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.md",
+      "html": "results/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.html",
+      "json": "results/DirectedPolymer.integrable_exp_mul_of_isEhrhardType.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.G4",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "A supporting affine function gives all negative exponential moments. A point mass satisfies the conclusion directly, and the exponential moment at zero is one.",
+    "status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version."
+    },
+    "citations": [
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 2.5, pp. 12–14 in v1 and pp. 13–15 in v2",
+        "scope": "The lemma treats negative orders in their class. At order zero the integral equals one. For a constant variable the exponential moment is finite at every real parameter.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      },
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Definition 3.5 and Lemma 3.6, p. 18",
+        "scope": "The nondecreasing convex representation includes constants. A supporting affine function gives the required lower bound."
+      }
+    ],
+    "relationship": "A supporting affine function bounds the convex function below. Integrating the exponential of this affine bound against the Gaussian law gives all negative exponential moments. At zero the moment equals one.",
+    "featured": false,
+    "search_filters": []
+  }
+}

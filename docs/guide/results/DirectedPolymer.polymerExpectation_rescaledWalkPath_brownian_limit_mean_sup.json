@@ -1,0 +1,278 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+  "kind": "theorem",
+  "title": "Brownian limit with vanishing mean of the maximal error over terminal times",
+  "group": "Maximal inequalities and almost sure convergence",
+  "search_terms": [
+    "Maximal inequalities and almost sure convergence",
+    "almost sure invariance",
+    "A3",
+    "expected supremum",
+    "Brownian scaling",
+    "Theorem 17.32",
+    "[DP, Theorem 17.32]",
+    "A Brownian limit uniform over finite horizons in mean",
+    "Brownian limit with vanishing mean of the maximal error over terminal times"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+  "statement": "Fix a bounded continuous function on path space. Assume weak disorder and finite coordinate second moments. Compare the expectation of the function under the rescaled polymer law with its expectation under Brownian motion whose covariance per unit time is the covariance of one increment. The mean over disorder of the supremum of the absolute difference tends to zero as n increases. Take the supremum over terminal times N ≥ n.",
+  "setting": [
+    "Observe the first n steps. Subtract the mean displacement, interpolate linearly and divide by √n. The topology on continuous paths on [0,1] is uniform convergence.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Each coordinate of one step has finite second moment. No invertibility of its covariance matrix is required.",
+  "qualifications": [
+    "The statements concern each fixed bounded continuous function. This theorem gives no almost sure conclusion on a common event for all such functions.",
+    "Take the supremum over terminal times separately in each environment. Its expectation bounds the supremum of the expectations.",
+    "Taking the supremum over horizons inside the probability or expectation is the extra maximal estimate in this formulation."
+  ],
+  "declaration": "theorem polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (h₂ : ∀ i : Fin d.val, MemLp (fun z : LatticeSite d => (z i : ℝ)) 2 p.toMeasure)\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (hWeak : WeakDisorder p ν β hExp P ω x),\n  let w := fun η j => (normalizedGibbsFactor ν β hExp (fun l => ω l η) j).val\n  let c := fun i : Fin d.val => ∫ z : LatticeSite d, (z i : ℝ) ∂p.toMeasure\n  ∀ (μ : ProbabilityMeasure C(Set.Icc (0 : ℝ) 1, Fin d.val → ℝ))\n    (hμ : IsBrownianMotionLaw (referenceWalkCovariance p h₂) μ)\n    (f : (C(Set.Icc (0 : ℝ) 1, Fin (d : ℕ) → ℝ)) →ᵇ ℝ),\n    let Y := fun n N η => polymerExpectation p (w η) x N (fun b => f (rescaledWalkPath c (fun j => Real.sqrt j) n b))\n    let error := fun n η => ⨆ k : ℕ, ENNReal.ofReal\n      |Y n (n + k) η - (∫ y, f y ∂(μ : Measure _))|\n    (∀ n : ℕ, AEMeasurable (error n) P) ∧\n    Tendsto (fun n => ∫⁻ η, error n η ∂P) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "Replacing finitely many initial increments changes the rescaled path by a distance tending to zero in probability under the reference law. Convergence in law of the walk and bounded continuity give a vanishing mean replacement error. The comparison with the walk now controls the expectation of the supremum over terminal times. Restrict to terminal times at least as large as the observation length and add the deterministic error in the Brownian limit.",
+  "construction": null,
+  "comparison": "Uniformity over terminal times · Stronger than Theorem 17.1",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida · Lacoin · Comets and Liu",
+      "work": "Diffusivity, maximal estimates and rates",
+      "location": "Comets and Yoshida, Theorem A, p. 1748, and Theorem 5.1, p. 1759 · Lacoin, Lemma 2.1, p. 4 · Comets and Liu, Proposition 2.1, p. 317",
+      "scope": "Comets and Yoshida give a collective historical account of the almost sure limit under the strict second-moment condition in Theorem A. Their Theorem 5.1 gives convergence in probability for each fixed bounded continuous function under weak disorder. The almost sure arguments here need additional estimates or summability.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The reference walk argument adapts scalar tightness and block estimates from ATLAS (Meta Platforms, Inc. and affiliates, with AutoformBot credit). The proof of positive association used for the polymer transfer credits Ahmed Bou-Rabee and the formal-math contributors, via Lattice-Probability and Critical2DKPZ. Four adaptations retain a separate notice. The polymer transfer is local.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "15f62550cb990d4f3f58c46298737485014caf7b195ce071d7ade0e14d68aa33",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "92c3b364d2a77ccd34075eeaa721651187e473b12b1680151c034c092e486fc6"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.md",
+    "html": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.html",
+    "json": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_rate",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_mean_sup",
+    "DirectedPolymer.ae_polymerExpectation_sub_referenceWalk_of_summable",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.IsBrownianMotionLaw",
+    "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance"
+  ],
+  "available_imports": [
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.AlmostSureInvariance.A3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "15f62550cb990d4f3f58c46298737485014caf7b195ce071d7ade0e14d68aa33",
+    "relationship": "First take the supremum of errors for each environment, then the mean. This controls the supremum of the means. No rate assumption or strict second-moment condition is required.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Published path limit",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "For the simple symmetric walk in dimension at least three, with positive β and all exponential moments, weak disorder gives convergence in probability over the environment for each fixed bounded continuous function when the observed length is also the terminal time. Boundedness gives convergence in mean. The same numbering was checked in arXiv math/0411223v2, p. 13.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=14"
+      },
+      {
+        "work": "43",
+        "role": "Maximal estimate comparison",
+        "version": "journal",
+        "locator": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
+        "scope": "For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Proposition 1.2, (2), p. 2, and Lemma 2.1, (3), p. 3"
+      },
+      {
+        "work": "44",
+        "role": "Reference walk",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "The attribution through Einmahl concerns only the reference walk. Here the supremum over terminal times N ≥ n is taken before the mean over disorder. This stronger control requires a separate polymer estimate.",
+        "via": "44"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "earlier questions": "Check earlier work on uniformity over terminal times and the original formulation of Donsker’s theorem."
+    },
+    "origin": "Comets and Yoshida treat the diagonal limit. Lacoin gives a shorter transfer argument.",
+    "direct_source": "The strengthened maximal estimate is a separate library argument.",
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Each coordinate of one step has finite second moment. No invertibility of its covariance matrix is required. Fix a bounded continuous function on path space. Assume weak disorder and finite coordinate second moments. Compare the expectation of the function under the rescaled polymer law with its expectation under Brownian motion whose covariance per unit time is the covariance of one increment. The mean over disorder of the supremum of the absolute difference tends to zero as n increases. Take the supremum over terminal times N ≥ n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.html",
+    "json": "../maps/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.json",
+    "md": "../maps/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.md"
+  },
+  "number": "17.32",
+  "reference": "Theorem 17.32",
+  "topic_number": 17,
+  "ordinal": 32,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-17.32.bib",
+    "number": "17.32",
+    "title": "Brownian limit with vanishing mean of the maximal error over terminal times",
+    "reference": "Theorem 17.32",
+    "citation": "[DP, Theorem 17.32]",
+    "citation_latex": "\\cite[Theorem~17.32]{DirectedPolymer010}",
+    "prose": "Under weak disorder and finite coordinate second moments we use the Brownian approximation with the supremum over later horizons inside the expectation [DP, Theorem 17.32]. For suprema over future events and terminal times after conditional averaging, see Lacoin (2025, Proposition 1.2, equation (1.7)).",
+    "latex": "Under weak disorder and finite coordinate second moments we use the Brownian approximation with the supremum over later horizons inside the expectation~\\cite[Theorem~17.32]{DirectedPolymer010}. For suprema over future events and terminal times after conditional averaging, see Lacoin~\\cite[Proposition 1.2, equation (1.7)]{Lacoin2025}.",
+    "article_bibtex": "@article{Lacoin2025,\n  author = {Hubert Lacoin},\n  title = {{A short proof of diffusivity for the directed polymers in the weak disorder phase}},\n  journal = {Electronic Communications in Probability},\n  volume = {30},\n  year = {2025},\n  pages = {1--6},\n  note = {Paper 42},\n  doi = {10.1214/25-ecp693}\n}",
+    "theorem_citation": "[DP, Theorem 17.32]",
+    "theorem_latex": "\\cite[Theorem~17.32]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "43",
+    "authors": "Lacoin (2025)",
+    "locator": "Proposition 1.2, equation (1.7)",
+    "category": "Uniformity",
+    "published_url": "https://doi.org/10.1214/25-ecp693",
+    "title": "Uniformity over terminal times · Stronger than Theorem 17.1",
+    "comparison": "For events determined by later increments, Lacoin takes the supremum after averaging the error conditional on survival. The Brownian approximation here concerns a fixed bounded continuous function of the rescaled path. In each environment take the supremum of the absolute error over all terminal times at least as large as the observation time. The expectation of this supremum tends to zero. It bounds the supremum of the expectations in Theorem 17.1. The comparison with Lacoin involves a different class of functions. Almost sure convergence needs a separate argument.",
+    "source_scope": "For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "17.32",
+    "reference": "Theorem 17.32",
+    "lean_name": "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup",
+    "title": "Brownian limit with vanishing mean of the maximal error over terminal times",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.md",
+      "html": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.html",
+      "json": "results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit_mean_sup.json"
+    },
+    "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+    "categories": [
+      "uniformity",
+      "conclusion"
+    ],
+    "summary": "Under weak disorder with finite coordinate second moments, take the supremum over later horizons before averaging over disorder. This strengthens the uniform convergence in mean in Theorem 17.1.",
+    "status": "open",
+    "questions": {
+      "earlier questions": "Check earlier work on uniformity over terminal times and the original formulation of Donsker’s theorem."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "Published path limit",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "For the simple symmetric walk in dimension at least three, with positive β and all exponential moments, weak disorder gives convergence in probability over the environment for each fixed bounded continuous function when the observed length is also the terminal time. Boundedness gives convergence in mean. The same numbering was checked in arXiv math/0411223v2, p. 13.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=14"
+      },
+      {
+        "work": "43",
+        "role": "Maximal estimate comparison",
+        "version": "journal",
+        "locator": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
+        "scope": "For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Proposition 1.2, (2), p. 2, and Lemma 2.1, (3), p. 3"
+      },
+      {
+        "work": "44",
+        "role": "Reference walk",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "The attribution through Einmahl concerns only the reference walk. Here the supremum over terminal times N ≥ n is taken before the mean over disorder. This stronger control requires a separate polymer estimate.",
+        "via": "44"
+      }
+    ],
+    "relationship": "First take the supremum of errors for each environment, then the mean. This controls the supremum of the means. No rate assumption or strict second-moment condition is required.",
+    "featured": true,
+    "search_filters": [
+      "later"
+    ],
+    "work": "43",
+    "locator": "Proposition 1.2, equation (1.7)",
+    "authors": "Lacoin (2025)",
+    "comparison": "For events determined by later increments, Lacoin takes the supremum after averaging the error conditional on survival. The Brownian approximation here concerns a fixed bounded continuous function of the rescaled path. In each environment take the supremum of the absolute error over all terminal times at least as large as the observation time. The expectation of this supremum tends to zero. It bounds the supremum of the expectations in Theorem 17.1. The comparison with Lacoin involves a different class of functions. Almost sure convergence needs a separate argument.",
+    "bibliography": "citations/theorem-17.32.bib"
+  }
+}

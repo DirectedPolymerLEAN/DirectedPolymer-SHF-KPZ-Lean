@@ -1,0 +1,250 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail",
+  "kind": "theorem",
+  "title": "Uniform tail bound for powers of endpoint probabilities of distant cells",
+  "group": "Subgaussian displacements and distant cells",
+  "search_terms": [
+    "Subgaussian displacements and distant cells",
+    "Theorem 2.32",
+    "[DP, Theorem 2.32]",
+    "Uniform control of distant cells",
+    "Uniform tail bound for probabilities of reaching distant cells",
+    "Uniform tail bound for powers of endpoint probabilities of distant cells"
+  ],
+  "recommended_import": "DirectedPolymer.WalkBounds",
+  "lookup": "import DirectedPolymer.WalkBounds\n#check DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail",
+  "statement": "Fix d, a common subgaussian parameter c > 0, θ > 0 and ε > 0. For each destination cell I_(u+y), take the supremum over starts in I_(u) of the probability of ending there at time n. Raise each supremum to the power θ. The sum over ‖y‖∞ ≥ R is at most ε for one positive integer R that works for every such step law, starting cell, side length ℓ and time 1 ≤ n ≤ ℓ².",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For a statement about simple symmetric walk the increments choose uniformly among the nearest neighbours."
+  ],
+  "assumptions": "Use i < j for displacements. A common parameter c means E[exp(tX)] ≤ exp(ct²/2) for every real t and every coordinate X. In the cell estimates the duration is at most the square of the side length.",
+  "qualifications": [
+    "In the tail over cells, take the supremum over starting sites separately for each destination cell before summing."
+  ],
+  "declaration": "theorem referenceWalk_coarseLatticeCell_fractional_moment_tail : (\n∀ (d : ℕ+) (c : ℝ≥0) (hc : 0 < c)\n  (θ ε : ℝ) (hθ : 0 < θ) (hε : 0 < ε),\n  ∃ R : ℕ, 0 < R ∧\n    ∀ (p : PMF (LatticeSite d))\n      (hSub : ∀ b : Fin d.val,\n        HasSubgaussianMGF (fun z : LatticeSite d => (z b : ℝ)) c p.toMeasure)\n      (l n : ℕ+) (hn : n.val ≤ l.val ^ 2) (u : LatticeSite d),\n      let μ := Measure.pi (fun _ : Fin (n.val - 0) => p.toMeasure)\n      (∑' y : {y : LatticeSite d // (R : ℝ) ≤ ‖y‖},\n        (⨆ x : ↥(coarseLatticeCell l u),\n          μ {a | pathPosition 0 n.val x.val a ⟨n.val, Nat.zero_le _, le_rfl⟩ ∈\n            coarseLatticeCell l (u + y.val)}) ^ θ) ≤ ENNReal.ofReal ε\n)",
+  "examples": [],
+  "proof_idea": "The exponential estimate for one destination cell is uniform over all sites in the starting cell. For sufficiently large ‖y‖∞, raising this bound to the power θ gives at most (1 + ‖y‖∞)^(−(d + 2)). This bound is summable over the lattice. Choose the cutoff so that the remaining sum is at most ε.",
+  "construction": null,
+  "comparison": "Uniformity · Different setting",
+  "literature": [
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    },
+    {
+      "authors": "S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon",
+      "work": "Time-uniform Chernoff bounds via nonnegative supermartingales",
+      "location": "Probability Surveys 17 (2020) · Definition 1, p. 265, Lemma 1 (2.11)–(2.12), p. 270, Fact 1(a) and Lemma 3(c), p. 281, proof of Lemma 1, p. 298",
+      "scope": "Ville’s inequality bounds the chance that a nonnegative supermartingale ever reaches a given threshold. An exponential supermartingale yields the one-coordinate crossing bound. The two signs and d coordinates account for the prefactor 2d. At a fixed time a direct exponential estimate suffices. For a single bounded centered coordinate, use the bounded-increment estimate in Lemma 3(c). The distance between cells and the summation over offsets are separate steps.",
+      "review": "Journal and arXiv v9 compared",
+      "references": [
+        {
+          "authors": "Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon",
+          "title": "Time-uniform Chernoff bounds via nonnegative supermartingales (journal text)",
+          "url": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf#page=14",
+          "work_id": "13"
+        },
+        {
+          "authors": "Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon",
+          "title": "Time-uniform Chernoff bounds via nonnegative supermartingales (arXiv v9)",
+          "url": "https://arxiv.org/pdf/1808.03204v9#page=15",
+          "work_id": "13"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These proofs use the library’s walk estimates and Mathlib probability inequalities. The weighted threshold combines two library comparisons.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "8a3069b9ead1111b48c957ef573452b47e3e26716299d8318ed8bdc612cb0150",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "02a9c593a086575489bd1ddeae88a7b1c27ff34118ddc2e1751d11656e7055a1"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.md",
+    "html": "results/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.html",
+    "json": "results/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.json"
+  },
+  "topic": "Random walks and collisions",
+  "related": [
+    "DirectedPolymer.referenceWalkTransitionProbability_gaussian_upper",
+    "DirectedPolymer.coarseLatticeCell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction",
+    "DirectedPolymer.referenceWalk_probability_coarseLatticeCell_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.WalkBounds"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.WalkBounds.CellTail",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8a3069b9ead1111b48c957ef573452b47e3e26716299d8318ed8bdc612cb0150",
+    "relationship": "Taking the supremum before summation requires a bound uniform over the starting cell. The tail comparison gives a cutoff independent of the side length and duration.",
+    "citations": [
+      {
+        "work": "13",
+        "role": "Input to the summable tail estimate",
+        "version": "journal",
+        "locator": "Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281",
+        "scope": "The exponential estimate controls a single displacement. The library takes the supremum over starting sites in a cell, raises it to any fixed positive power and sums a common summable bound. The cutoff is uniform over the step laws with the specified parameter, starting cells, side lengths and allowed durations.",
+        "version_note": "The journal appeared in 2020. The second location refers to the later arXiv v9. The relevant statements agree. PDF page numbers in v9 are one higher than its internal numbers.",
+        "earlier_version": "arXiv 1808.03204v9",
+        "earlier_locator": "Definition 1 (2.1), (2.12) and Fact 1(a), internal pp. 8, 14 and 24, PDF pp. 9, 15 and 25",
+        "earlier_url": "https://arxiv.org/pdf/1808.03204v9",
+        "read_medium": "Published PDF",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf"
+      },
+      {
+        "work": "15",
+        "role": "Application to distant cells",
+        "version": "journal",
+        "locator": "(3.14), p. 480, and (4.23), p. 486",
+        "scope": "Take the supremum over starts separately for each destination before taking the power and summing. Lacoin uses simple walk in dimensions one and two. The library chooses one cutoff for fixed dimension, subgaussian bound, power and tolerance, uniformly over the step law, starting cell, width and permitted duration.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(3.14), p. 10, and (4.23), p. 15",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use i < j for displacements. A common parameter c means E[exp(tX)] ≤ exp(ct²/2) for every real t and every coordinate X. In the cell estimates the duration is at most the square of the side length. Fix d, a common subgaussian parameter c > 0, θ > 0 and ε > 0. For each destination cell I_(u+y), take the supremum over starts in I_(u) of the probability of ending there at time n. Raise each supremum to the power θ. The sum over ‖y‖∞ ≥ R is at most ε for one positive integer R that works for every such step law, starting cell, side length ℓ and time 1 ≤ n ≤ ℓ².",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.html",
+    "json": "../maps/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.json",
+    "md": "../maps/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.md"
+  },
+  "number": "2.32",
+  "reference": "Theorem 2.32",
+  "topic_number": 2,
+  "ordinal": 32,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-2.32.bib",
+    "number": "2.32",
+    "title": "Uniform tail bound for powers of endpoint probabilities of distant cells",
+    "reference": "Theorem 2.32",
+    "citation": "[DP, Theorem 2.32]",
+    "citation_latex": "\\cite[Theorem~2.32]{DirectedPolymer010}",
+    "prose": "For the uniform cutoff in the sum over distant cells we use [DP, Theorem 2.32]. Compare the simple walk estimates in Lacoin (2010, equations (3.14) and (4.23)).",
+    "latex": "For the uniform cutoff in the sum over distant cells we use~\\cite[Theorem~2.32]{DirectedPolymer010}. Compare the simple walk estimates in Lacoin~\\cite[equations (3.14) and (4.23)]{Lacoin2010}.",
+    "article_bibtex": "@article{Lacoin2010,\n  author = {Hubert Lacoin},\n  title = {{New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2}},\n  journal = {Communications in Mathematical Physics},\n  volume = {294},\n  number = {2},\n  year = {2010},\n  pages = {471--503},\n  doi = {10.1007/s00220-009-0957-3}\n}",
+    "theorem_citation": "[DP, Theorem 2.32]",
+    "theorem_latex": "\\cite[Theorem~2.32]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "15",
+    "authors": "Lacoin (2010)",
+    "locator": "equations (3.14) and (4.23)",
+    "category": "Uniformity",
+    "published_url": "https://doi.org/10.1007/s00220-009-0957-3",
+    "title": "Uniformity",
+    "comparison": "Lacoin uses simple walks in dimensions one and two. Fix the dimension, subgaussian bound, power and tolerance. One cutoff then works for every such step law, starting cell, width and duration up to the square of the width. Maximize over starts separately for each destination before summing.",
+    "source_scope": "Take the supremum over starts separately for each destination before taking the power and summing. Lacoin uses simple walk in dimensions one and two. The library chooses one cutoff for fixed dimension, subgaussian bound, power and tolerance, uniformly over the step law, starting cell, width and permitted duration.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "2.32",
+    "reference": "Theorem 2.32",
+    "lean_name": "DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail",
+    "title": "Uniform tail bound for powers of endpoint probabilities of distant cells",
+    "topic": "Random walks and collisions",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.md",
+      "html": "results/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.html",
+      "json": "results/DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail.json"
+    },
+    "recommended_import": "DirectedPolymer.WalkBounds",
+    "categories": [
+      "uniformity",
+      "setting"
+    ],
+    "summary": "Lacoin treats simple walks in dimensions one and two. Here the cutoff works for every step law with the given subgaussian bound, every starting cell and width, and every permitted duration.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "13",
+        "role": "Input to the summable tail estimate",
+        "version": "journal",
+        "locator": "Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281",
+        "scope": "The exponential estimate controls a single displacement. The library takes the supremum over starting sites in a cell, raises it to any fixed positive power and sums a common summable bound. The cutoff is uniform over the step laws with the specified parameter, starting cells, side lengths and allowed durations.",
+        "version_note": "The journal appeared in 2020. The second location refers to the later arXiv v9. The relevant statements agree. PDF page numbers in v9 are one higher than its internal numbers.",
+        "earlier_version": "arXiv 1808.03204v9",
+        "earlier_locator": "Definition 1 (2.1), (2.12) and Fact 1(a), internal pp. 8, 14 and 24, PDF pp. 9, 15 and 25",
+        "earlier_url": "https://arxiv.org/pdf/1808.03204v9",
+        "read_medium": "Published PDF",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf"
+      },
+      {
+        "work": "15",
+        "role": "Application to distant cells",
+        "version": "journal",
+        "locator": "(3.14), p. 480, and (4.23), p. 486",
+        "scope": "Take the supremum over starts separately for each destination before taking the power and summing. Lacoin uses simple walk in dimensions one and two. The library chooses one cutoff for fixed dimension, subgaussian bound, power and tolerance, uniformly over the step law, starting cell, width and permitted duration.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(3.14), p. 10, and (4.23), p. 15",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Taking the supremum before summation requires a bound uniform over the starting cell. The tail comparison gives a cutoff independent of the side length and duration.",
+    "featured": true,
+    "search_filters": [],
+    "work": "15",
+    "locator": "equations (3.14) and (4.23)",
+    "authors": "Lacoin (2010)",
+    "comparison": "Lacoin uses simple walks in dimensions one and two. Fix the dimension, subgaussian bound, power and tolerance. One cutoff then works for every such step law, starting cell, width and duration up to the square of the width. Maximize over starts separately for each destination before summing.",
+    "bibliography": "citations/theorem-2.32.bib"
+  }
+}

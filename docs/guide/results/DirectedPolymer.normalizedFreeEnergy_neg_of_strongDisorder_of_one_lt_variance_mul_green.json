@@ -1,0 +1,219 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+  "kind": "theorem",
+  "title": "Negative normalized free energy in strong disorder when σ(β)² G > 1",
+  "group": "Criticality and the disorder phases",
+  "search_terms": [
+    "Criticality and the disorder phases",
+    "strong disorder gap",
+    "C2",
+    "very strong disorder",
+    "σ(β)² G > 1",
+    "negative free energy from strong disorder",
+    "strong disorder implies negative free energy",
+    "Theorem 19.29",
+    "[DP, Theorem 19.29]",
+    "Negative free energy beyond the collision threshold",
+    "Negative free energy in strong disorder above the collision threshold",
+    "Negative normalized free energy in strong disorder when σ(β)² G > 1"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.C2",
+  "lookup": "import DirectedPolymer.Frozen.StrongDisorderGap.C2\n#check DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+  "statement": "Assume integrable disorder and a finite moment of some positive order for the step length. At any admissible real β, strong disorder and σ(β)² G > 1 imply strictly negative normalized free energy.",
+  "setting": [
+    "β₂ is the threshold for bounded second moments. β_c is the threshold for weak disorder. Their definitions concern nonnegative inverse temperatures. G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use integrable disorder, admissibility at the temperature in question and a finite moment of some positive order of the step length.",
+  "qualifications": [
+    "The strict product inequality concerns this particular inverse temperature. The result allows either sign of the parameter.",
+    "See Appendix A of Full-path overlap for directed polymers in strong disorder, pp. 28–34 of the 29 December 2026 submission copy."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  (_hStep : ∃ δ : ℝ, 0 < δ ∧\n    Integrable (fun z : LatticeSite d => Real.rpow ‖z‖ δ) p.toMeasure)\n  (x : LatticeSite d) (_hStrong : StrongDisorder p ν β hExp P ω x)\n  (_hStrict : 1 < normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p),\n  normalizedFreeEnergy p ν β hExp hAbs < 0\n)",
+  "examples": [],
+  "proof_idea": "Strong disorder and the strict collision inequality give the short-block tail bound. The positive moment of the step length permits the spatial estimate in the fractional moment argument. Apply the resulting negative free energy criterion.",
+  "construction": null,
+  "comparison": "Manuscript comparison · Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin",
+      "work": "Endpoint maxima and the strong-disorder threshold",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106",
+      "scope": "For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library adapts Path Overlap proofs for the martingale, truncation, restart and maximum estimates. Retain the companion and upstream credits.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "d8fdc3116a2b406cc1917359f22b22ec534712cb1c516c47e096ab40f97b688b",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5f7efceabb8f0388c88e52c5c8dffe69e68944c8c92265b03919b6f708d68df9"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.logarithmic_short_block_tail_of_strongDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail",
+    "DirectedPolymer.strongDisorder_iff_normalizedFreeEnergy_neg_of_l2CriticalInverseTemperature_lt",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.StrongDisorderGap.C2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.StrongDisorderGap.C2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "d8fdc3116a2b406cc1917359f22b22ec534712cb1c516c47e096ab40f97b688b",
+    "relationship": "Junk and Lacoin assume exponential moments at all real parameters in (2) and use nonnegative inverse temperatures. Theorem 2.1 and Remark 2.2 separate threshold equality from weak disorder at criticality under a strict gap. Here the implication concerns a fixed admissible parameter of either sign.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, argument following (A.7), p. 30.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, argument following (A.7), p. 30",
+      "relationship": "Direct extension",
+      "reading": "The paper uses bounded steps to pass from the tail estimate to negative free energy. The library needs a finite moment of some positive order for the step length and retains the strict collision condition for general walks.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use integrable disorder, admissibility at the temperature in question and a finite moment of some positive order of the step length. Assume integrable disorder and a finite moment of some positive order for the step length. At any admissible real β, strong disorder and σ(β)² G > 1 imply strictly negative normalized free energy.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
+        "what": "For the opposite implication, start from negative normalized free energy"
+      },
+      {
+        "lean_name": "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+        "what": "Strong disorder from recurrent collisions"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.md"
+  },
+  "number": "19.29",
+  "reference": "Theorem 19.29",
+  "topic_number": 19,
+  "ordinal": 29,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.29",
+    "title": "Negative normalized free energy in strong disorder when σ(β)² G > 1",
+    "reference": "Theorem 19.29",
+    "citation": "[DP, Theorem 19.29]",
+    "citation_latex": "\\cite[Theorem~19.29]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.29",
+    "reference": "Theorem 19.29",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+    "title": "Negative normalized free energy in strong disorder when σ(β)² G > 1",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.StrongDisorderGap.C2",
+    "categories": [
+      "manuscript",
+      "different"
+    ],
+    "summary": "The paper uses bounded steps to pass from the tail estimate to negative free energy. The library needs a finite moment of some positive order for the step length and retains the strict collision condition for general walks.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+        "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Junk and Lacoin assume exponential moments at all real parameters in (2) and use nonnegative inverse temperatures. Theorem 2.1 and Remark 2.2 separate threshold equality from weak disorder at criticality under a strict gap. Here the implication concerns a fixed admissible parameter of either sign.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, argument following (A.7), p. 30",
+      "relationship": "Direct extension",
+      "reading": "The paper uses bounded steps to pass from the tail estimate to negative free energy. The library needs a finite moment of some positive order for the step length and retains the strict collision condition for general walks.",
+      "posted_version": null
+    }
+  }
+}

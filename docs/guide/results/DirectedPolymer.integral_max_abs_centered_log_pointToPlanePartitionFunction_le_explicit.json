@@ -1,0 +1,225 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit",
+  "kind": "theorem",
+  "title": "Explicit bound on the expected maximum of absolute centered log partition functions",
+  "group": "Fluctuations of the logarithm",
+  "search_terms": [
+    "Fluctuations of the logarithm",
+    "log partition function concentration",
+    "C3",
+    "Theorem 15.20",
+    "[DP, Theorem 15.20]",
+    "Maximum over finitely many centered log partition functions",
+    "Explicit bound on the expected maximum of absolute centered log partition functions"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C3",
+  "lookup": "import DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C3\n#check DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit",
+  "statement": "For M ≥ 1 deterministic choices of starting site and interval for the same walk and field, with durations at most L, the expected maximum of the absolute centered logarithms is at most log(2M)/u + L(A − 1)u/ρ² for every 0 < u ≤ ρ.",
+  "setting": [
+    "X is the logarithm of the partition function minus its expectation over the disorder. A is the negative moment of order −ρ of a normalized weight.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume 0 < ρ ≤ 1 and finite exponential moments at β and −ρβ.",
+  "qualifications": [
+    "The constant uses A − 1. The different intervals and starting sites in a maximum can use the same disorder field."
+  ],
+  "declaration": "theorem integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β ρ : ℝ)\n  (hρ : 0 < ρ) (hρ1 : ρ ≤ 1)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hOpp : Integrable (fun r : ℝ => Real.exp ((-ρ * β) * r)) ν),\n  let Y : ℝ → ℝ := fun r => (normalizedDisorderWeight ν β hExp r).val\n  let A : ℝ := ∫ r, (Y r) ^ (-ρ) ∂ν\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  {ι : Type v} [Fintype ι] [Nonempty ι]\n  (m n : ι → ℕ) (hmn : ∀ i, m i ≤ n i) (x : ι → LatticeSite d)\n  (L : ℕ) (hL : ∀ i, n i - m i ≤ L),\n  let F : ι → Ω → ℝ := fun i η => Real.log\n    (pointToPlanePartitionFunction p (gibbsFactor β (fun j => ω j η))\n      (m i) (n i) (hmn i) (x i)).toReal\n  let D : Ω → ℝ := fun η => Finset.univ.sup' Finset.univ_nonempty\n    (fun i => |F i η - (∫ ξ, F i ξ ∂P)|)\n  (∀ i, Integrable (F i) P) ∧ Integrable D P ∧\n  ∀ u : ℝ, 0 < u → u ≤ ρ →\n    (∫ η, D η ∂P) ≤\n      Real.log (2 * (Fintype.card ι : ℝ)) / u + (L : ℝ) * (A - 1) * u / ρ ^ 2\n)",
+  "examples": [],
+  "proof_idea": "Apply Jensen’s inequality to the exponential of the maximum absolute centered logarithm multiplied by the positive parameter. Bound the exponential of the maximum by the sum of the exponentials for both signs and all choices of interval and site. Use the common duration bound in each term, take logarithms and divide by the parameter. The argument allows dependence between the choices.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions · Manuscript comparison",
+  "literature": [
+    {
+      "authors": "Liu and Watbled · Watbled",
+      "work": "Concentration of the log partition function",
+      "location": "Liu and Watbled, Theorem 6.1 and Lemma 6.4, pp. 3120–3122 · Watbled, Theorem 2.1, p. 134",
+      "scope": "The explicit coefficient involving the negative moment minus one is an additional estimate.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quansheng Liu, Frédérique Watbled",
+          "title": "Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment",
+          "url": "https://doi.org/10.1016/j.spa.2009.05.001",
+          "work_id": "18"
+        },
+        {
+          "authors": "Frédérique Watbled",
+          "title": "Concentration inequalities for disordered models",
+          "url": "https://alea.impa.br/articles/v9/09-06.pdf",
+          "work_id": "42"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The layer and product arguments adapt the earlier port of the concentration proof from Google DeepMind’s formal-papers project. The explicit constants are local.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "3552648ed74eed09fc2ffa08e13fab7853cb9969c321fd86ae470c8035deac2c",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "d8bf3178eb6e6110a31d6962b4562e3a2b9cf9218c4446584e0af31a7c4728d0"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.md",
+    "html": "results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.html",
+    "json": "results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le_explicit",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "3552648ed74eed09fc2ffa08e13fab7853cb9969c321fd86ae470c8035deac2c",
+    "relationship": "Compare the martingale argument of Liu and Watbled and the later concentration result of Watbled. The coefficient here retains the excess of the negative moment above one. The maximum bound uses a finite collection without an independence requirement between its members.",
+    "citations": [
+      {
+        "work": "18",
+        "role": "Concentration comparison",
+        "version": "journal",
+        "locator": "Theorem 6.1, (6.4)–(6.5), p. 3120, and Lemma 6.4 with (6.10)–(6.23), pp. 3121–3122",
+        "scope": "Liu and Watbled estimate the conditional exponential moment by removing one layer. Their bound for one centered logarithm uses the full two-sided moment. The library’s coefficient involving the negative moment minus one, the closed parameter interval and the finite maximum require further estimates.",
+        "version_note": "The conditional bound (6.9) in the preprint is (6.10) in print. Printed (6.9) is the martingale decomposition.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "Theorem 6.1, (6.4)–(6.5), and Lemma 6.4, (6.9)–(6.11), pp. 16–17",
+        "earlier_version": "arXiv 0812.1719v1",
+        "earlier_url": "https://arxiv.org/pdf/0812.1719v1"
+      },
+      {
+        "work": "42",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1, p. 134",
+        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19. Both arguments sum the two exponential bounds and apply Jensen’s inequality. The library uses the improved coefficient of Theorem 15.3 and allows any finite family of deterministic starts and time intervals.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19",
+      "relationship": "Sharper library estimate",
+      "reading": "Both arguments sum the two exponential bounds and apply Jensen’s inequality. The library uses the improved coefficient of Theorem 15.3 and allows any finite family of deterministic starts and time intervals.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Assume 0 < ρ ≤ 1 and finite exponential moments at β and −ρβ. For M ≥ 1 deterministic choices of starting site and interval for the same walk and field, with durations at most L, the expected maximum of the absolute centered logarithms is at most log(2M)/u + L(A − 1)u/ρ² for every 0 < u ≤ ρ.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.html",
+    "json": "../maps/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.json",
+    "md": "../maps/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.md"
+  },
+  "number": "15.20",
+  "reference": "Theorem 15.20",
+  "topic_number": 15,
+  "ordinal": 20,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.20",
+    "title": "Explicit bound on the expected maximum of absolute centered log partition functions",
+    "reference": "Theorem 15.20",
+    "citation": "[DP, Theorem 15.20]",
+    "citation_latex": "\\cite[Theorem~15.20]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.20",
+    "reference": "Theorem 15.20",
+    "lean_name": "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit",
+    "title": "Explicit bound on the expected maximum of absolute centered log partition functions",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.md",
+      "html": "results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.html",
+      "json": "results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.LogPartitionFunctionConcentration.C3",
+    "categories": [
+      "different",
+      "manuscript"
+    ],
+    "summary": "The coefficient retains the excess of the negative moment above one. The bound on the finite maximum uses no independence among the logarithms.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "18",
+        "role": "Concentration comparison",
+        "version": "journal",
+        "locator": "Theorem 6.1, (6.4)–(6.5), p. 3120, and Lemma 6.4 with (6.10)–(6.23), pp. 3121–3122",
+        "scope": "Liu and Watbled estimate the conditional exponential moment by removing one layer. Their bound for one centered logarithm uses the full two-sided moment. The library’s coefficient involving the negative moment minus one, the closed parameter interval and the finite maximum require further estimates.",
+        "version_note": "The conditional bound (6.9) in the preprint is (6.10) in print. Printed (6.9) is the martingale decomposition.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "Theorem 6.1, (6.4)–(6.5), and Lemma 6.4, (6.9)–(6.11), pp. 16–17",
+        "earlier_version": "arXiv 0812.1719v1",
+        "earlier_url": "https://arxiv.org/pdf/0812.1719v1"
+      },
+      {
+        "work": "42",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 2.1, p. 134",
+        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+      }
+    ],
+    "relationship": "Compare the martingale argument of Liu and Watbled and the later concentration result of Watbled. The coefficient here retains the excess of the negative moment above one. The maximum bound uses a finite collection without an independence requirement between its members.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19",
+      "relationship": "Sharper library estimate",
+      "reading": "Both arguments sum the two exponential bounds and apply Jensen’s inequality. The library uses the improved coefficient of Theorem 15.3 and allows any finite family of deterministic starts and time intervals.",
+      "posted_version": null
+    }
+  }
+}

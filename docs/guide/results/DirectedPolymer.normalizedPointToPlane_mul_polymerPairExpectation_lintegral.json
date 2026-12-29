@@ -1,0 +1,182 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral",
+  "kind": "theorem",
+  "title": "Averaging a weighted expectation over a pair of polymer paths",
+  "group": "Meeting probabilities and mixed second moments",
+  "search_terms": [
+    "Meeting probabilities and mixed second moments",
+    "mixed second moments and overlap",
+    "A2",
+    "Theorem 13.9",
+    "[DP, Theorem 13.9]",
+    "Averaging two polymers with a function of the path",
+    "Averaging a weighted expectation over a pair of polymer paths"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2",
+  "lookup": "import DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2\n#check DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral",
+  "statement": "Multiply the polymer pair expectation of a nonnegative function of the paths by both normalized partition functions, then average over disorder. On the reference side, multiply the function by (1 + σ(β)²)^L before taking the expectation over the two independent walks. These expectations are equal. Both partition functions are almost surely finite.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "The meeting probability at step k from x and y is written q_k(x,y). The second moment at duration k for a single start is b_k.",
+    "L counts meetings of the two walks after time zero up to the shorter terminal time."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.",
+  "qualifications": [
+    "Count meetings L at positive elapsed times after the common start m, through the shorter duration. Infinite expectations are allowed."
+  ],
+  "declaration": "theorem normalizedPointToPlane_mul_polymerPairExpectation_lintegral : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m n l : ℕ) (hmn : m ≤ n) (hml : m ≤ l) (x y : LatticeSite d)\n  (f : PathIncrements d (n - m) → PathIncrements d (l - m) → ℝ≥0∞),\n  let χ := normalizedDisorderWeightVariance ν β hExp\n  let w := fun η => gibbsFactor β (fun j => ω j η)\n  let W := fun η => normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η)\n  let U : Ω → ℝ≥0∞ := fun η =>\n    if hx : pointToPlanePartitionFunction p (w η) m n hmn x ≠ ∞ then\n      if hy : pointToPlanePartitionFunction p (w η) m l hml y ≠ ∞ then\n        polymerPairExpectation p (w η) m n l hmn hml x y hx hy f\n      else 0\n    else 0\n  (∀ᵐ η ∂P, pointToPlanePartitionFunction p (w η) m n hmn x ≠ ∞ ∧\n    pointToPlanePartitionFunction p (w η) m l hml y ≠ ∞) ∧\n  AEMeasurable U P ∧\n  (∫⁻ η, W η m n hmn x * W η m l hml y * U η ∂P) =\n    ∑' a, ∑' b, referencePathProbability p a * referencePathProbability p b *\n      f a b * (1 + χ) ^ pathCollisionLocalTimeFromSites x y a b\n)",
+  "examples": [],
+  "proof_idea": "Multiplying by the two partition functions cancels the two path normalizations. Integrate the remaining nonnegative path weights over the disorder. A site visited by just one walk contributes mean one. Each common arrival contributes the second moment of one normalized weight.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Comets and Liu",
+      "work": "Two walks and spatial covariance",
+      "location": "Comets and Liu, journal, (4)–(5) and Proposition 2.1",
+      "scope": "Check the initial weight. Here meetings are counted strictly after the start. Unequal durations, spatial averaging and the tilted estimates require additional calculations.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its fixed-path averages, difference walk identities and renewal formulas.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "afcf49a2a9efcf2e5b4c21a35a84e06a9b1aa841619d2bdd5b7a93b81cdedda4",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "324bb0056c16eba4f08ff6f4804d006a5251f1a0629e0903aa5ebef9c9488c91"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.json"
+  },
+  "topic": "Spatial covariance and meetings of two paths",
+  "related": [
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites_identities_and_bound",
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly",
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "afcf49a2a9efcf2e5b4c21a35a84e06a9b1aa841619d2bdd5b7a93b81cdedda4",
+    "relationship": "Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Spatial comparison",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+        "scope": "Their spatial formula concerns the limiting covariance for simple symmetric walk under the assumptions of Proposition 2.1. At distinct starting sites the two independent initial weights have mean one. At the same site the common weight changes the second moment. Unequal durations and uniform error estimates require further steps.",
+        "version_note": "For covariance compare (17) in both versions. Equations (18)–(19) concern the mean squared error.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Multiply the polymer pair expectation of a nonnegative function of the paths by both normalized partition functions, then average over disorder. On the reference side, multiply the function by (1 + σ(β)²)^L before taking the expectation over the two independent walks. These expectations are equal. Both partition functions are almost surely finite.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.md"
+  },
+  "number": "13.9",
+  "reference": "Theorem 13.9",
+  "topic_number": 13,
+  "ordinal": 9,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "13.9",
+    "title": "Averaging a weighted expectation over a pair of polymer paths",
+    "reference": "Theorem 13.9",
+    "citation": "[DP, Theorem 13.9]",
+    "citation_latex": "\\cite[Theorem~13.9]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "13.9",
+    "reference": "Theorem 13.9",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral",
+    "title": "Averaging a weighted expectation over a pair of polymer paths",
+    "topic": "Spatial covariance and meetings of two paths",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_mul_polymerPairExpectation_lintegral.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2",
+    "categories": [
+      "method"
+    ],
+    "summary": "The two-walk calculation compares positions through their difference and averages over the common disorder at simultaneous visits.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "8",
+        "role": "Spatial comparison",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+        "scope": "Their spatial formula concerns the limiting covariance for simple symmetric walk under the assumptions of Proposition 2.1. At distinct starting sites the two independent initial weights have mean one. At the same site the common weight changes the second moment. Unequal durations and uniform error estimates require further steps.",
+        "version_note": "For covariance compare (17) in both versions. Equations (18)–(19) concern the mean squared error.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "relationship": "Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.",
+    "featured": false,
+    "search_filters": []
+  }
+}

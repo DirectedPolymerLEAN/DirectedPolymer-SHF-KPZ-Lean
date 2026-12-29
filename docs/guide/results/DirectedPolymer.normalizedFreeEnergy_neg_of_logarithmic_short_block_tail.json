@@ -1,0 +1,207 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail",
+  "kind": "theorem",
+  "title": "Short-block criterion for negative normalized free energy",
+  "group": "Exceedances and fractional moments",
+  "search_terms": [
+    "Exceedances and fractional moments",
+    "short block tails",
+    "NegativeFreeEnergy",
+    "Theorem 19.15",
+    "[DP, Theorem 19.15]",
+    "A short-block criterion for negative free energy",
+    "Short-block criterion for negative free energy",
+    "Short-block criterion for negative normalized free energy"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.ShortBlockTails.NegativeFreeEnergy",
+  "lookup": "import DirectedPolymer.Frozen.ShortBlockTails.NegativeFreeEnergy\n#check DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail",
+  "statement": "Assume the logarithmic short-block tail, a finite positive-order moment of the step length and integrable disorder. Then the normalized free energy is strictly negative.",
+  "setting": [
+    "A logarithmic short-block bound asks for every sufficiently high level to be exceeded in some duration bounded by a constant times its logarithm, with the specified power lower bound on the probability.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Use the logarithmic short-block hypothesis, integrability of the disorder and a finite moment of some positive order of the step length.",
+  "qualifications": [
+    "The block event uses strict exceedance. A moment bound at a single horizon does not by itself prove the short-block hypothesis."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_neg_of_logarithmic_short_block_tail : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (hStep : ∃ δ : ℝ, 0 < δ ∧\n    Integrable (fun z : LatticeSite d => Real.rpow ‖z‖ δ) p.toMeasure)\n  (htail : HasLogarithmicShortBlockTail p ν β hExp P ω)\n  (hAbs : Integrable (fun r : ℝ => |r|) ν),\n  normalizedFreeEnergy p ν β hExp hAbs < 0\n)",
+  "examples": [],
+  "proof_idea": "Use the step moment to control the spatial sum of endpoint fractional moments together with the rapidly decaying fractional moment of the free-endpoint partition function. At some finite duration the endpoint sum is strictly below one. Iterating the corresponding bound gives strictly negative normalized free energy.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Junk and Lacoin · Comets and Vargas",
+      "work": "Block exceedances and fractional moments",
+      "location": "Junk and Lacoin, §§3–4, especially Lemma 3.2 on p. 96 and Proposition 4.2 on p. 98 · Comets and Vargas, proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The comparison in the paper uses a larger collection of start times and includes equality. This guide uses the strict threshold of the library.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        },
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses its spine, walk displacement and finite-volume free energy estimates.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "be8f9abe4dd0e9176fb2ce140e6aeb7e4193fb0b1842405c28c358f6f1083f99",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "854b34030afca34c4079f8a696226eeaf0d459d865296c64353021fe9ebad8dd"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.logarithmic_short_block_tail_of_strongDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+    "DirectedPolymer.strongDisorder_iff_normalizedFreeEnergy_neg_of_l2CriticalInverseTemperature_lt",
+    "DirectedPolymer.tendsto_mul_integral_rpow_of_logarithmic_short_block_tail",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg",
+    "DirectedPolymer.HasLogarithmicShortBlockTail"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.ShortBlockTails.NegativeFreeEnergy"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.ShortBlockTails.NegativeFreeEnergy",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "be8f9abe4dd0e9176fb2ce140e6aeb7e4193fb0b1842405c28c358f6f1083f99",
+    "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the logarithmic short-block hypothesis, integrability of the disorder and a finite moment of some positive order of the step length. Assume the logarithmic short-block tail, a finite positive-order moment of the step length and integrable disorder. Then the normalized free energy is strictly negative.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.md"
+  },
+  "number": "19.15",
+  "reference": "Theorem 19.15",
+  "topic_number": 19,
+  "ordinal": 15,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.15",
+    "title": "Short-block criterion for negative normalized free energy",
+    "reference": "Theorem 19.15",
+    "citation": "[DP, Theorem 19.15]",
+    "citation_latex": "\\cite[Theorem~19.15]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.15",
+    "reference": "Theorem 19.15",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail",
+    "title": "Short-block criterion for negative normalized free energy",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_logarithmic_short_block_tail.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.ShortBlockTails.NegativeFreeEnergy",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "The block event controls a fractional moment. Passing to a free energy bound requires the additional iteration and the hypotheses in the free energy criterion.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+    "featured": false,
+    "search_filters": []
+  }
+}
