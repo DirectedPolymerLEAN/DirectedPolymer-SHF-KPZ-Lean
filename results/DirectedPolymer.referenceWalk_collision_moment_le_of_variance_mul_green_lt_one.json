@@ -1,0 +1,231 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one",
+  "kind": "theorem",
+  "title": "Geometric bound on exponential moments of the collision count",
+  "group": "Two walks in one environment",
+  "search_terms": [
+    "upper bound on exponential moment of local time",
+    "reward",
+    "geometric sum",
+    "Two walks in one environment",
+    "Theorem 4.11",
+    "[DP, Theorem 4.11]",
+    "Geometric bound for rewarded meetings",
+    "Geometric bound on exponential moments of the collision count"
+  ],
+  "recommended_import": "DirectedPolymer.CollisionSecondMoments",
+  "lookup": "import DirectedPolymer.CollisionSecondMoments\n#check DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one",
+  "statement": "Use an extended nonnegative reward t satisfying tG < 1. For every n, the walk expectation of (1 + t) raised to Lₙ is at most 1/(1 − tG).",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite.",
+    "Lₙ counts the meetings at times 1 through n."
+  ],
+  "assumptions": "Use an extended nonnegative reward t satisfying tG < 1.",
+  "qualifications": [
+    "The same bound works for all n. No environment is needed.",
+    "The Lean parameter χ is an arbitrary reward t, independent of any polymer model."
+  ],
+  "declaration": "theorem referenceWalk_collision_moment_le_of_variance_mul_green_lt_one : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (χ : ℝ≥0∞)\n  (hSmall : χ * referenceWalkCollisionGreenFunction p < 1) (n : ℕ),\n  (∑' a : PathIncrements d n, ∑' b : PathIncrements d n,\n    referencePathProbability p a * referencePathProbability p b *\n      (1 + χ) ^ pathCollisionLocalTime n a b) ≤\n    (1 - χ * referenceWalkCollisionGreenFunction p)⁻¹\n)",
+  "examples": [],
+  "proof_idea": "Expand the product of meeting factors. Group the nonconstant terms by the first time at which a meeting was selected in the expansion. The walks may also have met earlier, so the factor at this time uses the ordinary meeting probability. Apply induction to the remaining duration and bound the sum of the meeting probabilities by G. The geometric bound follows since tG < 1.",
+  "construction": null,
+  "comparison": "Choice of convention",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner",
+      "work": "A condition for weak disorder for directed polymers in random environment",
+      "location": "Electronic Communications in Probability 9 (2004), 22–25 · p. 23, discussion following Proposition 1 · DOI 10.1214/ECP.v9-1104",
+      "scope": "For a transient difference walk, the paragraph after Proposition 1 gives the ordinary second-moment criterion in terms of positive-time meetings. Proposition 1 itself conditions on one of the two walks and gives a sufficient condition for weak disorder. Birkner uses a translation-invariant irreducible walk and assumes all real exponential moments of the disorder are finite. If the normalized weight is constant, the second moment is one even for a recurrent difference walk.",
+      "review": "Comparison with the journal article",
+      "references": [
+        {
+          "authors": "M. Birkner",
+          "title": "A condition for weak disorder for directed polymers in random environment",
+          "url": "https://doi.org/10.1214/ECP.v9-1104",
+          "work_id": "9"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The collision identities and two-path integration are part of the library’s own development. The geometric estimate is reused in the sharp criterion.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "62267aaa9bb1d949383cd23e0692b7a936022c890f146be9579cfcd5d2ebccb2",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "cb8632a88b7e7ffde8564127cf71868efe9bb18cb0dbd5f3e010c33122cdfb95"
+  },
+  "related": [
+    "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_bound_and_weakDisorder",
+    "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CollisionSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CollisionSecondMoments.UniformCollisionMomentBound",
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.md",
+    "html": "results/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.html",
+    "json": "results/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "62267aaa9bb1d949383cd23e0692b7a936022c890f146be9579cfcd5d2ebccb2",
+    "relationship": "Sum the geometric series in the number of positive meetings. Adjust the initial-time convention before comparing the result with Comets and Liu.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "9",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Proposition 1 and following paragraph, p. 23, and (4)–(5)",
+        "scope": "The conditional criterion and the ordinary second-moment criterion have different hypotheses.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=2"
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+        "scope": "The proof sums squared norms over selected meeting times for simple walk.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use an extended nonnegative reward t satisfying tG < 1. For every n, the walk expectation of (1 + t) raised to Lₙ is at most 1/(1 − tG).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.html",
+    "json": "../maps/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.json",
+    "md": "../maps/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.md"
+  },
+  "number": "4.11",
+  "reference": "Theorem 4.11",
+  "topic_number": 4,
+  "ordinal": 11,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.11",
+    "title": "Geometric bound on exponential moments of the collision count",
+    "reference": "Theorem 4.11",
+    "citation": "[DP, Theorem 4.11]",
+    "citation_latex": "\\cite[Theorem~4.11]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.11",
+    "reference": "Theorem 4.11",
+    "lean_name": "DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one",
+    "title": "Geometric bound on exponential moments of the collision count",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.md",
+      "html": "results/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.html",
+      "json": "results/DirectedPolymer.referenceWalk_collision_moment_le_of_variance_mul_green_lt_one.json"
+    },
+    "recommended_import": "DirectedPolymer.CollisionSecondMoments",
+    "categories": [
+      "convention"
+    ],
+    "summary": "The geometric series counts positive meetings only. The strict inequality for a finite sum differs from the non-strict condition used to define the threshold.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "9",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Proposition 1 and following paragraph, p. 23, and (4)–(5)",
+        "scope": "The conditional criterion and the ordinary second-moment criterion have different hypotheses.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=2"
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+        "scope": "The proof sums squared norms over selected meeting times for simple walk.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      }
+    ],
+    "relationship": "Sum the geometric series in the number of positive meetings. Adjust the initial-time convention before comparing the result with Comets and Liu.",
+    "featured": false,
+    "search_filters": []
+  }
+}

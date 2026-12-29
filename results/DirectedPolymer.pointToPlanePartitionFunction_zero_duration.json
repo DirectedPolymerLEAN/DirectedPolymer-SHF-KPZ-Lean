@@ -1,0 +1,220 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.pointToPlanePartitionFunction_zero_duration",
+  "kind": "theorem",
+  "title": "Point-to-plane partition function at zero duration",
+  "group": "Cutting and conditioning a path",
+  "search_terms": [
+    "Cutting and conditioning a path",
+    "Theorem 1.19",
+    "[DP, Theorem 1.19]",
+    "An empty path with free endpoint",
+    "Point-to-plane partition function at zero duration"
+  ],
+  "recommended_import": "DirectedPolymer.FiniteVolume.Identities",
+  "lookup": "import DirectedPolymer.FiniteVolume.Identities\n#check DirectedPolymer.pointToPlanePartitionFunction_zero_duration",
+  "statement": "Over zero steps the point-to-plane partition function is one.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Fix positive weights and ordered times. To take a probability under the free polymer law assume the free partition function is finite.",
+  "qualifications": [
+    "The sum identities allow infinite masses. Probability formulas use finite normalizers."
+  ],
+  "declaration": "theorem pointToPlanePartitionFunction_zero_duration : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m : ℕ) (x : LatticeSite d),\n  pointToPlanePartitionFunction p w m m le_rfl x = 1\n)",
+  "examples": [],
+  "proof_idea": "With a free endpoint the empty path contributes once. Its reference probability and its product of site weights are both one.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    },
+    {
+      "authors": "C. Janjigian and F. Rassoul-Agha",
+      "work": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+      "location": "Journal article · §2, (2.1)–(2.3), p. 674",
+      "scope": "Compare the bridge and the backward transition ratio for up-right paths. Their geometry determines the allowed increments. The library keeps the step probabilities explicit and proves conditional identities for countable path laws with free or prescribed endpoints. This comparison concerns the finite path construction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Christopher Janjigian, Firas Rassoul-Agha",
+          "title": "Uniqueness and ergodicity of stationary directed polymers on ℤ²",
+          "url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+          "work_id": "4"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The finite-path construction uses Mathlib probability mass functions and extended nonnegative sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "2cb47bb5246cb74ab39d8a284e74ef0aec78126011b3177e18ef7c71229a4764",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "270bdcdfc4db31b3c56ae1ca89d088c85971fe6859d0bedbbbcf50f46f0fcce3"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.md",
+    "html": "results/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.html",
+    "json": "results/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.pointToPlanePartitionFunction_eq_tsum",
+    "DirectedPolymer.polymerMeasure_future_given_past",
+    "DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio",
+    "DirectedPolymer.pointToPointPartitionFunction_zero_duration",
+    "DirectedPolymer.pointToPointPartitionFunction_concatenation"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FiniteVolume.Identities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FiniteVolumeIdentities.PointToPlanePartitionFunctionZeroDuration",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "2cb47bb5246cb74ab39d8a284e74ef0aec78126011b3177e18ef7c71229a4764",
+    "relationship": "The decomposition used by Comets and Vargas is the starting comparison. Cutting an increment sequence leaves two pieces with independent reference probabilities. A zero-length piece carries no arrival weight.",
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix positive weights and ordered times. To take a probability under the free polymer law assume the free partition function is finite. Over zero steps the point-to-plane partition function is one.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.html",
+    "json": "../maps/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.json",
+    "md": "../maps/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.md"
+  },
+  "number": "1.19",
+  "reference": "Theorem 1.19",
+  "topic_number": 1,
+  "ordinal": 19,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.pointToPlanePartitionFunction_zero_duration",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.19",
+    "title": "Point-to-plane partition function at zero duration",
+    "reference": "Theorem 1.19",
+    "citation": "[DP, Theorem 1.19]",
+    "citation_latex": "\\cite[Theorem~1.19]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.19",
+    "reference": "Theorem 1.19",
+    "lean_name": "DirectedPolymer.pointToPlanePartitionFunction_zero_duration",
+    "title": "Point-to-plane partition function at zero duration",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.md",
+      "html": "results/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.html",
+      "json": "results/DirectedPolymer.pointToPlanePartitionFunction_zero_duration.json"
+    },
+    "recommended_import": "DirectedPolymer.FiniteVolume.Identities",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "The path decomposition of Comets and Vargas also gives these identities by allowing a segment of length zero and keeping track of the terminal condition.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      }
+    ],
+    "relationship": "The decomposition used by Comets and Vargas is the starting comparison. Cutting an increment sequence leaves two pieces with independent reference probabilities. A zero-length piece carries no arrival weight.",
+    "featured": false,
+    "search_filters": []
+  }
+}

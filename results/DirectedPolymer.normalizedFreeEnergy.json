@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy",
+  "kind": "definition",
+  "title": "Normalized limiting free energy",
+  "group": "Normalized limiting free energy",
+  "search_terms": [
+    "quenched free energy",
+    "normalized free energy",
+    "Normalized limiting free energy",
+    "Definition 5.1",
+    "[DP, Definition 5.1]"
+  ],
+  "recommended_import": "DirectedPolymer.FreeEnergy.Limits",
+  "lookup": "import DirectedPolymer.FreeEnergy.Limits\n#check DirectedPolymer.normalizedFreeEnergy",
+  "statement": "Fix an increment law, integrable disorder and an admissible β. The definition selects the unique limit of E[log W_(N)]/N in the product environment. The characterization theorem identifies this value for every independent field with the same common disorder law.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂."
+  ],
+  "assumptions": "Take a fixed step law and integrable disorder. Use real β in the domain of finite exponential moments.",
+  "qualifications": [
+    "Use the characterization alongside the definition. The random logarithm requires an additional opposite exponential moment for the stated convergence theorem."
+  ],
+  "declaration": "@[expose] noncomputable def normalizedFreeEnergy\n    {d : ℕ+} (p : PMF (LatticeSite d))\n    (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n    (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n    (hAbs : Integrable (fun r : ℝ => |r|) ν) : ℝ :=\n  Classical.choose ((exists_unique_normalized_free_energy_limit p ν β hExp hAbs\n    (Measure.infinitePi (fun _ : ℕ+ × LatticeSite d => ν))\n    (fun j (η : (ℕ+ × LatticeSite d) → ℝ) => η j)\n    (fun j => ⟨(measurable_pi_apply j).aemeasurable, measurable_id.aemeasurable,\n      (Measure.infinitePi_map_eval (fun _ : ℕ+ × LatticeSite d => ν) j).trans\n        Measure.map_id.symm⟩)\n    (iIndepFun_infinitePi (P := fun _ : ℕ+ × LatticeSite d => ν)\n      (X := fun _ (r : ℝ) => r) (fun _ => measurable_id))).exists)",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "E. Bates",
+      "work": "Localization of directed polymers with general reference walk",
+      "location": "Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11",
+      "scope": "Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Localization of directed polymers with general reference walk",
+          "url": "https://doi.org/10.1214/18-ejp158",
+          "work_id": "1"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses earlier concentration arguments adapted from Google DeepMind’s formal-papers project and its own work on countable endpoint sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "6f4933119ba4663a9019a0ebc41e57e9c4a1dee55e410a394cf4e08e2f71c913",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "b3b7b7682df7446fecc90984440e016a5844ac2973f2a2979295afb3893c2e2e"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
+    "DirectedPolymer.normalizedFiniteFreeEnergy",
+    "DirectedPolymer.exists_unique_normalized_free_energy_limit",
+    "DirectedPolymer.freeEnergy_continuous_and_tendstoUniformly",
+    "DirectedPolymer.normalizedFreeEnergy_characterization",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg",
+    "DirectedPolymer.tendsto_expected_full_path_overlap_of_differentiable_gaussian"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FreeEnergy.Limits"
+  ],
+  "defining_module": "DirectedPolymer.FreeEnergy.NormalizedFreeEnergy",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "6f4933119ba4663a9019a0ebc41e57e9c4a1dee55e410a394cf4e08e2f71c913",
+    "relationship": "Compare the free energy and monotonicity statements of Bates and of Comets and Yoshida. Subtracting the one-site log moment changes the free energy. The step law, the sign of the parameter and the integrability assumptions are specified in each statement.",
+    "citations": [
+      {
+        "work": "1",
+        "role": "Normalization",
+        "version": "journal",
+        "locator": "§1.1, p. 3, and §2.1, (2.1)–(2.2), p. 9",
+        "scope": "Bates divides the random log partition function by the positive duration. For the library’s deterministic finite-volume value take the disorder expectation and subtract the one-site log moment generating function. The same subtraction converts the limit.",
+        "version_note": "Section 2.1 occupies pp. 9–10 in print and pp. 7–9 in the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§1.1, p. 2, and §2.1, (2.1), Lemma 2.2, (2.2) and proof, pp. 7–9",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      },
+      {
+        "work": "3",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equations (1.8)–(1.9), p. 3. The library defines normalized free energy using expected logarithms per step in a product environment. The paper also discusses convergence of the random logarithms per step.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equations (1.8)–(1.9), p. 3",
+      "relationship": "Definition",
+      "reading": "The library defines normalized free energy using expected logarithms per step in a product environment. The paper also discusses convergence of the random logarithms per step.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Take a fixed step law and integrable disorder. Use real β in the domain of finite exponential moments. Fix an increment law, integrable disorder and an admissible β. The definition selects the unique limit of E[log W_(N)]/N in the product environment. The characterization theorem identifies this value for every independent field with the same common disorder law.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.exists_unique_normalized_free_energy_limit",
+        "what": "Existence and uniqueness of the limit"
+      },
+      {
+        "lean_name": "DirectedPolymer.normalizedFreeEnergy_characterization",
+        "what": "Using the limit for a given independent environment"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy.md"
+  },
+  "number": "5.1",
+  "reference": "Definition 5.1",
+  "topic_number": 5,
+  "ordinal": 1,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.1",
+    "title": "Normalized limiting free energy",
+    "reference": "Definition 5.1",
+    "citation": "[DP, Definition 5.1]",
+    "citation_latex": "\\cite[Definition~5.1]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

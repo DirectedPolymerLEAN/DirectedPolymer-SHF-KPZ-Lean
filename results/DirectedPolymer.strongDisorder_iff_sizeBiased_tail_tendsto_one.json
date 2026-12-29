@@ -1,0 +1,233 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one",
+  "kind": "theorem",
+  "title": "Strong disorder and divergence in probability of Wₙ under size bias",
+  "group": "Entropy and the size-biased law",
+  "search_terms": [
+    "Entropy and the size-biased law",
+    "entropy criteria",
+    "A3",
+    "Theorem 10.11",
+    "[DP, Theorem 10.11]",
+    "Strong disorder and escape under size bias",
+    "Strong disorder and escape to infinity under size bias",
+    "Strong disorder and divergence in probability of Wₙ under size bias"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.EntropyCriteria.A3",
+  "lookup": "import DirectedPolymer.Frozen.EntropyCriteria.A3\n#check DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one",
+  "statement": "Fix a starting site and an admissible inverse temperature in an independent, identically distributed environment. Strong disorder holds exactly when, for every fixed L > 0, the probability that W exceeds L under the law biased by W tends to one as the horizon tends to infinity.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.",
+  "qualifications": [
+    "The bias at time N has density W at that horizon. For the entropy criterion the relative entropy is that of the tilted one-site law with respect to the original law."
+  ],
+  "declaration": "theorem strongDisorder_iff_sizeBiased_tail_tendsto_one : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  let W := fun (N : ℕ) (η : Ω) => normalizedPointToPlanePartitionFunction\n    p ν β hExp (fun j => ω j η) 0 N (Nat.zero_le N) x\n  let Ptilde := fun N : ℕ => sizeBiasedDisorderMeasure\n    p ν β hExp P ω 0 N (Nat.zero_le N) x\n  StrongDisorder p ν β hExp P ω x ↔\n  (∀ L : ℝ, 0 < L →\n    Tendsto (fun N => Ptilde N {η | ENNReal.ofReal L < W N η}) atTop (𝓝 1))\n)",
+  "examples": [],
+  "proof_idea": "Strong disorder is equivalent to the mean of the normalized partition function truncated at one tending to zero. Under size bias, the probability of a value at most a fixed positive level is the original first moment restricted to this event. It is bounded by a constant depending on the level times the truncated mean. Conversely, split the truncated mean at a large level. The part below or at the level tends to zero by the size-biased hypothesis, and the part above it is at most the reciprocal of the level.",
+  "construction": null,
+  "comparison": "Corresponding formulation",
+  "literature": [
+    {
+      "authors": "Viveros · Comets · Lacoin",
+      "work": "Entropy, size bias and strong disorder",
+      "location": "Viveros, Theorem 1.2, (13), p. 493, and Lemma 3.1, p. 499 · math/0603390v1, Proposition 5.1 (5.24) and proof, pp. 14–16 · Lacoin, journal, Propositions 4.1–4.2, pp. 11–12",
+      "scope": "Viveros uses the full step law in (13) and (65), including negative jumps and holding steps. Comets proves negative normalized free energy under the strict entropy inequality in the stable domain of attraction with all exponential moments. The library obtains strong disorder using relative entropy at the chosen parameter. The relative entropy may be infinite. The published size-biased criterion assumes an almost sure limit, which the polymer martingale has.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Roberto Viveros",
+          "title": "Directed polymer for very heavy tailed random walks",
+          "url": "https://doi.org/10.1214/22-aap1821",
+          "work_id": "26"
+        },
+        {
+          "authors": "Francis Comets",
+          "title": "Weak disorder for low dimensional polymers: The model of stable laws",
+          "url": "https://arxiv.org/pdf/math/0603390v1#page=14",
+          "work_id": "21"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "Existence of an intermediate phase for oriented percolation",
+          "url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf#page=11",
+          "work_id": "27"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proof uses the library’s size-biased measure, truncated first moment criterion and martingale limit.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "82c406d9becc0740d5e3ec0a9fb9239a1f470ba8bca128dd83722b542002810a",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "f54f21daa943f3166198cbbffe8bc92568d0c8bf3ff0d13ec9156504d9b59bbe"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.md",
+    "html": "results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.html",
+    "json": "results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.json"
+  },
+  "topic": "Collision and entropy criteria",
+  "related": [
+    "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.referenceWalkIncrementEntropy",
+    "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+    "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.EntropyCriteria.A3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EntropyCriteria.A3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "82c406d9becc0740d5e3ec0a9fb9239a1f470ba8bca128dd83722b542002810a",
+    "relationship": "Viveros assumes an almost sure limit in the published lemma. Without that hypothesis the tail criterion under size bias for positive mean-one variables characterizes convergence to zero in probability. Here the martingale converges almost surely. Testing every positive threshold makes strict and non-strict cutoffs equivalent.",
+    "citations": [
+      {
+        "work": "26",
+        "role": "Earlier criterion under size bias",
+        "version": "journal",
+        "locator": "Lemma 3.1, (52)–(54), p. 499, and reference [14], p. 505",
+        "scope": "Viveros cites Lacoin’s Proposition 4.2 in oriented percolation. The journal assumes an almost sure limit and uses a non-strict tail event. Varying the positive threshold reconciles the two cutoff conventions.",
+        "version_note": "The journal explicitly assumes that an almost sure limit exists. The general sequence statement in arXiv v1 omits this assumption.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2003.14280v1",
+        "earlier_url": "https://arxiv.org/pdf/2003.14280v1",
+        "earlier_locator": "§3.1, Lemma 3.1, (3.3)–(3.5), p. 10"
+      },
+      {
+        "work": "27",
+        "role": "Earlier implication",
+        "version": "journal",
+        "locator": "Proposition 2.3, p. 4, and Proposition 4.2(i), (4.4)–(4.5), pp. 11–12",
+        "scope": "In oriented percolation the normalized count is a martingale with an almost sure limit. Escape under size bias forces this limit to vanish. For the reverse implication use bounded convergence for each truncated first moment.",
+        "version_note": "The proposition keeps its number. The assertion about convergence in law also appears after (4.1).",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf#page=11",
+        "earlier_locator": "§4, Proposition 4.2(i), (4.4)–(4.5), pp. 10–11",
+        "earlier_version": "arXiv 1201.4552v3",
+        "earlier_url": "https://arxiv.org/pdf/1201.4552v3"
+      },
+      {
+        "work": "10",
+        "role": "Background",
+        "version": "journal",
+        "locator": "§3.3, Lemma 3.3, p. 97",
+        "scope": "The spine representation provides context for the change of law. The tail criterion can be proved directly.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Fix a starting site and an admissible inverse temperature in an independent, identically distributed environment. Strong disorder holds exactly when, for every fixed L > 0, the probability that W exceeds L under the law biased by W tends to one as the horizon tends to infinity.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.html",
+    "json": "../maps/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.json",
+    "md": "../maps/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.md"
+  },
+  "number": "10.11",
+  "reference": "Theorem 10.11",
+  "topic_number": 10,
+  "ordinal": 11,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "10.11",
+    "title": "Strong disorder and divergence in probability of Wₙ under size bias",
+    "reference": "Theorem 10.11",
+    "citation": "[DP, Theorem 10.11]",
+    "citation_latex": "\\cite[Theorem~10.11]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "10.11",
+    "reference": "Theorem 10.11",
+    "lean_name": "DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one",
+    "title": "Strong disorder and divergence in probability of Wₙ under size bias",
+    "topic": "Collision and entropy criteria",
+    "pages": {
+      "md": "results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.md",
+      "html": "results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.html",
+      "json": "results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.EntropyCriteria.A3",
+    "categories": [
+      "formulation"
+    ],
+    "summary": "Viveros assumes an almost sure limit. Here martingale convergence supplies it. Requiring the tail condition at every positive threshold removes the distinction between strict and non-strict cutoffs.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "26",
+        "role": "Earlier criterion under size bias",
+        "version": "journal",
+        "locator": "Lemma 3.1, (52)–(54), p. 499, and reference [14], p. 505",
+        "scope": "Viveros cites Lacoin’s Proposition 4.2 in oriented percolation. The journal assumes an almost sure limit and uses a non-strict tail event. Varying the positive threshold reconciles the two cutoff conventions.",
+        "version_note": "The journal explicitly assumes that an almost sure limit exists. The general sequence statement in arXiv v1 omits this assumption.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2003.14280v1",
+        "earlier_url": "https://arxiv.org/pdf/2003.14280v1",
+        "earlier_locator": "§3.1, Lemma 3.1, (3.3)–(3.5), p. 10"
+      },
+      {
+        "work": "27",
+        "role": "Earlier implication",
+        "version": "journal",
+        "locator": "Proposition 2.3, p. 4, and Proposition 4.2(i), (4.4)–(4.5), pp. 11–12",
+        "scope": "In oriented percolation the normalized count is a martingale with an almost sure limit. Escape under size bias forces this limit to vanish. For the reverse implication use bounded convergence for each truncated first moment.",
+        "version_note": "The proposition keeps its number. The assertion about convergence in law also appears after (4.1).",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf#page=11",
+        "earlier_locator": "§4, Proposition 4.2(i), (4.4)–(4.5), pp. 10–11",
+        "earlier_version": "arXiv 1201.4552v3",
+        "earlier_url": "https://arxiv.org/pdf/1201.4552v3"
+      },
+      {
+        "work": "10",
+        "role": "Background",
+        "version": "journal",
+        "locator": "§3.3, Lemma 3.3, p. 97",
+        "scope": "The spine representation provides context for the change of law. The tail criterion can be proved directly.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Viveros assumes an almost sure limit in the published lemma. Without that hypothesis the tail criterion under size bias for positive mean-one variables characterizes convergence to zero in probability. Here the martingale converges almost surely. Testing every positive threshold makes strict and non-strict cutoffs equivalent.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.probability_all_partitionFunctions_along_spine_le",
+  "kind": "theorem",
+  "title": "Probability that no block partition function exceeds a threshold along the distinguished path",
+  "group": "Blocks along the path",
+  "search_terms": [
+    "independent trials",
+    "no success",
+    "Blocks along the path",
+    "Theorem 7.35",
+    "[DP, Theorem 7.35]",
+    "No exceedance in a sequence of blocks",
+    "Probability of no exceedance in successive blocks along the path"
+  ],
+  "recommended_import": "DirectedPolymer.Spine",
+  "lookup": "import DirectedPolymer.Spine\n#check DirectedPolymer.probability_all_partitionFunctions_along_spine_le",
+  "statement": "For k consecutive blocks of duration s fitting between m and N, let q be the size-biased probability that the normalized partition function for one block strictly exceeds u. The probability that all k values along the spine are at most u is (1 − q)ᵏ, at most exp(−kq).",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit."
+  ],
+  "assumptions": "Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin.",
+  "qualifications": [
+    "For different durations the block laws can differ. Equal durations give a common one-block success probability."
+  ],
+  "declaration": "theorem probability_all_partitionFunctions_along_spine_le : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d)\n  (s k : ℕ) (hfit : m + k * s ≤ N) (u : ℝ≥0∞),\n  let J := sizeBiasedPathDisorderMeasure p ν β hExp P ω m N hmN x\n  let Z := fun (i : Fin k) (z : PathIncrements d (N - m) × Ω) =>\n    normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j z.2)\n      (m + i.val * s) (m + i.val * s + s) (Nat.le_add_right _ _)\n      (pathPosition m N x z.1 ⟨m + i.val * s, Nat.le_add_right _ _,\n        by have := Nat.mul_le_mul_right s i.isLt.le; omega⟩)\n  let T := sizeBiasedDisorderMeasure p ν β hExp P ω 0 s (Nat.zero_le _) 0\n  let q := T.real {η | u < normalizedPointToPlanePartitionFunction p ν β hExp\n    (fun j => ω j η) 0 s (Nat.zero_le _) 0}\n  J.real {z | ∀ i, Z i z ≤ u} = (1 - q) ^ k ∧\n    (1 - q) ^ k ≤ Real.exp (-(k : ℝ) * q)\n)",
+  "examples": [],
+  "proof_idea": "The equal block lengths give the same exceedance probability in each block. Multiply the independent probabilities of no exceedance and bound each factor by the exponential of minus the exceedance probability.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses finite tilts, product measures, independent blocks and earlier free-energy estimates. The source notes distinguish the companion arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "87fcdee7b66f08120bf3f58288607c1cd376537ab1f5a7981c8915925280cdfb",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "bcc36456aba6c9796af078c85a7d3a298648200d1cbc12698329ad953ba538aa"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.md",
+    "html": "results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.html",
+    "json": "results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.blockPartitionFunctionExceedanceEvent",
+    "DirectedPolymer.spineBlock",
+    "DirectedPolymer.probability_no_success_eq_prod",
+    "DirectedPolymer.iIndepFun_and_identDistrib_partitionFunction_along_spine"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Spine"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.SpineBlocks.ProbabilityAllPartitionFunctionsAlongSpineLe",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "87fcdee7b66f08120bf3f58288607c1cd376537ab1f5a7981c8915925280cdfb",
+    "relationship": "The size-biased representation gives the conditional field law. To obtain independence on disjoint deterministic blocks, translate each block by the position at its start and use independence of increments and disjoint layers. Equality belongs to the complement of a strict exceedance.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, Lemma 3.3, p. 97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin. For k consecutive blocks of duration s fitting between m and N, let q be the size-biased probability that the normalized partition function for one block strictly exceeds u. The probability that all k values along the spine are at most u is (1 − q)ᵏ, at most exp(−kq).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.html",
+    "json": "../maps/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.json",
+    "md": "../maps/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.md"
+  },
+  "number": "7.35",
+  "reference": "Theorem 7.35",
+  "topic_number": 7,
+  "ordinal": 35,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.probability_all_partitionFunctions_along_spine_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.35",
+    "title": "Probability that no block partition function exceeds a threshold along the distinguished path",
+    "reference": "Theorem 7.35",
+    "citation": "[DP, Theorem 7.35]",
+    "citation_latex": "\\cite[Theorem~7.35]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "7.35",
+    "reference": "Theorem 7.35",
+    "lean_name": "DirectedPolymer.probability_all_partitionFunctions_along_spine_le",
+    "title": "Probability that no block partition function exceeds a threshold along the distinguished path",
+    "topic": "Changes of measure and coarse graining",
+    "pages": {
+      "md": "results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.md",
+      "html": "results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.html",
+      "json": "results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.json"
+    },
+    "recommended_import": "DirectedPolymer.Spine",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, Lemma 3.3, p. 97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "The size-biased representation gives the conditional field law. To obtain independence on disjoint deterministic blocks, translate each block by the position at its start and use independence of increments and disjoint layers. Equality belongs to the complement of a strict exceedance.",
+    "featured": false,
+    "search_filters": []
+  }
+}

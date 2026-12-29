@@ -1,0 +1,191 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le",
+  "kind": "theorem",
+  "title": "Tail bound for displacement between two times for a simple symmetric walk",
+  "group": "Cells and polynomial displacement bounds",
+  "search_terms": [
+    "Cells and polynomial displacement bounds",
+    "Theorem 2.27",
+    "[DP, Theorem 2.27]",
+    "Displacement for simple symmetric walk"
+  ],
+  "recommended_import": "DirectedPolymer.WalkBounds",
+  "lookup": "import DirectedPolymer.WalkBounds\n#check DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le",
+  "statement": "For simple symmetric walk and C > 0, the probability that the distance between Sᵢ and Sⱼ is at least C√(j − i) is at most 1/C² in every positive dimension.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For a statement about simple symmetric walk the increments choose uniformly among the nearest neighbours."
+  ],
+  "assumptions": "For the displacement bounds take i < j. The walk distance is the largest absolute coordinate difference. The second moment controlling it uses the Euclidean norm.",
+  "qualifications": [
+    "The simple symmetric step has squared Euclidean length one regardless of the dimension."
+  ],
+  "declaration": "theorem referenceWalk_displacement_simpleSymmetric_le : (\n∀ (d : ℕ+)\n  (m n : ℕ) (x : LatticeSite d) (i j : Set.Icc m n) (hij : i.val < j.val)\n  (C : ℝ) (hC : 0 < C),\n  let μ := Measure.pi (fun _ : Fin (n - m) => (simpleSymmetricStepDistribution d).toMeasure)\n  μ.real {a |\n    C * Real.sqrt ((j.val - i.val : ℕ) : ℝ) ≤\n      ‖pathPosition m n x a j - pathPosition m n x a i‖} ≤\n    1 / C ^ 2\n)",
+  "examples": [],
+  "proof_idea": "Insert the simple symmetric step moments into the terminal displacement estimate.",
+  "construction": null,
+  "comparison": "Specialization",
+  "literature": [
+    {
+      "authors": "R. Durrett",
+      "work": "Probability: Theory and Examples",
+      "location": "Author copy, version 5, 11 January 2019 · §2.5, Theorem 2.5.5 and proof, p. 84 (PDF p. 92)",
+      "scope": "Kolmogoroff’s Satz I and Durrett’s theorem concern independent centered scalar increments with finite variance. Splitting at the first crossing removes the mixed term in expectation. For vectors the mixed term is an inner product. Bounding the largest coordinate by the Euclidean norm avoids a factor for dimension. The one-step calculation for simple symmetric walk follows from symmetry and unit length.",
+      "review": "Author copy checked",
+      "references": [
+        {
+          "authors": "R. Durrett",
+          "title": "Probability: Theory and Examples",
+          "url": "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf#page=92",
+          "work_id": "14"
+        }
+      ]
+    },
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These proofs use the library’s walk estimates and Mathlib probability inequalities. The weighted threshold combines two library comparisons.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "316527f6119f7216ada5e4351d164368ee5e08a4e342586cd9303e780eeffe9a",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "f57a4272edae75e45ad3716ba0953c70195a2e79c026f81df2f2e23d7cb7ca1a"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.md",
+    "html": "results/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.html",
+    "json": "results/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.json"
+  },
+  "topic": "Random walks and collisions",
+  "related": [
+    "DirectedPolymer.referenceWalk_maximal_displacement_le_of_subgaussian",
+    "DirectedPolymer.referenceWalk_displacement_le_of_subgaussian",
+    "DirectedPolymer.referenceWalk_probability_coarseLatticeCell_le",
+    "DirectedPolymer.referenceWalk_maximal_displacement_simpleSymmetric_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.WalkBounds"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.WalkBounds.SimpleSymmetricDisplacement",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "316527f6119f7216ada5e4351d164368ee5e08a4e342586cd9303e780eeffe9a",
+    "relationship": "The same dimension-independent bound applies at the terminal time alone.",
+    "citations": [
+      {
+        "work": "14",
+        "role": "Fixed-time specialization",
+        "version": "preprint",
+        "locator": "§2.5, Theorem 2.5.5 and following remark, p. 84, PDF p. 92",
+        "scope": "Use the simple symmetric step moment and include the terminal event in the maximal event. The resulting dimension-independent bound is a deduction in the library.",
+        "version_note": "The location refers to the author copy dated 11 January 2019. The published chapter remains to be compared."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "edition comparison": "Compare with chapter 2 of the fifth Cambridge edition before using its page or theorem number."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "For the displacement bounds take i < j. The walk distance is the largest absolute coordinate difference. The second moment controlling it uses the Euclidean norm. For simple symmetric walk and C > 0, the probability that the distance between Sᵢ and Sⱼ is at least C√(j − i) is at most 1/C² in every positive dimension.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.html",
+    "json": "../maps/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.json",
+    "md": "../maps/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.md"
+  },
+  "number": "2.27",
+  "reference": "Theorem 2.27",
+  "topic_number": 2,
+  "ordinal": 27,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "2.27",
+    "title": "Tail bound for displacement between two times for a simple symmetric walk",
+    "reference": "Theorem 2.27",
+    "citation": "[DP, Theorem 2.27]",
+    "citation_latex": "\\cite[Theorem~2.27]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "2.27",
+    "reference": "Theorem 2.27",
+    "lean_name": "DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le",
+    "title": "Tail bound for displacement between two times for a simple symmetric walk",
+    "topic": "Random walks and collisions",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.md",
+      "html": "results/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.html",
+      "json": "results/DirectedPolymer.referenceWalk_displacement_simpleSymmetric_le.json"
+    },
+    "recommended_import": "DirectedPolymer.WalkBounds",
+    "categories": [
+      "specialization"
+    ],
+    "summary": "For simple symmetric walk the sum of coordinate second moments is one, independently of dimension.",
+    "status": "open",
+    "questions": {
+      "edition comparison": "Compare with chapter 2 of the fifth Cambridge edition before using its page or theorem number."
+    },
+    "citations": [
+      {
+        "work": "14",
+        "role": "Fixed-time specialization",
+        "version": "preprint",
+        "locator": "§2.5, Theorem 2.5.5 and following remark, p. 84, PDF p. 92",
+        "scope": "Use the simple symmetric step moment and include the terminal event in the maximal event. The resulting dimension-independent bound is a deduction in the library.",
+        "version_note": "The location refers to the author copy dated 11 January 2019. The published chapter remains to be compared."
+      }
+    ],
+    "relationship": "The same dimension-independent bound applies at the terminal time alone.",
+    "featured": false,
+    "search_filters": []
+  }
+}

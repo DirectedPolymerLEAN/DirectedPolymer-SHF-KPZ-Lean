@@ -1,0 +1,206 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution",
+  "kind": "theorem",
+  "title": "Donsker’s theorem for simple symmetric walk",
+  "group": "Donsker’s theorem for the walk",
+  "search_terms": [
+    "Donsker’s theorem for the walk",
+    "donsker",
+    "B4",
+    "functional central limit theorem",
+    "Theorem 17.27",
+    "[DP, Theorem 17.27]",
+    "Donsker’s theorem for simple symmetric walk"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution",
+  "statement": "For simple symmetric walk in fixed positive dimension d, no centering is needed. There is a unique Brownian law with covariance rate equal to the identity divided by d, and the interpolated paths divided by √n converge in distribution to this law in the uniform topology.",
+  "setting": [
+    "Observe the first n steps. Subtract the mean displacement, interpolate linearly and divide by √n. The topology on continuous paths on [0,1] is uniform convergence."
+  ],
+  "assumptions": "Use the stated covariance matrix for the definition of a Brownian law. For the invariance principle use a lattice step law with finite second moments in every coordinate.",
+  "qualifications": [
+    "The reference walk is viewed under its own probability law. The simple symmetric specialization uses covariance equal to the identity divided by the dimension."
+  ],
+  "declaration": "theorem simpleSymmetric_rescaledWalkPath_tendstoInDistribution : (\n∀ d : ℕ+,\n  let p := simpleSymmetricStepDistribution d\n  let covMatrix := ((d.val : ℝ)⁻¹ • (1 : Matrix (Fin d.val) (Fin d.val) ℝ))\n  letI : IsProbabilityMeasure (referenceWalkIncrementLaw p) := by\n    unfold referenceWalkIncrementLaw\n    infer_instance\n  ∃ μ : ProbabilityMeasure C(Set.Icc (0 : ℝ) 1, Fin d.val → ℝ),\n    IsBrownianMotionLaw covMatrix μ ∧\n    (∀ ρ, IsBrownianMotionLaw covMatrix ρ → ρ = μ) ∧\n    TendstoInDistribution (rescaledWalkPath 0 (fun j => Real.sqrt j))\n      atTop id (fun _ => referenceWalkIncrementLaw p) (μ : Measure _)\n)",
+  "examples": [],
+  "proof_idea": "Insert the zero mean and the computed covariance of a simple symmetric step into the existence, uniqueness and convergence results for the reference walk. Bounded increments supply the required coordinate moments.",
+  "construction": null,
+  "comparison": "Specialization",
+  "literature": [
+    {
+      "authors": "Einmahl · Comets and Yoshida · Lacoin",
+      "work": "Donsker’s theorem and polymer diffusivity",
+      "location": "Einmahl, §1, pp. 5–6 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3) and Remark 5.1, p. 1759 · Lacoin, Theorem 1.1, p. 2",
+      "scope": "Einmahl describes the reference walk limit. The polymer result of Comets and Yoshida concerns simple random walk in dimension at least three under weak disorder. For a fixed bounded continuous function, it gives convergence in probability over the environment, both at terminal time n and in infinite volume.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Uwe Einmahl",
+          "title": "A new strong invariance principle for sums of independent random vectors",
+          "url": "https://www.mathnet.ru/eng/znsl3149",
+          "work_id": "44"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The reference walk proof adapts scalar tightness and block arguments from ATLAS by Meta Platforms, Inc. and affiliates, with AutoformBot credit. Four adaptations retain a separate notice. The polymer transfer is local.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "6ce3d80f3e1187c05274de9a74c3365f894da76a2fe06cd57af8232b612fc357",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5d5f9d76dcecdec25ab09bfacf4c14fd490f660ebae89b8ede840ce5d691a77b"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.md",
+    "html": "results/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.html",
+    "json": "results/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.simpleSymmetric_polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.simpleSymmetric_ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment",
+    "DirectedPolymer.simpleSymmetricStepDistribution_referenceWalkCovariance",
+    "DirectedPolymer.simpleSymmetricStepDistribution",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.Donsker.B4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "6ce3d80f3e1187c05274de9a74c3365f894da76a2fe06cd57af8232b612fc357",
+    "relationship": "Specialize the vector theorem to the simple symmetric walk using its covariance. The historical reference is identified through Einmahl.",
+    "citations": [
+      {
+        "work": "44",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl names Donsker for the vector invariance principle. The reference walk theorem applies directly after computing the mean zero and covariance equal to the identity divided by d. The library also states uniqueness of the limiting law.",
+        "via": "44"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "indirect credit": "Check the 1951 theorem for dimension, normalization, path construction, mode of convergence and permitted functions."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use the stated covariance matrix for the definition of a Brownian law. For the invariance principle use a lattice step law with finite second moments in every coordinate. For simple symmetric walk in fixed positive dimension d, no centering is needed. There is a unique Brownian law with covariance rate equal to the identity divided by d, and the interpolated paths divided by √n converge in distribution to this law in the uniform topology.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.html",
+    "json": "../maps/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.json",
+    "md": "../maps/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.md"
+  },
+  "number": "17.27",
+  "reference": "Theorem 17.27",
+  "topic_number": 17,
+  "ordinal": 27,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.27",
+    "title": "Donsker’s theorem for simple symmetric walk",
+    "reference": "Theorem 17.27",
+    "citation": "[DP, Theorem 17.27]",
+    "citation_latex": "\\cite[Theorem~17.27]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.27",
+    "reference": "Theorem 17.27",
+    "lean_name": "DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution",
+    "title": "Donsker’s theorem for simple symmetric walk",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.md",
+      "html": "results/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.html",
+      "json": "results/DirectedPolymer.simpleSymmetric_rescaledWalkPath_tendstoInDistribution.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "specialization"
+    ],
+    "summary": "Simple symmetric walk has zero drift and covariance equal to the identity divided by the dimension. These values select the corresponding Brownian law.",
+    "status": "open",
+    "questions": {
+      "indirect credit": "Check the 1951 theorem for dimension, normalization, path construction, mode of convergence and permitted functions."
+    },
+    "citations": [
+      {
+        "work": "44",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl names Donsker for the vector invariance principle. The reference walk theorem applies directly after computing the mean zero and covariance equal to the identity divided by d. The library also states uniqueness of the limiting law.",
+        "via": "44"
+      }
+    ],
+    "relationship": "Specialize the vector theorem to the simple symmetric walk using its covariance. The historical reference is identified through Einmahl.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail",
+  "kind": "theorem",
+  "title": "Tail of a defective renewal measure",
+  "group": "Convergence and its rate",
+  "search_terms": [
+    "defective renewal",
+    "strict renewal tail",
+    "gap tail",
+    "asymptotic ratio",
+    "renewal mass",
+    "gap kernel",
+    "Convergence and its rate",
+    "Theorem 4.20",
+    "[DP, Theorem 4.20]",
+    "Strict tail of a defective renewal measure",
+    "Tail of a defective renewal measure"
+  ],
+  "recommended_import": "DirectedPolymer.MeanSquareConvergenceRate",
+  "lookup": "import DirectedPolymer.MeanSquareConvergenceRate\n#check DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail",
+  "statement": "Take nonnegative summable gap weights qⱼ, j ≥ 1, of total mass b < 1. Let Qₙ sum qⱼ over j > n. Assume Qₙ₊₁/Qₙ tends to 1 and Q at the integer part of n/2 is eventually at most C Qₙ for some C > 0. Write Uₖ for the renewal mass at distance k from m, including U₀ = 1. The sum of Uₖ over k > n divided by Qₙ tends to 1/(1 − b)² as n tends to infinity.",
+  "setting": [
+    "The gaps qⱼ are indexed by strictly positive integers. The starting time m is fixed as n tends to infinity."
+  ],
+  "assumptions": "Take nonnegative summable gap weights qⱼ, j ≥ 1, of total mass b < 1. Let Qₙ sum qⱼ over j > n. Assume Qₙ₊₁/Qₙ tends to 1 and Q at the integer part of n/2 is eventually at most C Qₙ for some C > 0.",
+  "qualifications": [
+    "The tails exclude n. The ratio hypothesis rules out an eventually zero tail. The result applies to each m. The gap mass b is denoted by ρ in the declaration."
+  ],
+  "declaration": "theorem tendsto_renewalMassFunction_tail_div_gap_tail : (\n∀ (q : ℕ+ → ℝ), (∀ j, 0 ≤ q j) → Summable q →\n  let ρ := ∑' j : ℕ+, q j\n  let Q : ℕ → ℝ := fun n => ∑' k : ℕ, q ⟨n + k + 1, Nat.succ_pos _⟩\n  ρ < 1 →\n  Tendsto (fun n : ℕ => Q (n + 1) / Q n) atTop (𝓝 1) →\n  (∃ C : ℝ, 0 < C ∧ ∀ᶠ n : ℕ in atTop, Q (n / 2) ≤ C * Q n) →\n  ∀ m : ℕ,\n    let U : ℕ → ℝ := fun k =>\n      renewalMassFunction (fun _ j => q j) m (m + k) (Nat.le_add_right m k)\n    Tendsto (fun n : ℕ => (∑' k : ℕ, U (n + k + 1)) / Q n)\n      atTop (𝓝 ((1 - ρ) ^ 2)⁻¹)\n)",
+  "examples": [
+    {
+      "title": "Apply the renewal theorem with a shifted start",
+      "explanation": "Use a strict tail. The first term at cutoff n is q at n + 1.",
+      "imports": [
+        "DirectedPolymer.MeanSquareConvergenceRate"
+      ],
+      "code": "import DirectedPolymer.MeanSquareConvergenceRate\n\nopen MeasureTheory ProbabilityTheory Filter DirectedPolymer\nopen scoped ENNReal Topology\n\nexample (q : ℕ+ → ℝ) (hq : ∀ j, 0 ≤ q j) (hs : Summable q)\n    (hρ : (∑' j, q j) < 1) (m : ℕ) :\n    let Q := fun n : ℕ => ∑' k : ℕ, q ⟨n + k + 1, Nat.succ_pos _⟩\n    Tendsto (fun n => Q (n + 1) / Q n) atTop (𝓝 1) →\n    (∃ C : ℝ, 0 < C ∧ ∀ᶠ n in atTop, Q (n / 2) ≤ C * Q n) →\n    let U := fun k : ℕ =>\n      renewalMassFunction (fun _ j => q j) m (m + k) (Nat.le_add_right m k)\n    Tendsto (fun n : ℕ => (∑' k : ℕ, U (n + k + 1)) / Q n)\n      atTop (𝓝 ((1 - ∑' j, q j) ^ 2)⁻¹) := by\n  intro Q hshift hhalf\n  exact tendsto_renewalMassFunction_tail_div_gap_tail q hq hs hρ hshift hhalf m\n"
+    }
+  ],
+  "proof_idea": "Divide the equation for the tail of the renewal measure by the gap tail Qₙ. Gaps longer than n give the constant 1/(1 − b). Split the remaining sum at half the duration. The contribution from gaps longer than half the duration and at most n tends to zero. For gaps of length at most half the duration, the coefficients multiplying earlier tail ratios sum to a quantity tending to b < 1. The resulting contraction gives convergence to the solution of L = 1/(1 − b) + bL, namely 1/(1 − b)².",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. Foss, D. Korshunov and S. Zachary",
+      "work": "An Introduction to Heavy-Tailed and Subexponential Distributions",
+      "location": "Second edition, Theorem 3.29(i), p. 57, and (3.42)–(3.43) with Theorem 3.37, pp. 69–70 (PDF pp. 69, 81–82)",
+      "scope": "A derivation from the two theorems is needed. Normalize the gaps to probabilities qⱼ/b. The tail assumptions give long-tailedness and dominated variation, hence subexponentiality by Theorem 3.29(i). For independent gaps with that law take an independent K with P(K=k) = (1−b)b^(k−1) for k ≥ 1. It has an exponential moment. By Theorem 3.37 the probability that their sum through K exceeds n is asymptotic to Qₙ/[b(1−b)]. The strict renewal tail is b/(1−b) times this probability. The library proves the result by a recurrence.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "S. Foss, D. Korshunov and S. Zachary",
+          "title": "An Introduction to Heavy-Tailed and Subexponential Distributions",
+          "url": "https://doi.org/10.1007/978-1-4614-7101-1",
+          "work_id": "19"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses a recurrence and a contraction estimate. Earlier renewal code includes adaptations of convolution arguments from Google DeepMind’s formal-papers project.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "5d84eb9c35dc5bcb163cb573c1ef5c380dbcbe7bd4297429bf632859d786dd54",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "0bfb81393ddc1ea13e8d8af5b147d5a7e73d59e7bc3aa8697616dddd2b4a9618"
+  },
+  "related": [
+    "DirectedPolymer.renewalMassFunction_summable_and_tsum_of_tsum_lt_one",
+    "DirectedPolymer.renewalMassFunction_self",
+    "DirectedPolymer.renewalCountLaplaceTransform",
+    "DirectedPolymer.normalizedPointToPlane_tendsto_mean_square_error_div_collision_tail",
+    "DirectedPolymer.normalizedPointToPlane_mean_square_error_two_sided_of_memLp"
+  ],
+  "available_imports": [
+    "DirectedPolymer.MeanSquareConvergenceRate"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.MeanSquareConvergenceRate.Renewal",
+  "pages": {
+    "md": "results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.md",
+    "html": "results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.html",
+    "json": "results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "5d84eb9c35dc5bcb163cb573c1ef5c380dbcbe7bd4297429bf632859d786dd54",
+    "relationship": "This is a deduction from the two cited results on heavy tails. Normalize the defective gap law and use an independent geometric number of gaps. The strict tail and the normalization factor both matter for the constant.",
+    "citations": [
+      {
+        "work": "19",
+        "role": "Random sum comparison",
+        "version": "book",
+        "locator": "Second edition, Theorem 3.29(i), p. 57, (3.42) and Theorem 3.37, (3.43), pp. 69–70 (PDF pp. 69, 81–82)",
+        "scope": "Normalize the positive gap weights by their total mass. The unit-shift and half-argument tail bounds give a long tail and dominated variation. The resulting gap law is subexponential. An independent geometric number of gaps, starting at one, has a finite exponential moment. The strict renewal tail follows after restoring the geometric normalization. The proof in the library uses a renewal equation."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Take nonnegative summable gap weights qⱼ, j ≥ 1, of total mass b < 1. Let Qₙ sum qⱼ over j > n. Assume Qₙ₊₁/Qₙ tends to 1 and Q at the integer part of n/2 is eventually at most C Qₙ for some C > 0. Write Uₖ for the renewal mass at distance k from m, including U₀ = 1. The sum of Uₖ over k > n divided by Qₙ tends to 1/(1 − b)² as n tends to infinity.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.html",
+    "json": "../maps/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.json",
+    "md": "../maps/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.md"
+  },
+  "number": "4.20",
+  "reference": "Theorem 4.20",
+  "topic_number": 4,
+  "ordinal": 20,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.20",
+    "title": "Tail of a defective renewal measure",
+    "reference": "Theorem 4.20",
+    "citation": "[DP, Theorem 4.20]",
+    "citation_latex": "\\cite[Theorem~4.20]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.20",
+    "reference": "Theorem 4.20",
+    "lean_name": "DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail",
+    "title": "Tail of a defective renewal measure",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.md",
+      "html": "results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.html",
+      "json": "results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.json"
+    },
+    "recommended_import": "DirectedPolymer.MeanSquareConvergenceRate",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Normalize the defective gap law and sum a geometric number of gaps to apply the two cited tail estimates.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "19",
+        "role": "Random sum comparison",
+        "version": "book",
+        "locator": "Second edition, Theorem 3.29(i), p. 57, (3.42) and Theorem 3.37, (3.43), pp. 69–70 (PDF pp. 69, 81–82)",
+        "scope": "Normalize the positive gap weights by their total mass. The unit-shift and half-argument tail bounds give a long tail and dominated variation. The resulting gap law is subexponential. An independent geometric number of gaps, starting at one, has a finite exponential moment. The strict renewal tail follows after restoring the geometric normalization. The proof in the library uses a renewal equation."
+      }
+    ],
+    "relationship": "This is a deduction from the two cited results on heavy tails. Normalize the defective gap law and use an independent geometric number of gaps. The strict tail and the normalization factor both matter for the constant.",
+    "featured": false,
+    "search_filters": []
+  }
+}

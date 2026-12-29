@@ -1,0 +1,272 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+  "kind": "theorem",
+  "title": "Entropy criterion for strong disorder",
+  "group": "Entropy and the size-biased law",
+  "search_terms": [
+    "Entropy and the size-biased law",
+    "entropy criteria",
+    "B4",
+    "Theorem 10.2",
+    "[DP, Theorem 10.2]",
+    "An entropy criterion for strong disorder",
+    "Entropy criterion for strong disorder"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.EntropyCriteria.B4",
+  "lookup": "import DirectedPolymer.Frozen.EntropyCriteria.B4\n#check DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+  "statement": "Assume the disorder has a finite exponential moment at the chosen inverse temperature. If the entropy of one increment is strictly smaller than the relative entropy of the tilted disorder law with respect to the original disorder law, then strong disorder holds at the given inverse temperature.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "Assume a finite exponential moment at β. The entropy of the increment distribution must be strictly smaller than the relative entropy of the tilted law.",
+  "qualifications": [
+    "The bias at time N has density W at that horizon. For the entropy criterion the relative entropy is that of the tilted one-site law with respect to the original law.",
+    "The relative entropy uses the exponential tilt at the specified β. This implication alone does not assert a negative free energy.",
+    "Viveros, Theorem 1.2, and Comets, Proposition 5.1, are comparisons for the entropy criterion. This formulation allows an arbitrary step law."
+  ],
+  "declaration": "theorem strongDisorder_of_incrementEntropy_lt_klDiv : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d)\n  (_hEntropy : referenceWalkIncrementEntropy p <\n    InformationTheory.klDiv (ν.tilted (fun r => β * r)) ν),\n  StrongDisorder p ν β hExp P ω x\n)",
+  "examples": [],
+  "proof_idea": "Choose a positive growth rate smaller than the entropy gap. Realize the size-biased law by tilting the disorder along a reference walk. Apply the strong law to the log step probabilities and a suitable integrable lower bound on the log weights. With probability tending to one, the contribution of this one path grows at least exponentially at the chosen rate. The normalized partition function therefore exceeds every fixed positive level with probability tending to one under size bias. This implies strong disorder.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Viveros · Comets · Lacoin",
+      "work": "Entropy, size bias and strong disorder",
+      "location": "Viveros, Theorem 1.2, (13), p. 493, and Lemma 3.1, p. 499 · math/0603390v1, Proposition 5.1 (5.24) and proof, pp. 14–16 · Lacoin, journal, Propositions 4.1–4.2, pp. 11–12",
+      "scope": "Viveros uses the full step law in (13) and (65), including negative jumps and holding steps. Comets proves negative normalized free energy under the strict entropy inequality in the stable domain of attraction with all exponential moments. The library obtains strong disorder using relative entropy at the chosen parameter. The relative entropy may be infinite. The published size-biased criterion assumes an almost sure limit, which the polymer martingale has.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Roberto Viveros",
+          "title": "Directed polymer for very heavy tailed random walks",
+          "url": "https://doi.org/10.1214/22-aap1821",
+          "work_id": "26"
+        },
+        {
+          "authors": "Francis Comets",
+          "title": "Weak disorder for low dimensional polymers: The model of stable laws",
+          "url": "https://arxiv.org/pdf/math/0603390v1#page=14",
+          "work_id": "21"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "Existence of an intermediate phase for oriented percolation",
+          "url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf#page=11",
+          "work_id": "27"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses its size-biased environment law and a spine coupling. The entropy definition uses Mathlib’s negative x log x function.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "3edcd093ceea67a5e97112908279881f2fc495b0903f78c7f9037fc053bb507c",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "fde299d22c4290c4c5dfbacd05163635819157a569f691fe116000cc403c42ab"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.md",
+    "html": "results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.html",
+    "json": "results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.json"
+  },
+  "topic": "Collision and entropy criteria",
+  "related": [
+    "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+    "DirectedPolymer.criticalInverseTemperatures_eq_zero_iff_collisionGreenFunction_eq_top",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp",
+    "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one",
+    "DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one",
+    "DirectedPolymer.StrongDisorder"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.EntropyCriteria.B4"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EntropyCriteria.B4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "3edcd093ceea67a5e97112908279881f2fc495b0903f78c7f9037fc053bb507c",
+    "relationship": "Viveros uses one sampled path under a change of measure to compare the entropy of a step with the gain from tilting the disorder. The library uses relative entropy directly, even when it is infinite. The comparison is strict and gives strong disorder. Comets obtains a free energy conclusion under additional hypotheses.",
+    "citations": [
+      {
+        "work": "26",
+        "role": "Entropy criterion and proof",
+        "version": "journal",
+        "locator": "(1), p. 491, (5), p. 492, Theorem 1.2, (13), p. 493, and Proposition 3.2, (60)–(65), p. 500",
+        "scope": "Viveros assumes symmetric heavy-tailed jumps on the integers and exponential moments of the disorder at every real parameter. The proof keeps one sampled path and uses the full entropy in (13) and (65). The library allows arbitrary lattice increments and uses relative entropy at a single admissible parameter, even at a boundary of the moment domain.",
+        "version_note": "Both editions use the full step law for the theorem and for the expectation. The intermediate sum in (60), formerly (3.10), runs only over positive integers.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2003.14280v1",
+        "earlier_url": "https://arxiv.org/pdf/2003.14280v1",
+        "earlier_locator": "(1.1), p. 2, (1.5), p. 3, Theorem 1.2, (1.13), p. 4, and Proposition 3.2, (3.10)–(3.16), pp. 11–12"
+      },
+      {
+        "work": "21",
+        "role": "Entropy and the free energy",
+        "version": "preprint",
+        "locator": "pp. 5, 7 and 14–16 · (2.4), Proposition 5.1 (5.24) and its proof",
+        "scope": "Comets assumes a walk in the domain of attraction of a full-dimensional stable law and nonconstant disorder with all exponential moments. The strict entropy inequality gives negative normalized free energy by fractional moments. With these moments the relative entropy of the tilt is βλ′(β) − λ(β). The library proves strong disorder by a change of measure at a single admissible β, even for infinite relative entropy.",
+        "version_note": "Use the numbering of arXiv math/0603390v1 only. The published passage remains to be checked."
+      },
+      {
+        "work": "27",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "§4.1, (4.1)–(4.3) and Proposition 4.1, p. 11",
+        "scope": "Lacoin opens the edges of a sampled path in oriented percolation. He credits Birkner’s polymer argument. This comparison concerns the change of law only.",
+        "version_note": "The construction appears on p. 10 in the preprint and p. 11 in the article.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf#page=11",
+        "earlier_locator": "§4, size biasing, p. 10",
+        "earlier_version": "arXiv 1201.4552v3",
+        "earlier_url": "https://arxiv.org/pdf/1201.4552v3"
+      },
+      {
+        "work": "9",
+        "version": "journal",
+        "role": "Earlier polymer argument",
+        "locator": "Lemma 1, p. 24",
+        "scope": "Replace the weights along an independent walk by weights with the size-biased law. Birkner identifies the resulting partition function in distribution. The entropy comparison requires a further argument.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3"
+      },
+      {
+        "work": "11",
+        "version": "journal",
+        "read_medium": "Published PDF",
+        "role": "Earlier special case",
+        "locator": "(1.9), p. 707, Theorem 2.3(a), p. 709, and §4.2, pp. 715–716",
+        "scope": "For the simple symmetric walk the step entropy is the logarithm of twice the dimension. Equation (1.9) includes equality for strong disorder. Theorem 2.3(a) uses a strict inequality and all real exponential moments to give exponential decay by a fractional moment argument. The library conclusion is strong disorder under more general hypotheses. The change of measure is a separate argument."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Assume a finite exponential moment at β. The entropy of the increment distribution must be strictly smaller than the relative entropy of the tilted law. Assume the disorder has a finite exponential moment at the chosen inverse temperature. If the entropy of one increment is strictly smaller than the relative entropy of the tilted disorder law with respect to the original disorder law, then strong disorder holds at the given inverse temperature.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.html",
+    "json": "../maps/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.json",
+    "md": "../maps/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.md"
+  },
+  "number": "10.2",
+  "reference": "Theorem 10.2",
+  "topic_number": 10,
+  "ordinal": 2,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "10.2",
+    "title": "Entropy criterion for strong disorder",
+    "reference": "Theorem 10.2",
+    "citation": "[DP, Theorem 10.2]",
+    "citation_latex": "\\cite[Theorem~10.2]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "10.2",
+    "reference": "Theorem 10.2",
+    "lean_name": "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+    "title": "Entropy criterion for strong disorder",
+    "topic": "Collision and entropy criteria",
+    "pages": {
+      "md": "results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.md",
+      "html": "results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.html",
+      "json": "results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.EntropyCriteria.B4",
+    "categories": [
+      "different"
+    ],
+    "summary": "The entropy comparison uses the relative entropy of the tilted law, even if infinite. The conclusion is strong disorder. A negative free energy conclusion needs a separate argument.",
+    "status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "citations": [
+      {
+        "work": "26",
+        "role": "Entropy criterion and proof",
+        "version": "journal",
+        "locator": "(1), p. 491, (5), p. 492, Theorem 1.2, (13), p. 493, and Proposition 3.2, (60)–(65), p. 500",
+        "scope": "Viveros assumes symmetric heavy-tailed jumps on the integers and exponential moments of the disorder at every real parameter. The proof keeps one sampled path and uses the full entropy in (13) and (65). The library allows arbitrary lattice increments and uses relative entropy at a single admissible parameter, even at a boundary of the moment domain.",
+        "version_note": "Both editions use the full step law for the theorem and for the expectation. The intermediate sum in (60), formerly (3.10), runs only over positive integers.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2003.14280v1",
+        "earlier_url": "https://arxiv.org/pdf/2003.14280v1",
+        "earlier_locator": "(1.1), p. 2, (1.5), p. 3, Theorem 1.2, (1.13), p. 4, and Proposition 3.2, (3.10)–(3.16), pp. 11–12"
+      },
+      {
+        "work": "21",
+        "role": "Entropy and the free energy",
+        "version": "preprint",
+        "locator": "pp. 5, 7 and 14–16 · (2.4), Proposition 5.1 (5.24) and its proof",
+        "scope": "Comets assumes a walk in the domain of attraction of a full-dimensional stable law and nonconstant disorder with all exponential moments. The strict entropy inequality gives negative normalized free energy by fractional moments. With these moments the relative entropy of the tilt is βλ′(β) − λ(β). The library proves strong disorder by a change of measure at a single admissible β, even for infinite relative entropy.",
+        "version_note": "Use the numbering of arXiv math/0603390v1 only. The published passage remains to be checked."
+      },
+      {
+        "work": "27",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "§4.1, (4.1)–(4.3) and Proposition 4.1, p. 11",
+        "scope": "Lacoin opens the edges of a sampled path in oriented percolation. He credits Birkner’s polymer argument. This comparison concerns the change of law only.",
+        "version_note": "The construction appears on p. 10 in the preprint and p. 11 in the article.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf#page=11",
+        "earlier_locator": "§4, size biasing, p. 10",
+        "earlier_version": "arXiv 1201.4552v3",
+        "earlier_url": "https://arxiv.org/pdf/1201.4552v3"
+      },
+      {
+        "work": "9",
+        "version": "journal",
+        "role": "Earlier polymer argument",
+        "locator": "Lemma 1, p. 24",
+        "scope": "Replace the weights along an independent walk by weights with the size-biased law. Birkner identifies the resulting partition function in distribution. The entropy comparison requires a further argument.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3"
+      },
+      {
+        "work": "11",
+        "version": "journal",
+        "read_medium": "Published PDF",
+        "role": "Earlier special case",
+        "locator": "(1.9), p. 707, Theorem 2.3(a), p. 709, and §4.2, pp. 715–716",
+        "scope": "For the simple symmetric walk the step entropy is the logarithm of twice the dimension. Equation (1.9) includes equality for strong disorder. Theorem 2.3(a) uses a strict inequality and all real exponential moments to give exponential decay by a fractional moment argument. The library conclusion is strong disorder under more general hypotheses. The change of measure is a separate argument."
+      }
+    ],
+    "relationship": "Viveros uses one sampled path under a change of measure to compare the entropy of a step with the gain from tilting the disorder. The library uses relative entropy directly, even when it is infinite. The comparison is strict and gives strong disorder. Comets obtains a free energy conclusion under additional hypotheses.",
+    "featured": false,
+    "search_filters": []
+  }
+}

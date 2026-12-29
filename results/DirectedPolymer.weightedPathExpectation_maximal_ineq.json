@@ -1,0 +1,192 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weightedPathExpectation_maximal_ineq",
+  "kind": "theorem",
+  "title": "Maximal inequality for weighted expectations of a centered function of the increments",
+  "group": "Maximal inequalities and almost sure convergence",
+  "search_terms": [
+    "Maximal inequalities and almost sure convergence",
+    "almost sure invariance",
+    "A1",
+    "Theorem 17.30",
+    "[DP, Theorem 17.30]",
+    "A maximal bound for a centered weighted function of the path",
+    "Maximal bound for a centered weighted function of the path"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.weightedPathExpectation_maximal_ineq",
+  "statement": "For a measurable function with values in [0,1], subtract its reference mean times the partition function from its unnormalized weighted integral at each time. Fix 0 ≤ m ≤ N and u > 0. Multiply the probability that the absolute difference reaches u by time N by u. The product is bounded by the sum of two mean absolute changes. The first is the change in the partition function from m to N. The second is the change in the function when the first m increments are replaced by independent copies under the reference law.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step.",
+    "The weights at different sites and times are independent. Their distributions may differ."
+  ],
+  "assumptions": "The independent nonnegative site weights are integrable with mean one. The measurable function takes values in [0,1].",
+  "qualifications": [
+    "This estimate concerns the weighted integral before division by the random partition function.",
+    "Taking the supremum over horizons inside the probability or expectation is the extra maximal estimate in this formulation."
+  ],
+  "declaration": "theorem weightedPathExpectation_maximal_ineq : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (w : (ℕ+ × LatticeSite d) → Ω → ℝ) (hIndep : iIndepFun w P)\n  (hInt : ∀ j, Integrable (w j) P) (hPos : ∀ j, ∀ᵐ η ∂P, 0 ≤ w j η)\n  (hMean : ∀ j, (∫ η, w j η ∂P) = 1) (x : LatticeSite d)\n  (m N : ℕ) (hmN : m ≤ N)\n    (F : (ℕ → LatticeSite d) → ℝ) (hF : Measurable F)\n    (hb : ∀ b, F b ∈ Set.Icc (0 : ℝ) 1),\n  let R := referenceWalkIncrementLaw p\n  let W := fun η n f => weightedPathExpectation p (fun j => w j η) x n f\n  ∀ u : ℝ, 0 < u →\n    ENNReal.ofReal u *\n      P {η | ∃ n : ℕ, n ≤ N ∧\n        u ≤ |W η n F - (∫ b, F b ∂R) * W η n (fun _ => 1)|} ≤\n    ENNReal.ofReal ((∫ η, |W η N (fun _ => 1) - W η m (fun _ => 1)| ∂P) +\n      ∫ z, |F z.1 - F (fun i => if i < m then z.2 i else z.1 i)| ∂(R.prod R))\n)",
+  "examples": [],
+  "proof_idea": "As disorder layers are revealed, the centered weighted integral is a martingale because future weights are independent of the past and have mean one. Its absolute value is a submartingale. The maximal inequality bounds the threshold times the crossing probability by the mean absolute error at the terminal time. At that time apply the comparison obtained by replacing the first m increments independently.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida · Lacoin · Comets and Liu",
+      "work": "Diffusivity, maximal estimates and rates",
+      "location": "Comets and Yoshida, Theorem A, p. 1748, and Theorem 5.1, p. 1759 · Lacoin, Lemma 2.1, p. 4 · Comets and Liu, Proposition 2.1, p. 317",
+      "scope": "Comets and Yoshida give a collective historical account of the almost sure limit under the strict second-moment condition in Theorem A. Their Theorem 5.1 gives convergence in probability for each fixed bounded continuous function under weak disorder. The almost sure arguments here need additional estimates or summability.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "This estimate uses the maximal inequality and the library’s comparison for weighted path expectations.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "ee2ab95dbf94680a1a0552c57b04cfe66c4aa39b3d51db68e0dd85752cc1e56f",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "604b3d7d8a672b671577a50beba0d647fd2944649bc82d5cebc2cd3ac6e645e5"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weightedPathExpectation_maximal_ineq.md",
+    "html": "results/DirectedPolymer.weightedPathExpectation_maximal_ineq.html",
+    "json": "results/DirectedPolymer.weightedPathExpectation_maximal_ineq.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_mean_sup",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.AlmostSureInvariance.A1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "ee2ab95dbf94680a1a0552c57b04cfe66c4aa39b3d51db68e0dd85752cc1e56f",
+    "relationship": "A maximal inequality controls centered weighted functions of the path through a fixed finite time. Weak disorder and summability of errors are used in later results.",
+    "citations": [
+      {
+        "work": "43",
+        "role": "Maximal estimate comparison",
+        "version": "journal",
+        "locator": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
+        "scope": "In (1.7) the supremum over terminal times is outside the expectation. An expected maximum over terminal times needs a maximal estimate. The order of operations matters even for bounded functions.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Proposition 1.2, (2), p. 2, and Lemma 2.1, (3), p. 3"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The independent nonnegative site weights are integrable with mean one. The measurable function takes values in [0,1]. For a measurable function with values in [0,1], subtract its reference mean times the partition function from its unnormalized weighted integral at each time. Fix 0 ≤ m ≤ N and u > 0. Multiply the probability that the absolute difference reaches u by time N by u. The product is bounded by the sum of two mean absolute changes. The first is the change in the partition function from m to N. The second is the change in the function when the first m increments are replaced by independent copies under the reference law.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weightedPathExpectation_maximal_ineq.html",
+    "json": "../maps/DirectedPolymer.weightedPathExpectation_maximal_ineq.json",
+    "md": "../maps/DirectedPolymer.weightedPathExpectation_maximal_ineq.md"
+  },
+  "number": "17.30",
+  "reference": "Theorem 17.30",
+  "topic_number": 17,
+  "ordinal": 30,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weightedPathExpectation_maximal_ineq.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weightedPathExpectation_maximal_ineq",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.30",
+    "title": "Maximal inequality for weighted expectations of a centered function of the increments",
+    "reference": "Theorem 17.30",
+    "citation": "[DP, Theorem 17.30]",
+    "citation_latex": "\\cite[Theorem~17.30]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.30",
+    "reference": "Theorem 17.30",
+    "lean_name": "DirectedPolymer.weightedPathExpectation_maximal_ineq",
+    "title": "Maximal inequality for weighted expectations of a centered function of the increments",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.weightedPathExpectation_maximal_ineq.md",
+      "html": "results/DirectedPolymer.weightedPathExpectation_maximal_ineq.html",
+      "json": "results/DirectedPolymer.weightedPathExpectation_maximal_ineq.json"
+    },
+    "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+    "categories": [
+      "method"
+    ],
+    "summary": "The maximal inequality concerns weighted expectations of a centered function on a fixed finite segment. Weak disorder enters a later convergence step.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "43",
+        "role": "Maximal estimate comparison",
+        "version": "journal",
+        "locator": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
+        "scope": "In (1.7) the supremum over terminal times is outside the expectation. An expected maximum over terminal times needs a maximal estimate. The order of operations matters even for bounded functions.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "Proposition 1.2, (2), p. 2, and Lemma 2.1, (3), p. 3"
+      }
+    ],
+    "relationship": "A maximal inequality controls centered weighted functions of the path through a fixed finite time. Weak disorder and summability of errors are used in later results.",
+    "featured": false,
+    "search_filters": []
+  }
+}

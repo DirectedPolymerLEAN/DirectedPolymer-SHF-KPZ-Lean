@@ -1,0 +1,203 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+  "kind": "theorem",
+  "title": "Single-event criterion for negative normalized free energy",
+  "group": "A tilt along a path",
+  "search_terms": [
+    "A tilt along a path",
+    "path tilt and single cell",
+    "EventCriterion",
+    "Theorem 19.1",
+    "[DP, Theorem 19.1]",
+    "A single event sufficient for negative free energy",
+    "Single-event criterion for negative free energy",
+    "Single-event criterion for negative normalized free energy"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.EventCriterion",
+  "lookup": "import DirectedPolymer.Frozen.PathTiltAndSingleCell.EventCriterion\n#check DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+  "statement": "Assume integrable disorder at an admissible inverse temperature. The duration is positive and at most the square of the cell side length. There is a threshold 0 < ε < 1 depending only on dimension, the common subgaussian parameter and θ. Use one measurable event for the cell containing the origin. If its original probability and the size-biased probability of its complement for every start in that cell are at most ε, the normalized free energy is at most log(1/2) divided by θn.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Fix dimension d and a common bound c > 0 on the subgaussian parameter of each step coordinate itself, before any centering. Fix 0 < θ < 1. Use integrable disorder, admissible β and a positive duration at most the square of the cell side length.",
+  "qualifications": [
+    "One choice must work over all starts in the specified cell. These implications do not construct an event or a weight."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell : (\n∀ (d : ℕ+) (c : ℝ≥0) (hc : 0 < c) (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1),\n  ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧\n    ∀ (p : PMF (LatticeSite d))\n      (hSub : ∀ b : Fin d.val,\n        HasSubgaussianMGF (fun z : LatticeSite d => (z b : ℝ)) c p.toMeasure)\n      (ν : Measure ℝ) [IsProbabilityMeasure ν]\n      (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n      (hAbs : Integrable (fun r : ℝ => |r|) ν)\n      (l n : ℕ+) (hn : n.val ≤ l.val ^ 2)\n      (A : Set ((ℕ+ × LatticeSite d) → ℝ)) (hA : MeasurableSet A),\n      let P := Measure.infinitePi (fun _ : ℕ+ × LatticeSite d => ν)\n      P A ≤ ENNReal.ofReal ε →\n      (∀ x ∈ coarseLatticeCell l 0,\n        sizeBiasedDisorderMeasure p ν β hExp P (fun j η => η j)\n          0 n.val (Nat.zero_le _) x Aᶜ ≤ ENNReal.ofReal ε) →\n      normalizedFreeEnergy p ν β hExp hAbs ≤ Real.log (1 / 2) / (θ * (n.val : ℝ)) ∧\n        normalizedFreeEnergy p ν β hExp hAbs < 0\n)",
+  "examples": [],
+  "proof_idea": "Use a small positive constant as the weight on the event and one on its complement. The original probability controls the negative moment of this weight. Under size bias the weighted mean is bounded by that constant plus the probability of the complement. Apply the weighted criterion uniformly over starts in the cell.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk and Lacoin",
+      "work": "Change of measure on a starting cell",
+      "location": "Lacoin, (4.41)–(4.48), pp. 488–489 · Junk and Lacoin, Lemma 3.2, p. 96",
+      "scope": "The existence of one event for all starting sites in a cell is a hypothesis. No specific successful event is asserted.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        },
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proof uses library results on product measures, tilts and fractional moments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "f2dd8ad4953bc1dea2e22a80e0ceca8fc6e081f9f1537d4475cbbaa209bf0307",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "a9878347c113262adbb4011505094a39664d92f57bf703a1a432e52782f8a8e7"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+    "DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PathTiltAndSingleCell.EventCriterion"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PathTiltAndSingleCell.EventCriterion",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "f2dd8ad4953bc1dea2e22a80e0ceca8fc6e081f9f1537d4475cbbaa209bf0307",
+    "relationship": "The same event must work for every start in a cell. This is a conditional deduction from the weighted criterion. It supplies no construction of the event. The exponent one half is a specialization.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Single starting cell",
+        "version": "journal",
+        "locator": "(4.36)–(4.41), p. 488, and (4.42)–(4.48), p. 489",
+        "scope": "Lacoin penalizes a particular event in one block. The library assumes that one event has small original probability and its complement has small size-biased probability for every start in the reference cell. Choosing the penalty then gives the weighted estimate. No such event is constructed.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.36)–(4.48), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix dimension d and a common bound c > 0 on the subgaussian parameter of each step coordinate itself, before any centering. Fix 0 < θ < 1. Use integrable disorder, admissible β and a positive duration at most the square of the cell side length. Assume integrable disorder at an admissible inverse temperature. The duration is positive and at most the square of the cell side length. There is a threshold 0 < ε < 1 depending only on dimension, the common subgaussian parameter and θ. Use one measurable event for the cell containing the origin. If its original probability and the size-biased probability of its complement for every start in that cell are at most ε, the normalized free energy is at most log(1/2) divided by θn.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.md"
+  },
+  "number": "19.1",
+  "reference": "Theorem 19.1",
+  "topic_number": 19,
+  "ordinal": 1,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.1",
+    "title": "Single-event criterion for negative normalized free energy",
+    "reference": "Theorem 19.1",
+    "citation": "[DP, Theorem 19.1]",
+    "citation_latex": "\\cite[Theorem~19.1]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.1",
+    "reference": "Theorem 19.1",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "title": "Single-event criterion for negative normalized free energy",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.EventCriterion",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Apply the weighted criterion with one event that works for every start in the cell. Constructing such an event is a separate step.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "15",
+        "role": "Single starting cell",
+        "version": "journal",
+        "locator": "(4.36)–(4.41), p. 488, and (4.42)–(4.48), p. 489",
+        "scope": "Lacoin penalizes a particular event in one block. The library assumes that one event has small original probability and its complement has small size-biased probability for every start in the reference cell. Choosing the penalty then gives the weighted estimate. No such event is constructed.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.36)–(4.48), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "The same event must work for every start in a cell. This is a conditional deduction from the weighted criterion. It supplies no construction of the event. The exponent one half is a specialization.",
+    "featured": false,
+    "search_filters": []
+  }
+}

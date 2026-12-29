@@ -1,0 +1,221 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio",
+  "kind": "theorem",
+  "title": "Visit probability from two partition functions",
+  "group": "Visits and interval overlap",
+  "search_terms": [
+    "visit probabilities",
+    "Visits and interval overlap",
+    "Theorem 5.15",
+    "[DP, Theorem 5.15]",
+    "Visit probability from a cut at the visit",
+    "Visit probability from two partition functions"
+  ],
+  "recommended_import": "DirectedPolymer.FiniteVolume.Overlaps",
+  "lookup": "import DirectedPolymer.FiniteVolume.Overlaps\n#check DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio",
+  "statement": "For a visit to y at time k, multiply the point-to-point partition function up to the visit by the point-to-plane partition function from that visit to N. Divide by the full point-to-plane partition function. The formula includes k = m and k = N.",
+  "setting": [
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."
+  ],
+  "assumptions": "Keep a fixed field of positive weights and a finite free partition function from m to N. Observe the inclusive interval from a through b with m ≤ a ≤ b ≤ N.",
+  "qualifications": [
+    "The law still has terminal time N even if b is earlier. The mean is over paths in the same environment."
+  ],
+  "declaration": "theorem polymerVisitProbability_eq_partition_function_ratio : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n    (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d)\n    (hFinite : pointToPlanePartitionFunction p w m N hmN x ≠ ∞),\n  ∀ (k : ℕ) (hmk : m ≤ k) (hkN : k ≤ N) (y : LatticeSite d),\n    polymerVisitProbability p w m N hmN x hFinite ⟨k, hmk, hkN⟩ y =\n      ((pointToPointPartitionFunction p w m k hmk x y *\n        pointToPlanePartitionFunction p w k N hkN y) /\n          pointToPlanePartitionFunction p w m N hmN x).toReal\n)",
+  "examples": [],
+  "proof_idea": "Restrict the path sum to paths visiting the prescribed site and split at the visit. The first piece has a fixed endpoint and the second has a free endpoint. Divide their product by the full partition function.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    },
+    {
+      "authors": "F. Caravenna, R. Sun and N. Zygouras",
+      "work": "The two-dimensional KPZ equation in the entire subcritical regime",
+      "location": "(1.21)–(1.22), p. 1091 · (2.1), p. 1092 · (3.5)–(3.6), p. 1096 · proof of Lemma 3.3, display after (3.22), p. 1098",
+      "scope": "Caravenna, Sun and Zygouras count meetings at the sites where disorder acts. To observe only part of a path under the full law, keep every weight and select the gradient components in the interval. The squared gradient sum gives the expected meeting count times the square of the inverse temperature. Divide the count by the number of times to obtain the expected fraction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The two-dimensional KPZ equation in the entire subcritical regime",
+          "url": "https://doi.org/10.1214/19-aop1383",
+          "work_id": "6"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library treats countable sums of visit probabilities. The companion used finite visit sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "d232a0943edc09062bc87ba6b098588ac9d670ff6dc0824d4b5bc73e6c4b6d06",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "54cb7b000812b6fc67e8ce1da31d68da8007d91496b18a9dc3e6ef8ce127fb92"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.md",
+    "html": "results/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.html",
+    "json": "results/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.polymerMeasure_endpoint_probability",
+    "DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap",
+    "DirectedPolymer.conditionalOverlap_sq_le_expectedIntervalOverlap",
+    "DirectedPolymer.polymerVisitProbability_normalization_and_bounds",
+    "DirectedPolymer.conditionalOverlap_and_expectedIntervalOverlap_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FiniteVolume.Overlaps"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GibbsOverlap.VisitPartitionRatio",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "d232a0943edc09062bc87ba6b098588ac9d670ff6dc0824d4b5bc73e6c4b6d06",
+    "relationship": "Compare Chatterjee’s path overlap and the intersection calculation of Caravenna, Sun and Zygouras. Keep the terminal time fixed as the observation interval varies. The mean matching probability at one time is the sum of squared visit probabilities at that time.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Visit law",
+        "version": "journal",
+        "locator": "§2, p. 711, before (2.2), and proof of Lemma 2.5, pp. 711–712",
+        "scope": "The source divides the mass of paths through a site by the full partition function. The library additionally factors that mass at the visit. The arrival weight is included once, in the first factor.",
+        "version_note": "Throughout the comparison the final time of the polymer is fixed.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§2, p. 9, before (2.2), and proof of Lemma 2.5, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Visit probabilities and meetings",
+        "version": "journal",
+        "locator": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "The visit probability in the derivative also has a ratio formula. To obtain it, decompose each visiting path at the specified site and count its arrival weight only once. This uses the walk’s independent increments.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(1.21)–(1.22), p. 6, and (2.1), p. 7 and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Keep a fixed field of positive weights and a finite free partition function from m to N. Observe the inclusive interval from a through b with m ≤ a ≤ b ≤ N. For a visit to y at time k, multiply the point-to-point partition function up to the visit by the point-to-plane partition function from that visit to N. Divide by the full point-to-plane partition function. The formula includes k = m and k = N.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.html",
+    "json": "../maps/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.json",
+    "md": "../maps/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.md"
+  },
+  "number": "5.15",
+  "reference": "Theorem 5.15",
+  "topic_number": 5,
+  "ordinal": 15,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.15",
+    "title": "Visit probability from two partition functions",
+    "reference": "Theorem 5.15",
+    "citation": "[DP, Theorem 5.15]",
+    "citation_latex": "\\cite[Theorem~5.15]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.15",
+    "reference": "Theorem 5.15",
+    "lean_name": "DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio",
+    "title": "Visit probability from two partition functions",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.md",
+      "html": "results/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.html",
+      "json": "results/DirectedPolymer.polymerVisitProbability_eq_partition_function_ratio.json"
+    },
+    "recommended_import": "DirectedPolymer.FiniteVolume.Overlaps",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Decomposition through the visited site gives the marginal probability. Averaging squared marginal probabilities compares two independent paths under the same polymer law.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "5",
+        "role": "Visit law",
+        "version": "journal",
+        "locator": "§2, p. 711, before (2.2), and proof of Lemma 2.5, pp. 711–712",
+        "scope": "The source divides the mass of paths through a site by the full partition function. The library additionally factors that mass at the visit. The arrival weight is included once, in the first factor.",
+        "version_note": "Throughout the comparison the final time of the polymer is fixed.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§2, p. 9, before (2.2), and proof of Lemma 2.5, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Visit probabilities and meetings",
+        "version": "journal",
+        "locator": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "The visit probability in the derivative also has a ratio formula. To obtain it, decompose each visiting path at the specified site and count its arrival weight only once. This uses the walk’s independent increments.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(1.21)–(1.22), p. 6, and (2.1), p. 7 and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Compare Chatterjee’s path overlap and the intersection calculation of Caravenna, Sun and Zygouras. Keep the terminal time fixed as the observation interval varies. The mean matching probability at one time is the sum of squared visit probabilities at that time.",
+    "featured": false,
+    "search_filters": []
+  }
+}

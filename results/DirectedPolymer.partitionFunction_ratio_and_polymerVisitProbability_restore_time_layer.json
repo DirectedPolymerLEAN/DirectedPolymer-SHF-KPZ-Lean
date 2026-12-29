@@ -1,0 +1,173 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer",
+  "kind": "theorem",
+  "title": "Visit probabilities after restoring a time layer",
+  "group": "Removing and restoring a layer",
+  "search_terms": [
+    "Removing and restoring a layer",
+    "overlap and layer removal",
+    "B1",
+    "Theorem 14.9",
+    "[DP, Theorem 14.9]",
+    "Restoring a layer and recovering visit probabilities",
+    "Visit probabilities after restoring a time layer"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B1",
+  "lookup": "import DirectedPolymer.Frozen.OverlapAndLayerRemoval.B1\n#check DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer",
+  "statement": "Fix positive weights and m < k ≤ n. Suppose the partition functions with and without layer k are finite. If π is the visit law at k without that layer, the ratio of the full partition function to the one with the layer removed is the positive sum of π(y) w(k,y) over y. Dividing each summand by this sum gives the restored visit law.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step."
+  ],
+  "assumptions": "Take a positive weight field and a layer strictly after the start. Use the stated finiteness hypotheses for the original and modified partition functions.",
+  "qualifications": [
+    "Removing a layer replaces its weights by one. It does not remove a walk step."
+  ],
+  "declaration": "theorem partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n  (m n : ℕ) (x : LatticeSite d) (k : ℕ+) (hmk : m < (k : ℕ)) (hkn : (k : ℕ) ≤ n)\n  (hBefore : pointToPlanePartitionFunction p (weightWithoutTimeLayer w k)\n    m n (hmk.le.trans hkn) x ≠ ∞)\n  (hAfter : pointToPlanePartitionFunction p w m n (hmk.le.trans hkn) x ≠ ∞),\n  let hmn := hmk.le.trans hkn\n  let t : Set.Icc m n := ⟨(k : ℕ), hmk.le, hkn⟩\n  let w' := weightWithoutTimeLayer w k\n  let π := polymerVisitProbability p w' m n hmn x hBefore t\n  let a := fun y => π y * (w (k, y)).val\n  let Z := ∑' y, a y\n  HasSum a ((pointToPlanePartitionFunction p w m n hmn x).toReal /\n    (pointToPlanePartitionFunction p w' m n hmn x).toReal) ∧\n  0 < Z ∧ ∀ y, polymerVisitProbability p w m n hmn x hAfter t y = a y / Z\n)",
+  "examples": [],
+  "proof_idea": "Group paths by their position in the missing layer. Restoring the layer multiplies each group’s weight by the site weight there. Sum to obtain the ratio of partition functions, then normalize the groups to recover the visit law.",
+  "construction": null,
+  "comparison": "Manuscript comparison",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "work": "Full-path overlap and removal of a time layer",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Section 3.2, Lemmas 3.3 and 3.5 and Remark 3.4, pp. 12–15",
+      "scope": "The paper removes a time layer and compares the overlap before and after restoration. The library extends the temperature range and gives a separate reweighting inequality for dependent weights.",
+      "review": "Comparison with the accompanying manuscript",
+      "references": [],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library and the Path Overlap companion share the layer and reweighting calculations. The library covers countable probability vectors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "e6f8b21824377372025046b46be610e0e2df97bb9b566d5e402cc4e8fd0a5cb4",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c11fe5e0ed41d8116a67933ca7180656b99012bb15161453f20c13179a427560"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.md",
+    "html": "results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.html",
+    "json": "results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.json"
+  },
+  "topic": "Delocalization and removal of a layer",
+  "related": [
+    "DirectedPolymer.polymerVisitProbability_without_terminal_layer_eq_predictiveEndpointProbability",
+    "DirectedPolymer.polymerVisitProbability",
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "e6f8b21824377372025046b46be610e0e2df97bb9b566d5e402cc4e8fd0a5cb4",
+    "relationship": "The Path Overlap manuscript motivates removing one layer. The ratio after restoring the layer is a weighted mean. At the terminal time the law before restoration is the predictive endpoint law.",
+    "citations": [],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, display after (3.17), p. 14. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Lemma 3.3, display after (3.17), p. 14",
+      "relationship": "Direct extension",
+      "reading": "Grouping paths by their position at the missing layer gives both restoration formulas. The library allows general positive weights provided both partition functions are finite.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Take a positive weight field and a layer strictly after the start. Use the stated finiteness hypotheses for the original and modified partition functions. Fix positive weights and m < k ≤ n. Suppose the partition functions with and without layer k are finite. If π is the visit law at k without that layer, the ratio of the full partition function to the one with the layer removed is the positive sum of π(y) w(k,y) over y. Dividing each summand by this sum gives the restored visit law.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.html",
+    "json": "../maps/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.json",
+    "md": "../maps/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.md"
+  },
+  "number": "14.9",
+  "reference": "Theorem 14.9",
+  "topic_number": 14,
+  "ordinal": 9,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "14.9",
+    "title": "Visit probabilities after restoring a time layer",
+    "reference": "Theorem 14.9",
+    "citation": "[DP, Theorem 14.9]",
+    "citation_latex": "\\cite[Theorem~14.9]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "14.9",
+    "reference": "Theorem 14.9",
+    "lean_name": "DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer",
+    "title": "Visit probabilities after restoring a time layer",
+    "topic": "Delocalization and removal of a layer",
+    "pages": {
+      "md": "results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.md",
+      "html": "results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.html",
+      "json": "results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B1",
+    "categories": [
+      "manuscript"
+    ],
+    "summary": "Grouping paths by their position at the missing layer gives both restoration formulas. The library allows general positive weights provided both partition functions are finite.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [],
+    "relationship": "The Path Overlap manuscript motivates removing one layer. The ratio after restoring the layer is a weighted mean. At the terminal time the law before restoration is the predictive endpoint law.",
+    "featured": false,
+    "search_filters": [],
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, display after (3.17), p. 14. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Lemma 3.3, display after (3.17), p. 14",
+      "relationship": "Direct extension",
+      "reading": "Grouping paths by their position at the missing layer gives both restoration formulas. The library allows general positive weights provided both partition functions are finite.",
+      "posted_version": null
+    }
+  }
+}

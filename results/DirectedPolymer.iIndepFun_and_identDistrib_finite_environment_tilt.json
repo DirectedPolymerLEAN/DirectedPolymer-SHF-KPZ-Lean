@@ -1,0 +1,211 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt",
+  "kind": "theorem",
+  "title": "Independence and one-site laws after tilting",
+  "group": "Independent exponential tilts",
+  "search_terms": [
+    "Independent exponential tilts",
+    "Theorem 5.7",
+    "[DP, Theorem 5.7]",
+    "Independence and one-site laws after tilting"
+  ],
+  "recommended_import": "DirectedPolymer.EnvironmentTilts",
+  "lookup": "import DirectedPolymer.EnvironmentTilts\n#check DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt",
+  "statement": "Tilting finitely many independent coordinates preserves independence of the whole family. Each selected coordinate acquires its own exponential tilt. All other marginal laws remain unchanged.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Tilting changes the probability law by multiplying by a density. For a finite tilt keep track of the set of coordinates that change."
+  ],
+  "assumptions": "Tilt finitely many coordinates. For the joint-law calculations use independent variables with their prescribed marginal laws. The density is taken with respect to the original probability law.",
+  "qualifications": [
+    "A negative moment needs an exponential moment in the opposite direction. The uniform quadratic estimate has its own two-sided hypothesis."
+  ],
+  "declaration": "theorem iIndepFun_and_identDistrib_finite_environment_tilt : (\n∀ {ι : Type u} {Ω : Type v} [MeasurableSpace Ω]\n  (ν : ι → Measure ℝ) [∀ j, IsProbabilityMeasure (ν j)]\n  (A : Finset ι) (t : ι → ℝ)\n  (hExp : ∀ j ∈ A, Integrable (fun x : ℝ => Real.exp (t j * x)) (ν j))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : ι → Ω → ℝ) (hIndep : iIndepFun ω P)\n  (hLaw : ∀ j, IdentDistrib (ω j) id P (ν j)),\n  iIndepFun ω (P.tilted (fun η => ∑ j ∈ A, t j * ω j η)) ∧\n  ∀ j, IdentDistrib (ω j) id (P.tilted (fun η => ∑ j ∈ A, t j * ω j η))\n    (if j ∈ A then (ν j).tilted (fun x : ℝ => t j * x) else ν j)\n)",
+  "examples": [],
+  "proof_idea": "Compute the probability of an event restricting finitely many coordinates under the new density. Independence factors it into marginal probabilities. Unused density factors integrate to one, leaving exactly the specified tilted and unchanged marginals.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Earlier single-site tilts and estimates of the cumulant near zero from the companion were adapted here. See the source notes for the precise changes.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "3162399fc102b6e6dd7c9eb3dc5c4982b1129b360be0ac3ac1efd5e9bd32337f",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "64840cd6f1b2cbc953a52320da32c05368b90ccfca4027c41b3151a7d5db1f5d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.md",
+    "html": "results/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.html",
+    "json": "results/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.integrable_rpow_and_integral_rpow_le_change_of_measure",
+    "DirectedPolymer.pathTiltedDisorderMeasure",
+    "DirectedPolymer.identDistrib_restrict_finite_environment_tilt",
+    "DirectedPolymer.finite_environment_tilt_eq_withDensity_and_isProbabilityMeasure",
+    "DirectedPolymer.integrable_finiteEnvironmentTiltDensity_rpow_and_integral_eq"
+  ],
+  "available_imports": [
+    "DirectedPolymer.EnvironmentTilts"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EnvironmentTilts.CoordinateLaws",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "3162399fc102b6e6dd7c9eb3dc5c4982b1129b360be0ac3ac1efd5e9bd32337f",
+    "relationship": "Lacoin and Birkner and Sun use particular changes of law. The library computes the density for a finite collection of coordinates. Its moment cost and the estimate obtained by Hölder’s inequality are separate steps.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Finite exponential tilt",
+        "version": "journal",
+        "locator": "(1.4), p. 472, (3.6)–(3.8), p. 479, and (3.19)–(3.21), p. 481",
+        "scope": "Lacoin changes the laws of a finite set of independent variables. The library proves that the entire family remains independent and that each unselected coordinate keeps its law.",
+        "version_note": "The negative tilt in (3.19) requires a negative exponential moment. The positive parameters in (1.4) alone do not guarantee it.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(1.4), p. 1, (3.6)–(3.8), pp. 8–9, and (3.19)–(3.21), pp. 10–11",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.14), p. 430",
+        "scope": "The authors use Hölder’s inequality with a specific change of law for a walk. Here the density is constructed for a finite collection of coordinates. The finite tilt and moment assumptions are stated separately.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Tilt finitely many coordinates. For the joint-law calculations use independent variables with their prescribed marginal laws. The density is taken with respect to the original probability law. Tilting finitely many independent coordinates preserves independence of the whole family. Each selected coordinate acquires its own exponential tilt. All other marginal laws remain unchanged.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.html",
+    "json": "../maps/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.json",
+    "md": "../maps/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.md"
+  },
+  "number": "5.7",
+  "reference": "Theorem 5.7",
+  "topic_number": 5,
+  "ordinal": 7,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.7",
+    "title": "Independence and one-site laws after tilting",
+    "reference": "Theorem 5.7",
+    "citation": "[DP, Theorem 5.7]",
+    "citation_latex": "\\cite[Theorem~5.7]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.7",
+    "reference": "Theorem 5.7",
+    "lean_name": "DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt",
+    "title": "Independence and one-site laws after tilting",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.md",
+      "html": "results/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.html",
+      "json": "results/DirectedPolymer.iIndepFun_and_identDistrib_finite_environment_tilt.json"
+    },
+    "recommended_import": "DirectedPolymer.EnvironmentTilts",
+    "categories": [
+      "method"
+    ],
+    "summary": "The cited changes of measure motivate a product density on finitely many coordinates. Its law, its moments and the cost in the fractional moment bound are separate steps.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "15",
+        "role": "Finite exponential tilt",
+        "version": "journal",
+        "locator": "(1.4), p. 472, (3.6)–(3.8), p. 479, and (3.19)–(3.21), p. 481",
+        "scope": "Lacoin changes the laws of a finite set of independent variables. The library proves that the entire family remains independent and that each unselected coordinate keeps its law.",
+        "version_note": "The negative tilt in (3.19) requires a negative exponential moment. The positive parameters in (1.4) alone do not guarantee it.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(1.4), p. 1, (3.6)–(3.8), pp. 8–9, and (3.19)–(3.21), pp. 10–11",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.14), p. 430",
+        "scope": "The authors use Hölder’s inequality with a specific change of law for a walk. Here the density is constructed for a finite collection of coordinates. The finite tilt and moment assumptions are stated separately.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "relationship": "Lacoin and Birkner and Sun use particular changes of law. The library computes the density for a finite collection of coordinates. Its moment cost and the estimate obtained by Hölder’s inequality are separate steps.",
+    "featured": false,
+    "search_filters": []
+  }
+}

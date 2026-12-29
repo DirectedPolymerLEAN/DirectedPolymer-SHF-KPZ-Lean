@@ -1,0 +1,220 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.probability_no_success_eq_prod",
+  "kind": "theorem",
+  "title": "Probability of no success in independent trials",
+  "group": "Repeated trials and missed targets",
+  "search_terms": [
+    "independent trials",
+    "no success",
+    "Repeated trials and missed targets",
+    "Theorem 7.36",
+    "[DP, Theorem 7.36]",
+    "Exact probability of no success",
+    "Probability of no success in independent trials"
+  ],
+  "recommended_import": "DirectedPolymer.Spine",
+  "lookup": "import DirectedPolymer.Spine\n#check DirectedPolymer.probability_no_success_eq_prod",
+  "statement": "For finitely many independent events measurable in the completion of the probability space, the probability that none occurs is the product of their failure probabilities.",
+  "setting": [
+    "An event is evaluated under the indicated probability law. Check independence for the trials used in each estimate."
+  ],
+  "assumptions": "The probability space is fixed. For a product of failure probabilities use independent trials with events measurable up to null sets. In the sampling result the joint law is a product measure and the targets are measurable sets of pairs.",
+  "qualifications": [
+    "The same samples may be used for several targets. The union bound does not require independence across targets."
+  ],
+  "declaration": "theorem probability_no_success_eq_prod : (\n∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  {ι : Type v} [Fintype ι] (A : ι → Set Ω)\n  (hA : ∀ i, NullMeasurableSet (A i) P) (hIndep : iIndepSet A P),\n  P.real (⋂ i, (A i)ᶜ) = ∏ i, (1 - P.real (A i))\n)",
+  "examples": [
+    {
+      "title": "Compute the chance of missing all independent trials",
+      "explanation": "The events need only be measurable up to null sets. Specialize the finite family to a prescribed number of trials.",
+      "imports": [
+        "DirectedPolymer.Spine"
+      ],
+      "code": "import DirectedPolymer.Spine\n\nopen MeasureTheory ProbabilityTheory DirectedPolymer\n\nexample {Ω : Type} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n    (n : ℕ) (A : Fin n → Set Ω) (hm : ∀ i, NullMeasurableSet (A i) P)\n    (hi : iIndepSet A P) :\n    P.real (⋂ i, (A i)ᶜ) = ∏ i, (1 - P.real (A i)) := by\n  exact probability_no_success_eq_prod P A hm hi\n"
+    }
+  ],
+  "proof_idea": "Take the intersection of the complements of the success events. Independence is preserved under complementation, so the probability of this intersection factors.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "E. Bates",
+      "work": "Full-path localization of directed polymers",
+      "location": "Journal article · Theorem 3.1 and the proof of Theorem 2.1, (3.1), p. 8",
+      "scope": "A finite collection of paths gives a high-probability covering statement under the paper’s hypotheses. This provides context for testing several targets. The finite sampling bound in the library is an elementary probabilistic tool and does not assert that localization theorem.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Full-path localization of directed polymers",
+          "url": "https://projecteuclid.org/journals/electronic-journal-of-probability/volume-26/issue-none/Full-path-localization-of-directed-polymers/10.1214/21-EJP641.pdf#page=8",
+          "work_id": "23"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses finite tilts, product measures, independent blocks and earlier free-energy estimates. The source notes distinguish the companion arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "46a9e30e1c571f759e9fbc904e7c9116eefc52beb8b33c4c0caaec1275df8629",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "3a357f797f6215d484780ca693029f3d6a0d34f61467f74a3689145705459821"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.probability_no_success_eq_prod.md",
+    "html": "results/DirectedPolymer.probability_no_success_eq_prod.html",
+    "json": "results/DirectedPolymer.probability_no_success_eq_prod.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.probability_all_partitionFunctions_along_spine_le",
+    "DirectedPolymer.iIndepFun_of_disjoint_coordinate_sets",
+    "DirectedPolymer.probability_no_success_le_exp_neg_sum"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Spine"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.IndependentTrials.ProbabilityNoSuccessEqProd",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "46a9e30e1c571f759e9fbc904e7c9116eefc52beb8b33c4c0caaec1275df8629",
+    "relationship": "The bounds follow from independent trials and a union bound over the chosen targets. Bates provides context for several candidate paths. His localization theorem requires additional hypotheses.",
+    "citations": [
+      {
+        "work": "23",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 3.1 and the proof of Theorem 2.1, (3.1), p. 8",
+        "scope": "For Gaussian disorder, at a positive inverse temperature where the limiting free energy is differentiable and its derivative is smaller than the inverse temperature, fix the number of regular subintervals. With high probability a finite family covers high polymer mass, allowing a different path on each subinterval. This provides context. The finite trial calculation uses independence.",
+        "version_note": "In the journal both items are on the same page.",
+        "read_url": "https://projecteuclid.org/journals/electronic-journal-of-probability/volume-26/issue-none/Full-path-localization-of-directed-polymers/10.1214/21-EJP641.pdf#page=8",
+        "earlier_locator": "Theorem 3.1 and (3.1), pp. 8–9",
+        "earlier_version": "arXiv 1910.12012v4",
+        "earlier_url": "https://arxiv.org/pdf/1910.12012v4"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The probability space is fixed. For a product of failure probabilities use independent trials with events measurable up to null sets. In the sampling result the joint law is a product measure and the targets are measurable sets of pairs. For finitely many independent events measurable in the completion of the probability space, the probability that none occurs is the product of their failure probabilities.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.probability_no_success_eq_prod.html",
+    "json": "../maps/DirectedPolymer.probability_no_success_eq_prod.json",
+    "md": "../maps/DirectedPolymer.probability_no_success_eq_prod.md"
+  },
+  "number": "7.36",
+  "reference": "Theorem 7.36",
+  "topic_number": 7,
+  "ordinal": 36,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.probability_no_success_eq_prod.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.probability_no_success_eq_prod",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.36",
+    "title": "Probability of no success in independent trials",
+    "reference": "Theorem 7.36",
+    "citation": "[DP, Theorem 7.36]",
+    "citation_latex": "\\cite[Theorem~7.36]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "7.36",
+    "reference": "Theorem 7.36",
+    "lean_name": "DirectedPolymer.probability_no_success_eq_prod",
+    "title": "Probability of no success in independent trials",
+    "topic": "Changes of measure and coarse graining",
+    "pages": {
+      "md": "results/DirectedPolymer.probability_no_success_eq_prod.md",
+      "html": "results/DirectedPolymer.probability_no_success_eq_prod.html",
+      "json": "results/DirectedPolymer.probability_no_success_eq_prod.json"
+    },
+    "recommended_import": "DirectedPolymer.Spine",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Independent trials and a union bound give the estimates. The localization result cited for context needs further assumptions.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "23",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 3.1 and the proof of Theorem 2.1, (3.1), p. 8",
+        "scope": "For Gaussian disorder, at a positive inverse temperature where the limiting free energy is differentiable and its derivative is smaller than the inverse temperature, fix the number of regular subintervals. With high probability a finite family covers high polymer mass, allowing a different path on each subinterval. This provides context. The finite trial calculation uses independence.",
+        "version_note": "In the journal both items are on the same page.",
+        "read_url": "https://projecteuclid.org/journals/electronic-journal-of-probability/volume-26/issue-none/Full-path-localization-of-directed-polymers/10.1214/21-EJP641.pdf#page=8",
+        "earlier_locator": "Theorem 3.1 and (3.1), pp. 8–9",
+        "earlier_version": "arXiv 1910.12012v4",
+        "earlier_url": "https://arxiv.org/pdf/1910.12012v4"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "The bounds follow from independent trials and a union bound over the chosen targets. Bates provides context for several candidate paths. His localization theorem requires additional hypotheses.",
+    "featured": false,
+    "search_filters": []
+  }
+}

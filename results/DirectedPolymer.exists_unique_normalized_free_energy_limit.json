@@ -1,0 +1,286 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.exists_unique_normalized_free_energy_limit",
+  "kind": "theorem",
+  "title": "Common limit of the expected logarithm of Wₙ per step",
+  "group": "Expected logarithms at finite duration",
+  "search_terms": [
+    "Expected logarithms at finite duration",
+    "Theorem 5.25",
+    "[DP, Theorem 5.25]",
+    "A common limit for the expected logarithm per step",
+    "Common limit of the expected log partition function per step",
+    "Common limit of the expected logarithm of Wₙ per step"
+  ],
+  "recommended_import": "DirectedPolymer.FreeEnergy",
+  "lookup": "import DirectedPolymer.FreeEnergy\n#check DirectedPolymer.exists_unique_normalized_free_energy_limit",
+  "statement": "For integrable disorder and admissible β, the normalized finite-volume free energy converges to the same limit for every starting site as the duration tends to infinity. Each finite-volume value is at most this limit.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂."
+  ],
+  "assumptions": "For the free energy use integrable disorder and an admissible real β.",
+  "qualifications": [
+    "F is the normalized limit. Adding λ(β) gives the unnormalized limit f. These have different signs and convexity properties."
+  ],
+  "declaration": "theorem exists_unique_normalized_free_energy_limit : (\n∀ {d : ℕ+} {Ω : Type*} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (hIndep : iIndepFun ω P),\n  ∃! F : ℝ,\n    (∀ x : LatticeSite d,\n      Tendsto (fun N : ℕ+ => normalizedFiniteFreeEnergy p ν β hExp hAbs P ω hLaw hIndep x N)\n        atTop (nhds F)) ∧\n    (∀ (x : LatticeSite d) (N : ℕ+), normalizedFiniteFreeEnergy p ν β hExp hAbs P ω hLaw hIndep x N ≤ F) ∧\n    β * (∫ r : ℝ, r ∂ν) - cgf id ν β ≤ F ∧ F ≤ 0\n)",
+  "examples": [],
+  "proof_idea": "Superadditivity and the linear upper bound imply that the expected logarithm divided by the duration converges to its supremum. Translation invariance gives the same sequence of expectations at every starting site.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "E. Bates",
+      "work": "Localization of directed polymers with general reference walk",
+      "location": "Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11",
+      "scope": "Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Localization of directed polymers with general reference walk",
+          "url": "https://doi.org/10.1214/18-ejp158",
+          "work_id": "1"
+        }
+      ]
+    },
+    {
+      "authors": "Q. Liu and F. Watbled",
+      "work": "Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment",
+      "location": "Stochastic Processes and their Applications 119 · Theorem 1.4, p. 3105 · Theorem 6.1, (6.4)–(6.5), p. 3120 · Lemma 6.4 and proof, pp. 3121–3122",
+      "scope": "For simple random walk, Liu and Watbled remove one time layer to bound a conditional exponential moment. In print, (6.9) is the martingale decomposition and (6.10) is the conditional estimate. The paper assumes the full two-sided moment. The library allows a smaller exponent in the opposite direction. The maximum bound follows by summing over signs and intervals.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Quansheng Liu, Frédérique Watbled",
+          "title": "Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment",
+          "url": "https://doi.org/10.1016/j.spa.2009.05.001",
+          "work_id": "18"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses earlier concentration arguments adapted from Google DeepMind’s formal-papers project and its own work on countable endpoint sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "7d7f34ce08c895c36f0d119ef64259aec2404429102792ff5f2acb7807ab9e80",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "3b2e72e7bf193d7b6df16c3b61bc13707248e8aa4893f3dc6bee23cdb20bd594"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.exists_unique_normalized_free_energy_limit.md",
+    "html": "results/DirectedPolymer.exists_unique_normalized_free_energy_limit.html",
+    "json": "results/DirectedPolymer.exists_unique_normalized_free_energy_limit.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.normalizedFreeEnergy",
+    "DirectedPolymer.normalizedFreeEnergy_characterization",
+    "DirectedPolymer.original_expected_log_partition_function_tendsto",
+    "DirectedPolymer.expected_log_normalizedPointToPlanePartitionFunction_superadditive"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FreeEnergy"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FreeEnergy.ExpectedLimit",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "7d7f34ce08c895c36f0d119ef64259aec2404429102792ff5f2acb7807ab9e80",
+    "relationship": "Superadditivity gives a limit equal to the supremum of the expected normalized logarithms per step. Concentration is needed separately for the random limit.",
+    "citations": [
+      {
+        "work": "1",
+        "role": "Expected free energy",
+        "version": "journal",
+        "locator": "§2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10",
+        "scope": "The limit of the expected logarithm per step is its supremum. Bates uses exponential moments at both signs. The library assumes integrable disorder and the chosen exponential moment. It also handles shifts of the starting site and comparison between realizations.",
+        "version_note": "Section 2.1 occupies pp. 9–10 in print and pp. 7–9 in the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§1.1, p. 2, and §2.1, (2.1), Lemma 2.2, (2.2) and proof, pp. 7–9",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      },
+      {
+        "work": "18",
+        "role": "Normalization and context",
+        "version": "journal",
+        "locator": "§6, (6.1)–(6.3), pp. 3119–3120",
+        "scope": "Liu and Watbled use the normalized partition function of a simple walk. Their concentration estimate supports a separate random limit. This entry concerns a definition or an expected value and does not require that concentration estimate.",
+        "version_note": "The normalized partition function is (6.3) in both versions.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§6, (6.1)–(6.3), p. 15",
+        "earlier_version": "arXiv 0812.1719v1",
+        "earlier_url": "https://arxiv.org/pdf/0812.1719v1"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "11",
+        "role": "Earlier simple walk comparison",
+        "version": "journal",
+        "locator": "Proposition 2.5, p. 710, and §6, pp. 720–721",
+        "scope": "For a simple symmetric walk and all real exponential moments, the proof conditions at a splitting time and applies Jensen. The expected normalized logarithm is superadditive. The random limit also uses a martingale concentration estimate.",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "37",
+        "role": "Earlier result for Gaussian disorder",
+        "version": "journal",
+        "locator": "(3.1)–(3.2), p. 439, Lemma 3.1, (3.3), and proof of Proposition 1.4, p. 440",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=10",
+        "scope": "For simple symmetric walk and standard Gaussian disorder, Carmona and Hu split the unnormalized sum at an intermediate endpoint. They use concavity of the logarithm and independence of the next block to obtain superadditivity. Bates explicitly cites p. 440 in the proof of Lemma 2.2."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "For the free energy use integrable disorder and an admissible real β. For integrable disorder and admissible β, the normalized finite-volume free energy converges to the same limit for every starting site as the duration tends to infinity. Each finite-volume value is at most this limit.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.normalizedFreeEnergy",
+        "what": "How the limit defines the normalized free energy"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.exists_unique_normalized_free_energy_limit.html",
+    "json": "../maps/DirectedPolymer.exists_unique_normalized_free_energy_limit.json",
+    "md": "../maps/DirectedPolymer.exists_unique_normalized_free_energy_limit.md"
+  },
+  "number": "5.25",
+  "reference": "Theorem 5.25",
+  "topic_number": 5,
+  "ordinal": 25,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.exists_unique_normalized_free_energy_limit.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.exists_unique_normalized_free_energy_limit",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.25",
+    "title": "Common limit of the expected logarithm of Wₙ per step",
+    "reference": "Theorem 5.25",
+    "citation": "[DP, Theorem 5.25]",
+    "citation_latex": "\\cite[Theorem~5.25]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.25",
+    "reference": "Theorem 5.25",
+    "lean_name": "DirectedPolymer.exists_unique_normalized_free_energy_limit",
+    "title": "Common limit of the expected logarithm of Wₙ per step",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.exists_unique_normalized_free_energy_limit.md",
+      "html": "results/DirectedPolymer.exists_unique_normalized_free_energy_limit.html",
+      "json": "results/DirectedPolymer.exists_unique_normalized_free_energy_limit.json"
+    },
+    "recommended_import": "DirectedPolymer.FreeEnergy",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Superadditivity identifies the limit of the expectations. Concentration is a separate step for the random logarithm.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "1",
+        "role": "Expected free energy",
+        "version": "journal",
+        "locator": "§2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10",
+        "scope": "The limit of the expected logarithm per step is its supremum. Bates uses exponential moments at both signs. The library assumes integrable disorder and the chosen exponential moment. It also handles shifts of the starting site and comparison between realizations.",
+        "version_note": "Section 2.1 occupies pp. 9–10 in print and pp. 7–9 in the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§1.1, p. 2, and §2.1, (2.1), Lemma 2.2, (2.2) and proof, pp. 7–9",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      },
+      {
+        "work": "18",
+        "role": "Normalization and context",
+        "version": "journal",
+        "locator": "§6, (6.1)–(6.3), pp. 3119–3120",
+        "scope": "Liu and Watbled use the normalized partition function of a simple walk. Their concentration estimate supports a separate random limit. This entry concerns a definition or an expected value and does not require that concentration estimate.",
+        "version_note": "The normalized partition function is (6.3) in both versions.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§6, (6.1)–(6.3), p. 15",
+        "earlier_version": "arXiv 0812.1719v1",
+        "earlier_url": "https://arxiv.org/pdf/0812.1719v1"
+      },
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "11",
+        "role": "Earlier simple walk comparison",
+        "version": "journal",
+        "locator": "Proposition 2.5, p. 710, and §6, pp. 720–721",
+        "scope": "For a simple symmetric walk and all real exponential moments, the proof conditions at a splitting time and applies Jensen. The expected normalized logarithm is superadditive. The random limit also uses a martingale concentration estimate.",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "37",
+        "role": "Earlier result for Gaussian disorder",
+        "version": "journal",
+        "locator": "(3.1)–(3.2), p. 439, Lemma 3.1, (3.3), and proof of Proposition 1.4, p. 440",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=10",
+        "scope": "For simple symmetric walk and standard Gaussian disorder, Carmona and Hu split the unnormalized sum at an intermediate endpoint. They use concavity of the logarithm and independence of the next block to obtain superadditivity. Bates explicitly cites p. 440 in the proof of Lemma 2.2."
+      }
+    ],
+    "relationship": "Superadditivity gives a limit equal to the supremum of the expected normalized logarithms per step. Concentration is needed separately for the random limit.",
+    "featured": false,
+    "search_filters": []
+  }
+}

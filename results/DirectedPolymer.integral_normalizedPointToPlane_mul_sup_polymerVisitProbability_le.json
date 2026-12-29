@@ -1,0 +1,236 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le",
+  "kind": "theorem",
+  "title": "Weighted bound on the largest visit probability",
+  "group": "Visit probabilities and overlap",
+  "search_terms": [
+    "Visit probabilities and overlap",
+    "endpoint overlap and weak disorder",
+    "B1",
+    "Theorem 14.4",
+    "[DP, Theorem 14.4]",
+    "A weighted bound on the largest visit probability",
+    "Weighted bound on the largest visit probability"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B1",
+  "lookup": "import DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B1\n#check DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le",
+  "statement": "Assume that the normalized site weight is nonconstant. Set a = E[max(Y − 1, 0)], which is positive. For 1 ≤ k ≤ N let M be the supremum over sites of the polymer visit probability at time k with terminal time N. For every L > 0 the product W_N M is integrable and its expectation is at most (L/a) E[|W_N − W_(k−1)|] plus the integral of Y over the event Y > L. Either phase is allowed.",
+  "setting": [
+    "For two independent paths under the polymer law in the same environment, R_(N,k) is the probability of a meeting at time k with terminal time N. It is the sum of squared visit probabilities. R_N is its average over times 1 through N.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one."
+  ],
+  "assumptions": "The normalized weight is not almost surely one. No phase assumption is needed for this finite-horizon bound.",
+  "qualifications": [
+    "Fix the visit time and the terminal time. Only the site varies in this supremum. Taking the supremum over later terminal times before averaging belongs to the separate weak-disorder theorem."
+  ],
+  "declaration": "theorem integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν),\n  let Y : ℝ → ℝ := fun r => (normalizedDisorderWeight ν β hExp r).val\n  (¬ (∀ᵐ r ∂ν, Y r = 1)) →\n  let a := ∫ r, max 0 (Y r - 1) ∂ν\n  0 < a ∧\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (k : ℕ+) (N : ℕ) (hkN : (k : ℕ) ≤ N)\n  (L : ℝ) (hL : 0 < L),\n  let W : ℕ → Ω → ℝ := fun n η =>\n    (normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η)\n      0 n (Nat.zero_le n) x).toReal\n  let M : Ω → ℝ := fun η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 N (Nat.zero_le _) x ≠ ∞ then\n      ⨆ y : LatticeSite d, polymerVisitProbability p w 0 N (Nat.zero_le _) x h\n        ⟨(k : ℕ), Nat.zero_le _, hkN⟩ y\n    else 0\n  Integrable (fun η => W N η * M η) P ∧\n    (∫ η, W N η * M η ∂P) ≤\n      (L / a) * (∫ η, |W N η - W ((k : ℕ) - 1) η| ∂P) +\n        ∫ r in {r | L < Y r}, Y r ∂ν\n)",
+  "examples": [],
+  "proof_idea": "Keep all layers except the one at time k fixed. Remove that layer and restore it with independent weights. For a fixed site multiply W_N − W_(k−1) by the centered indicator that the restored weight there exceeds one. Averaging this product over the restored layer gives a times the mass of paths through that site, computed with layer k removed and normalized weights on all other layers. The centered indicator has absolute value at most one, so the conditional mean of |W_N − W_(k−1)| divided by a bounds every such mass. For restored weights at most L, multiply this bound by L. For larger weights, sum the contributions over sites. Averaging over the restored layer gives the single-site tail integral times the partition function with that layer removed. Now average over the remaining layers. The partition function with the layer removed has mean one because along each fixed path the remaining weights are independent and have mean one.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Carmona and Hu · Comets, Shiga and Yoshida · Comets",
+      "work": "Endpoint overlap and disorder",
+      "location": "Carmona and Hu (2002), p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 · Comets, Shiga and Yoshida, Theorem 2.1 and Corollary 2.2, pp. 708–709 · math/0603390v1, Theorem 6.2 and Corollary 6.3, pp. 16–17",
+      "scope": "For simple symmetric walk and standard Gaussian disorder at positive inverse temperature, Carmona and Hu characterize weak disorder by almost sure summability of the weighted endpoint overlaps. Each term uses its own terminal time. Comets, Shiga and Yoshida use the predictive endpoint before applying the current weights. Comets defines localization by a positive lower limit of averages of the largest predictive mass. The predictive overlap lies between the square of that mass and the mass itself. Weighted endpoints and uniform estimates over later horizons require separate arguments.",
+      "review": "Comparison of endpoint conventions",
+      "references": [
+        {
+          "authors": "Philippe Carmona, Yueyun Hu",
+          "title": "On the partition function of a directed polymer in a Gaussian random environment",
+          "url": "https://link.springer.com/article/10.1007/s004400200213",
+          "work_id": "37"
+        },
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        },
+        {
+          "authors": "Francis Comets",
+          "title": "Weak disorder for low dimensional polymers: The model of stable laws",
+          "url": "https://arxiv.org/pdf/math/0603390v1#page=16",
+          "work_id": "21"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses earlier endpoint, predictive overlap and layer removal calculations.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "8bcbdd1f386b99a20b27780d7d8f9424dc3d25d212d9a8cf9311f275d79d9ba2",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "33d664e06b26264e203c62730218c5bee6ff602660272de5d04998a3a807dfb2"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.md",
+    "html": "results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.html",
+    "json": "results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.json"
+  },
+  "topic": "Delocalization and removal of a layer",
+  "related": [
+    "DirectedPolymer.expected_overlap_after_reweighting_ge",
+    "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc",
+    "DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc",
+    "DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap",
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8bcbdd1f386b99a20b27780d7d8f9424dc3d25d212d9a8cf9311f275d79d9ba2",
+    "relationship": "This is the weighted estimate used before taking the supremum over later terminal times. Its proof uses truncation of a site weight. Positivity of the limiting partition function is needed later in the weak-disorder application.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Earlier overlap criterion",
+        "version": "journal",
+        "locator": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+        "scope": "These concern the sum of predictive overlaps. A visit at a given time can also depend on future weights. Uniformity over longer terminal times, full paths and long subintervals requires further estimates.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1 and Corollary 1.2, pp. 4–5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The normalized weight is not almost surely one. No phase assumption is needed for this finite-horizon bound. Assume that the normalized site weight is nonconstant. Set a = E[max(Y − 1, 0)], which is positive. For 1 ≤ k ≤ N let M be the supremum over sites of the polymer visit probability at time k with terminal time N. For every L > 0 the product W_N M is integrable and its expectation is at most (L/a) E[|W_N − W_(k−1)|] plus the integral of Y over the event Y > L. Either phase is allowed.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+        "what": "Supremum over both sites and all later terminal times"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.html",
+    "json": "../maps/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.json",
+    "md": "../maps/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.md"
+  },
+  "number": "14.4",
+  "reference": "Theorem 14.4",
+  "topic_number": 14,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "14.4",
+    "title": "Weighted bound on the largest visit probability",
+    "reference": "Theorem 14.4",
+    "citation": "[DP, Theorem 14.4]",
+    "citation_latex": "\\cite[Theorem~14.4]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "14.4",
+    "reference": "Theorem 14.4",
+    "lean_name": "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le",
+    "title": "Weighted bound on the largest visit probability",
+    "topic": "Delocalization and removal of a layer",
+    "pages": {
+      "md": "results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.md",
+      "html": "results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.html",
+      "json": "results/DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B1",
+    "categories": [
+      "method"
+    ],
+    "summary": "The weighted bound controls the largest visit probability by truncating a site weight. This step works in either disorder phase.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "11",
+        "role": "Earlier overlap criterion",
+        "version": "journal",
+        "locator": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+        "scope": "These concern the sum of predictive overlaps. A visit at a given time can also depend on future weights. Uniformity over longer terminal times, full paths and long subintervals requires further estimates.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1 and Corollary 1.2, pp. 4–5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "This is the weighted estimate used before taking the supremum over later terminal times. Its proof uses truncation of a site weight. Positivity of the limiting partition function is needed later in the weak-disorder application.",
+    "featured": false,
+    "search_filters": []
+  }
+}

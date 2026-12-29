@@ -1,0 +1,206 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.convexOrder_iff_integral_posPart_le",
+  "kind": "theorem",
+  "title": "Convex order by excess above a threshold",
+  "group": "Convex order of random variables",
+  "search_terms": [
+    "Convex order of random variables",
+    "polymer comparisons",
+    "A1",
+    "Theorem 11.1",
+    "[DP, Theorem 11.1]",
+    "Convex order by excess above a threshold"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.A1",
+  "lookup": "import DirectedPolymer.Frozen.PolymerComparisons.A1\n#check DirectedPolymer.convexOrder_iff_integral_posPart_le",
+  "statement": "For integrable laws, convex order is equivalent to equality of means and an inequality at every real threshold. The smaller law has no larger expected excess above that threshold.",
+  "setting": [
+    "A smaller law in convex order has smaller or equal expectation for every admissible convex function. The two means agree."
+  ],
+  "assumptions": "Both measures are probability laws on the real line with finite first moments.",
+  "qualifications": [
+    "Weak inequalities in convex order allow equality in distribution."
+  ],
+  "declaration": "theorem convexOrder_iff_integral_posPart_le : (\n∀ (μ ν : Measure ℝ) [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]\n  (hμ : Integrable (id : ℝ → ℝ) μ) (hν : Integrable (id : ℝ → ℝ) ν),\n  ConvexOrder μ ν ↔\n    (∫ r, r ∂μ) = (∫ r, r ∂ν) ∧\n    ∀ a : ℝ, (∫ r, max (r - a) 0 ∂μ) ≤ ∫ r, max (r - a) 0 ∂ν\n)",
+  "examples": [],
+  "proof_idea": "Applying convex order to the identity function and its negative gives equality of the means. For each threshold, the excess above that threshold is a convex function, so its expectation is ordered as well. Conversely, first reduce to Lipschitz convex functions. Approximate such a function by piecewise linear convex functions with the same Lipschitz bound. Each approximation is an affine function plus a nonnegative linear combination of excesses above finitely many thresholds. Equality of the means and the inequalities for expected excesses give the comparison for each approximation. Subtract its value at zero. The common Lipschitz bound and the finite first moments then allow passage to the limit by dominated convergence.",
+  "construction": null,
+  "comparison": "Corresponding formulation",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk (2020, 2022)",
+      "work": "Convex order and comparison of polymer laws",
+      "location": "Lacoin, §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 · Junk (2020), Theorem 1 and Corollary 1, p. 99, and Corollary 2, p. 101 · Junk (2022), Theorem 1.1(i), p. 1089, and (8), p. 1091",
+      "scope": "Lacoin compares site weights. Junk compares walks by adding an independent walk. These are different ways to order partition functions. The criterion for an all-time maximum has separate hypotheses.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "The localization transition for the directed polymer in a random environment is smooth",
+          "url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+          "work_id": "30"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "Comparison of partition functions in a space–time random environment",
+          "url": "https://doi.org/10.1007/s10955-020-02566-4",
+          "work_id": "31"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments",
+          "url": "https://doi.org/10.1007/s00220-021-04259-9",
+          "work_id": "32"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proof adapts the convex-order results of The Formal Papers Authors in Google DeepMind’s formal-papers library. The local proof relates Definition 11.4 to the criterion in terms of expected excesses.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "218cdf44da7fd80cfce05c42e9e409fdc64856bd1f2dd699396eb47c3f69bfec",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "f0e3d14b4c0ea6cd7516a226fad2fdd1c892bb34522caa3c27e967e5015f0b33"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.convexOrder_iff_integral_posPart_le.md",
+    "html": "results/DirectedPolymer.convexOrder_iff_integral_posPart_le.html",
+    "json": "results/DirectedPolymer.convexOrder_iff_integral_posPart_le.json"
+  },
+  "topic": "Convex order and disorder phases",
+  "related": [
+    "DirectedPolymer.ConvexOrder",
+    "DirectedPolymer.convexOrder_iff_integral_min_ge_of_nonneg",
+    "DirectedPolymer.convexOrder_of_inverseTemperature_le",
+    "DirectedPolymer.disorderPhases_of_convexOrder"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerComparisons.A1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerComparisons.A1",
+  "attribution": {
+    "checked_on": "2026-12-27",
+    "source_file_sha256": "218cdf44da7fd80cfce05c42e9e409fdc64856bd1f2dd699396eb47c3f69bfec",
+    "relationship": "For laws with finite first moments, compare the two means and the expected excesses above each real threshold. Lacoin uses this criterion for polymer weights.",
+    "citations": [
+      {
+        "work": "76",
+        "role": "Convex order by integrated upper tails",
+        "version": "book",
+        "locator": "§3.A.1, Theorem 3.A.1(a), p. 110, with (3.A.5) and (3.A.7)",
+        "scope": "For laws with equal means the book compares the integrals of their upper tails from each threshold to infinity. This integral is the expectation of the positive part of the difference between the variable and the threshold. Indeed, integrate the indicator that the variable exceeds the running level and use Tonelli’s theorem.",
+        "read_url": "https://doi.org/10.1007/978-0-387-34675-5_3"
+      },
+      {
+        "work": "30",
+        "role": "Application to polymer weights",
+        "version": "journal",
+        "locator": "§5.2, (5.7)–(5.8), p. 15, and [39], p. 27",
+        "scope": "Lacoin assumes equal means and compares nonnegative convex functions. Subtract a supporting affine function from an integrable convex function to make it nonnegative. Conversely, approximate a nonnegative convex function from below by successive maxima of zero and supporting lines at a dense sequence of points. Each maximum is integrable for both laws. Monotone convergence gives the comparison even for infinite expectations.",
+        "version_note": "The two equations were renumbered. The lemmas illustrate the use of this order for polymers.",
+        "read_url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+        "earlier_locator": "§5.2, (30)–(31) and Lemmas 5.1–5.2, pp. 16–17",
+        "earlier_version": "arXiv 2505.13382v2",
+        "earlier_url": "https://arxiv.org/pdf/2505.13382v2"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {},
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Both measures are probability laws on the real line with finite first moments. For integrable laws, convex order is equivalent to equality of means and an inequality at every real threshold. The smaller law has no larger expected excess above that threshold.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.convexOrder_iff_integral_posPart_le.html",
+    "json": "../maps/DirectedPolymer.convexOrder_iff_integral_posPart_le.json",
+    "md": "../maps/DirectedPolymer.convexOrder_iff_integral_posPart_le.md"
+  },
+  "number": "11.1",
+  "reference": "Theorem 11.1",
+  "topic_number": 11,
+  "ordinal": 1,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.convexOrder_iff_integral_posPart_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.convexOrder_iff_integral_posPart_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "11.1",
+    "title": "Convex order by excess above a threshold",
+    "reference": "Theorem 11.1",
+    "citation": "[DP, Theorem 11.1]",
+    "citation_latex": "\\cite[Theorem~11.1]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "11.1",
+    "reference": "Theorem 11.1",
+    "lean_name": "DirectedPolymer.convexOrder_iff_integral_posPart_le",
+    "title": "Convex order by excess above a threshold",
+    "topic": "Convex order and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.convexOrder_iff_integral_posPart_le.md",
+      "html": "results/DirectedPolymer.convexOrder_iff_integral_posPart_le.html",
+      "json": "results/DirectedPolymer.convexOrder_iff_integral_posPart_le.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.A1",
+    "categories": [
+      "formulation"
+    ],
+    "summary": "Shaked and Shanthikumar compare integrated upper tails for laws with equal means. Integrating the tail above a threshold gives the expected excess above it, as used here.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "76",
+        "role": "Convex order by integrated upper tails",
+        "version": "book",
+        "locator": "§3.A.1, Theorem 3.A.1(a), p. 110, with (3.A.5) and (3.A.7)",
+        "scope": "For laws with equal means the book compares the integrals of their upper tails from each threshold to infinity. This integral is the expectation of the positive part of the difference between the variable and the threshold. Indeed, integrate the indicator that the variable exceeds the running level and use Tonelli’s theorem.",
+        "read_url": "https://doi.org/10.1007/978-0-387-34675-5_3"
+      },
+      {
+        "work": "30",
+        "role": "Application to polymer weights",
+        "version": "journal",
+        "locator": "§5.2, (5.7)–(5.8), p. 15, and [39], p. 27",
+        "scope": "Lacoin assumes equal means and compares nonnegative convex functions. Subtract a supporting affine function from an integrable convex function to make it nonnegative. Conversely, approximate a nonnegative convex function from below by successive maxima of zero and supporting lines at a dense sequence of points. Each maximum is integrable for both laws. Monotone convergence gives the comparison even for infinite expectations.",
+        "version_note": "The two equations were renumbered. The lemmas illustrate the use of this order for polymers.",
+        "read_url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+        "earlier_locator": "§5.2, (30)–(31) and Lemmas 5.1–5.2, pp. 16–17",
+        "earlier_version": "arXiv 2505.13382v2",
+        "earlier_url": "https://arxiv.org/pdf/2505.13382v2"
+      }
+    ],
+    "relationship": "For laws with finite first moments, compare the two means and the expected excesses above each real threshold. Lacoin uses this criterion for polymer weights.",
+    "featured": false,
+    "search_filters": []
+  }
+}

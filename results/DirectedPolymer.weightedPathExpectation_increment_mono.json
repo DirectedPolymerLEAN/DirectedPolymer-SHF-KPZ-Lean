@@ -1,0 +1,206 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weightedPathExpectation_increment_mono",
+  "kind": "theorem",
+  "title": "Monotonicity of the mean absolute change in weighted path expectations",
+  "group": "Replacing the initial increments",
+  "search_terms": [
+    "Replacing the initial increments",
+    "invariance principle",
+    "A3",
+    "Theorem 17.10",
+    "[DP, Theorem 17.10]",
+    "Comparing the change in two weighted path expectations",
+    "Monotonicity of the mean absolute change in weighted path expectations"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.weightedPathExpectation_increment_mono",
+  "statement": "For independent nonnegative mean-one site weights and measurable functions 0 ≤ F ≤ G with G integrable under the reference law, compare weighted expectations at m ≤ N. The expected absolute change for F is at most that for G.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step."
+  ],
+  "assumptions": "Use independent nonnegative, integrable site weights of mean one. Check the measurability and bounds on the functions of the path in the statement.",
+  "qualifications": [
+    "The expectations here are weighted integrals under the reference law. They have not been divided by the partition function."
+  ],
+  "declaration": "theorem weightedPathExpectation_increment_mono : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (w : (ℕ+ × LatticeSite d) → Ω → ℝ) (hIndep : iIndepFun w P)\n  (hInt : ∀ j, Integrable (w j) P) (hPos : ∀ j, ∀ᵐ η ∂P, 0 ≤ w j η)\n  (hMean : ∀ j, (∫ η, w j η ∂P) = 1) (x : LatticeSite d)\n  (m N : ℕ) (hmN : m ≤ N)\n  (F G : (ℕ → LatticeSite d) → ℝ) (hF : Measurable F) (hG : Measurable G)\n  (h0 : ∀ b, 0 ≤ F b) (hFG : ∀ b, F b ≤ G b)\n  (hIntG : Integrable G (referenceWalkIncrementLaw p)),\n  let W := fun η n f => weightedPathExpectation p (fun j => w j η) x n f\n  (∫ η, |W η N F - W η m F| ∂P) ≤ ∫ η, |W η N G - W η m G| ∂P\n)",
+  "examples": [],
+  "proof_idea": "Fix the early weights. The event that the weighted expectation of F does not decrease is increasing in the later weights. By positive association, the change for G − F has nonnegative integral over this event. Thus the expected positive part of the change for F is at most that for G. Both changes have mean zero, so doubling gives the comparison of mean absolute changes.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Lacoin · Berger · Comets and Yoshida",
+      "work": "Transferring reference walk limits",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Q. Berger",
+          "title": "Random polymers in random environment: an introduction to disordered systems",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "work_id": "16"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The product correlation estimate uses the general Harris inequality retained from Critical2DKPZ, with earlier Lattice-Probability credit to Ahmed Bou-Rabee and the formal-math contributors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "29f262b2592484571fbb97b79dc19d4765f10b51934af17a6ef0550f5a70d5d2",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c46886209af0f08126e2f30bf20f684fc413573bbbd5080f33001f9f6cf5aa29"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weightedPathExpectation_increment_mono.md",
+    "html": "results/DirectedPolymer.weightedPathExpectation_increment_mono.html",
+    "json": "results/DirectedPolymer.weightedPathExpectation_increment_mono.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.integrable_weightedPathExpectation_and_integral",
+    "DirectedPolymer.weightedPathExpectation_one_and_polymerExpectation_cylinder",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InvariancePrinciple.A3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "29f262b2592484571fbb97b79dc19d4765f10b51934af17a6ef0550f5a70d5d2",
+    "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
+    "citations": [
+      {
+        "work": "43",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "§2.1, Lemma 2.1, (2.1)–(2.5), p. 4, and reference [9], p. 6",
+        "scope": "Lacoin takes the dominating function equal to one. Positive association after conditioning on the earlier layers compares the change for a function with that for the constant one. Here the dominating function can be any nonnegative integrable function. Its difference from the smaller function replaces the complement in the proof.",
+        "version_note": "The journal gives the conditional correlation step in (2.5) on p. 4.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§2.1, Lemma 2.1, (3)–(4), p. 3"
+      },
+      {
+        "work": "16",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "Theorem 2.24 and Lemma 2.25",
+        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use independent nonnegative, integrable site weights of mean one. Check the measurability and bounds on the functions of the path in the statement. For independent nonnegative mean-one site weights and measurable functions 0 ≤ F ≤ G with G integrable under the reference law, compare weighted expectations at m ≤ N. The expected absolute change for F is at most that for G.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weightedPathExpectation_increment_mono.html",
+    "json": "../maps/DirectedPolymer.weightedPathExpectation_increment_mono.json",
+    "md": "../maps/DirectedPolymer.weightedPathExpectation_increment_mono.md"
+  },
+  "number": "17.10",
+  "reference": "Theorem 17.10",
+  "topic_number": 17,
+  "ordinal": 10,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weightedPathExpectation_increment_mono.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weightedPathExpectation_increment_mono",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.10",
+    "title": "Monotonicity of the mean absolute change in weighted path expectations",
+    "reference": "Theorem 17.10",
+    "citation": "[DP, Theorem 17.10]",
+    "citation_latex": "\\cite[Theorem~17.10]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.10",
+    "reference": "Theorem 17.10",
+    "lean_name": "DirectedPolymer.weightedPathExpectation_increment_mono",
+    "title": "Monotonicity of the mean absolute change in weighted path expectations",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.weightedPathExpectation_increment_mono.md",
+      "html": "results/DirectedPolymer.weightedPathExpectation_increment_mono.html",
+      "json": "results/DirectedPolymer.weightedPathExpectation_increment_mono.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "method"
+    ],
+    "summary": "The comparison with Lacoin and Berger uses replacement of initial increments. The passage from a weighted path expectation to a normalized one needs its own bound.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "43",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "§2.1, Lemma 2.1, (2.1)–(2.5), p. 4, and reference [9], p. 6",
+        "scope": "Lacoin takes the dominating function equal to one. Positive association after conditioning on the earlier layers compares the change for a function with that for the constant one. Here the dominating function can be any nonnegative integrable function. Its difference from the smaller function replaces the complement in the proof.",
+        "version_note": "The journal gives the conditional correlation step in (2.5) on p. 4.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§2.1, Lemma 2.1, (3)–(4), p. 3"
+      },
+      {
+        "work": "16",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "Theorem 2.24 and Lemma 2.25",
+        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+      }
+    ],
+    "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
+    "featured": false,
+    "search_filters": []
+  }
+}

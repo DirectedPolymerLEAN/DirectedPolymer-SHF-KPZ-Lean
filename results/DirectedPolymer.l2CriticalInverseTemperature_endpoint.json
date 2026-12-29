@@ -1,0 +1,225 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.l2CriticalInverseTemperature_endpoint",
+  "kind": "theorem",
+  "title": "Collision bound at the second-moment threshold",
+  "group": "Comparing the two critical inverse temperatures",
+  "search_terms": [
+    "second moment criterion",
+    "second moment",
+    "second moments",
+    "L2 criterion",
+    "sharp second moment",
+    "σ(β)²",
+    "σ(β)² G",
+    "second moment threshold",
+    "L2 critical point",
+    "finite second moment threshold",
+    "critical inverse temperature",
+    "critical point",
+    "phase boundary",
+    "equality",
+    "beta 2",
+    "beta_2",
+    "Comparing the two critical inverse temperatures",
+    "Theorem 5.3",
+    "[DP, Theorem 5.3]",
+    "What holds at a finite second-moment threshold",
+    "Collision bound at the second-moment threshold"
+  ],
+  "recommended_import": "DirectedPolymer.FreeEnergyAndL2",
+  "lookup": "import DirectedPolymer.FreeEnergyAndL2\n#check DirectedPolymer.l2CriticalInverseTemperature_endpoint",
+  "statement": "If β₂ is finite, the exponential moment at 2β₂ is finite and σ(β₂)² G ≤ 1. If, in addition, β₂ > 0 and E[exp(aω)] is finite for some a > 2β₂, then σ(β₂)² G = 1.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂.",
+    "For two independent copies of the reference walk, rⱼ is the probability of a meeting at time j. G sums rⱼ over j ≥ 1 and excludes time zero. The variance of Y is σ(β)²."
+  ],
+  "assumptions": "The variance σ(β)² may be infinite. The second-moment and weak-disorder thresholds β₂ and β_(c) refer to nonnegative inverse temperatures. G counts meetings after time zero.",
+  "qualifications": [
+    "The additional moment is sufficient for equality. This theorem makes no claim about its necessity."
+  ],
+  "declaration": "theorem l2CriticalInverseTemperature_endpoint : (\n∀ {d : ℕ+}\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hβ : 0 ≤ β) (hc : ENNReal.ofReal β = l2CriticalInverseTemperature p ν),\n  Integrable (fun r : ℝ => Real.exp (2 * β * r)) ν ∧\n  ∃ hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν,\n    let ρ := normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p\n    ρ ≤ 1 ∧\n    (0 < β → (∃ a : ℝ, 2 * β < a ∧ Integrable (fun r : ℝ => Real.exp (a * r)) ν) →\n      ρ = 1)\n)",
+  "examples": [],
+  "proof_idea": "At a positive finite threshold, use the variance at half the threshold to normalize the weight at the threshold. Fatou’s lemma applied to squared centered weights from below gives the product bound and finiteness at twice the threshold. At zero the weight is constant. A moment beyond twice a positive threshold permits continuity on the right. A strict inequality would then persist above the supremum.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proofs combine the library’s phase, second-moment and free-energy results. The source notes record the earlier companion arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "2e2f3a90d23cc02967fd8da62bec67c98020213ec7d36fbcf896384ed7311a45",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "cb86dd8eda26fab0d6f52a13337ed680c694be3df8d6dc015eccd3abf37e0e7a"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.l2CriticalInverseTemperature_endpoint.md",
+    "html": "results/DirectedPolymer.l2CriticalInverseTemperature_endpoint.html",
+    "json": "results/DirectedPolymer.l2CriticalInverseTemperature_endpoint.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.strongDisorder_of_criticalInverseTemperature_lt",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "DirectedPolymer.l2CriticalInverseTemperature",
+    "DirectedPolymer.variance_mul_collisionGreenFunction_lt_one_of_lt_l2CriticalInverseTemperature",
+    "DirectedPolymer.one_lt_variance_mul_collisionGreenFunction_of_l2CriticalInverseTemperature_lt",
+    "DirectedPolymer.l2CriticalInverseTemperature_eq_sSup_of_bounded_second_moments",
+    "DirectedPolymer.criticalInverseTemperature",
+    "DirectedPolymer.criticalInverseTemperatures_pos_of_three_le_supportAffineDimension"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FreeEnergyAndL2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FreeEnergyAndL2.B8",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "2e2f3a90d23cc02967fd8da62bec67c98020213ec7d36fbcf896384ed7311a45",
+    "relationship": "At a finite threshold the library proves finiteness of the exponential moment at twice the threshold and a product at most one. Equality is guaranteed at a positive threshold if a moment exists beyond twice that value.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94",
+        "scope": "Junk and Lacoin use all exponential moments and normalize the variance in (2)–(3). Their definition (4) uses a non-strict inequality. The weaker assumption (9) concerns Theorem 2.9. At a finite threshold the library proves finiteness of the exponential moment at twice the threshold and a product at most one. Equality is guaranteed at a positive threshold if a moment exists beyond twice that value.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem A, (1.4), p. 1748, and Theorem 3.2(a), (3.9)–(3.11), pp. 1753–1754",
+        "scope": "Comets and Yoshida treat simple symmetric walk. Their weak-disorder threshold and the sufficient second-moment criterion play different roles. The behavior at the boundary of a finite exponential moment domain requires a separate argument.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The variance σ(β)² may be infinite. The second-moment and weak-disorder thresholds β₂ and β_(c) refer to nonnegative inverse temperatures. G counts meetings after time zero. If β₂ is finite, the exponential moment at 2β₂ is finite and σ(β₂)² G ≤ 1. If, in addition, β₂ > 0 and E[exp(aω)] is finite for some a > 2β₂, then σ(β₂)² G = 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.l2CriticalInverseTemperature_endpoint.html",
+    "json": "../maps/DirectedPolymer.l2CriticalInverseTemperature_endpoint.json",
+    "md": "../maps/DirectedPolymer.l2CriticalInverseTemperature_endpoint.md"
+  },
+  "number": "5.3",
+  "reference": "Theorem 5.3",
+  "topic_number": 5,
+  "ordinal": 3,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.l2CriticalInverseTemperature_endpoint.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.l2CriticalInverseTemperature_endpoint",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.3",
+    "title": "Collision bound at the second-moment threshold",
+    "reference": "Theorem 5.3",
+    "citation": "[DP, Theorem 5.3]",
+    "citation_latex": "\\cite[Theorem~5.3]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.3",
+    "reference": "Theorem 5.3",
+    "lean_name": "DirectedPolymer.l2CriticalInverseTemperature_endpoint",
+    "title": "Collision bound at the second-moment threshold",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.l2CriticalInverseTemperature_endpoint.md",
+      "html": "results/DirectedPolymer.l2CriticalInverseTemperature_endpoint.html",
+      "json": "results/DirectedPolymer.l2CriticalInverseTemperature_endpoint.json"
+    },
+    "recommended_import": "DirectedPolymer.FreeEnergyAndL2",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "The non-strict inequality defining the threshold requires care at an endpoint of the exponential moment domain. The strict condition below the threshold has the same supremum.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94",
+        "scope": "Junk and Lacoin use all exponential moments and normalize the variance in (2)–(3). Their definition (4) uses a non-strict inequality. The weaker assumption (9) concerns Theorem 2.9. At a finite threshold the library proves finiteness of the exponential moment at twice the threshold and a product at most one. Equality is guaranteed at a positive threshold if a moment exists beyond twice that value.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem A, (1.4), p. 1748, and Theorem 3.2(a), (3.9)–(3.11), pp. 1753–1754",
+        "scope": "Comets and Yoshida treat simple symmetric walk. Their weak-disorder threshold and the sufficient second-moment criterion play different roles. The behavior at the boundary of a finite exponential moment domain requires a separate argument.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "At a finite threshold the library proves finiteness of the exponential moment at twice the threshold and a product at most one. Equality is guaranteed at a positive threshold if a moment exists beyond twice that value.",
+    "featured": false,
+    "search_filters": []
+  }
+}

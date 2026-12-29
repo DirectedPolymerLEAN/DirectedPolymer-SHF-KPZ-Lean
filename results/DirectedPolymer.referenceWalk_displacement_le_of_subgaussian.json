@@ -1,0 +1,226 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalk_displacement_le_of_subgaussian",
+  "kind": "theorem",
+  "title": "Exponential bound for displacement between two times",
+  "group": "Subgaussian displacements and distant cells",
+  "search_terms": [
+    "Subgaussian displacements and distant cells",
+    "Theorem 2.28",
+    "[DP, Theorem 2.28]",
+    "Exponential bound for displacement between two times"
+  ],
+  "recommended_import": "DirectedPolymer.WalkBounds",
+  "lookup": "import DirectedPolymer.WalkBounds\n#check DirectedPolymer.referenceWalk_displacement_le_of_subgaussian",
+  "statement": "Distance between two sites means the largest absolute difference between their corresponding coordinates. Suppose each step coordinate satisfies the subgaussian bound with the same c > 0. For every r ≥ 0 the probability that the distance from Sᵢ to Sⱼ is at least r is at most 2d exp(−r²/(2c(j − i))).",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For a statement about simple symmetric walk the increments choose uniformly among the nearest neighbours."
+  ],
+  "assumptions": "Use i < j for displacements. A common parameter c means E[exp(tX)] ≤ exp(ct²/2) for every real t and every coordinate X. In the cell estimates the duration is at most the square of the side length.",
+  "qualifications": [
+    "In the tail over cells, take the supremum over starting sites separately for each destination cell before summing."
+  ],
+  "declaration": "theorem referenceWalk_displacement_le_of_subgaussian : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (c : ℝ≥0) (hc : 0 < c)\n  (hSub : ∀ b : Fin d.val,\n    HasSubgaussianMGF (fun z : LatticeSite d => (z b : ℝ)) c p.toMeasure)\n  (m n : ℕ) (x : LatticeSite d) (i j : Set.Icc m n) (hij : i.val < j.val)\n  (r : ℝ) (hr : 0 ≤ r),\n  let μ := Measure.pi (fun _ : Fin (n - m) => p.toMeasure)\n  μ.real {a | r ≤ ‖pathPosition m n x a j - pathPosition m n x a i‖} ≤\n    2 * (d.val : ℝ) *\n      Real.exp (-(r ^ 2) / (2 * (c : ℝ) * ((j.val - i.val : ℕ) : ℝ)))\n)",
+  "examples": [],
+  "proof_idea": "Add the subgaussian parameters for independent steps in one coordinate. Bound each of the two tails at the terminal time and sum over coordinates.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    },
+    {
+      "authors": "S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon",
+      "work": "Time-uniform Chernoff bounds via nonnegative supermartingales",
+      "location": "Probability Surveys 17 (2020) · Definition 1, p. 265, Lemma 1 (2.11)–(2.12), p. 270, Fact 1(a) and Lemma 3(c), p. 281, proof of Lemma 1, p. 298",
+      "scope": "Ville’s inequality bounds the chance that a nonnegative supermartingale ever reaches a given threshold. An exponential supermartingale yields the one-coordinate crossing bound. The two signs and d coordinates account for the prefactor 2d. At a fixed time a direct exponential estimate suffices. For a single bounded centered coordinate, use the bounded-increment estimate in Lemma 3(c). The distance between cells and the summation over offsets are separate steps.",
+      "review": "Journal and arXiv v9 compared",
+      "references": [
+        {
+          "authors": "Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon",
+          "title": "Time-uniform Chernoff bounds via nonnegative supermartingales (journal text)",
+          "url": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf#page=14",
+          "work_id": "13"
+        },
+        {
+          "authors": "Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon",
+          "title": "Time-uniform Chernoff bounds via nonnegative supermartingales (arXiv v9)",
+          "url": "https://arxiv.org/pdf/1808.03204v9#page=15",
+          "work_id": "13"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These proofs use the library’s walk estimates and Mathlib probability inequalities. The weighted threshold combines two library comparisons.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "2f3f58c2227a1066454eabccb7f224a615ddd5b0d8d9d882b57de6fec7c65bad",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "90b0cc30001951bf120c42938b0b43f9494d016af99d14cc854b359ea24a5723"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.md",
+    "html": "results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.html",
+    "json": "results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.json"
+  },
+  "topic": "Random walks and collisions",
+  "related": [
+    "DirectedPolymer.referenceWalkTransitionProbability_gaussian_upper",
+    "DirectedPolymer.coarseLatticeCell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction",
+    "DirectedPolymer.simpleSymmetricStepDistribution_hasSubgaussianMGF"
+  ],
+  "available_imports": [
+    "DirectedPolymer.WalkBounds"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.WalkBounds.SubgaussianDisplacement",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "2f3f58c2227a1066454eabccb7f224a615ddd5b0d8d9d882b57de6fec7c65bad",
+    "relationship": "The fixed-time estimate uses the exponential moment of a sum. Only independence over time is needed.",
+    "citations": [
+      {
+        "work": "13",
+        "role": "Fixed-time exponential bound",
+        "version": "journal",
+        "locator": "Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281",
+        "scope": "Apply the exponential estimate at the terminal time to each signed coordinate. Independence over steps allows the subgaussian parameters to add. The library uses a fixed-time tail bound directly.",
+        "version_note": "The journal appeared in 2020. The second location refers to the later arXiv v9. The relevant statements agree. PDF page numbers in v9 are one higher than its internal numbers.",
+        "earlier_version": "arXiv 1808.03204v9",
+        "earlier_locator": "Definition 1 (2.1), (2.12) and Fact 1(a), internal pp. 8, 14 and 24, PDF pp. 9, 15 and 25",
+        "earlier_url": "https://arxiv.org/pdf/1808.03204v9",
+        "read_medium": "Published PDF",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf"
+      },
+      {
+        "work": "15",
+        "role": "Application to distant cells",
+        "version": "journal",
+        "locator": "(3.14), p. 480, and (4.23), p. 486",
+        "scope": "Lacoin uses simple random walk to control distant cells. The library proves a separate two-time displacement bound by testing each coordinate in both directions and taking a union bound. No maximum over intermediate times is taken.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(3.14), p. 10, and (4.23), p. 15",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use i < j for displacements. A common parameter c means E[exp(tX)] ≤ exp(ct²/2) for every real t and every coordinate X. In the cell estimates the duration is at most the square of the side length. Distance between two sites means the largest absolute difference between their corresponding coordinates. Suppose each step coordinate satisfies the subgaussian bound with the same c > 0. For every r ≥ 0 the probability that the distance from Sᵢ to Sⱼ is at least r is at most 2d exp(−r²/(2c(j − i))).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.html",
+    "json": "../maps/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.json",
+    "md": "../maps/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.md"
+  },
+  "number": "2.28",
+  "reference": "Theorem 2.28",
+  "topic_number": 2,
+  "ordinal": 28,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalk_displacement_le_of_subgaussian",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "2.28",
+    "title": "Exponential bound for displacement between two times",
+    "reference": "Theorem 2.28",
+    "citation": "[DP, Theorem 2.28]",
+    "citation_latex": "\\cite[Theorem~2.28]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "2.28",
+    "reference": "Theorem 2.28",
+    "lean_name": "DirectedPolymer.referenceWalk_displacement_le_of_subgaussian",
+    "title": "Exponential bound for displacement between two times",
+    "topic": "Random walks and collisions",
+    "pages": {
+      "md": "results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.md",
+      "html": "results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.html",
+      "json": "results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.json"
+    },
+    "recommended_import": "DirectedPolymer.WalkBounds",
+    "categories": [
+      "method"
+    ],
+    "summary": "Exponential bounds for the increments give a fixed-time estimate. Controlling a maximum over time additionally uses the martingale argument.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "13",
+        "role": "Fixed-time exponential bound",
+        "version": "journal",
+        "locator": "Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281",
+        "scope": "Apply the exponential estimate at the terminal time to each signed coordinate. Independence over steps allows the subgaussian parameters to add. The library uses a fixed-time tail bound directly.",
+        "version_note": "The journal appeared in 2020. The second location refers to the later arXiv v9. The relevant statements agree. PDF page numbers in v9 are one higher than its internal numbers.",
+        "earlier_version": "arXiv 1808.03204v9",
+        "earlier_locator": "Definition 1 (2.1), (2.12) and Fact 1(a), internal pp. 8, 14 and 24, PDF pp. 9, 15 and 25",
+        "earlier_url": "https://arxiv.org/pdf/1808.03204v9",
+        "read_medium": "Published PDF",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf"
+      },
+      {
+        "work": "15",
+        "role": "Application to distant cells",
+        "version": "journal",
+        "locator": "(3.14), p. 480, and (4.23), p. 486",
+        "scope": "Lacoin uses simple random walk to control distant cells. The library proves a separate two-time displacement bound by testing each coordinate in both directions and taking a union bound. No maximum over intermediate times is taken.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(3.14), p. 10, and (4.23), p. 15",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "The fixed-time estimate uses the exponential moment of a sum. Only independence over time is needed.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.le_div_one_sub_of_finite_block_recursion",
+  "kind": "theorem",
+  "title": "Uniform bound for a delayed recursion",
+  "group": "Uniform recursive estimates",
+  "search_terms": [
+    "Uniform recursive estimates",
+    "Theorem 7.11",
+    "[DP, Theorem 7.11]",
+    "Uniform bound for a delayed recursion"
+  ],
+  "recommended_import": "DirectedPolymer.FractionalMoments",
+  "lookup": "import DirectedPolymer.FractionalMoments\n#check DirectedPolymer.le_div_one_sub_of_finite_block_recursion",
+  "statement": "Suppose the first L terms are at most B ≥ 0, where L is a positive integer. For n ≥ L suppose the nth term is at most B plus ρ times the maximum of the terms indexed from 0 to n − L, where 0 ≤ ρ < 1. Every term is then at most B/(1 − ρ).",
+  "setting": [
+    "Use the scalar type and summability assumptions of the displayed Lean declaration. A sum over a finite set and a series have different hypotheses."
+  ],
+  "assumptions": "Index time by nonnegative integers and take a nonnegative forcing bound. The coefficient controlling the previous values must be strictly less than one.",
+  "qualifications": [
+    "One recursion sums weighted earlier values. The other takes a maximum after a prescribed delay."
+  ],
+  "declaration": "theorem le_div_one_sub_of_finite_block_recursion : (\n∀ (a : ℕ → ℝ) (L : ℕ) (B ρ : ℝ),\n  0 < L → 0 ≤ B → 0 ≤ ρ → ρ < 1 →\n  (∀ n, n < L → a n ≤ B) →\n  (∀ n, L ≤ n →\n    a n ≤ B + ρ *\n      (Finset.range (n - L + 1)).sup'\n        (Finset.nonempty_range_add_one (n := n - L)) a) →\n  ∀ n, a n ≤ B / (1 - ρ)\n)",
+  "examples": [],
+  "proof_idea": "The proposed bound dominates the initial values. After the delay every term in the maximum has an earlier index. Replacing that maximum by the proposed bound leaves the bound unchanged in the recursion.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    },
+    {
+      "authors": "S. P. Lalley",
+      "work": "Renewal Theory",
+      "location": "University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "scope": "The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "S. P. Lalley",
+          "title": "Renewal Theory",
+          "url": "https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6",
+          "work_id": "22"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proofs use earlier results on paths, fractional moments, changes of measure and sums in Mathlib. The short-block deduction uses the library’s construction along a distinguished path.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "08bbbb7c2ddeb4334c06f01ac6ff5bf5f76385805a4efb6079c4253e3f36a76d",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "6db86793b632e9f1ebc306f3c076b1f26d1b1faa222f67d622cdd14441641638"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.md",
+    "html": "results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.html",
+    "json": "results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.le_of_renewal_convolution_inequalities",
+    "DirectedPolymer.sum_range_le_of_renewal_convolution_inequality",
+    "DirectedPolymer.le_div_one_sub_tsum_of_renewal_convolution_inequality"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FractionalMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FractionalMoments.FiniteBlockBound",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "08bbbb7c2ddeb4334c06f01ac6ff5bf5f76385805a4efb6079c4253e3f36a76d",
+    "relationship": "Compare the contraction in Birkner and Sun, (4.8)–(4.9). Bound the convolution by the running maximum times its total mass. In the delayed version first bound the initial segment. The sequence itself need not be nonnegative.",
+    "citations": [
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429",
+        "scope": "The contraction argument can be adapted to a nonnegative summable kernel with mass below one.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Index time by nonnegative integers and take a nonnegative forcing bound. The coefficient controlling the previous values must be strictly less than one. Suppose the first L terms are at most B ≥ 0, where L is a positive integer. For n ≥ L suppose the nth term is at most B plus ρ times the maximum of the terms indexed from 0 to n − L, where 0 ≤ ρ < 1. Every term is then at most B/(1 − ρ).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.html",
+    "json": "../maps/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.json",
+    "md": "../maps/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.md"
+  },
+  "number": "7.11",
+  "reference": "Theorem 7.11",
+  "topic_number": 7,
+  "ordinal": 11,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.le_div_one_sub_of_finite_block_recursion",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.11",
+    "title": "Uniform bound for a delayed recursion",
+    "reference": "Theorem 7.11",
+    "citation": "[DP, Theorem 7.11]",
+    "citation_latex": "\\cite[Theorem~7.11]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "7.11",
+    "reference": "Theorem 7.11",
+    "lean_name": "DirectedPolymer.le_div_one_sub_of_finite_block_recursion",
+    "title": "Uniform bound for a delayed recursion",
+    "topic": "Changes of measure and coarse graining",
+    "pages": {
+      "md": "results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.md",
+      "html": "results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.html",
+      "json": "results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.json"
+    },
+    "recommended_import": "DirectedPolymer.FractionalMoments",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "The convolution is bounded using the running maximum and the total kernel mass. In the delayed recursion the initial segment is bounded separately.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429",
+        "scope": "The contraction argument can be adapted to a nonnegative summable kernel with mass below one.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "relationship": "Compare the contraction in Birkner and Sun, (4.8)–(4.9). Bound the convolution by the running maximum times its total mass. In the delayed version first bound the initial segment. The sequence itself need not be nonnegative.",
+    "featured": false,
+    "search_filters": []
+  }
+}

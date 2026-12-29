@@ -1,0 +1,286 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment",
+  "kind": "theorem",
+  "title": "Second moment from the collision count",
+  "group": "Two walks in one environment",
+  "search_terms": [
+    "two replica identity",
+    "square of partition function",
+    "collision local time formula",
+    "Two walks in one environment",
+    "Theorem 4.10",
+    "[DP, Theorem 4.10]",
+    "Two paths in the same environment",
+    "Second moment from the collision count"
+  ],
+  "recommended_import": "DirectedPolymer.CollisionSecondMoments",
+  "lookup": "import DirectedPolymer.CollisionSecondMoments\n#check DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment",
+  "statement": "The second moment equals the expectation over the two walks of (1 + σ(β)²) raised to the number of meetings in steps 1 through n − m. Both sides may be infinite.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite.",
+    "Here m and n are times. Use the walk average of the product of Y over the n − m arrivals, with a free endpoint. L counts meetings at strictly positive steps up to the given duration."
+  ],
+  "assumptions": "Fix 0 ≤ m ≤ n and x. Require measurability of every field coordinate.",
+  "qualifications": [
+    "The reference paths start together. An empty interval contributes one. The literature comparisons use more restrictive moment or walk assumptions.",
+    "For m = n the product is empty. For m < n, the first weight is at time m + 1."
+  ],
+  "declaration": "theorem normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment : (\n∀ {d : ℕ+} {Ω : Type*} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hMeas : ∀ j, Measurable (ω j))\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d),\n  (∫⁻ η, (normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) m n hmn x) ^ 2 ∂P) =\n    ∑' a : PathIncrements d (n - m), ∑' b : PathIncrements d (n - m),\n      referencePathProbability p a * referencePathProbability p b *\n        (1 + normalizedDisorderWeightVariance ν β hExp) ^\n          pathCollisionLocalTime (n - m) a b\n)",
+  "examples": [],
+  "proof_idea": "Expand the square with two independent paths. Distinct sites contribute one on average. At each meeting the factor is E[Y²].",
+  "construction": null,
+  "comparison": "Choice of convention",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "Q. Berger",
+      "work": "Random polymers in random environment: an introduction to disordered systems",
+      "location": "Lecture notes dated 16 April 2026 · pp. 44–45 · proof of Proposition 3.2, (3.4)",
+      "scope": "Background only. In the expansion of the square, each of the two normalized path factors contributes one copy of λ(β) per step. Read the single subtraction in the exponential in (3.4) with care. The meeting factor requires subtracting 2λ(β) in total per step. The comparison here relies on the direct two-path calculation.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Q. Berger",
+          "title": "Random polymers in random environment: an introduction to disordered systems",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=48",
+          "work_id": "16"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The collision identities and two-path integration are part of the library’s own development. The geometric estimate is reused in the sharp criterion.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "bc93eb96859f0b7f6a85a12c8eec9bc30104e45334536792e57ada633faec651",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "6ded18f1f1e7b1ffc939e8278f64a8b5e4dcdc27d71605858ca9f0cf4dabeaa8"
+  },
+  "related": [
+    "DirectedPolymer.pathCollisionLocalTime",
+    "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+    "DirectedPolymer.referenceWalk_collision_moment_monotone_and_iSup",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CollisionSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CollisionSecondMoments.PartitionFunctionSecondMoment",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "bc93eb96859f0b7f6a85a12c8eec9bc30104e45334536792e57ada633faec651",
+    "relationship": "Two independent walks use the same field. At each common arrival the environment average gives the second moment of one normalized weight. Comets and Liu credit the calculation to Bolthausen. Their convention counts the initial meeting. The library starts at the first arrival.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Published identity",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Take the real-parameter case of the complex second-moment calculation. The environment average produces one factor per meeting at times 1 through n. The simple walk and moment assumptions are stronger than those used here.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=20"
+      },
+      {
+        "work": "48",
+        "role": "Earlier proof",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "For simple symmetric walk in dimension greater than two, sum the contributions of selected meetings. If p is the probability of a positive return, then G = p/(1 − p). Their sufficient condition becomes σ(β)² G < 1. This proves sufficiency in their model."
+      },
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "(7)–(10) and the display after (10), pp. 3–4"
+      },
+      {
+        "work": "16",
+        "role": "Expository comparison",
+        "version": "other",
+        "locator": "Proposition 3.2 and (3.4), p. 44. Continuation on p. 45",
+        "scope": "Use the variance in the proposition. Equation (3.4) prints a single subtraction of the log moment, but both paths have been normalized. The exponent is λ(2β) − 2λ(β). The geometric law at the top of p. 45 requires transience, even though the line repeats the recurrent case.",
+        "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=48"
+      },
+      {
+        "work": "49",
+        "via": "8",
+        "locator": "§1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335",
+        "version": "indirect",
+        "role": "Historical lead",
+        "scope": "Comets and Liu credit the calculation with two independent walks to Bolthausen. They count times 0 through n − 1. Here only positive arrival times count and the second moment may be infinite."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "earlier questions": "The journal convention is verified. Check Bolthausen’s original statement and hypotheses."
+    },
+    "origin": "Two independent walks use the same field. At each common arrival the environment average gives the second moment of one normalized weight. Comets and Liu credit the calculation to Bolthausen. Their convention counts the initial meeting. The library starts at the first arrival.",
+    "direct_source": "Comets and Yoshida give the positive-time calculation. Comets and Liu give the related initial-time convention. Earlier method credit to Bolthausen through Comets and Liu.",
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Fix 0 ≤ m ≤ n and x. Require measurability of every field coordinate. The second moment equals the expectation over the two walks of (1 + σ(β)²) raised to the number of meetings in steps 1 through n − m. Both sides may be infinite.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.md"
+  },
+  "number": "4.10",
+  "reference": "Theorem 4.10",
+  "topic_number": 4,
+  "ordinal": 10,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.10",
+    "title": "Second moment from the collision count",
+    "reference": "Theorem 4.10",
+    "citation": "[DP, Theorem 4.10]",
+    "citation_latex": "\\cite[Theorem~4.10]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.10",
+    "reference": "Theorem 4.10",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment",
+    "title": "Second moment from the collision count",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.json"
+    },
+    "recommended_import": "DirectedPolymer.CollisionSecondMoments",
+    "categories": [
+      "convention"
+    ],
+    "summary": "The two-walk calculation begins at the first arrival. Counting an additional initial weight, as in Comets and Liu, changes the second moment.",
+    "status": "open",
+    "questions": {
+      "earlier questions": "The journal convention is verified. Check Bolthausen’s original statement and hypotheses."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "Published identity",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Take the real-parameter case of the complex second-moment calculation. The environment average produces one factor per meeting at times 1 through n. The simple walk and moment assumptions are stronger than those used here.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf#page=20"
+      },
+      {
+        "work": "48",
+        "role": "Earlier proof",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "For simple symmetric walk in dimension greater than two, sum the contributions of selected meetings. If p is the probability of a positive return, then G = p/(1 − p). Their sufficient condition becomes σ(β)² G < 1. This proves sufficiency in their model."
+      },
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "(7)–(10) and the display after (10), pp. 3–4"
+      },
+      {
+        "work": "16",
+        "role": "Expository comparison",
+        "version": "other",
+        "locator": "Proposition 3.2 and (3.4), p. 44. Continuation on p. 45",
+        "scope": "Use the variance in the proposition. Equation (3.4) prints a single subtraction of the log moment, but both paths have been normalized. The exponent is λ(2β) − 2λ(β). The geometric law at the top of p. 45 requires transience, even though the line repeats the recurrent case.",
+        "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=48"
+      },
+      {
+        "work": "49",
+        "via": "8",
+        "locator": "§1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335",
+        "version": "indirect",
+        "role": "Historical lead",
+        "scope": "Comets and Liu credit the calculation with two independent walks to Bolthausen. They count times 0 through n − 1. Here only positive arrival times count and the second moment may be infinite."
+      }
+    ],
+    "relationship": "Two independent walks use the same field. At each common arrival the environment average gives the second moment of one normalized weight. Comets and Liu credit the calculation to Bolthausen. Their convention counts the initial meeting. The library starts at the first arrival.",
+    "featured": false,
+    "search_filters": []
+  }
+}

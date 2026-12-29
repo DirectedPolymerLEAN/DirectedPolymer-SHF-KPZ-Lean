@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.HasPolynomialChaos.moments",
+  "kind": "theorem",
+  "title": "Mean and second moment from the coefficients",
+  "group": "Expansions and orthogonality",
+  "search_terms": [
+    "Expansions and orthogonality",
+    "polynomial chaos",
+    "PC1_3",
+    "Theorem 18.7",
+    "[DP, Theorem 18.7]",
+    "Mean and second moment from the coefficients"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_3",
+  "lookup": "import DirectedPolymer.Frozen.PolynomialChaos.PC1_3\n#check DirectedPolymer.HasPolynomialChaos.moments",
+  "statement": "The mean equals the empty-set coefficient. The second moment is the sum of the weighted squares of the coefficients. Removing the empty set gives the variance. Each square is weighted by the product of the coordinate variances over its set.",
+  "setting": [
+    "A monomial is a product over a finite set of coordinates. Degree is the cardinality of that set. The empty product is one."
+  ],
+  "assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site.",
+  "qualifications": [
+    "The series converges in mean square. A coordinate with variance zero can prevent uniqueness of its coefficient."
+  ],
+  "declaration": "theorem HasPolynomialChaos.moments : (\n∀ {ι : Type uι} {Ω : Type uΩ} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P] (ξ : ι → Ω → ℝ)\n  (hi : iIndepFun ξ P) (h₀ : ∀ i, ∫ η, ξ i η ∂P = 0)\n  (ψ : Finset ι → ℝ) (X : Ω → ℝ) (hX : HasPolynomialChaos P ξ ψ X),\n  let w := fun A => (ψ A) ^ 2 * (∏ i ∈ A, ∫ η, (ξ i η) ^ 2 ∂P)\n  (∫ η, X η ∂P) = ψ ∅ ∧\n  HasSum w (∫ η, (X η) ^ 2 ∂P) ∧\n  HasSum (fun A => if A = ∅ then 0 else w A) (Var[X; P])\n)",
+  "examples": [],
+  "proof_idea": "All nonempty monomials have mean zero. Orthogonality leaves only diagonal terms in the second moment. Pass to the mean-square limit and subtract the squared mean, which removes the empty-set contribution.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini",
+      "work": "Polynomial chaos and orthogonal expansions",
+      "location": "Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4",
+      "scope": "Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=12",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini",
+          "title": "Gaussian limits for subcritical chaos",
+          "url": "https://doi.org/10.1214/22-ejp798",
+          "work_id": "46"
+        },
+        {
+          "authors": "Francesco Caravenna, Anna Donadini",
+          "title": "Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow",
+          "url": "https://arxiv.org/pdf/2507.10379v2#page=16",
+          "work_id": "47"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The general expansion, projections and resampling use the library’s countable product and mean-square arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "c76798670987dc28a6f7a45c2aed009b910f3d70608e3739bd8d67c937091968",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "ce4c3e5c9b675ccbaee5b333d2c74fec3d18da59d593b49c7fe88e56cc0a9f6d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.HasPolynomialChaos.moments.md",
+    "html": "results/DirectedPolymer.HasPolynomialChaos.moments.html",
+    "json": "results/DirectedPolymer.HasPolynomialChaos.moments.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.exists_hasPolynomialChaos_iff",
+    "DirectedPolymer.HasPolynomialChaos.integral_mul",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_3",
+    "DirectedPolymer.PolymerChaos.PathArrivalSites",
+    "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_3",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_2",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolynomialChaos.PC1_3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "c76798670987dc28a6f7a45c2aed009b910f3d70608e3739bd8d67c937091968",
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Orthogonality and moments",
+        "version": "journal",
+        "locator": "§2.1, (2.1), p. 2, and (2.3)–(2.5), p. 3",
+        "scope": "The paper’s expansion is centered and the site variances are one. In the library the empty-set coefficient is the mean. Its square contributes to the second moment and drops out of the variance.",
+        "version_note": "The moment identity is (2.5) in both versions. Uniform integrability of the squares in (2.2) concerns the asymptotic setting.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.1) and (2.3)–(2.5), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site. The mean equals the empty-set coefficient. The second moment is the sum of the weighted squares of the coefficients. Removing the empty set gives the variance. Each square is weighted by the product of the coordinate variances over its set.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.HasPolynomialChaos.moments.html",
+    "json": "../maps/DirectedPolymer.HasPolynomialChaos.moments.json",
+    "md": "../maps/DirectedPolymer.HasPolynomialChaos.moments.md"
+  },
+  "number": "18.7",
+  "reference": "Theorem 18.7",
+  "topic_number": 18,
+  "ordinal": 7,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.HasPolynomialChaos.moments.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.HasPolynomialChaos.moments",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.7",
+    "title": "Mean and second moment from the coefficients",
+    "reference": "Theorem 18.7",
+    "citation": "[DP, Theorem 18.7]",
+    "citation_latex": "\\cite[Theorem~18.7]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.7",
+    "reference": "Theorem 18.7",
+    "lean_name": "DirectedPolymer.HasPolynomialChaos.moments",
+    "title": "Mean and second moment from the coefficients",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.HasPolynomialChaos.moments.md",
+      "html": "results/DirectedPolymer.HasPolynomialChaos.moments.html",
+      "json": "results/DirectedPolymer.HasPolynomialChaos.moments.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_3",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Orthogonality and moments",
+        "version": "journal",
+        "locator": "§2.1, (2.1), p. 2, and (2.3)–(2.5), p. 3",
+        "scope": "The paper’s expansion is centered and the site variances are one. In the library the empty-set coefficient is the mean. Its square contributes to the second moment and drops out of the variance.",
+        "version_note": "The moment identity is (2.5) in both versions. Uniform integrability of the squares in (2.2) concerns the asymptotic setting.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.1) and (2.3)–(2.5), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "featured": false,
+    "search_filters": []
+  }
+}

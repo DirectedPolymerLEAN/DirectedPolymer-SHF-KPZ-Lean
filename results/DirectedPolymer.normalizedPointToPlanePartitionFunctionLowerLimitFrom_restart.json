@@ -1,0 +1,234 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart",
+  "kind": "theorem",
+  "title": "Decomposition of the limiting partition function at an intermediate time",
+  "group": "Transition laws and initial segments",
+  "search_terms": [
+    "Transition laws and initial segments",
+    "infinite volume",
+    "A1",
+    "Theorem 16.8",
+    "[DP, Theorem 16.8]",
+    "Decomposing the limiting partition function at an intermediate time",
+    "Decomposition of the limiting partition function at an intermediate time"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart",
+  "statement": "Almost surely, simultaneously for all starts (m,x) and n ≥ m, W_(m,∞)(x) is the sum over y of the normalized point-to-point partition function to (n,y) times W_(n,∞)(y). This identity holds even without weak disorder.",
+  "setting": [
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Weak disorder is unnecessary for this decomposition.",
+  "qualifications": [
+    "For the infinite-volume polymer use weak disorder. The decomposition of the limiting partition function itself precedes division by a positive limit."
+  ],
+  "declaration": "theorem normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν),\n  ∀ᵐ η ∂P,\n    let ξ := fun j => ω j η\n    let W := normalizedPointToPlanePartitionFunctionLowerLimitFrom p ν β hExp ξ\n    ∀ (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d),\n      W m x = ∑' y : LatticeSite d,\n        normalizedPointToPointPartitionFunction p ν β hExp ξ m n hmn x y * W n y\n)",
+  "examples": [],
+  "proof_idea": "For a fixed finite terminal time, split the partition function into a sum over the walk’s possible positions at the intermediate time. Restrict this sum to finitely many sites, let the terminal time tend to infinity and then take the supremum over finite sets of sites. This bounds the sum with limiting continuation weights by the limiting partition function. Independence of the two time intervals, translation invariance and the mean-one identity for the first interval give equal finite expectations on the two sides. Hence equality holds almost surely. Shift the starting time and intersect the countably many events for the choices of times and sites.",
+  "construction": null,
+  "comparison": "Uniformity · Different setting",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida",
+      "work": "Infinite-volume polymers",
+      "location": "Comets and Yoshida, (2.3)–(2.4), p. 1751, (4.1)–(4.3), p. 1756, Proposition 4.3 and (4.7), pp. 1757–1758",
+      "scope": "The paper treats simple symmetric walk with stronger moment hypotheses. The uniform prefix estimate and the results on late meetings involve further arguments.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The construction adapts Etienne Marion’s Mathlib measurability argument for trajectory laws. The library supplies the countable path, renewal and overlap steps.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "8cc27743803979fbc83c1e479d843bbef4685692492de9ea2ea1e1e4564a546b",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "ace4155e5cf25e2f1ecdffbf7514fe4805091256982bb3737b272fca6bf9d2c6"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.json"
+  },
+  "topic": "Infinite-volume polymer measures",
+  "related": [
+    "DirectedPolymer.polymerPrefixProbability",
+    "DirectedPolymer.infiniteVolumePolymerTransitionProbability_one_step_and_sum",
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation",
+    "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InfiniteVolume.A1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8cc27743803979fbc83c1e479d843bbef4685692492de9ea2ea1e1e4564a546b",
+    "relationship": "For each fixed split, Fatou’s lemma bounds the sum of the products by the limiting partition function. The means agree by translation invariance, independence across the split, Tonelli’s theorem and the mean-one property at finite times. Both means are finite, so equality holds almost surely. Intersect the countably many events for a fixed model to obtain one event for all starting times, starting sites and splitting times.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "One-step recursion",
+        "version": "journal",
+        "locator": "(2.3)–(2.4), p. 1751, before Proposition 3.1",
+        "scope": "The finite and limiting one-step recursions hold for simple walk. Weak disorder is not needed for (2.4). With infinitely many possible intermediate sites the limiting equality needs justification. The later construction of the infinite-volume probability law has additional requirements.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "37",
+        "role": "Split at an arbitrary fixed time",
+        "version": "journal",
+        "locator": "Proof of Proposition 5.1, (5.5), p. 445",
+        "scope": "Carmona and Hu split at a fixed time for simple symmetric walk in standard Gaussian disorder under the positive-limit hypothesis. Multiplying the endpoint probabilities by the partition function through that time gives the normalized point-to-point weights. Only finitely many sites are reachable.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=15"
+      },
+      {
+        "work": "77",
+        "role": "Fixed split on a locally finite graph",
+        "version": "preprint",
+        "locator": "Assumption 1.1, p. 3, and proof of Proposition 1.2, (25)–(27), p. 14",
+        "scope": "The authors allow graphs beyond the lattice and assume all positive exponential moments. Each site has finitely many possible next sites. The limit in (26) therefore involves a finite sum at each fixed splitting time. Equation (27) uses it for the zero-one conclusion.",
+        "version_note": "Page and equation numbers refer to arXiv 2010.09503v1. The journal locations have not been checked."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "historical source": "Earlier finite sums are explicit. Priority for the simultaneous identity with arbitrary lattice increments remains unverified.",
+      "edition comparison": "The passage in Cosco, Seroussi and Zeitouni was checked in arXiv 2010.09503v1. Check the journal numbering before citing the published passage."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. Weak disorder is unnecessary for this decomposition. Almost surely, simultaneously for all starts (m,x) and n ≥ m, W_(m,∞)(x) is the sum over y of the normalized point-to-point partition function to (n,y) times W_(n,∞)(y). This identity holds even without weak disorder.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.md"
+  },
+  "number": "16.8",
+  "reference": "Theorem 16.8",
+  "topic_number": 16,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-16.8.bib",
+    "number": "16.8",
+    "title": "Decomposition of the limiting partition function at an intermediate time",
+    "reference": "Theorem 16.8",
+    "citation": "[DP, Theorem 16.8]",
+    "citation_latex": "\\cite[Theorem~16.8]{DirectedPolymer010}",
+    "prose": "For decomposition of the limiting partition function at all finite intermediate times, allowing infinitely many intermediate sites, we use [DP, Theorem 16.8]. Compare the finite sum under the positive-limit hypothesis in Carmona and Hu (2002, equation (5.5)).",
+    "latex": "For decomposition of the limiting partition function at all finite intermediate times, allowing infinitely many intermediate sites, we use~\\cite[Theorem~16.8]{DirectedPolymer010}. Compare the finite sum under the positive-limit hypothesis in Carmona and Hu~\\cite[equation (5.5)]{CarmonaHu2002}.",
+    "article_bibtex": "@article{CarmonaHu2002,\n  author = {Philippe Carmona and Yueyun Hu},\n  title = {On the partition function of a directed polymer in a {Gaussian} random environment},\n  journal = {Probability Theory and Related Fields},\n  volume = {124},\n  number = {3},\n  year = {2002},\n  pages = {431--457},\n  doi = {10.1007/s004400200213}\n}",
+    "theorem_citation": "[DP, Theorem 16.8]",
+    "theorem_latex": "\\cite[Theorem~16.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "37",
+    "authors": "Carmona and Hu (2002)",
+    "locator": "equation (5.5)",
+    "category": "Uniformity",
+    "published_url": "https://doi.org/10.1007/s004400200213",
+    "title": "Uniformity",
+    "comparison": "Carmona and Hu already split at any fixed intermediate time for simple symmetric walk in standard Gaussian disorder. They assume a positive limit in this argument. Cosco, Seroussi and Zeitouni also use a finite sum on locally finite graphs. Here the sum can run over infinitely many sites. Weak disorder is unnecessary, and one event of probability one works for all starting times, sites and splitting times in a fixed model.",
+    "source_scope": "Carmona and Hu split at a fixed time for simple symmetric walk in standard Gaussian disorder under the positive-limit hypothesis. Multiplying the endpoint probabilities by the partition function through that time gives the normalized point-to-point weights. Only finitely many sites are reachable.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "16.8",
+    "reference": "Theorem 16.8",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart",
+    "title": "Decomposition of the limiting partition function at an intermediate time",
+    "topic": "Infinite-volume polymer measures",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "uniformity",
+      "setting"
+    ],
+    "summary": "Earlier decompositions at a fixed intermediate time involve finitely many reachable sites. Here the sum may be countably infinite, and one event works for every start and split in a fixed model.",
+    "status": "open",
+    "questions": {
+      "historical source": "Earlier finite sums are explicit. Priority for the simultaneous identity with arbitrary lattice increments remains unverified.",
+      "edition comparison": "The passage in Cosco, Seroussi and Zeitouni was checked in arXiv 2010.09503v1. Check the journal numbering before citing the published passage."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "One-step recursion",
+        "version": "journal",
+        "locator": "(2.3)–(2.4), p. 1751, before Proposition 3.1",
+        "scope": "The finite and limiting one-step recursions hold for simple walk. Weak disorder is not needed for (2.4). With infinitely many possible intermediate sites the limiting equality needs justification. The later construction of the infinite-volume probability law has additional requirements.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "37",
+        "role": "Split at an arbitrary fixed time",
+        "version": "journal",
+        "locator": "Proof of Proposition 5.1, (5.5), p. 445",
+        "scope": "Carmona and Hu split at a fixed time for simple symmetric walk in standard Gaussian disorder under the positive-limit hypothesis. Multiplying the endpoint probabilities by the partition function through that time gives the normalized point-to-point weights. Only finitely many sites are reachable.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=15"
+      },
+      {
+        "work": "77",
+        "role": "Fixed split on a locally finite graph",
+        "version": "preprint",
+        "locator": "Assumption 1.1, p. 3, and proof of Proposition 1.2, (25)–(27), p. 14",
+        "scope": "The authors allow graphs beyond the lattice and assume all positive exponential moments. Each site has finitely many possible next sites. The limit in (26) therefore involves a finite sum at each fixed splitting time. Equation (27) uses it for the zero-one conclusion.",
+        "version_note": "Page and equation numbers refer to arXiv 2010.09503v1. The journal locations have not been checked."
+      }
+    ],
+    "relationship": "For each fixed split, Fatou’s lemma bounds the sum of the products by the limiting partition function. The means agree by translation invariance, independence across the split, Tonelli’s theorem and the mean-one property at finite times. Both means are finite, so equality holds almost surely. Intersect the countably many events for a fixed model to obtain one event for all starting times, starting sites and splitting times.",
+    "featured": true,
+    "search_filters": [],
+    "work": "37",
+    "locator": "equation (5.5)",
+    "authors": "Carmona and Hu (2002)",
+    "comparison": "Carmona and Hu already split at any fixed intermediate time for simple symmetric walk in standard Gaussian disorder. They assume a positive limit in this argument. Cosco, Seroussi and Zeitouni also use a finite sum on locally finite graphs. Here the sum can run over infinitely many sites. Weak disorder is unnecessary, and one event of probability one works for all starting times, sites and splitting times in a fixed model.",
+    "bibliography": "citations/theorem-16.8.bib"
+  }
+}

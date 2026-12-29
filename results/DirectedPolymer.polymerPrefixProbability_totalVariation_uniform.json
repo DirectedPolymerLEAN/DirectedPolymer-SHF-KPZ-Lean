@@ -1,0 +1,199 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+  "kind": "theorem",
+  "title": "Convergence in mean in total variation, uniformly over initial segment lengths",
+  "group": "Convergence and its uniformity",
+  "search_terms": [
+    "Convergence and its uniformity",
+    "infinite volume",
+    "A8",
+    "total variation uniform prefixes",
+    "Theorem 16.3",
+    "[DP, Theorem 16.3]",
+    "Total variation after a long continuation, uniformly in initial segment length",
+    "Convergence in mean of the variation norm uniformly in initial segment length"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+  "statement": "Assume weak disorder at x and start at (0,x). Let V be the sum of the absolute differences between the finite-volume and infinite-volume probabilities of all initial segments of length n with N = n + k. For each n and k, E[W∞ V] ≤ 2E[|W_k − W∞|]. As k tends to infinity, the supremum over n of E[V] tends to zero. Take the supremum after averaging over disorder.",
+  "setting": [
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment.",
+  "qualifications": [
+    "For the infinite-volume polymer use weak disorder. The decomposition of the limiting partition function itself precedes division by a positive limit.",
+    "The full variation norm here sums absolute differences over all initial segments, without a factor of one half.",
+    "A long continuation makes the mean error small for any initial segment length. This does not give a random supremum over lengths converging almost surely."
+  ],
+  "declaration": "theorem polymerPrefixProbability_totalVariation_uniform : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (hWeak : WeakDisorder p ν β hExp P ω x),\n  let ξ := fun η j => ω j η\n  let variation := fun (n k : ℕ) (η : Ω) =>\n    if hf : pointToPlanePartitionFunction p (gibbsFactor β (ξ η)) 0 (n+k)\n        (Nat.zero_le _) x ≠ ∞ then\n      ∑' a : PathIncrements d (n - 0),\n        ENNReal.ofReal |(polymerPrefixProbability p (gibbsFactor β (ξ η)) 0 n (n+k)\n          (Nat.zero_le _) (Nat.le_add_right _ _) x hf a).toReal -\n          (infiniteVolumePolymerPrefixProbability p ν β hExp (ξ η) 0 n\n            (Nat.zero_le _) x a).toReal|\n    else 0\n  let W := fun (η : Ω) => normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp (ξ η) x\n  (∀ n k : ℕ, (∫⁻ η, W η * variation n k η ∂P) ≤ 2 *\n    ∫⁻ η, ENNReal.ofReal |(normalizedPointToPlanePartitionFunction p ν β hExp\n      (ξ η) 0 k (Nat.zero_le _) x).toReal - (W η).toReal| ∂P) ∧\n  Tendsto (fun k => ⨆ n, ∫⁻ η, variation n k η ∂P) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "Compare the masses of the initial segments before normalization. The difference of the normalizing constants is bounded by the sum of the absolute mass differences, giving the factor two. Independence of the future disorder and translation invariance reduce the mean of this sum to the mean error for a continuation of length k, regardless of the initial length. Where the limiting partition function is small, bound the sum of absolute probability differences by two. Elsewhere divide by a positive lower bound. This gives uniformity in the initial length after taking expectations.",
+  "construction": null,
+  "comparison": "Corresponding formulation · Deduction",
+  "literature": [
+    {
+      "authors": "Comets and Yoshida",
+      "work": "Infinite-volume polymers",
+      "location": "Comets and Yoshida, (2.3)–(2.4), p. 1751, (4.1)–(4.3), p. 1756, Proposition 4.3 and (4.7), pp. 1757–1758",
+      "scope": "The paper treats simple symmetric walk with stronger moment hypotheses. The uniform prefix estimate and the results on late meetings involve further arguments.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The construction adapts Etienne Marion’s Mathlib measurability argument for trajectory laws. The library supplies the countable path, renewal and overlap steps.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "8d2a4ff9d5a6c864d9a3d501878170ff8be35652c63358f7ea644ba0be2c3f98",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "1282ed470a94592b9753576417d35dd21355a7bf6a20d50908ce079b3f22f53c"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.md",
+    "html": "results/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.html",
+    "json": "results/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.json"
+  },
+  "topic": "Infinite-volume polymer measures",
+  "related": [
+    "DirectedPolymer.exists_infiniteVolumePolymerMeasure",
+    "DirectedPolymer.ae_tendsto_polymerPrefixProbability_totalVariation",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_tendsto_of_referenceWalk",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_tendsto",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InfiniteVolume.A8",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8d2a4ff9d5a6c864d9a3d501878170ff8be35652c63358f7ea644ba0be2c3f98",
+    "relationship": "Comets and Yoshida already take the supremum over initial segment lengths after averaging over the environment. Their proof of (4.7) compares two mean errors. Bounding each by the mean error after the continuation gives the explicit factor two here.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment. Assume weak disorder at x and start at (0,x). Let V be the sum of the absolute differences between the finite-volume and infinite-volume probabilities of all initial segments of length n with N = n + k. For each n and k, E[W∞ V] ≤ 2E[|W_k − W∞|]. As k tends to infinity, the supremum over n of E[V] tends to zero. Take the supremum after averaging over disorder.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.html",
+    "json": "../maps/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.json",
+    "md": "../maps/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.md"
+  },
+  "number": "16.3",
+  "reference": "Theorem 16.3",
+  "topic_number": 16,
+  "ordinal": 3,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-16.3.bib",
+    "number": "16.3",
+    "title": "Convergence in mean in total variation, uniformly over initial segment lengths",
+    "reference": "Theorem 16.3",
+    "citation": "[DP, Theorem 16.3]",
+    "citation_latex": "\\cite[Theorem~16.3]{DirectedPolymer010}",
+    "prose": "For uniform convergence in mean over prefix lengths see Comets and Yoshida (2006, Proposition 4.3 and (4.7)). We use the explicit weighted estimate in [DP, Theorem 16.3].",
+    "latex": "For uniform convergence in mean over prefix lengths see Comets and Yoshida~\\cite[Proposition 4.3 and (4.7)]{CometsYoshida2006}. We use the explicit weighted estimate in~\\cite[Theorem~16.3]{DirectedPolymer010}.",
+    "article_bibtex": "@article{CometsYoshida2006,\n  author = {Francis Comets and Nobuo Yoshida},\n  title = {{Directed polymers in random environment are diffusive at weak disorder}},\n  journal = {The Annals of Probability},\n  volume = {34},\n  number = {5},\n  year = {2006},\n  pages = {1746--1770},\n  doi = {10.1214/009117905000000828}\n}",
+    "theorem_citation": "[DP, Theorem 16.3]",
+    "theorem_latex": "\\cite[Theorem~16.3]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "3",
+    "authors": "Comets and Yoshida (2006)",
+    "locator": "Proposition 4.3 and (4.7)",
+    "category": "Corresponding formulation",
+    "published_url": "https://doi.org/10.1214/009117905000000828",
+    "title": "Corresponding formulation",
+    "comparison": "The supremum over prefix lengths already occurs in Comets and Yoshida, after averaging over the disorder. The explicit factor two here comes from bounding both errors in their proof by the same mean absolute error after the continuation. The variation is the sum of absolute differences.",
+    "source_scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "16.3",
+    "reference": "Theorem 16.3",
+    "lean_name": "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+    "title": "Convergence in mean in total variation, uniformly over initial segment lengths",
+    "topic": "Infinite-volume polymer measures",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.md",
+      "html": "results/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.html",
+      "json": "results/DirectedPolymer.polymerPrefixProbability_totalVariation_uniform.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "formulation",
+      "deduction"
+    ],
+    "summary": "Comets and Yoshida already take the supremum over prefix lengths after averaging. Bounding the two errors in their argument separately gives the factor two in the weighted estimate here.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "Comets and Yoshida already take the supremum over initial segment lengths after averaging over the environment. Their proof of (4.7) compares two mean errors. Bounding each by the mean error after the continuation gives the explicit factor two here.",
+    "featured": true,
+    "search_filters": [],
+    "work": "3",
+    "locator": "Proposition 4.3 and (4.7)",
+    "authors": "Comets and Yoshida (2006)",
+    "comparison": "The supremum over prefix lengths already occurs in Comets and Yoshida, after averaging over the disorder. The explicit factor two here comes from bounding both errors in their proof by the same mean absolute error after the continuation. The variation is the sum of absolute differences.",
+    "bibliography": "citations/theorem-16.3.bib"
+  }
+}

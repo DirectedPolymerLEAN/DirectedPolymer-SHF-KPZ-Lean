@@ -1,0 +1,220 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+  "kind": "theorem",
+  "title": "Finiteness of the variance of a normalized site weight",
+  "group": "Two walks in one environment",
+  "search_terms": [
+    "second moment of the weight",
+    "doubled exponential moment",
+    "infinite variance",
+    "Two walks in one environment",
+    "Theorem 4.9",
+    "[DP, Theorem 4.9]",
+    "When is the variance finite?",
+    "Finiteness of the variance of a normalized site weight"
+  ],
+  "recommended_import": "DirectedPolymer.CollisionSecondMoments",
+  "lookup": "import DirectedPolymer.CollisionSecondMoments\n#check DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+  "statement": "E[Y²] = 1 + σ(β)². This is finite exactly when E[exp(2βω)] is finite. In that case σ(β)² = exp(λ(2β) − 2λ(β)) − 1.",
+  "setting": [
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance."
+  ],
+  "assumptions": "Use the single-site law and exponential moment at β stated in the setting.",
+  "qualifications": [
+    "When the doubled moment is infinite, use the first equality in the extended nonnegative reals."
+  ],
+  "declaration": "theorem normalizedDisorderWeight_second_moment_and_variance : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν),\n  (∫⁻ r, (ENNReal.ofReal (normalizedDisorderWeight ν β hExp r).val) ^ 2 ∂ν) =\n    1 + normalizedDisorderWeightVariance ν β hExp ∧\n  (normalizedDisorderWeightVariance ν β hExp ≠ ⊤ ↔\n    Integrable (fun r : ℝ => Real.exp ((2 * β) * r)) ν) ∧\n  ∀ hExpTwo : Integrable (fun r : ℝ => Real.exp ((2 * β) * r)) ν,\n    normalizedDisorderWeightVariance ν β hExp =\n      ENNReal.ofReal (Real.exp (cgf id ν (2 * β) - 2 * cgf id ν β) - 1)\n)",
+  "examples": [],
+  "proof_idea": "Normalize the first and second moments separately and center at the mean one.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The collision identities and two-path integration are part of the library’s own development. The geometric estimate is reused in the sharp criterion.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "56b95955b4fcb0456b5060c63df6be6a3afd724b118a2c117efb42c61d2c04e8",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "65b6cf3d4dcc2c26f6d88c75e4ba87c7041aa28e401a2ab286d3fd259187a139"
+  },
+  "related": [
+    "DirectedPolymer.normalizedDisorderWeightVariance",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CollisionSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CollisionSecondMoments.NormalizedDisorderWeightVariance",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.md",
+    "html": "results/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.html",
+    "json": "results/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "56b95955b4fcb0456b5060c63df6be6a3afd724b118a2c117efb42c61d2c04e8",
+    "relationship": "Independence of two reference walks gives the sum of squared transition probabilities. Squaring a single normalized site weight doubles its exponential parameter. These identities explain the two factors in the collision criterion.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+        "scope": "The proof sums squared norms over selected meeting times for simple walk.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the single-site law and exponential moment at β stated in the setting. E[Y²] = 1 + σ(β)². This is finite exactly when E[exp(2βω)] is finite. In that case σ(β)² = exp(λ(2β) − 2λ(β)) − 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.html",
+    "json": "../maps/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.json",
+    "md": "../maps/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.md"
+  },
+  "number": "4.9",
+  "reference": "Theorem 4.9",
+  "topic_number": 4,
+  "ordinal": 9,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.9",
+    "title": "Finiteness of the variance of a normalized site weight",
+    "reference": "Theorem 4.9",
+    "citation": "[DP, Theorem 4.9]",
+    "citation_latex": "\\cite[Theorem~4.9]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.9",
+    "reference": "Theorem 4.9",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+    "title": "Finiteness of the variance of a normalized site weight",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.md",
+      "html": "results/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.html",
+      "json": "results/DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance.json"
+    },
+    "recommended_import": "DirectedPolymer.CollisionSecondMoments",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Independence identifies the meeting probability, and the second moment of a normalized site weight uses the exponential moment at twice the inverse temperature.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+        "scope": "The proof sums squared norms over selected meeting times for simple walk.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      }
+    ],
+    "relationship": "Independence of two reference walks gives the sum of squared transition probabilities. Squaring a single normalized site weight doubles its exponential parameter. These identities explain the two factors in the collision criterion.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.partitionFunction_mul_site_weight",
+  "kind": "theorem",
+  "title": "Effect of one site weight on the partition function",
+  "group": "Changing one site weight",
+  "search_terms": [
+    "Changing one site weight",
+    "Theorem 1.24",
+    "[DP, Theorem 1.24]",
+    "Changing one weight in the partition function",
+    "Effect of one site weight on the partition function"
+  ],
+  "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+  "lookup": "import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.partitionFunction_mul_site_weight",
+  "statement": "At one arrival time k and site y multiply the weight by r > 0. If q is the original visit probability there, the partition function is multiplied by 1 − q + rq. It remains positive and finite, including when the visit is impossible or certain.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Select a free or fixed endpoint. For probabilities and reweighting assume the selected total mass is positive and finite and the site is at an arrival time.",
+  "qualifications": [
+    "The calculation is deterministic. No distribution of the environment is needed."
+  ],
+  "declaration": "theorem partitionFunction_mul_site_weight : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d) (v : Option (LatticeSite d))\n    (hp : 0 < partitionFunctionWithTerminalCondition p w m N hmN x v)\n    (hf : partitionFunctionWithTerminalCondition p w m N hmN x v ≠ ∞)\n    (k : ℕ+) (hmk : m < (k : ℕ)) (hkN : (k : ℕ) ≤ N) (y : LatticeSite d) (r : ℝ) (hr : 0 < r),\n  let w' := Function.update w (k, y)\n    (⟨r * (w (k, y)).val, mul_pos hr (w (k, y)).property⟩ : {z : ℝ // 0 < z})\n  let μ := polymerMeasureWithTerminalCondition p w m N hmN x v hp hf\n  let hit := fun a : PathIncrements d (N - m) =>\n    pathPosition m N x a ⟨k.val, hmk.le, hkN⟩ = y\n  let q := ∑' a, if hit a then (μ a).toReal else 0\n  let Z' := partitionFunctionWithTerminalCondition p w' m N hmN x v\n  0 < Z' ∧ Z' ≠ ∞ ∧\n    Z' = partitionFunctionWithTerminalCondition p w m N hmN x v *\n      ENNReal.ofReal (1 - q + r * q)\n)",
+  "examples": [],
+  "proof_idea": "Separate paths that visit the site at the specified time from those that avoid it. Only the first sum of weights is multiplied by the new factor. Divide by the old partition function to express the change in terms of the visit probability.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    },
+    {
+      "authors": "F. Caravenna, R. Sun and N. Zygouras",
+      "work": "The two-dimensional KPZ equation in the entire subcritical regime",
+      "location": "(1.21)–(1.22), p. 1091 · (2.1), p. 1092 · (3.5)–(3.6), p. 1096 · proof of Lemma 3.3, display after (3.22), p. 1098",
+      "scope": "Caravenna, Sun and Zygouras count meetings at the sites where disorder acts. To observe only part of a path under the full law, keep every weight and select the gradient components in the interval. The squared gradient sum gives the expected meeting count times the square of the inverse temperature. Divide the count by the number of times to obtain the expected fraction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The two-dimensional KPZ equation in the entire subcritical regime",
+          "url": "https://doi.org/10.1214/19-aop1383",
+          "work_id": "6"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "b8518595637f88159ca03ce2f867e0b4cce1eeb30fef52381cc9f9b81fee2a30",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "3c25255ff485a8fcd029b01124bc1db7191480369a3473b39b142ab31fa2edc4"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.partitionFunction_mul_site_weight.md",
+    "html": "results/DirectedPolymer.partitionFunction_mul_site_weight.html",
+    "json": "results/DirectedPolymer.partitionFunction_mul_site_weight.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.polymerVisitProbability_update_site_from_zero",
+    "DirectedPolymer.hasDerivAt_log_partitionFunction_update_site",
+    "DirectedPolymer.pointToPointPolymerMeasure",
+    "DirectedPolymer.polymerMeasureWithTerminalCondition",
+    "DirectedPolymer.polymerExpectation_mul_site_weight"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolymerAndWalkIdentities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerAndWalkIdentities.A1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "b8518595637f88159ca03ce2f867e0b4cce1eeb30fef52381cc9f9b81fee2a30",
+    "relationship": "The comparison with polymer localization concerns the Gibbs law. The identities for a change at one site follow by splitting the sum into paths that visit that site and paths that do not. They allow the terminal condition displayed here.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Changing site weights",
+        "version": "journal",
+        "locator": "§1.2, p. 705, and proof of Lemma 2.5, pp. 711–712",
+        "scope": "Chatterjee compares sums before and after replacing the entire layer by zero. To change just one site, split paths according to whether they visit it. The library gives an exact ratio for every positive multiplier, also with a fixed endpoint.",
+        "version_note": "Lemma 2.5 changes all sites at one time. The library identities here change one site.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§1.2, p. 3, and proof of Lemma 2.5, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Changing one weight",
+        "version": "journal",
+        "locator": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "The paper differentiates a sum over paths. For a finite change at one arrival, split that sum into paths that visit the site and those that miss it. Only the first part gets the multiplier, including under a fixed endpoint condition.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(1.21)–(1.22), p. 6, and (2.1), p. 7 and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Select a free or fixed endpoint. For probabilities and reweighting assume the selected total mass is positive and finite and the site is at an arrival time. At one arrival time k and site y multiply the weight by r > 0. If q is the original visit probability there, the partition function is multiplied by 1 − q + rq. It remains positive and finite, including when the visit is impossible or certain.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.partitionFunction_mul_site_weight.html",
+    "json": "../maps/DirectedPolymer.partitionFunction_mul_site_weight.json",
+    "md": "../maps/DirectedPolymer.partitionFunction_mul_site_weight.md"
+  },
+  "number": "1.24",
+  "reference": "Theorem 1.24",
+  "topic_number": 1,
+  "ordinal": 24,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.partitionFunction_mul_site_weight.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.partitionFunction_mul_site_weight",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.24",
+    "title": "Effect of one site weight on the partition function",
+    "reference": "Theorem 1.24",
+    "citation": "[DP, Theorem 1.24]",
+    "citation_latex": "\\cite[Theorem~1.24]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.24",
+    "reference": "Theorem 1.24",
+    "lean_name": "DirectedPolymer.partitionFunction_mul_site_weight",
+    "title": "Effect of one site weight on the partition function",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.partitionFunction_mul_site_weight.md",
+      "html": "results/DirectedPolymer.partitionFunction_mul_site_weight.html",
+      "json": "results/DirectedPolymer.partitionFunction_mul_site_weight.json"
+    },
+    "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Splitting the paths according to whether they visit the chosen site gives the change of weight formula directly.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "5",
+        "role": "Changing site weights",
+        "version": "journal",
+        "locator": "§1.2, p. 705, and proof of Lemma 2.5, pp. 711–712",
+        "scope": "Chatterjee compares sums before and after replacing the entire layer by zero. To change just one site, split paths according to whether they visit it. The library gives an exact ratio for every positive multiplier, also with a fixed endpoint.",
+        "version_note": "Lemma 2.5 changes all sites at one time. The library identities here change one site.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§1.2, p. 3, and proof of Lemma 2.5, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Changing one weight",
+        "version": "journal",
+        "locator": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "The paper differentiates a sum over paths. For a finite change at one arrival, split that sum into paths that visit the site and those that miss it. Only the first part gets the multiplier, including under a fixed endpoint condition.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(1.21)–(1.22), p. 6, and (2.1), p. 7 and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "The comparison with polymer localization concerns the Gibbs law. The identities for a change at one site follow by splitting the sum into paths that visit that site and paths that do not. They allow the terminal condition displayed here.",
+    "featured": false,
+    "search_filters": []
+  }
+}

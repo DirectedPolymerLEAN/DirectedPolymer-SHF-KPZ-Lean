@@ -1,0 +1,256 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.isEhrhardType_map_of_convex_gaussian",
+  "kind": "theorem",
+  "title": "Laws of convex functions of Gaussian vectors",
+  "group": "Convex functions of Gaussian variables",
+  "search_terms": [
+    "Convex functions of Gaussian variables",
+    "gaussian convexity",
+    "G1",
+    "Theorem 15.8",
+    "[DP, Theorem 15.8]",
+    "Convex functions of Gaussian vectors",
+    "Laws of convex functions of Gaussian vectors"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.G1",
+  "lookup": "import DirectedPolymer.Frozen.GaussianConvexity.G1\n#check DirectedPolymer.isEhrhardType_map_of_convex_gaussian",
+  "statement": "Every real-valued convex function on a finite-dimensional Euclidean space sends a Gaussian law to a law of Ehrhard type. The Gaussian coordinates may be dependent.",
+  "setting": [
+    "A law of Ehrhard type is described by its distribution function relative to the standard normal distribution, with point masses allowed."
+  ],
+  "assumptions": "Use a real-valued convex function on the stated finite-dimensional Euclidean space with the indicated Gaussian law.",
+  "qualifications": [
+    "Check the moment normalization separately. These results concern the law of a real variable and do not require a polymer."
+  ],
+  "declaration": "theorem isEhrhardType_map_of_convex_gaussian : (\n∀ {d : ℕ} (μ : Measure (EuclideanSpace ℝ (Fin d))) [IsGaussian μ]\n  (F : EuclideanSpace ℝ (Fin d) → ℝ), ConvexOn ℝ Set.univ F →\n  IsEhrhardType (μ.map F)\n)",
+  "examples": [],
+  "proof_idea": "Represent the Gaussian vector as an affine image of independent standard normal variables. The composition with the given function is still convex. A constant composition gives a point mass. Otherwise each strict sublevel set has probability less than one. Ehrhard’s inequality gives concavity of the standard normal quantile of this probability as a function of the level wherever the probability is positive. Compare the interpolation proof of Neeman and Paouris.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Berger and coauthors · Chen · Liu and Xie · Fernández-Unzueta, Melbourne and Palafox-Castillo",
+      "work": "Convex functions of Gaussian vectors and Ehrhard’s inequality",
+      "location": "2610.31614v1, §§3.1–3.3 · Chen, Theorem 1, p. 195, and Theorem 2, part 1, (1), p. 196 · Liu and Xie, §§2–3 · Fernández-Unzueta, Melbourne and Palafox-Castillo, 2510.06676v1, for the distribution function comparison",
+      "scope": "Check the convention for point masses and the interval of finite exponential moments. For the centered bound on the negative half-line, Chen assumes square integrability of a convex function of a Gaussian vector. The remaining bounds use the library’s hypotheses on the law.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
+          "title": "The Critical 2D KPZ Process",
+          "url": "https://arxiv.org/pdf/2610.31614v1#page=16",
+          "work_id": "24"
+        },
+        {
+          "authors": "Wei-Kuo Chen",
+          "title": "A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses",
+          "url": "https://doi.org/10.1214/24-aihp1527",
+          "work_id": "25"
+        },
+        {
+          "authors": "Ziyang Liu, Zuodi Xie",
+          "title": "Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC",
+          "url": "https://arxiv.org/pdf/2609.12820v1#page=15",
+          "work_id": "39"
+        },
+        {
+          "authors": "Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo",
+          "title": "On Convex Functions of Gaussian Variables",
+          "url": "https://arxiv.org/pdf/2510.06676v1",
+          "work_id": "40"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Scott Armstrong’s Critical2DKPZ implementation supplies the Gaussian convexity proofs. The library adapted imports and provided interfaces. The underlying notices and inherited credits remain applicable.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "db5abc5dff49b67adb5b4b7e3153a12f69d8787be93739f34cb47aa8686d5e3b",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "d77d65eb064e36c4a7a710d48285a8eddfd4ae0c92314043eb2db6e61ff8d545"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.md",
+    "html": "results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.html",
+    "json": "results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "Critical2DKPZ.IsEhrhardType",
+    "DirectedPolymer.isEhrhardType_iff_exists_monotone_convex",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.GaussianConvexity.G1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.GaussianConvexity.G1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "db5abc5dff49b67adb5b4b7e3153a12f69d8787be93739f34cb47aa8686d5e3b",
+    "relationship": "Ehrhard’s Theorem 4.1 proves convexity of the increasing Gaussian rearrangement. The distribution comparison here includes a constant image and uses strict sublevel sets.",
+    "citations": [
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Definition 3.5 and Lemma 3.6, p. 18",
+        "scope": "Constants are explicitly included. The law is tested with strict sublevel sets."
+      },
+      {
+        "work": "68",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Theorem 3.2, (3.2.1), p. 292, and Theorem 4.1, (4.1.2) and proof, p. 296",
+        "scope": "For a convex function, Ehrhard uses convex sublevel sets to prove that its increasing Gaussian rearrangement is convex. The proof uses the non-strict distribution function.",
+        "read_url": "https://www.mscand.dk/article/download/12035/10051#page=16"
+      },
+      {
+        "work": "60",
+        "role": "Interpolation method for the set inequality",
+        "version": "preprint",
+        "locator": "(1), p. 1, and §4, (8), p. 7, Corollary 4.2, p. 10, Lemma 4.5, p. 12, and (13), p. 13",
+        "scope": "Neeman and Paouris give an interpolation argument for Ehrhard’s inequality for Gaussian measures. The library applies the set inequality to strict sublevel sets of a convex function and treats constant images separately. Its proof uses compact subsets and continuous functions of distance.",
+        "version_note": "Locations in arXiv 1605.07233v1. The threshold in (8) and the approximation before (13) refer only to this preprint. The published chapter has not been compared."
+      },
+      {
+        "work": "40",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 3.1, p. 4",
+        "scope": "The distribution function here uses strict sublevel sets of a convex function. A possibly singular Gaussian vector is an affine image of a standard Gaussian vector. Composing the convex function with that affine map preserves convexity."
+      },
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Corollary 2.2, pp. 12–14 in v1 and pp. 13–15 in v2",
+        "scope": "The comparison uses strict sublevel sets of a convex function. The library includes the case of a constant image.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version.",
+      "edition comparison": "Compare the threshold in (8) and the approximation before (13) with the published chapter."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use a real-valued convex function on the stated finite-dimensional Euclidean space with the indicated Gaussian law. Every real-valued convex function on a finite-dimensional Euclidean space sends a Gaussian law to a law of Ehrhard type. The Gaussian coordinates may be dependent.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.html",
+    "json": "../maps/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.json",
+    "md": "../maps/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.md"
+  },
+  "number": "15.8",
+  "reference": "Theorem 15.8",
+  "topic_number": 15,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.isEhrhardType_map_of_convex_gaussian",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.8",
+    "title": "Laws of convex functions of Gaussian vectors",
+    "reference": "Theorem 15.8",
+    "citation": "[DP, Theorem 15.8]",
+    "citation_latex": "\\cite[Theorem~15.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.8",
+    "reference": "Theorem 15.8",
+    "lean_name": "DirectedPolymer.isEhrhardType_map_of_convex_gaussian",
+    "title": "Laws of convex functions of Gaussian vectors",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.md",
+      "html": "results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.html",
+      "json": "results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.GaussianConvexity.G1",
+    "categories": [
+      "different"
+    ],
+    "summary": "Convex Gaussian images satisfy the distributional condition using strict sublevel sets. An affine change of variables covers singular Gaussian vectors, and a constant image gives a point mass.",
+    "status": "open",
+    "questions": {
+      "publication search": "For works marked “publication unconfirmed”, the references identify the preprint versions used. The search on 28 December 2026 did not establish a published version.",
+      "edition comparison": "Compare the threshold in (8) and the approximation before (13) with the published chapter."
+    },
+    "citations": [
+      {
+        "work": "24",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Definition 3.5 and Lemma 3.6, p. 18",
+        "scope": "Constants are explicitly included. The law is tested with strict sublevel sets."
+      },
+      {
+        "work": "68",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Theorem 3.2, (3.2.1), p. 292, and Theorem 4.1, (4.1.2) and proof, p. 296",
+        "scope": "For a convex function, Ehrhard uses convex sublevel sets to prove that its increasing Gaussian rearrangement is convex. The proof uses the non-strict distribution function.",
+        "read_url": "https://www.mscand.dk/article/download/12035/10051#page=16"
+      },
+      {
+        "work": "60",
+        "role": "Interpolation method for the set inequality",
+        "version": "preprint",
+        "locator": "(1), p. 1, and §4, (8), p. 7, Corollary 4.2, p. 10, Lemma 4.5, p. 12, and (13), p. 13",
+        "scope": "Neeman and Paouris give an interpolation argument for Ehrhard’s inequality for Gaussian measures. The library applies the set inequality to strict sublevel sets of a convex function and treats constant images separately. Its proof uses compact subsets and continuous functions of distance.",
+        "version_note": "Locations in arXiv 1605.07233v1. The threshold in (8) and the approximation before (13) refer only to this preprint. The published chapter has not been compared."
+      },
+      {
+        "work": "40",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Lemma 3.1, p. 4",
+        "scope": "The distribution function here uses strict sublevel sets of a convex function. A possibly singular Gaussian vector is an affine image of a standard Gaussian vector. Composing the convex function with that affine map preserves convexity."
+      },
+      {
+        "work": "39",
+        "role": "Comparison",
+        "version": "preprint",
+        "locator": "Corollary 2.2, pp. 12–14 in v1 and pp. 13–15 in v2",
+        "scope": "The comparison uses strict sublevel sets of a convex function. The library includes the case of a constant image.",
+        "read_url": "https://arxiv.org/pdf/2609.12820v2"
+      }
+    ],
+    "relationship": "Ehrhard’s Theorem 4.1 proves convexity of the increasing Gaussian rearrangement. The distribution comparison here includes a constant image and uses strict sublevel sets.",
+    "featured": false,
+    "search_filters": []
+  }
+}

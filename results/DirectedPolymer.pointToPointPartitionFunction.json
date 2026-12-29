@@ -1,0 +1,195 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.pointToPointPartitionFunction",
+  "kind": "definition",
+  "title": "Partition function with a fixed endpoint",
+  "group": "Two terminal conditions",
+  "search_terms": [
+    "point to plane",
+    "fixed endpoint",
+    "free endpoint",
+    "partition function finiteness",
+    "Two terminal conditions",
+    "Definition 1.10",
+    "[DP, Definition 1.10]",
+    "Partition function with a fixed endpoint"
+  ],
+  "recommended_import": "DirectedPolymer",
+  "lookup": "import DirectedPolymer\n#check DirectedPolymer.pointToPointPartitionFunction",
+  "statement": "Sum the unnormalized masses of all paths starting at x at time m that end at y at time n. This keeps the probability of reaching y in the sum. When m = n the result is one if x = y and zero otherwise.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "The endpoint is fixed for the point-to-point function and unrestricted for the point-to-plane function. Use finite positive site weights.",
+  "qualifications": [
+    "A fixed endpoint can be unreachable. To divide by the free partition function in a probability law, its finiteness is required."
+  ],
+  "declaration": "noncomputable def pointToPointPartitionFunction {d : ℕ+}\n    (p : PMF (LatticeSite d)) (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m n : ℕ) (hmn : m ≤ n) (x y : LatticeSite d) : ℝ≥0∞ :=\n  ∑' a : PathIncrements d (n - m),\n    if pathPosition m n x a ⟨n, hmn, le_rfl⟩ = y then\n      unnormalizedPolymerWeight p w m n hmn x a else 0",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    },
+    {
+      "authors": "E. Bates",
+      "work": "Localization of directed polymers with general reference walk",
+      "location": "Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11",
+      "scope": "Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Localization of directed polymers with general reference walk",
+          "url": "https://doi.org/10.1214/18-ejp158",
+          "work_id": "1"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The finite-path construction uses Mathlib probability mass functions and extended nonnegative sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "43d561e5cd135cd63df7f6585ec5b407cebcd9a580050d9192abdfb93b31e46c",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "11e0161a61532f96deece4d4912865933d99f88a2620dea470c8d16d805e6ec9"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.pointToPointPartitionFunction.md",
+    "html": "results/DirectedPolymer.pointToPointPartitionFunction.html",
+    "json": "results/DirectedPolymer.pointToPointPartitionFunction.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.pointToPlanePartitionFunction_ne_top_of_finite_support",
+    "DirectedPolymer.polymerMeasure_endpoint_probability",
+    "DirectedPolymer.pointToPointPartitionFunction_pos_iff",
+    "DirectedPolymer.pointToPlanePartitionFunction"
+  ],
+  "available_imports": [
+    "DirectedPolymer"
+  ],
+  "defining_module": "DirectedPolymer.Foundations.PointToPointPartitionFunction",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "43d561e5cd135cd63df7f6585ec5b407cebcd9a580050d9192abdfb93b31e46c",
+    "relationship": "Comets and Vargas split the polymer at an intermediate time. The countable path sum and normalization used here also cover arbitrary increment probabilities. A fixed endpoint and a free endpoint give different partition functions.",
+    "citations": [
+      {
+        "work": "2",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "1",
+        "role": "Point-to-point comparison",
+        "version": "journal",
+        "locator": "§1.1, (1.1), p. 2, and the partition function on p. 3, with (2.3), p. 10",
+        "scope": "The endpoint contribution in (2.3) restricts the ordinary path sum to a given site. The library allows the starting site, starting time and positive weights to vary. An unreachable endpoint has mass zero.",
+        "version_note": "The model starts on p. 2 in both versions. The journal continues the definitions on p. 3.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§1.1, (1.1) and the definitions following it, p. 2 and §2.1, (2.3), p. 9",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      },
+      {
+        "work": "37",
+        "role": "Earlier result for Gaussian disorder",
+        "version": "journal",
+        "locator": "(3.1)–(3.2), p. 439, Lemma 3.1, (3.3), and proof of Proposition 1.4, p. 440",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=10",
+        "scope": "For simple symmetric walk and standard Gaussian disorder, Carmona and Hu split the unnormalized sum at an intermediate endpoint. They use concavity of the logarithm and independence of the next block to obtain superadditivity. Bates explicitly cites p. 440 in the proof of Lemma 2.2."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Equation (1.1), p. 2. The endpoint indicator selects paths ending at the given site. Their reference probabilities still include the cost of reaching that site.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Equation (1.1), p. 2",
+      "relationship": "Definition",
+      "reading": "The endpoint indicator selects paths ending at the given site. Their reference probabilities still include the cost of reaching that site.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "The endpoint is fixed for the point-to-point function and unrestricted for the point-to-plane function. Use finite positive site weights. Sum the unnormalized masses of all paths starting at x at time m that end at y at time n. This keeps the probability of reaching y in the sum. When m = n the result is one if x = y and zero otherwise.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.pointToPointPartitionFunction.html",
+    "json": "../maps/DirectedPolymer.pointToPointPartitionFunction.json",
+    "md": "../maps/DirectedPolymer.pointToPointPartitionFunction.md"
+  },
+  "number": "1.10",
+  "reference": "Definition 1.10",
+  "topic_number": 1,
+  "ordinal": 10,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.pointToPointPartitionFunction.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.pointToPointPartitionFunction",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.10",
+    "title": "Partition function with a fixed endpoint",
+    "reference": "Definition 1.10",
+    "citation": "[DP, Definition 1.10]",
+    "citation_latex": "\\cite[Definition~1.10]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

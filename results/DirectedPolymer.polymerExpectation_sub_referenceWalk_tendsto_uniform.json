@@ -1,0 +1,211 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform",
+  "kind": "theorem",
+  "title": "Comparison of polymer and random walk expectations for functions insensitive to changes in the initial increments",
+  "group": "Replacing the initial increments",
+  "search_terms": [
+    "Replacing the initial increments",
+    "invariance principle",
+    "B3",
+    "Theorem 17.14",
+    "[DP, Theorem 17.14]",
+    "Uniform transfer for bounded functions of the path",
+    "Uniform convergence in mean for bounded functions of the path",
+    "Uniform convergence in mean for functions insensitive to initial increments"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform",
+  "statement": "Assume weak disorder. For each n, let Fₙ be a measurable function of the walk increments. Assume these functions are uniformly bounded. Suppose that replacing any fixed number of initial increments by independent copies changes Fₙ by an amount that tends to zero in mean absolute value under the reference walk law as n increases. Compare the expectations of Fₙ under the polymer law with terminal time N and under the reference walk law. As n tends to infinity, the mean absolute difference over the disorder tends to zero uniformly over N ≥ n.",
+  "setting": [
+    "The polymer law weights the reference walk by the product of the site weights up to the terminal time and divides by the partition function.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Assume weak disorder at the given site and admissible β in an independent, identically distributed environment.",
+  "qualifications": [
+    "To deduce a limit for polymer expectations from this comparison, first establish the limit under the reference walk law. For general statistics check the effect of replacing a fixed number of initial increments.",
+    "Fix the number of increments to replace before taking the limit."
+  ],
+  "declaration": "theorem polymerExpectation_sub_referenceWalk_tendsto_uniform : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun y : ℝ => Real.exp (β * y)) ν)\n  {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (hWeak : WeakDisorder p ν β hExp P ω x),\n  let w := fun η j => (normalizedGibbsFactor ν β hExp (fun l => ω l η) j).val\n  let R := referenceWalkIncrementLaw p\n  ∀ (F : ℕ → (ℕ → LatticeSite d) → ℝ) (hF : ∀ n, Measurable (F n))\n    (hBound : ∃ C : ℝ, ∀ n b, |F n b| ≤ C)\n    (hReplace : ∀ m : ℕ, Tendsto (fun n =>\n      ∫ z, |F n z.1 - F n (fun i => if i < m then z.2 i else z.1 i)| ∂(R.prod R)) atTop (𝓝 0)),\n    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop, ∀ N : ℕ, n ≤ N →\n      Integrable (fun η => polymerExpectation p (w η) x N (F n)) P ∧\n      (∫ η, |polymerExpectation p (w η) x N (F n) - (∫ b, F n b ∂R)| ∂P) < ε\n)",
+  "examples": [],
+  "proof_idea": "Rescale the uniformly bounded functions to take values between zero and one. First choose the cutoff large enough to control later changes of the partition function in mean. Then keep the cutoff fixed and use the replacement hypothesis. Positivity of the limiting partition function permits division by the denominator.",
+  "construction": null,
+  "comparison": "Related argument · Uniformity",
+  "literature": [
+    {
+      "authors": "Lacoin · Berger · Comets and Yoshida",
+      "work": "Transferring reference walk limits",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Q. Berger",
+          "title": "Random polymers in random environment: an introduction to disordered systems",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "work_id": "16"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The product correlation estimate uses the general Harris inequality retained from Critical2DKPZ, with earlier Lattice-Probability credit to Ahmed Bou-Rabee and the formal-math contributors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "94963b7a8209090b3873586be7138704d4db2df73dd3f2eac1d4978e11f5cdf7",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "81100149e3db83983b008cf808da29e63b605a8d0c6a3023c3eb3b0e0906caa3"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.md",
+    "html": "results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.html",
+    "json": "results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.polymerExpectation_future_increments_uniform",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InvariancePrinciple.B3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "94963b7a8209090b3873586be7138704d4db2df73dd3f2eac1d4978e11f5cdf7",
+    "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
+    "citations": [
+      {
+        "work": "43",
+        "role": "Transfer argument",
+        "version": "journal",
+        "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+        "scope": "The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§1.4, Proposition 1.2, (2), p. 2, and §§2.1–2.3, pp. 3–4"
+      },
+      {
+        "work": "16",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "Theorem 2.24 and Lemma 2.25",
+        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix the starting site and an admissible inverse temperature. The disorder variables at the space-time sites are independent and have the same law. Assume weak disorder. For each n, let Fₙ be a measurable function of the walk increments. Assume these functions are uniformly bounded. Suppose that replacing any fixed number of initial increments by independent copies changes Fₙ by an amount that tends to zero in mean absolute value under the reference walk law as n increases. Compare the expectations of Fₙ under the polymer law with terminal time N and under the reference walk law. As n tends to infinity, the mean absolute difference over the disorder tends to zero uniformly over N ≥ n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.html",
+    "json": "../maps/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.json",
+    "md": "../maps/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.md"
+  },
+  "number": "17.14",
+  "reference": "Theorem 17.14",
+  "topic_number": 17,
+  "ordinal": 14,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.14",
+    "title": "Comparison of polymer and random walk expectations for functions insensitive to changes in the initial increments",
+    "reference": "Theorem 17.14",
+    "citation": "[DP, Theorem 17.14]",
+    "citation_latex": "\\cite[Theorem~17.14]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.14",
+    "reference": "Theorem 17.14",
+    "lean_name": "DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform",
+    "title": "Comparison of polymer and random walk expectations for functions insensitive to changes in the initial increments",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.md",
+      "html": "results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.html",
+      "json": "results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "method",
+      "uniformity"
+    ],
+    "summary": "Under weak disorder and the initial increment replacement condition, the mean absolute error tends to zero uniformly over terminal times at least as large as the function index.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "43",
+        "role": "Transfer argument",
+        "version": "journal",
+        "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+        "scope": "The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
+        "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§1.4, Proposition 1.2, (2), p. 2, and §§2.1–2.3, pp. 3–4"
+      },
+      {
+        "work": "16",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "Theorem 2.24 and Lemma 2.25",
+        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+      }
+    ],
+    "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
+    "featured": false,
+    "search_filters": [
+      "later"
+    ]
+  }
+}

@@ -1,0 +1,153 @@
+# Theorem 5.25 · Common limit of the expected logarithm of Wₙ per step
+
+[Numbered index](../numbers.html#n5.25) · [DP, Theorem 5.25]
+
+Reader’s guide · Free energy and critical points · theorem · Source checks of 25 December 2026
+
+```lean
+import DirectedPolymer.FreeEnergy
+#check DirectedPolymer.exists_unique_normalized_free_energy_limit
+```
+
+[Dependency map](../maps/DirectedPolymer.exists_unique_normalized_free_energy_limit.html) · [Text](../maps/DirectedPolymer.exists_unique_normalized_free_energy_limit.md) · [Data](../maps/DirectedPolymer.exists_unique_normalized_free_energy_limit.json)
+
+## Mathematical statement
+
+**Assumptions**
+
+For the free energy use integrable disorder and an admissible real β.
+
+For integrable disorder and admissible β, the normalized finite-volume free energy converges to the same limit for every starting site as the duration tends to infinity. Each finite-volume value is at most this limit.
+
+### Compare statements and assumptions
+
+- [Definition 5.1 · Normalized limiting free energy](../results/DirectedPolymer.normalizedFreeEnergy.md)
+
+
+
+## Comparison with the literature
+
+**Deduction**
+
+Superadditivity identifies the limit of the expectations. Concentration is a separate step for the random logarithm.
+
+[Compare by topic](../comparisons.html#n5.25)
+
+## Setting and notation
+
+- In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.
+- Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.
+- F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂.
+
+## Scope
+
+- F is the normalized limit. Adding λ(β) gives the unnormalized limit f. These have different signs and convexity properties.
+
+## Import paths
+
+Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.
+
+Defining module — DirectedPolymer.Frozen.FreeEnergy.ExpectedLimit
+
+Documented imports. Choose one. Other routes may exist.
+
+```lean
+import DirectedPolymer.FreeEnergy
+```
+
+## Exact Lean declaration
+
+This excerpt uses the original namespace. Use the displayed import and lookup in your own project.
+
+```lean
+theorem exists_unique_normalized_free_energy_limit : (
+∀ {d : ℕ+} {Ω : Type*} [MeasurableSpace Ω]
+  (p : PMF (LatticeSite d))
+  (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)
+  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)
+  (hAbs : Integrable (fun r : ℝ => |r|) ν)
+  (P : Measure Ω) [IsProbabilityMeasure P]
+  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)
+  (hLaw : ∀ j, IdentDistrib (ω j) id P ν)
+  (hIndep : iIndepFun ω P),
+  ∃! F : ℝ,
+    (∀ x : LatticeSite d,
+      Tendsto (fun N : ℕ+ => normalizedFiniteFreeEnergy p ν β hExp hAbs P ω hLaw hIndep x N)
+        atTop (nhds F)) ∧
+    (∀ (x : LatticeSite d) (N : ℕ+), normalizedFiniteFreeEnergy p ν β hExp hAbs P ω hLaw hIndep x N ≤ F) ∧
+    β * (∫ r : ℝ, r ∂ν) - cgf id ν β ≤ F ∧ F ≤ 0
+)
+```
+
+## Related results
+
+- [Definition 5.1 · Normalized limiting free energy](../results/DirectedPolymer.normalizedFreeEnergy.md) · Free energy and critical points
+- [Theorem 5.28 · Limit, supremum and bounds for normalized free energy](../results/DirectedPolymer.normalizedFreeEnergy_characterization.md) · Free energy and critical points
+- [Theorem 5.33 · Limit of the unnormalized free energy](../results/DirectedPolymer.original_expected_log_partition_function_tendsto.md) · Free energy and critical points
+- [Theorem 5.24 · Superadditivity of the expected log partition function](../results/DirectedPolymer.expected_log_normalizedPointToPlanePartitionFunction_superadditive.md) · Free energy and critical points
+
+## Cite this result
+
+[DP, Theorem 5.25] · `\cite[Theorem~5.25]{DirectedPolymer010}` · [Library BibTeX](../citations/library.bib)
+
+Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathematical sources for their contributions.
+
+## Mathematical sources
+
+Superadditivity gives a limit equal to the supremum of the expected normalized logarithms per step. Concentration is needed separately for the random limit.
+
+**Expected free energy** · Erik Bates · [Localization of directed polymers with general reference walk](https://doi.org/10.1214/18-ejp158) · [Electronic Journal of Probability 23 (2018), paper 30, 1–45](https://doi.org/10.1214/18-ejp158) · Published text · [arXiv 1708.03713v4](https://arxiv.org/pdf/1708.03713v4)
+
+Published version · §2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10 · arXiv 1708.03713v4 · §1.1, p. 2, and §2.1, (2.1), Lemma 2.2, (2.2) and proof, pp. 7–9 · Section 2.1 occupies pp. 9–10 in print and pp. 7–9 in the preprint.
+
+The limit of the expected logarithm per step is its supremum. Bates uses exponential moments at both signs. The library assumes integrable disorder and the chosen exponential moment. It also handles shifts of the starting site and comparison between realizations.
+
+**Normalization and context** · Quansheng Liu, Frédérique Watbled · [Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment](https://doi.org/10.1016/j.spa.2009.05.001) · [Stochastic Processes and their Applications 119(10) (2009), 3101–3132](https://doi.org/10.1016/j.spa.2009.05.001) · Published text · [arXiv 0812.1719v1](https://arxiv.org/pdf/0812.1719v1)
+
+Published version · §6, (6.1)–(6.3), pp. 3119–3120 · arXiv 0812.1719v1 · §6, (6.1)–(6.3), p. 15 · The normalized partition function is (6.3) in both versions.
+
+Liu and Watbled use the normalized partition function of a simple walk. Their concentration estimate supports a separate random limit. This entry concerns a definition or an expected value and does not require that concentration estimate.
+
+**Comparison** · Francis Comets, Vincent Vargas · [Majorizing multiplicative cascades for directed polymers in random media](https://alea.impa.br/articles/v2/02-11.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 2 (2006), 267–277](https://alea.impa.br/articles/v2/02-11.pdf) · [Article text](https://alea.impa.br/articles/v2/02-11.pdf#page=4) · [arXiv math/0510525v1](https://arxiv.org/pdf/math/0510525v1)
+
+Published version · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 · arXiv math/0510525v1 · (2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8 · Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.
+
+The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.
+
+**Earlier simple walk comparison** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text
+
+Proposition 2.5, p. 710, and §6, pp. 720–721
+
+For a simple symmetric walk and all real exponential moments, the proof conditions at a splitting time and applies Jensen. The expected normalized logarithm is superadditive. The random limit also uses a martingale concentration estimate.
+
+**Earlier result for Gaussian disorder** · Philippe Carmona, Yueyun Hu · [On the partition function of a directed polymer in a Gaussian random environment](https://doi.org/10.1007/s004400200213) · [Probability Theory and Related Fields 124(3) (2002), 431–457](https://doi.org/10.1007/s004400200213) · [Article text](https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=10)
+
+(3.1)–(3.2), p. 439, Lemma 3.1, (3.3), and proof of Proposition 1.4, p. 440
+
+For simple symmetric walk and standard Gaussian disorder, Carmona and Hu split the unnormalized sum at an intermediate endpoint. They use concavity of the logarithm and independence of the next block to obtain superadditivity. Bates explicitly cites p. 440 in the proof of Lemma 2.2.
+
+## Other comparisons for the topic
+
+These references concern the topic. See the comparison above for this theorem.
+
+**E. Bates**. Localization of directed polymers with general reference walk. Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11. Passage checked. Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.
+
+- Erik Bates · [Localization of directed polymers with general reference walk](https://doi.org/10.1214/18-ejp158) · [Electronic Journal of Probability 23 (2018), paper 30, 1–45](https://doi.org/10.1214/18-ejp158) · [arXiv 1708.03713v4](https://arxiv.org/pdf/1708.03713v4) · [Passage](https://doi.org/10.1214/18-ejp158)
+
+**Q. Liu and F. Watbled**. Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment. Stochastic Processes and their Applications 119 · Theorem 1.4, p. 3105 · Theorem 6.1, (6.4)–(6.5), p. 3120 · Lemma 6.4 and proof, pp. 3121–3122. Pilot comparison. For simple random walk, Liu and Watbled remove one time layer to bound a conditional exponential moment. In print, (6.9) is the martingale decomposition and (6.10) is the conditional estimate. The paper assumes the full two-sided moment. The library allows a smaller exponent in the opposite direction. The maximum bound follows by summing over signs and intervals.
+
+- Quansheng Liu, Frédérique Watbled · [Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment](https://doi.org/10.1016/j.spa.2009.05.001) · [Stochastic Processes and their Applications 119(10) (2009), 3101–3132](https://doi.org/10.1016/j.spa.2009.05.001) · [arXiv 0812.1719v1](https://arxiv.org/pdf/0812.1719v1) · [Passage](https://doi.org/10.1016/j.spa.2009.05.001)
+
+## Proof idea
+
+Superadditivity and the linear upper bound imply that the expected logarithm divided by the duration converges to its supremum. Translation invariance gives the same sequence of expectations at every starting site.
+
+## Lean implementation
+
+The library uses earlier concentration arguments adapted from Google DeepMind’s formal-papers project and its own work on countable endpoint sums.
+
+Axioms reported for this declaration and its dependencies — Classical.choice, Quot.sound, propext.
+
+Directed Polymer, SHF and KPZ · 0.1.0 · Lean 4.35.0 · Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`. Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.
+
+[Topic index](../topics/free-energy.md) · [All topics](../INDEX.md) · [Agent guide](../AGENT-GUIDE.md) · [Structured record](DirectedPolymer.exists_unique_normalized_free_energy_limit.json)

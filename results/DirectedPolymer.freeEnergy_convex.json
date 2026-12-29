@@ -1,0 +1,213 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.freeEnergy_convex",
+  "kind": "theorem",
+  "title": "Convexity of limiting free energy before normalization",
+  "group": "Convexity and the critical point",
+  "search_terms": [
+    "Convexity and the critical point",
+    "Theorem 5.36",
+    "[DP, Theorem 5.36]",
+    "Convexity of limiting free energy before normalization"
+  ],
+  "recommended_import": "DirectedPolymer.FreeEnergyAndL2",
+  "lookup": "import DirectedPolymer.FreeEnergyAndL2\n#check DirectedPolymer.freeEnergy_convex",
+  "statement": "Assume integrable disorder. The limiting unnormalized free energy f = F + λ is convex between any two admissible real inverse temperatures, including admissible endpoints of the moment domain.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂.",
+    "For two independent copies of the reference walk, rⱼ is the probability of a meeting at time j. G sums rⱼ over j ≥ 1 and excludes time zero. The variance of Y is σ(β)²."
+  ],
+  "assumptions": "For integrable disorder put Fₙ = E[log Wₙ]/n and fₙ = Fₙ + λ for n ≥ 1. Write F and f for the corresponding limits.",
+  "qualifications": [
+    "Convexity here concerns fₙ and f. The uniform limit holds on the specified admissible closed interval. Vanishing F at a critical point does not determine the disorder phase."
+  ],
+  "declaration": "theorem freeEnergy_convex : (\n∀ {d : ℕ+}\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  (β₁ β₂ : ℝ)\n  (hExp₁ : Integrable (fun r : ℝ => Real.exp (β₁ * r)) ν)\n  (hExp₂ : Integrable (fun r : ℝ => Real.exp (β₂ * r)) ν)\n  (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1),\n  let t := a * β₁ + b * β₂\n  let e : Integrable (fun r : ℝ => Real.exp (t * r)) ν :=\n    convex_integrableExpSet (X := id) (μ := ν) (x := β₁) (y := β₂)\n      hExp₁ hExp₂ ha hb hab\n  let F := fun (β : ℝ) (eβ : Integrable (fun r : ℝ => Real.exp (β * r)) ν) =>\n    normalizedFreeEnergy p ν β eβ hAbs\n  F t e + cgf id ν t ≤\n    a * (F β₁ hExp₁ + cgf id ν β₁) + b * (F β₂ hExp₂ + cgf id ν β₂)\n)",
+  "examples": [],
+  "proof_idea": "Apply the finite-volume convexity inequality at the two given inverse temperatures and their convex combination. Pass to the limit at these three fixed parameters after restoring the deterministic normalization.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proofs combine the library’s phase, second-moment and free-energy results. The source notes record the earlier companion arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "c602b537e659972db9f9588b74fbd768ab039108343dbbb41235f9bf09757424",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "8e0bd5bbd21a3160ab61988b2f5a7dc96736d9e881938085d5c1339c22659a66"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.freeEnergy_convex.md",
+    "html": "results/DirectedPolymer.freeEnergy_convex.html",
+    "json": "results/DirectedPolymer.freeEnergy_convex.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.normalizedFreeEnergy_characterization",
+    "DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder",
+    "DirectedPolymer.finiteFreeEnergy_convex",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_sub_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FreeEnergyAndL2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FreeEnergyAndL2.A2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "c602b537e659972db9f9588b74fbd768ab039108343dbbb41235f9bf09757424",
+    "relationship": "Use convexity for the unnormalized free energy. Subtract the one-site log moment only after making the convex comparison. Passing to an endpoint requires admissibility there.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "1",
+        "role": "Convexity",
+        "version": "journal",
+        "locator": "§2.1, Proposition 2.1, p. 9, and proof of Proposition 2.4, p. 11",
+        "scope": "The proof uses convexity before the annealed term is subtracted. The library treats admissible real parameters, including endpoints. Convexity of the normalized difference does not follow.",
+        "version_note": "Proposition 2.4 is on p. 11 in print. The argument begins on p. 10 of the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§2.1, Proposition 2.1, p. 7, and proof of Proposition 2.4, p. 10",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "For integrable disorder put Fₙ = E[log Wₙ]/n and fₙ = Fₙ + λ for n ≥ 1. Write F and f for the corresponding limits. Assume integrable disorder. The limiting unnormalized free energy f = F + λ is convex between any two admissible real inverse temperatures, including admissible endpoints of the moment domain.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.freeEnergy_convex.html",
+    "json": "../maps/DirectedPolymer.freeEnergy_convex.json",
+    "md": "../maps/DirectedPolymer.freeEnergy_convex.md"
+  },
+  "number": "5.36",
+  "reference": "Theorem 5.36",
+  "topic_number": 5,
+  "ordinal": 36,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.freeEnergy_convex.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.freeEnergy_convex",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.36",
+    "title": "Convexity of limiting free energy before normalization",
+    "reference": "Theorem 5.36",
+    "citation": "[DP, Theorem 5.36]",
+    "citation_latex": "\\cite[Theorem~5.36]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.36",
+    "reference": "Theorem 5.36",
+    "lean_name": "DirectedPolymer.freeEnergy_convex",
+    "title": "Convexity of limiting free energy before normalization",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.freeEnergy_convex.md",
+      "html": "results/DirectedPolymer.freeEnergy_convex.html",
+      "json": "results/DirectedPolymer.freeEnergy_convex.json"
+    },
+    "recommended_import": "DirectedPolymer.FreeEnergyAndL2",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Convexity applies before subtracting the one-site log moment. This distinction matters when bounding the variation after normalization.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "1",
+        "role": "Convexity",
+        "version": "journal",
+        "locator": "§2.1, Proposition 2.1, p. 9, and proof of Proposition 2.4, p. 11",
+        "scope": "The proof uses convexity before the annealed term is subtracted. The library treats admissible real parameters, including endpoints. Convexity of the normalized difference does not follow.",
+        "version_note": "Proposition 2.4 is on p. 11 in print. The argument begins on p. 10 of the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§2.1, Proposition 2.1, p. 7, and proof of Proposition 2.4, p. 10",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      }
+    ],
+    "relationship": "Use convexity for the unnormalized free energy. Subtract the one-site log moment only after making the convex comparison. Passing to an endpoint requires admissibility there.",
+    "featured": false,
+    "search_filters": []
+  }
+}

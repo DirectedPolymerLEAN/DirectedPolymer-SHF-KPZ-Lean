@@ -1,0 +1,217 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weakDisorder_zero",
+  "kind": "theorem",
+  "title": "Weak disorder at zero inverse temperature",
+  "group": "The phase threshold",
+  "search_terms": [
+    "weak disorder at zero",
+    "The phase threshold",
+    "Theorem 3.8",
+    "[DP, Theorem 3.8]",
+    "Weak disorder at zero",
+    "Weak disorder at zero inverse temperature"
+  ],
+  "recommended_import": "DirectedPolymer.CriticalInverseTemperature",
+  "lookup": "import DirectedPolymer.CriticalInverseTemperature\n#check DirectedPolymer.weakDisorder_zero",
+  "statement": "At β = 0 every normalized site weight equals one, so weak disorder holds for every walk and starting site. This statement allows an arbitrary disorder field, even without independence or identical distributions.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "Weak disorder means an almost surely positive finite limit from time zero at the indicated site. Strong disorder means the limit is zero almost surely."
+  ],
+  "assumptions": "Fix arbitrary step and disorder laws and any field on a probability space.",
+  "qualifications": [
+    "At zero the normalized weights are identically one. No separate law or measurability assumption on the coordinates is needed."
+  ],
+  "declaration": "theorem weakDisorder_zero : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (x : LatticeSite d),\n  WeakDisorder p ν 0 (by simp) P ω x\n)",
+  "examples": [
+    {
+      "title": "Specialize weak disorder to zero inverse temperature",
+      "explanation": "Here the field can be arbitrary. There is no need to provide an independence proof.",
+      "imports": [
+        "DirectedPolymer.CriticalInverseTemperature"
+      ],
+      "code": "import DirectedPolymer.CriticalInverseTemperature\n\nopen MeasureTheory DirectedPolymer\n\nexample {d : ℕ+} {Ω : Type} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n    (ν : Measure ℝ) [IsProbabilityMeasure ν] (P : Measure Ω) [IsProbabilityMeasure P]\n    (ω : ℕ+ × LatticeSite d → Ω → ℝ) :\n    ∀ x, WeakDisorder p ν 0 (by simp) P ω x := by\n  exact weakDisorder_zero p ν P ω\n"
+    }
+  ],
+  "proof_idea": "The product of the weights is one on every path and the reference law has total mass one.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Earlier companion arguments on one crossing and finite products informed the monotonicity proof.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "efed86f62d333396c128fa59dc2a8885823b2c0a26ed5885200a8c756f73259e",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "001b97500a95ef7c7f5281cb164c4c5c6d5ab3efde8b7387be8bd1e3702b9e2c"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weakDisorder_zero.md",
+    "html": "results/DirectedPolymer.weakDisorder_zero.html",
+    "json": "results/DirectedPolymer.weakDisorder_zero.json"
+  },
+  "topic": "Martingales and disorder phases",
+  "related": [
+    "DirectedPolymer.normalizedFreeEnergy_zero",
+    "DirectedPolymer.WeakDisorder",
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature",
+    "DirectedPolymer.l2CriticalInverseTemperature_le_criticalInverseTemperature",
+    "DirectedPolymer.disorderPhases_iff_canonical",
+    "DirectedPolymer.weakDisorder_of_inverseTemperature_le"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CriticalInverseTemperature"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CriticalInverseTemperature.B2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "efed86f62d333396c128fa59dc2a8885823b2c0a26ed5885200a8c756f73259e",
+    "relationship": "Passing to the product environment uses equality of field laws. At zero inverse temperature the normalized weights equal one identically. These elementary reductions precede the phase comparison.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 3.2, pp. 1753–1754, Lemma 3.3, p. 1754, and the argument on p. 1755",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix arbitrary step and disorder laws and any field on a probability space. At β = 0 every normalized site weight equals one, so weak disorder holds for every walk and starting site. This statement allows an arbitrary disorder field, even without independence or identical distributions.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weakDisorder_zero.html",
+    "json": "../maps/DirectedPolymer.weakDisorder_zero.json",
+    "md": "../maps/DirectedPolymer.weakDisorder_zero.md"
+  },
+  "number": "3.8",
+  "reference": "Theorem 3.8",
+  "topic_number": 3,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weakDisorder_zero.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weakDisorder_zero",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "3.8",
+    "title": "Weak disorder at zero inverse temperature",
+    "reference": "Theorem 3.8",
+    "citation": "[DP, Theorem 3.8]",
+    "citation_latex": "\\cite[Theorem~3.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "3.8",
+    "reference": "Theorem 3.8",
+    "lean_name": "DirectedPolymer.weakDisorder_zero",
+    "title": "Weak disorder at zero inverse temperature",
+    "topic": "Martingales and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.weakDisorder_zero.md",
+      "html": "results/DirectedPolymer.weakDisorder_zero.html",
+      "json": "results/DirectedPolymer.weakDisorder_zero.json"
+    },
+    "recommended_import": "DirectedPolymer.CriticalInverseTemperature",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "At inverse temperature zero every normalized site weight equals one.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 3.2, pp. 1753–1754, Lemma 3.3, p. 1754, and the argument on p. 1755",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Passing to the product environment uses equality of field laws. At zero inverse temperature the normalized weights equal one identically. These elementary reductions precede the phase comparison.",
+    "featured": false,
+    "search_filters": []
+  }
+}

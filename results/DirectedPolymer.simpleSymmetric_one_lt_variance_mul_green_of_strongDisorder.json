@@ -1,0 +1,289 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+  "kind": "theorem",
+  "title": "Necessary condition for strong disorder of simple symmetric walk",
+  "group": "The second-moment boundary",
+  "search_terms": [
+    "The second-moment boundary",
+    "foundational extensions",
+    "SimpleSymmetricStrongDisorderCondition",
+    "Theorem 10.14",
+    "[DP, Theorem 10.14]",
+    "A necessary condition for strong disorder of simple symmetric walk",
+    "Necessary condition for strong disorder of simple symmetric walk"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricStrongDisorderCondition",
+  "lookup": "import DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricStrongDisorderCondition\n#check DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+  "statement": "Use simple symmetric walk in dimension at least three and independent disorder at admissible β. Strong disorder forces σ(β)² G > 1.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use simple symmetric walk in dimension at least three and independent disorder at admissible β.",
+  "qualifications": [
+    "This is the contrapositive of weak disorder at and below the second-moment boundary for the simple symmetric walk in dimension at least three."
+  ],
+  "declaration": "theorem simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder : (\n∀ {d : ℕ+} (_hd3 : 3 ≤ (d : ℕ))\n  {Ω : Type u} [MeasurableSpace Ω]\n  (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (_hIndep : iIndepFun ω P) (_hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  StrongDisorder (simpleSymmetricStepDistribution d) ν β hExp P ω x →\n    1 < normalizedDisorderWeightVariance ν β hExp *\n      referenceWalkCollisionGreenFunction (simpleSymmetricStepDistribution d)\n)",
+  "examples": [],
+  "proof_idea": "If the collision inequality held with product at most one, the weak-disorder criterion for simple symmetric walk would give weak disorder, including at equality. This contradicts strong disorder.",
+  "construction": null,
+  "comparison": "Deduction · Manuscript comparison",
+  "literature": [
+    {
+      "authors": "Birkner · Birkner and Sun · Berger and Toninelli · Junk and Lacoin",
+      "work": "Moments at the second-moment boundary",
+      "location": "Birkner (2004), p. 23, Proposition 1 and (4)–(5), and the random walk pinning comparisons of Birkner and Sun (p. 420) and of Berger and Toninelli (Theorem 2.8) · Junk and Lacoin, 2402.02562v3, Theorem B, p. 6, and Appendix A (71)–(73), pp. 28–29",
+      "scope": "The ordinary strict second-moment criterion leaves the phase at equality undecided. Birkner compares the conditional and ordinary thresholds under the extra hypotheses preceding (4). The preprint uses simple symmetric walk, nonnegative inverse temperature and disorder with all exponential moments. Junk and Lacoin use a random walk pinning argument in dimension three and refer to Birkner and Sun in higher dimensions. In the decomposition by the last meeting, time zero accounts for paths with no later meeting. This adds a finite term to the upper bound. The uniform choice depending only on dimension is part of the extension. A general moment criterion uses uniform integrability alone.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "M. Birkner",
+          "title": "A condition for weak disorder for directed polymers in random environment",
+          "url": "https://doi.org/10.1214/ECP.v9-1104",
+          "work_id": "9"
+        },
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        },
+        {
+          "authors": "Q. Berger, F. Toninelli",
+          "title": "On the critical point of the Random Walk Pinning Model in dimension d=3",
+          "url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf#page=5",
+          "work_id": "28"
+        },
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Strong disorder and very strong disorder are equivalent for directed polymers",
+          "url": "https://arxiv.org/pdf/2402.02562v3#page=6",
+          "work_id": "29"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The critical-moment formalization adapts the Path Overlap companion calculations, including changes for signed temperatures. Earlier walk and pinning contributions retain their credits. The uniform integrability argument adapts the Path Overlap companion to the manuscript by Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang. It uses Mathlib’s estimate on a restricted measure and allows an arbitrary index set, a finite measure and extended absolute moments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "150c0c1e896a5a95d7a2dbb0a94fb16ec44727e368cbae37c79fb0c343c9f5db",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "3136d49957a88e1ceecbf35535169f63af9f97ba0b847c050214eebf0efaf1c7"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.md",
+    "html": "results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.html",
+    "json": "results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.json"
+  },
+  "topic": "Collision and entropy criteria",
+  "related": [
+    "DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one",
+    "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one",
+    "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+    "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricStrongDisorderCondition",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A3",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B7",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C3",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C7"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricStrongDisorderCondition",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "150c0c1e896a5a95d7a2dbb0a94fb16ec44727e368cbae37c79fb0c343c9f5db",
+    "relationship": "Strong disorder contradicts weak disorder. The boundary result therefore forces a strict product inequality. This argument does not use a negative free energy criterion.",
+    "citations": [
+      {
+        "work": "9",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "Lemma 1, p. 24",
+        "scope": "The path replacement gives the law of the biased field. Conditional independence concerns the field given the path.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3"
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
+        "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      },
+      {
+        "work": "28",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "Assumption 2.1, p. 656, Theorem 2.8, p. 658, and Remark 2.11, p. 660",
+        "scope": "In dimension three the quenched pinning critical point strictly exceeds the annealed one. The two independent walks have symmetric independent, identically distributed increments with finite fourth moments and nonsingular covariance, under the aperiodicity assumption. The authors explicitly include the simple random walk case after the theorem. The polymer moment estimate needs an additional argument.",
+        "version_note": "The theorem number agrees. The remark about periodicity matters for the application.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf#page=5",
+        "earlier_locator": "Theorem 2.8 and discussion of the three-dimensional pinning model",
+        "earlier_version": "arXiv 0911.1661v2",
+        "earlier_url": "https://arxiv.org/pdf/0911.1661v2"
+      },
+      {
+        "work": "29",
+        "role": "Strong disorder and the second-moment threshold",
+        "version": "preprint",
+        "locator": "§3.2, (12) and Theorem B, p. 6",
+        "scope": "For simple symmetric walk the paper places strong disorder strictly above the second-moment threshold. The library obtains the strict product inequality by contraposition. This formulation also works for signed parameters and avoids comparing two potentially infinite critical inverse temperatures.",
+        "version_note": "These numbers refer to arXiv 2402.02562v3. The published excerpt ends on p. 829."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, just before (A.5). In dimension at least three, weak disorder at and below the second-moment boundary forces the strict collision inequality under strong disorder. Equation (A.4) compares maxima.",
+    "follow_up_on": "2026-12-27",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, p. 29, just before (A.5)",
+      "relationship": "Explicit implication",
+      "reading": "In dimension at least three, weak disorder at and below the second-moment boundary forces the strict collision inequality under strong disorder. Equation (A.4) compares maxima.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Use simple symmetric walk in dimension at least three and independent disorder at admissible β. Strong disorder forces σ(β)² G > 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.html",
+    "json": "../maps/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.json",
+    "md": "../maps/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.md"
+  },
+  "number": "10.14",
+  "reference": "Theorem 10.14",
+  "topic_number": 10,
+  "ordinal": 14,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "10.14",
+    "title": "Necessary condition for strong disorder of simple symmetric walk",
+    "reference": "Theorem 10.14",
+    "citation": "[DP, Theorem 10.14]",
+    "citation_latex": "\\cite[Theorem~10.14]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "10.14",
+    "reference": "Theorem 10.14",
+    "lean_name": "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+    "title": "Necessary condition for strong disorder of simple symmetric walk",
+    "topic": "Collision and entropy criteria",
+    "pages": {
+      "md": "results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.md",
+      "html": "results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.html",
+      "json": "results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.HigherMoments.SimpleSymmetricStrongDisorderCondition",
+    "categories": [
+      "deduction",
+      "manuscript"
+    ],
+    "summary": "A uniform bound of some order above one gives uniform integrability. The simple walk consequences also use the boundary moment estimate.",
+    "status": "open",
+    "questions": {
+      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [
+      {
+        "work": "9",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "Lemma 1, p. 24",
+        "scope": "The path replacement gives the law of the biased field. Conditional independence concerns the field given the path.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3"
+      },
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
+        "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      },
+      {
+        "work": "28",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "Assumption 2.1, p. 656, Theorem 2.8, p. 658, and Remark 2.11, p. 660",
+        "scope": "In dimension three the quenched pinning critical point strictly exceeds the annealed one. The two independent walks have symmetric independent, identically distributed increments with finite fourth moments and nonsingular covariance, under the aperiodicity assumption. The authors explicitly include the simple random walk case after the theorem. The polymer moment estimate needs an additional argument.",
+        "version_note": "The theorem number agrees. The remark about periodicity matters for the application.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf#page=5",
+        "earlier_locator": "Theorem 2.8 and discussion of the three-dimensional pinning model",
+        "earlier_version": "arXiv 0911.1661v2",
+        "earlier_url": "https://arxiv.org/pdf/0911.1661v2"
+      },
+      {
+        "work": "29",
+        "role": "Strong disorder and the second-moment threshold",
+        "version": "preprint",
+        "locator": "§3.2, (12) and Theorem B, p. 6",
+        "scope": "For simple symmetric walk the paper places strong disorder strictly above the second-moment threshold. The library obtains the strict product inequality by contraposition. This formulation also works for signed parameters and avoids comparing two potentially infinite critical inverse temperatures.",
+        "version_note": "These numbers refer to arXiv 2402.02562v3. The published excerpt ends on p. 829."
+      }
+    ],
+    "relationship": "Strong disorder contradicts weak disorder. The boundary result therefore forces a strict product inequality. This argument does not use a negative free energy criterion.",
+    "featured": false,
+    "search_filters": [],
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Proof of Proposition 1.1, p. 29, just before (A.5)",
+      "relationship": "Explicit implication",
+      "reading": "In dimension at least three, weak disorder at and below the second-moment boundary forces the strict collision inequality under strong disorder. Equation (A.4) compares maxima.",
+      "posted_version": null
+    }
+  }
+}

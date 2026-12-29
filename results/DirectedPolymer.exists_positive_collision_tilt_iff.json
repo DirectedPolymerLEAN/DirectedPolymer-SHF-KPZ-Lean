@@ -1,0 +1,180 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.exists_positive_collision_tilt_iff",
+  "kind": "theorem",
+  "title": "Criterion for a positive collision tilt",
+  "group": "Tilting by the number of meetings",
+  "search_terms": [
+    "Tilting by the number of meetings",
+    "mixed second moments and overlap",
+    "B1",
+    "Theorem 13.15",
+    "[DP, Theorem 13.15]",
+    "When a positive collision tilt is possible",
+    "Criterion for a positive collision tilt"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1",
+  "lookup": "import DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1\n#check DirectedPolymer.exists_positive_collision_tilt_iff",
+  "statement": "For nonnegative σ(β)² and G, possibly infinite, there is an a > 0 with Tₐ G < 1 exactly when G is finite and σ(β)² G < 1.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "B is the reciprocal of 1 − σ(β)² G in the strict second-moment regime.",
+    "The tilted parameter Tₐ is (1 + σ(β)²) exp(a) − 1. The tilted bound Bₐ is the reciprocal of 1 − Tₐ G."
+  ],
+  "assumptions": "Allow any nonnegative variance parameter and nonnegative Green function, including infinite values.",
+  "qualifications": [
+    "Finiteness of G is part of the criterion for tilting, including in the zero-variance case."
+  ],
+  "declaration": "theorem exists_positive_collision_tilt_iff : (\n∀ (χ G : ℝ≥0∞),\n  (∃ a : ℝ, 0 < a ∧ ((1 + χ) * ENNReal.ofReal (Real.exp a) - 1) * G < 1) ↔\n    G < ⊤ ∧ χ * G < 1\n)",
+  "examples": [],
+  "proof_idea": "A positive tilt gives a strictly positive collision reward at least as large as the original reward. The strict inequality for the tilted reward thus forces a finite collision sum and the original strict inequality. Conversely, when the collision sum is zero any positive tilt works. For a positive finite collision sum, continuity from the right at zero gives the bound for small positive tilts.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Comets and Liu",
+      "work": "Two walks and spatial covariance",
+      "location": "Comets and Liu, journal, (4)–(5) and Proposition 2.1",
+      "scope": "Check the initial weight. Here meetings are counted strictly after the start. Unequal durations, spatial averaging and the tilted estimates require additional calculations.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its fixed-path averages, difference walk identities and renewal formulas.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "0e5f6a1211bba5ffc9910cf63d112858ee17ea5df8ccda5e21a528c69cdf1ec5",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "6a134b9d0394d49de3176a677ba7397918702af4b51f4bb136725ac5dd9e9d6a"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.exists_positive_collision_tilt_iff.md",
+    "html": "results/DirectedPolymer.exists_positive_collision_tilt_iff.html",
+    "json": "results/DirectedPolymer.exists_positive_collision_tilt_iff.json"
+  },
+  "topic": "Spatial covariance and meetings of two paths",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_weighted_collision_exponential_moment_iSup",
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly",
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "0e5f6a1211bba5ffc9910cf63d112858ee17ea5df8ccda5e21a528c69cdf1ec5",
+    "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Two-walk background",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+        "scope": "The reference calculation averages the field for two independent reference walks. It does not by itself control probabilities under two normalized polymer laws, a maximum over durations or an infinite-volume polymer.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Allow any nonnegative variance parameter and nonnegative Green function, including infinite values. For nonnegative σ(β)² and G, possibly infinite, there is an a > 0 with Tₐ G < 1 exactly when G is finite and σ(β)² G < 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.exists_positive_collision_tilt_iff.html",
+    "json": "../maps/DirectedPolymer.exists_positive_collision_tilt_iff.json",
+    "md": "../maps/DirectedPolymer.exists_positive_collision_tilt_iff.md"
+  },
+  "number": "13.15",
+  "reference": "Theorem 13.15",
+  "topic_number": 13,
+  "ordinal": 15,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.exists_positive_collision_tilt_iff.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.exists_positive_collision_tilt_iff",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "13.15",
+    "title": "Criterion for a positive collision tilt",
+    "reference": "Theorem 13.15",
+    "citation": "[DP, Theorem 13.15]",
+    "citation_latex": "\\cite[Theorem~13.15]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "13.15",
+    "reference": "Theorem 13.15",
+    "lean_name": "DirectedPolymer.exists_positive_collision_tilt_iff",
+    "title": "Criterion for a positive collision tilt",
+    "topic": "Spatial covariance and meetings of two paths",
+    "pages": {
+      "md": "results/DirectedPolymer.exists_positive_collision_tilt_iff.md",
+      "html": "results/DirectedPolymer.exists_positive_collision_tilt_iff.html",
+      "json": "results/DirectedPolymer.exists_positive_collision_tilt_iff.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1",
+    "categories": [
+      "method"
+    ],
+    "summary": "The two-walk formula controls a numerator. Bounds under the polymer law also require control of the random denominator, with the assumptions specified in each result.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "8",
+        "role": "Two-walk background",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+        "scope": "The reference calculation averages the field for two independent reference walks. It does not by itself control probabilities under two normalized polymer laws, a maximum over durations or an infinite-volume polymer.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
+    "featured": false,
+    "search_filters": []
+  }
+}

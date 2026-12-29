@@ -1,0 +1,227 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le",
+  "kind": "theorem",
+  "title": "Monotonicity of normalized free energy",
+  "group": "Normalized limiting free energy",
+  "search_terms": [
+    "Normalized limiting free energy",
+    "Theorem 5.32",
+    "[DP, Theorem 5.32]",
+    "Monotonicity of normalized free energy"
+  ],
+  "recommended_import": "DirectedPolymer.FreeEnergy.Limits",
+  "lookup": "import DirectedPolymer.FreeEnergy.Limits\n#check DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le",
+  "statement": "Take integrable disorder and a fixed step law. For 0 ≤ a ≤ b with finite exponential moments at a and b, normalized free energy satisfies F(b) ≤ F(a).",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂."
+  ],
+  "assumptions": "Take a fixed step law and integrable disorder. Use real β in the domain of finite exponential moments. For monotonicity both inverse temperatures are nonnegative.",
+  "qualifications": [
+    "Use the characterization alongside the definition. The random logarithm requires an additional opposite exponential moment for the stated convergence theorem."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_le_of_temperature_le : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  (β₁ β₂ : ℝ) (_hβ₁ : 0 ≤ β₁) (_hβ : β₁ ≤ β₂)\n  (hExp₁ : Integrable (fun r : ℝ => Real.exp (β₁ * r)) ν)\n  (hExp₂ : Integrable (fun r : ℝ => Real.exp (β₂ * r)) ν),\n  normalizedFreeEnergy p ν β₂ hExp₂ hAbs ≤\n    normalizedFreeEnergy p ν β₁ hExp₁ hAbs\n)",
+  "examples": [],
+  "proof_idea": "Compare the expected normalized logarithms for the two inverse temperatures at each fixed duration in the product environment. Divide by the duration and pass to the two limits.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "E. Bates",
+      "work": "Localization of directed polymers with general reference walk",
+      "location": "Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11",
+      "scope": "Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Localization of directed polymers with general reference walk",
+          "url": "https://doi.org/10.1214/18-ejp158",
+          "work_id": "1"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses earlier concentration arguments adapted from Google DeepMind’s formal-papers project and its own work on countable endpoint sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "af3be85e3c616f39c974d42551f9ed9e866beee694f8a4bf3039357b60775850",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "b53c26874e32fe6fe35dd983e808ce450b09c74a881d0a38cdfb2eadbdfdc6a2"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.json"
+  },
+  "topic": "Free energy and critical points",
+  "related": [
+    "DirectedPolymer.normalizedFiniteFreeEnergy",
+    "DirectedPolymer.exists_unique_normalized_free_energy_limit",
+    "DirectedPolymer.freeEnergy_continuous_and_tendstoUniformly",
+    "DirectedPolymer.normalizedFreeEnergy_zero",
+    "DirectedPolymer.original_expected_log_partition_function_tendsto"
+  ],
+  "available_imports": [
+    "DirectedPolymer.FreeEnergy.Limits"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.FreeEnergyLimits.TemperatureMonotonicity",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "af3be85e3c616f39c974d42551f9ed9e866beee694f8a4bf3039357b60775850",
+    "relationship": "Compare the free energy and monotonicity statements of Bates and of Comets and Yoshida. Subtracting the one-site log moment changes the free energy. The step law, the sign of the parameter and the integrability assumptions are specified in each statement.",
+    "citations": [
+      {
+        "work": "1",
+        "role": "Monotonicity",
+        "version": "journal",
+        "locator": "§2.2, Proposition 2.4, (2.4)–(2.5), and Remark 2.5, p. 11, and (2.6), p. 12",
+        "scope": "Bates shows that the annealed minus quenched free energy is nondecreasing below the upper end of the two-sided moment domain. The library takes the opposite sign and allows a finite admissible endpoint under integrability and the positive exponential moment.",
+        "version_note": "The comparison is on p. 11 in print and p. 9 of the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§2.2, Proposition 2.4, (2.4)–(2.5), and Remark 2.5, p. 9, and (2.6), p. 10",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "For simple symmetric walk and all exponential moments, Comets and Yoshida distinguish the threshold for weak disorder from the threshold for a positive free energy gap. Theorem 3.2(b) gives monotonicity of that gap and an ordering of the thresholds.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Take a fixed step law and integrable disorder. Use real β in the domain of finite exponential moments. For monotonicity both inverse temperatures are nonnegative. Take integrable disorder and a fixed step law. For 0 ≤ a ≤ b with finite exponential moments at a and b, normalized free energy satisfies F(b) ≤ F(a).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.md"
+  },
+  "number": "5.32",
+  "reference": "Theorem 5.32",
+  "topic_number": 5,
+  "ordinal": 32,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "5.32",
+    "title": "Monotonicity of normalized free energy",
+    "reference": "Theorem 5.32",
+    "citation": "[DP, Theorem 5.32]",
+    "citation_latex": "\\cite[Theorem~5.32]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "5.32",
+    "reference": "Theorem 5.32",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le",
+    "title": "Monotonicity of normalized free energy",
+    "topic": "Free energy and critical points",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_le_of_temperature_le.json"
+    },
+    "recommended_import": "DirectedPolymer.FreeEnergy.Limits",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The comparison concerns the normalized free energy at nonnegative inverse temperatures for the specified step law.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "1",
+        "role": "Monotonicity",
+        "version": "journal",
+        "locator": "§2.2, Proposition 2.4, (2.4)–(2.5), and Remark 2.5, p. 11, and (2.6), p. 12",
+        "scope": "Bates shows that the annealed minus quenched free energy is nondecreasing below the upper end of the two-sided moment domain. The library takes the opposite sign and allows a finite admissible endpoint under integrability and the positive exponential moment.",
+        "version_note": "The comparison is on p. 11 in print and p. 9 of the preprint.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§2.2, Proposition 2.4, (2.4)–(2.5), and Remark 2.5, p. 9, and (2.6), p. 10",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "For simple symmetric walk and all exponential moments, Comets and Yoshida distinguish the threshold for weak disorder from the threshold for a positive free energy gap. Theorem 3.2(b) gives monotonicity of that gap and an ordering of the thresholds.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "Compare the free energy and monotonicity statements of Bates and of Comets and Yoshida. Subtracting the one-site log moment changes the free energy. The step law, the sign of the parameter and the integrability assumptions are specified in each statement.",
+    "featured": false,
+    "search_filters": []
+  }
+}

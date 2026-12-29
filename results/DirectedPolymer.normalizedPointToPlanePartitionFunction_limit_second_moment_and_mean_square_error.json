@@ -1,0 +1,237 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error",
+  "kind": "theorem",
+  "title": "Mean squared error from the second moment of the limit",
+  "group": "Convergence and its rate",
+  "search_terms": [
+    "mean squared error identity",
+    "second moment of the limit",
+    "error decomposition",
+    "orthogonality",
+    "martingale",
+    "squared error",
+    "mean squared error",
+    "Convergence and its rate",
+    "Theorem 4.18",
+    "[DP, Theorem 4.18]",
+    "The second moment of the limit and the error",
+    "Mean squared error from the second moment of the limit"
+  ],
+  "recommended_import": "DirectedPolymer.L2AndConcentration",
+  "lookup": "import DirectedPolymer.L2AndConcentration\n#check DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error",
+  "statement": "Fix m, x and suppose supₙ Mₙ is finite. E[W∞²] = supₙ Mₙ and Dₖ + Mₖ = supₙ Mₙ for every k ≥ 0.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "Starting at time m and site x, Wₙ is the walk average of the product of normalized weights Y at the next n arrivals, with free endpoint. The initial site carries no weight. Mₙ = E[Wₙ²] averages over the field.",
+    "W∞ denotes the almost sure limit for the same start. Lean uses the lower limit in the shifted field, and real representatives for L².",
+    "Dₙ = E[(W∞ − Wₙ)²] is the mean squared error."
+  ],
+  "assumptions": "Fix m, x and suppose supₙ Mₙ is finite.",
+  "qualifications": [
+    "All durations use the same fixed starting time and site.",
+    "For each fixed k the decomposition is additive in squared L² norms."
+  ],
+  "declaration": "theorem normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d),\n  let W : ℕ → Ω → ℝ≥0∞ := fun k η =>\n    normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) m (m + k) (Nat.le_add_right m k) x\n  let Wlim : Ω → ℝ≥0∞ := fun η =>\n    normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp\n      (environmentShift m 0 (fun j => ω j η)) x\n  let M : ℕ → ℝ≥0∞ := fun k => ∫⁻ η, (W k η) ^ 2 ∂P\n  (⨆ k : ℕ, M k) < ⊤ →\n    (∫⁻ η, (Wlim η) ^ 2 ∂P) = (⨆ k : ℕ, M k) ∧\n    ∀ k : ℕ, (∫⁻ η, ENNReal.ofReal\n      (((Wlim η).toReal - (W k η).toReal) ^ 2) ∂P) + M k = (⨆ j : ℕ, M j)\n)",
+  "examples": [],
+  "proof_idea": "Use conditional expectation of the limit and orthogonality of the remaining martingale increments.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "C. Cosco and S. Nakajima",
+      "work": "Gaussian fluctuations for the directed polymer partition function for d ≥ 3 and in the whole L²-region",
+      "location": "1903.00997v2 · pp. 2–3, 9–10, 12 and 17 · (2)–(3), (22), Theorem 2.2 (25), (26)–(27), Proposition 3.1 (35) and (39)",
+      "scope": "For simple symmetric walk in dimension d ≥ 3 and nonconstant disorder with all exponential moments, fix 0 < β < β₂. The site variance σ(β)² in this guide is κ₂(β) in (27). The authors use σ² in (39) for the fluctuation variance. The first weight in (2) is at time one. Use E[W∞²] = 1/(1 − σ(β)² G) as after (39). In v2 the finite branch of (3) has an extra factor 1 + σ(β)². Its other branch cannot describe W∞ in strong disorder. For the mean squared error Dₙ take expectations in the L¹ convergence in (25) and apply (22). Thus n^((d−2)/2) Dₙ tends to the fluctuation variance times E[W∞²]. The error decays as n^(1−d/2). In v2 the power in (26) has the opposite sign. With Rₙ the sum of meeting probabilities strictly after n, Proposition 3.1 gives a positive limit for n^((d−2)/2) Rₙ. By (39) this limit times σ(β)² E[W∞²] is the fluctuation variance. Division gives Dₙ/Rₙ → σ(β)²/(1 − σ(β)² G)². These comments refer to the preprint.",
+      "review": "Derivation checked against arXiv v2",
+      "references": [
+        {
+          "authors": "Clément Cosco, Shuta Nakajima",
+          "title": "Gaussian fluctuations for the directed polymer partition function for d ≥ 3 and in the whole L²-region",
+          "url": "https://arxiv.org/pdf/1903.00997v2#page=10",
+          "work_id": "17"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses Mathlib conditional expectation and its own martingale results.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "775fe5c9875183c0f7d1806c2091462be7bf99e368a647845662b751084411e2",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "57592e083e84adc2ffe898dc686942626c0b81b7f69f1d04c1c08c70887d8916"
+  },
+  "related": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2",
+    "DirectedPolymer.normalizedPointToPlane_tendsto_mean_square_error_div_collision_tail",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one"
+  ],
+  "available_imports": [
+    "DirectedPolymer.L2AndConcentration"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.L2AndConcentration.LimitError",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "775fe5c9875183c0f7d1806c2091462be7bf99e368a647845662b751084411e2",
+    "relationship": "Apply the martingale convergence criterion to a uniform second-moment bound. In comparing with Comets and Liu account for the independent initial weight in their convention.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Martingale comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses the strict second-moment condition for simple symmetric walk. Bounded second moments imply convergence in mean square. Statements about the limit outside that range require a separate argument.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "48",
+        "role": "Background on the sufficient condition",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "The argument gives a sufficient bound for simple symmetric walk in dimension greater than two. The error formula here uses the martingale property and convergence in mean square."
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+        "scope": "The proof sums squared norms over selected meeting times for simple walk.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {},
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Fix m, x and suppose supₙ Mₙ is finite. E[W∞²] = supₙ Mₙ and Dₖ + Mₖ = supₙ Mₙ for every k ≥ 0.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.md"
+  },
+  "number": "4.18",
+  "reference": "Theorem 4.18",
+  "topic_number": 4,
+  "ordinal": 18,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.18",
+    "title": "Mean squared error from the second moment of the limit",
+    "reference": "Theorem 4.18",
+    "citation": "[DP, Theorem 4.18]",
+    "citation_latex": "\\cite[Theorem~4.18]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.18",
+    "reference": "Theorem 4.18",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error",
+    "title": "Mean squared error from the second moment of the limit",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error.json"
+    },
+    "recommended_import": "DirectedPolymer.L2AndConcentration",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "The uniform second-moment bound gives convergence in mean square. The resulting error formula uses the martingale property.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "8",
+        "role": "Martingale comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses the strict second-moment condition for simple symmetric walk. Bounded second moments imply convergence in mean square. Statements about the limit outside that range require a separate argument.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "48",
+        "role": "Background on the sufficient condition",
+        "version": "journal",
+        "locator": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+        "scope": "The argument gives a sufficient bound for simple symmetric walk in dimension greater than two. The error formula here uses the martingale property and convergence in mean square."
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+        "scope": "The proof sums squared norms over selected meeting times for simple walk.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      }
+    ],
+    "relationship": "Apply the martingale convergence criterion to a uniform second-moment bound. In comparing with Comets and Liu account for the independent initial weight in their convention.",
+    "featured": false,
+    "search_filters": []
+  }
+}

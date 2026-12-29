@@ -1,0 +1,186 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics",
+  "kind": "theorem",
+  "title": "Transform decay under power-law gap asymptotics",
+  "group": "Decay of the renewal count transform",
+  "search_terms": [
+    "renewal count decay",
+    "gap tail",
+    "Decay of the renewal count transform",
+    "Theorem 9.24",
+    "[DP, Theorem 9.24]",
+    "Decay under power-law gap asymptotics",
+    "Transform decay under power-law gap asymptotics"
+  ],
+  "recommended_import": "DirectedPolymer.Renewal.Counts",
+  "lookup": "import DirectedPolymer.Renewal.Counts\n#check DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics",
+  "statement": "Suppose the probability of a gap of length r is asymptotic to b r^(−p) as r grows, with b > 0 and p ≥ 2. Fix c > 0 and 0 < δ₁ < δ₂ < 1. With penalty c n^(−δ₁), the transform at horizon n multiplied by n^(1−δ₂) tends to zero.",
+  "setting": [
+    "A renewal occurs at each successive sum of the positive gaps. The count at horizon n includes a renewal at n and omits the starting time."
+  ],
+  "assumptions": "Use a fixed law on positive integer gaps. In the two limit statements the penalty varies with the integer horizon. All exponents and the coefficient c stay fixed.",
+  "qualifications": [
+    "The comparison concerns the discrete result. An upper bound proportional to the inverse square is sufficient here. Exact power-law asymptotics are a separate case."
+  ],
+  "declaration": "theorem tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics : (\n∀ (K : PMF ℕ+) (p b : ℝ), 2 ≤ p → 0 < b →\n  Tendsto (fun r : ℕ+ => (K r).toReal * Real.rpow (r : ℝ) p)\n    atTop (nhds b) →\n  ∀ (c δ₁ δ₂ : ℝ), 0 < c → 0 < δ₁ → δ₁ < δ₂ → δ₂ < 1 →\n    Tendsto\n      (fun n : ℕ+ => Real.rpow (n : ℝ) (1 - δ₂) *\n        renewalCountLaplaceTransform K\n          (c * Real.rpow (n : ℝ) (-δ₁)) (n : ℕ))\n      atTop (nhds (0 : ℝ))\n)",
+  "examples": [],
+  "proof_idea": "The assumed asymptotic with exponent at least two gives an inverse-square upper bound for all sufficiently large gaps. Increase the constant to cover the finitely many smaller gaps and apply the inverse-square decay estimate.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Earlier proofs from the Path Overlap companion were adapted for the library’s positive renewal count.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "492314451ae5def7fa235708d51aebc36c3711c7cf5730fd851f813538f0dcb6",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c70f0aed089ce79134a48e443fa82bbd54a83f7736ce6e3ed330c0cf5a84c3a0"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.md",
+    "html": "results/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.html",
+    "json": "results/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.json"
+  },
+  "topic": "Renewal equations and second moments",
+  "related": [
+    "DirectedPolymer.renewalCountLaplaceTransform",
+    "DirectedPolymer.renewalCountLaplaceTransform_eq_first_gap",
+    "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_quadratic_gap_bound"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Renewal.Counts"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.RenewalCounts.GapAsymptoticsDecay",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "492314451ae5def7fa235708d51aebc36c3711c7cf5730fd851f813538f0dcb6",
+    "relationship": "The positive renewal count here agrees with (4.17) of Birkner and Sun. Their appendix includes time zero, multiplying the transform by exp(−a) for penalty a. This factor tends to one for the decreasing penalties of Proposition A.1.",
+    "citations": [
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Discussion before (4.16) and (4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+        "scope": "The discrete assertion of Proposition A.1 has exponent two. For any exponent at least two the assumed asymptotic implies a quadratic upper bound after increasing its constant for finitely many gaps. Formula (4.17) counts positive renewals. Proposition A.1 also counts time zero.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      },
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1, (2), p. 1, and §4.1, (13), p. 6",
+        "scope": "Lalley excludes the initial renewal in the counting process. The ordinary renewal equation gives the background for splitting at the first gap."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use a fixed law on positive integer gaps. In the two limit statements the penalty varies with the integer horizon. All exponents and the coefficient c stay fixed. Suppose the probability of a gap of length r is asymptotic to b r^(−p) as r grows, with b > 0 and p ≥ 2. Fix c > 0 and 0 < δ₁ < δ₂ < 1. With penalty c n^(−δ₁), the transform at horizon n multiplied by n^(1−δ₂) tends to zero.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.html",
+    "json": "../maps/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.json",
+    "md": "../maps/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.md"
+  },
+  "number": "9.24",
+  "reference": "Theorem 9.24",
+  "topic_number": 9,
+  "ordinal": 24,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "9.24",
+    "title": "Transform decay under power-law gap asymptotics",
+    "reference": "Theorem 9.24",
+    "citation": "[DP, Theorem 9.24]",
+    "citation_latex": "\\cite[Theorem~9.24]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "9.24",
+    "reference": "Theorem 9.24",
+    "lean_name": "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics",
+    "title": "Transform decay under power-law gap asymptotics",
+    "topic": "Renewal equations and second moments",
+    "pages": {
+      "md": "results/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.md",
+      "html": "results/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.html",
+      "json": "results/DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics.json"
+    },
+    "recommended_import": "DirectedPolymer.Renewal.Counts",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "A power-law asymptotic with exponent at least two gives the upper bound in Theorem 9.23 after enlarging the constant for finitely many gaps.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "20",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Discussion before (4.16) and (4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+        "scope": "The discrete assertion of Proposition A.1 has exponent two. For any exponent at least two the assumed asymptotic implies a quadratic upper bound after increasing its constant for finitely many gaps. Formula (4.17) counts positive renewals. Proposition A.1 also counts time zero.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      },
+      {
+        "work": "22",
+        "role": "Comparison",
+        "version": "other",
+        "locator": "§1, (2), p. 1, and §4.1, (13), p. 6",
+        "scope": "Lalley excludes the initial renewal in the counting process. The ordinary renewal equation gives the background for splitting at the first gap."
+      }
+    ],
+    "relationship": "The positive renewal count here agrees with (4.17) of Birkner and Sun. Their appendix includes time zero, multiplying the transform by exp(−a) for penalty a. This factor tends to one for the decreasing penalties of Proposition A.1.",
+    "featured": false,
+    "search_filters": []
+  }
+}

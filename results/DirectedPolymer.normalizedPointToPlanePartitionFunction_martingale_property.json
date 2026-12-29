@@ -1,0 +1,215 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property",
+  "kind": "theorem",
+  "title": "Martingale property of the normalized partition function",
+  "group": "First moments and martingales",
+  "search_terms": [
+    "normalized point to plane",
+    "martingale",
+    "First moments and martingales",
+    "Theorem 1.62",
+    "[DP, Theorem 1.62]",
+    "The martingale property in the disorder filtration",
+    "Martingale property of the normalized partition function"
+  ],
+  "recommended_import": "DirectedPolymer.RandomEnvironment",
+  "lookup": "import DirectedPolymer.RandomEnvironment\n#check DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property",
+  "statement": "Fix the starting site at time zero and assume each disorder coordinate is measurable. For 0 ≤ i ≤ n, the conditional expectation of Wₙ given all the disorder through time i equals Wᵢ almost surely. Each Wₙ is measurable with respect to this history through time n.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight."
+  ],
+  "assumptions": "Use the independent field with common law ν, admissible β and measurable coordinates. Time is discrete.",
+  "qualifications": [
+    "The extended nonnegative partition function and its real-valued martingale version are distinguished explicitly."
+  ],
+  "declaration": "theorem normalizedPointToPlanePartitionFunction_martingale_property : (\n∀ {d : ℕ+} {Ω : Type*} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hMeas : ∀ j, Measurable (ω j))\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  (∀ n : ℕ, Measurable[(disorderFiltration ω hMeas) n]\n    (fun η => normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) 0 n (Nat.zero_le n) x)) ∧\n  ∀ i n : ℕ, i ≤ n →\n    condLExp ((disorderFiltration ω hMeas) i) P\n      (fun η => normalizedPointToPlanePartitionFunction p ν β hExp\n        (fun j => ω j η) 0 n (Nat.zero_le n) x) =ᵐ[P]\n      (fun η => normalizedPointToPlanePartitionFunction p ν β hExp\n        (fun j => ω j η) 0 i (Nat.zero_le i) x)\n)",
+  "examples": [],
+  "proof_idea": "Split at the conditioning time. The mass reaching each intermediate site is measurable with respect to the past. Independence of the future layers gives conditional mean one for every continuation partition function. The sum of the remaining masses is the earlier partition function.",
+  "construction": null,
+  "comparison": "Corresponding formulation",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library implements the normalization and constructs a real martingale using Mathlib.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "3784b410016da970263f8d5f2903560232456d4786514239936c627c209dd4bb",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "9788ad8fc6ed8277b46d046fa7de1880f8520dc625ee3f5a2dd1090f185d506d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_ae_tendsto_lowerLimit",
+    "DirectedPolymer.disorderFiltration",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_uniformIntegrable_iff",
+    "DirectedPolymer.normalizedPointToPointPartitionFunction_first_moment",
+    "DirectedPolymer.exists_real_martingale_version_normalizedPointToPlanePartitionFunction"
+  ],
+  "available_imports": [
+    "DirectedPolymer.RandomEnvironment"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.NormalizationAndMartingale.NormalizedPointToPlaneMartingaleProperty",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "3784b410016da970263f8d5f2903560232456d4786514239936c627c209dd4bb",
+    "relationship": "The classical normalized partition function is a martingale in the duration. The filtration here observes all sites through the current time. Passing to a real version requires the integrability stated in the library.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Model and martingale",
+        "version": "journal",
+        "locator": "§1, pp. 705–707, (1.1)–(1.6)",
+        "scope": "The authors weight arrivals of a simple symmetric walk in nonconstant disorder with all exponential moments. Their partition function already includes the normalization. Fixed endpoints and arbitrary increments require the corresponding reference probabilities.",
+        "version_note": "The journal preserves the convention in the author manuscript. The starting position carries no weight.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.1)–(1.6), pp. 2–3"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the independent field with common law ν, admissible β and measurable coordinates. Time is discrete. Fix the starting site at time zero and assume each disorder coordinate is measurable. For 0 ≤ i ≤ n, the conditional expectation of Wₙ given all the disorder through time i equals Wᵢ almost surely. Each Wₙ is measurable with respect to this history through time n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.md"
+  },
+  "number": "1.62",
+  "reference": "Theorem 1.62",
+  "topic_number": 1,
+  "ordinal": 62,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.62",
+    "title": "Martingale property of the normalized partition function",
+    "reference": "Theorem 1.62",
+    "citation": "[DP, Theorem 1.62]",
+    "citation_latex": "\\cite[Theorem~1.62]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.62",
+    "reference": "Theorem 1.62",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property",
+    "title": "Martingale property of the normalized partition function",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.json"
+    },
+    "recommended_import": "DirectedPolymer.RandomEnvironment",
+    "categories": [
+      "formulation"
+    ],
+    "summary": "This is the normalized polymer martingale with the filtration generated by all sites observed through the current time. The real-valued version uses integrability.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "11",
+        "role": "Model and martingale",
+        "version": "journal",
+        "locator": "§1, pp. 705–707, (1.1)–(1.6)",
+        "scope": "The authors weight arrivals of a simple symmetric walk in nonconstant disorder with all exponential moments. Their partition function already includes the normalization. Fixed endpoints and arbitrary increments require the corresponding reference probabilities.",
+        "version_note": "The journal preserves the convention in the author manuscript. The starting position carries no weight.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.1)–(1.6), pp. 2–3"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751, (3.8) and Theorem 3.2, pp. 1753–1754",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "The classical normalized partition function is a martingale in the duration. The filtration here observes all sites through the current time. Passing to a real version requires the integrability stated in the library.",
+    "featured": false,
+    "search_filters": []
+  }
+}

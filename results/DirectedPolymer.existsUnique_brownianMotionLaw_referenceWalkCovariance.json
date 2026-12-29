@@ -1,0 +1,203 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+  "kind": "theorem",
+  "title": "Existence and uniqueness of the Brownian limit law",
+  "group": "Donsker’s theorem for the walk",
+  "search_terms": [
+    "Donsker’s theorem for the walk",
+    "donsker",
+    "B1",
+    "functional central limit theorem",
+    "Theorem 17.24",
+    "[DP, Theorem 17.24]",
+    "Existence and uniqueness of the Brownian limit law"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+  "statement": "For every step law with finite second moments in each coordinate there exists exactly one Brownian law on continuous paths starting from zero with covariance per unit time equal to the covariance of one step. This includes a deterministic step, whose centered limit is the zero path.",
+  "setting": [
+    "Observe the first n steps. Subtract the mean displacement, interpolate linearly and divide by √n. The topology on continuous paths on [0,1] is uniform convergence."
+  ],
+  "assumptions": "Use the stated covariance matrix for the definition of a Brownian law. For the invariance principle use a lattice step law with finite second moments in every coordinate.",
+  "qualifications": [
+    "The reference walk is viewed under its own probability law. The simple symmetric specialization uses covariance equal to the identity divided by the dimension."
+  ],
+  "declaration": "theorem existsUnique_brownianMotionLaw_referenceWalkCovariance : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d))\n  (h₂ : ∀ i : Fin d.val, MemLp (fun z : LatticeSite d => (z i : ℝ)) 2 p.toMeasure),\n  ∃! μ : ProbabilityMeasure C(Set.Icc (0 : ℝ) 1, Fin d.val → ℝ),\n    IsBrownianMotionLaw (referenceWalkCovariance p h₂) μ\n)",
+  "examples": [],
+  "proof_idea": "Tightness gives a subsequential limit of the scaled reference walks. Identify its starting point and independent Gaussian increments by passing to the limit in the increment laws. The finite-dimensional distributions determine a law on continuous paths uniquely, even for singular covariance.",
+  "construction": null,
+  "comparison": "Corresponding formulation",
+  "literature": [
+    {
+      "authors": "Einmahl · Comets and Yoshida · Lacoin",
+      "work": "Donsker’s theorem and polymer diffusivity",
+      "location": "Einmahl, §1, pp. 5–6 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3) and Remark 5.1, p. 1759 · Lacoin, Theorem 1.1, p. 2",
+      "scope": "Einmahl describes the reference walk limit. The polymer result of Comets and Yoshida concerns simple random walk in dimension at least three under weak disorder. For a fixed bounded continuous function, it gives convergence in probability over the environment, both at terminal time n and in infinite volume.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Uwe Einmahl",
+          "title": "A new strong invariance principle for sums of independent random vectors",
+          "url": "https://www.mathnet.ru/eng/znsl3149",
+          "work_id": "44"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        },
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The reference walk proof adapts scalar tightness and block arguments from ATLAS by Meta Platforms, Inc. and affiliates, with AutoformBot credit. Four adaptations retain a separate notice. The polymer transfer is local.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "a2260447ed5735ae4b2606e8d6cd99fe77b2bb30e1be029903df5cf58b1de95a",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "07dfe7551f01454b1b7d908182f572e91a6c826af688265c9a9fbcc88e1f5881"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.md",
+    "html": "results/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.html",
+    "json": "results/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.rescaledWalkPath_isTightMeasureSet",
+    "DirectedPolymer.rescaledWalkPath_tendstoInDistribution",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.Donsker.B1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "a2260447ed5735ae4b2606e8d6cd99fe77b2bb30e1be029903df5cf58b1de95a",
+    "relationship": "The limit is specified as a unique law, even when the covariance is singular. The historical reference is identified through Einmahl.",
+    "citations": [
+      {
+        "work": "44",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl names Donsker for the vector invariance principle. The covariance determines the Gaussian increments. The library supplies existence and uniqueness of the law on continuous paths, including a constant path when the covariance vanishes.",
+        "via": "44"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "indirect credit": "Check the 1951 theorem for dimension, normalization, path construction, mode of convergence and permitted functions."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Use the stated covariance matrix for the definition of a Brownian law. For the invariance principle use a lattice step law with finite second moments in every coordinate. For every step law with finite second moments in each coordinate there exists exactly one Brownian law on continuous paths starting from zero with covariance per unit time equal to the covariance of one step. This includes a deterministic step, whose centered limit is the zero path.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.html",
+    "json": "../maps/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.json",
+    "md": "../maps/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.md"
+  },
+  "number": "17.24",
+  "reference": "Theorem 17.24",
+  "topic_number": 17,
+  "ordinal": 24,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.24",
+    "title": "Existence and uniqueness of the Brownian limit law",
+    "reference": "Theorem 17.24",
+    "citation": "[DP, Theorem 17.24]",
+    "citation_latex": "\\cite[Theorem~17.24]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.24",
+    "reference": "Theorem 17.24",
+    "lean_name": "DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance",
+    "title": "Existence and uniqueness of the Brownian limit law",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.md",
+      "html": "results/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.html",
+      "json": "results/DirectedPolymer.existsUnique_brownianMotionLaw_referenceWalkCovariance.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "formulation"
+    ],
+    "summary": "Einmahl supplies the vector invariance principle for comparison. The library separates the covariance, finite-dimensional convergence, tightness and identification of the limiting law.",
+    "status": "open",
+    "questions": {
+      "indirect credit": "Check the 1951 theorem for dimension, normalization, path construction, mode of convergence and permitted functions."
+    },
+    "citations": [
+      {
+        "work": "44",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl states convergence of linearly interpolated sums of centered independent identically distributed vectors with finite second moment, using the uniform norm. For singular covariance one can apply the theorem on its range and include that subspace in the original space. Zero covariance gives the zero path."
+      },
+      {
+        "work": "53",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+        "scope": "Einmahl names Donsker for the vector invariance principle. The covariance determines the Gaussian increments. The library supplies existence and uniqueness of the law on continuous paths, including a constant path when the covariance vanishes.",
+        "via": "44"
+      }
+    ],
+    "relationship": "The limit is specified as a unique law, even when the covariance is singular. The historical reference is identified through Einmahl.",
+    "featured": false,
+    "search_filters": []
+  }
+}

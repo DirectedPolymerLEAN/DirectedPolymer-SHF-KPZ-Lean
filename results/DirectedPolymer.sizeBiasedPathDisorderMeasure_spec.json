@@ -1,0 +1,203 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.sizeBiasedPathDisorderMeasure_spec",
+  "kind": "theorem",
+  "title": "Path marginal under size bias",
+  "group": "Joint law of paths and fields",
+  "search_terms": [
+    "Joint law of paths and fields",
+    "Theorem 7.24",
+    "[DP, Theorem 7.24]",
+    "The path marginal",
+    "Path marginal under size bias"
+  ],
+  "recommended_import": "DirectedPolymer.SizeBiasedPathDisorder",
+  "lookup": "import DirectedPolymer.SizeBiasedPathDisorder\n#check DirectedPolymer.sizeBiasedPathDisorderMeasure_spec",
+  "statement": "With independent disorder of the prescribed common law, the joint measure is a probability measure. Integrating out the disorder gives the product law of the reference walk increments.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit."
+  ],
+  "assumptions": "Preserve the path as well as the field. Use a finite interval and a fixed start.",
+  "qualifications": [
+    "The field projection uses weaker measurability hypotheses than the assertion about both marginal probabilities."
+  ],
+  "declaration": "theorem sizeBiasedPathDisorderMeasure_spec : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d),\n  let J : Measure (PathIncrements d (N - m) × Ω) :=\n    sizeBiasedPathDisorderMeasure p ν β hExp P ω m N hmN x\n  IsProbabilityMeasure J ∧\n    Measure.map Prod.fst J =\n      Measure.pi (fun _ : Fin (N - m) => p.toMeasure)\n)",
+  "examples": [],
+  "proof_idea": "For a fixed path the normalized arrival weights are independent and each has mean one. Integrating out the disorder leaves the reference probability of that path. These probabilities sum to one.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "M. Birkner",
+      "work": "A condition for weak disorder for directed polymers in random environment",
+      "location": "Electronic Communications in Probability 9 (2004), 22–25 · p. 23, discussion following Proposition 1 and p. 24, Lemma 1 · DOI 10.1214/ECP.v9-1104",
+      "scope": "For a transient difference walk, the paragraph after Proposition 1 gives the ordinary second-moment criterion in terms of positive-time meetings. Proposition 1 itself conditions on one of the two walks and gives a sufficient condition for weak disorder. Birkner uses a translation-invariant irreducible walk and assumes all real exponential moments of the disorder are finite. If the normalized weight is constant, the second moment is one even for a recurrent difference walk. Lemma 1 constructs the size-biased partition function in distribution by replacing weights along one reference path. Statements about the joint law of the path and the entire field require further arguments.",
+      "review": "Comparison with the journal article",
+      "references": [
+        {
+          "authors": "M. Birkner",
+          "title": "A condition for weak disorder for directed polymers in random environment",
+          "url": "https://doi.org/10.1214/ECP.v9-1104",
+          "work_id": "9"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The field arguments reuse the library’s measurable versions. The path projection also draws on finite-walk arguments in the companion.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "719dda5911583d0735b180607e9c15633de78c7ebcdeadd8c479b6f136406a33",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "afcb48007f7a1f55281199f5ff55c71349ca1403391a4eaec210ea2d5fed0205"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.md",
+    "html": "results/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.html",
+    "json": "results/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.sizeBiasedDisorderMeasure",
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure_apply_singleton_prod",
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure_spine_representation",
+    "DirectedPolymer.sizeBiasedPathDisorderMeasure_map_snd"
+  ],
+  "available_imports": [
+    "DirectedPolymer.SizeBiasedPathDisorder"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.SizeBiasedPathDisorder.ProbabilityAndPathMarginal",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "719dda5911583d0735b180607e9c15633de78c7ebcdeadd8c479b6f136406a33",
+    "relationship": "The path replacement comparison identifies a marginal law. Here summing over paths recovers the biased field. Integrating over the field retains the reference path probability because the fixed path uses independent layers of mean-one weights.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, Lemma 3.3, p. 97",
+        "scope": "The construction replaces disorder along one independent reference path.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "9",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "Lemma 1, p. 24",
+        "scope": "The path replacement gives the law of the biased field. Conditional independence concerns the field given the path.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Preserve the path as well as the field. Use a finite interval and a fixed start. With independent disorder of the prescribed common law, the joint measure is a probability measure. Integrating out the disorder gives the product law of the reference walk increments.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.html",
+    "json": "../maps/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.json",
+    "md": "../maps/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.md"
+  },
+  "number": "7.24",
+  "reference": "Theorem 7.24",
+  "topic_number": 7,
+  "ordinal": 24,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.sizeBiasedPathDisorderMeasure_spec",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.24",
+    "title": "Path marginal under size bias",
+    "reference": "Theorem 7.24",
+    "citation": "[DP, Theorem 7.24]",
+    "citation_latex": "\\cite[Theorem~7.24]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "7.24",
+    "reference": "Theorem 7.24",
+    "lean_name": "DirectedPolymer.sizeBiasedPathDisorderMeasure_spec",
+    "title": "Path marginal under size bias",
+    "topic": "Changes of measure and coarse graining",
+    "pages": {
+      "md": "results/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.md",
+      "html": "results/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.html",
+      "json": "results/DirectedPolymer.sizeBiasedPathDisorderMeasure_spec.json"
+    },
+    "recommended_import": "DirectedPolymer.SizeBiasedPathDisorder",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Conditional on the sampled path, independent mean-one weights give the tilted field law and preserve the reference path marginal.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, Lemma 3.3, p. 97",
+        "scope": "The construction replaces disorder along one independent reference path.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "9",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "Lemma 1, p. 24",
+        "scope": "The path replacement gives the law of the biased field. Conditional independence concerns the field given the path.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3"
+      }
+    ],
+    "relationship": "The path replacement comparison identifies a marginal law. Here summing over paths recovers the biased field. Integrating over the field retains the reference path probability because the fixed path uses independent layers of mean-one weights.",
+    "featured": false,
+    "search_filters": []
+  }
+}

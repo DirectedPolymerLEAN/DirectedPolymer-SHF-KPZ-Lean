@@ -1,0 +1,196 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp",
+  "kind": "theorem",
+  "title": "Right derivative of the normalized weight at zero",
+  "group": "Changing the inverse temperature",
+  "search_terms": [
+    "Changing the inverse temperature",
+    "disorder moments",
+    "M13_3",
+    "Theorem 15.5",
+    "[DP, Theorem 15.5]",
+    "Right derivative of the normalized weight at zero"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.DisorderMoments.M13_3",
+  "lookup": "import DirectedPolymer.Frozen.DisorderMoments.M13_3\n#check DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp",
+  "statement": "As β decreases to zero, the difference quotient (Y − 1)/β tends almost surely and in mean of order h to the disorder minus its mean. The logarithm of the exponential moment divided by β tends to that mean.",
+  "setting": [
+    "Here Y is the single-site exponential weight divided by its expectation. The parameter varies only when taking a limit or comparing temperatures."
+  ],
+  "assumptions": "Fix a real number h ≥ 1. Require a finite moment of that order of the negative part of the disorder. Approach zero from above through admissible inverse temperatures.",
+  "qualifications": [
+    "These are statements about one disorder variable. They do not impose a moment assumption on the walk."
+  ],
+  "declaration": "theorem normalizedDisorderWeight_sub_one_tendsto_Lp : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (h : ℝ) (hh : 1 ≤ h) (ht : Integrable (fun r : ℝ => (max (-r) 0) ^ h) ν)\n  {ι : Type v} {l : Filter ι} (β : ι → ℝ) (hβ : Tendsto β l (𝓝[>] (0 : ℝ)))\n  (hExp : ∀ i, Integrable (fun r : ℝ => Real.exp (β i * r)) ν),\n  let ξ := fun i r => (normalizedDisorderWeight ν (β i) (hExp i) r).val - 1\n  let μ := ∫ r, r ∂ν\n  (∀ᶠ i in l, MemLp (ξ i) (ENNReal.ofReal h) ν) ∧\n  Tendsto (fun i => cgf id ν (β i) / β i) l (𝓝 μ) ∧\n  (∀ᵐ r ∂ν, Tendsto (fun i => ξ i r / β i) l (𝓝 (r - μ))) ∧\n  Tendsto (fun i => eLpNorm (fun r => ξ i r / β i - (r - μ))\n    (ENNReal.ofReal h) ν) l (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "Bound the difference quotients on the positive tail by using a fixed positive exponential moment and on the negative tail by the assumed moment. Dominated convergence gives the right derivative of the normalizing moment and convergence in the stated mean. Differentiating the normalization subtracts the disorder mean.",
+  "construction": null,
+  "comparison": "Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Caravenna, Cottini and Rossi",
+      "work": "Single-site normalization in quasi-critical fluctuations",
+      "location": "Caravenna, Cottini and Rossi, (1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+      "scope": "The paper gives the mean and variance of a centered weight. The library treats real orders and mixed temperatures. For the right derivative at zero in a specified Lᵖ space, the corresponding moment of the negative part is an explicit assumption. The comparison does not use the higher moment bound in (3.2).",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini, Maurizia Rossi",
+          "title": "Quasi-critical fluctuations for 2D directed polymers",
+          "url": "https://doi.org/10.1214/25-aap2182",
+          "work_id": "38"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its normalized weight calculations using Mathlib integration and moment generating functions.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "2624e10499762d28adfc674e15455302c4074d7fd521f7aaccba8019dc557f20",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "4e8e7a71fd91daa59c4fabb3a394927200664502103e9ed825f1e998b11ed7d6"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.md",
+    "html": "results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.html",
+    "json": "results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.normalizedDisorderWeightVariance_tendsto_div_sq",
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments",
+    "DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit",
+    "DirectedPolymer.normalizedDisorderWeight"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.DisorderMoments.M13_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.DisorderMoments.M13_3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "2624e10499762d28adfc674e15455302c4074d7fd521f7aaccba8019dc557f20",
+    "relationship": "For a fixed order, the negative part of the disorder needs the corresponding power moment. A positive exponential moment controls the other tail for sufficiently small positive inverse temperatures. These estimates give the derivative from the right.",
+    "citations": [
+      {
+        "work": "38",
+        "role": "Normalized site weights",
+        "version": "journal",
+        "locator": "(1.1)–(1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+        "scope": "The paper gives a variance asymptotic as the inverse temperature decreases to zero. For convergence of the difference quotient in a specified Lᵖ space, the library requires a moment of that order of the negative part. This matters as the inverse temperature decreases to zero from above.",
+        "version_note": "The equation numbers agree. The comparison uses the mean and variance in (3.2). It does not rely on the higher moment estimate in that display.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(1.1)–(1.2), p. 1, (1.7), p. 2, and (3.1)–(3.2), p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Earlier estimate for a single weight",
+        "version": "journal",
+        "locator": "(3.1), p. 19, and (6.7), p. 44",
+        "read_url": "https://ems.press/content/serial-article-files/32169#page=44",
+        "scope": "Caravenna, Cottini and Rossi cite this estimate in (3.2). The earlier argument controls even powers near zero using exponential moments on both sides of zero. Here the difference quotient converges from the right, with a separate negative-part moment at the chosen order."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix a real number h ≥ 1. Require a finite moment of that order of the negative part of the disorder. Approach zero from above through admissible inverse temperatures. As β decreases to zero, the difference quotient (Y − 1)/β tends almost surely and in mean of order h to the disorder minus its mean. The logarithm of the exponential moment divided by β tends to that mean.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.html",
+    "json": "../maps/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.json",
+    "md": "../maps/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.md"
+  },
+  "number": "15.5",
+  "reference": "Theorem 15.5",
+  "topic_number": 15,
+  "ordinal": 5,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.5",
+    "title": "Right derivative of the normalized weight at zero",
+    "reference": "Theorem 15.5",
+    "citation": "[DP, Theorem 15.5]",
+    "citation_latex": "\\cite[Theorem~15.5]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.5",
+    "reference": "Theorem 15.5",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp",
+    "title": "Right derivative of the normalized weight at zero",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.md",
+      "html": "results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.html",
+      "json": "results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.DisorderMoments.M13_3",
+    "categories": [
+      "different"
+    ],
+    "summary": "The right derivative at zero uses the specified power moment on the negative tail and an exponential moment on the positive tail.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "38",
+        "role": "Normalized site weights",
+        "version": "journal",
+        "locator": "(1.1)–(1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+        "scope": "The paper gives a variance asymptotic as the inverse temperature decreases to zero. For convergence of the difference quotient in a specified Lᵖ space, the library requires a moment of that order of the negative part. This matters as the inverse temperature decreases to zero from above.",
+        "version_note": "The equation numbers agree. The comparison uses the mean and variance in (3.2). It does not rely on the higher moment estimate in that display.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(1.1)–(1.2), p. 1, (1.7), p. 2, and (3.1)–(3.2), p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Earlier estimate for a single weight",
+        "version": "journal",
+        "locator": "(3.1), p. 19, and (6.7), p. 44",
+        "read_url": "https://ems.press/content/serial-article-files/32169#page=44",
+        "scope": "Caravenna, Cottini and Rossi cite this estimate in (3.2). The earlier argument controls even powers near zero using exponential moments on both sides of zero. Here the difference quotient converges from the right, with a separate negative-part moment at the chosen order."
+      }
+    ],
+    "relationship": "For a fixed order, the negative part of the disorder needs the corresponding power moment. A positive exponential moment controls the other tail for sufficiently small positive inverse temperatures. These estimates give the derivative from the right.",
+    "featured": false,
+    "search_filters": []
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc",
+  "kind": "theorem",
+  "title": "Logarithmic loss of a weighted mean",
+  "group": "Removing and restoring a layer",
+  "search_terms": [
+    "Removing and restoring a layer",
+    "overlap and layer removal",
+    "B5",
+    "Theorem 14.13",
+    "[DP, Theorem 14.13]",
+    "Controlling the logarithmic loss of a weighted mean",
+    "Logarithmic loss of a weighted mean"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B5",
+  "lookup": "import DirectedPolymer.Frozen.OverlapAndLayerRemoval.B5\n#check DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc",
+  "statement": "Let Z be the weighted mean of independent copies of the normalized site weight at β, with countable probabilities πᵢ. Divide each weighted term by Z to obtain qᵢ. Then log Z is integrable and 0 ≤ −E[log Z] ≤ ε + C E[∑ᵢ qᵢ²]. One C works for all π and 0 ≤ β ≤ b.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Fix an upper inverse temperature b > 0 and ε ≥ 0. Assume integrable disorder and a finite exponential moment at b. If ε = 0, require a finite exponential moment at twice the upper inverse temperature as well.",
+  "qualifications": [
+    "The constant is uniform over 0 ≤ β ≤ b. The averaging in the finite free energy estimate uses the overlap at each shorter horizon.",
+    "The additional integrability assumption at twice the upper temperature removes the additive error."
+  ],
+  "declaration": "theorem weightedMean_neg_log_expectation_le_expected_overlap_on_Icc : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (b : ℝ) (hb : 0 < b)\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  (hB : Integrable (fun r : ℝ => Real.exp (b * r)) ν)\n  (ε : ℝ) (hε : 0 ≤ ε)\n  (hTwo : ε = 0 → Integrable (fun r : ℝ => Real.exp ((2 * b) * r)) ν),\n  ∃ C : ℝ, 0 < C ∧\n  ∀ β ∈ Set.Icc (0 : ℝ) b, ∃ hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν,\n  ∀ {ι : Type v} [Countable ι] {Ω : Type u} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P] (π : ι → ℝ)\n  (hπ : ∀ i, 0 ≤ π i) (hSum : HasSum π 1)\n  (ξ : ι → Ω → ℝ) (hIndep : iIndepFun ξ P)\n  (hLaw : ∀ i, IdentDistrib (ξ i) id P ν),\n  let Y := fun i η => (normalizedDisorderWeight ν β hExp (ξ i η)).val\n  let Z : Ω → ℝ := fun η => ∑' i, π i * Y i η\n  let q : ι → Ω → ℝ := fun i η => π i * Y i η / Z η\n  let R : Ω → ℝ := fun η => ∑' i, q i η ^ 2\n  (∀ᵐ η ∂P, Summable (fun i => π i * Y i η) ∧ 0 < Z η ∧\n    HasSum (fun i => q i η) 1 ∧ Summable (fun i => q i η ^ 2)) ∧\n  Integrable R P ∧\n  Integrable (fun η => Real.log (Z η)) P ∧\n  0 ≤ -(∫ η, Real.log (Z η) ∂P) ∧\n  -(∫ η, Real.log (Z η) ∂P) ≤ ε + C * (∫ η, R η ∂P)\n)",
+  "examples": [],
+  "proof_idea": "With a positive error allowance, truncate and renormalize the weights to obtain a uniform second moment bound. With zero allowance use the extra exponential moment directly. The logarithmic loss is then bounded using the sum of squared original probabilities. The reweighting inequality controls this sum by the expected sum of squared new probabilities.",
+  "construction": null,
+  "comparison": "Manuscript comparison",
+  "literature": [
+    {
+      "authors": "Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "work": "Full-path overlap and removal of a time layer",
+      "location": "Li, Sun, Wei and Zhang, submission copy, Section 3.2, Lemmas 3.3 and 3.5 and Remark 3.4, pp. 12–15",
+      "scope": "The paper removes a time layer and compares the overlap before and after restoration. The library extends the temperature range and gives a separate reweighting inequality for dependent weights.",
+      "review": "Comparison with the accompanying manuscript",
+      "references": [],
+      "companion": "Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026."
+    }
+  ],
+  "implementation_credit": "The library and the Path Overlap companion share the layer and reweighting calculations. The library covers countable probability vectors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "5010ea17f5997db4ce1123846f4a25e9aadca9c7410151806b4fb21de0da16fb",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "631a4742bc35cafae9daaf1f68837f3f022269c7a9d142b6284b5cc84d8835d6"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.md",
+    "html": "results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.html",
+    "json": "results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.json"
+  },
+  "topic": "Delocalization and removal of a layer",
+  "related": [
+    "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le",
+    "DirectedPolymer.expected_overlap_after_reweighting_ge",
+    "DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc",
+    "DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc",
+    "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B5"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B5",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "5010ea17f5997db4ce1123846f4a25e9aadca9c7410151806b4fb21de0da16fb",
+    "relationship": "Compare the layer-removal argument in the Path Overlap manuscript. The estimate for the logarithm is used before averaging over layers. Overlap at a shorter horizon uses its own normalization.",
+    "citations": [],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Lemma 3.5, (3.18) and (3.23), pp. 14–15. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Lemma 3.5, (3.18) and (3.23), pp. 14–15",
+      "relationship": "Direct extension",
+      "reading": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Fix an upper inverse temperature b > 0 and ε ≥ 0. Assume integrable disorder and a finite exponential moment at b. If ε = 0, require a finite exponential moment at twice the upper inverse temperature as well. Let Z be the weighted mean of independent copies of the normalized site weight at β, with countable probabilities πᵢ. Divide each weighted term by Z to obtain qᵢ. Then log Z is integrable and 0 ≤ −E[log Z] ≤ ε + C E[∑ᵢ qᵢ²]. One C works for all π and 0 ≤ β ≤ b.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.html",
+    "json": "../maps/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.json",
+    "md": "../maps/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.md"
+  },
+  "number": "14.13",
+  "reference": "Theorem 14.13",
+  "topic_number": 14,
+  "ordinal": 13,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "14.13",
+    "title": "Logarithmic loss of a weighted mean",
+    "reference": "Theorem 14.13",
+    "citation": "[DP, Theorem 14.13]",
+    "citation_latex": "\\cite[Theorem~14.13]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "14.13",
+    "reference": "Theorem 14.13",
+    "lean_name": "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc",
+    "title": "Logarithmic loss of a weighted mean",
+    "topic": "Delocalization and removal of a layer",
+    "pages": {
+      "md": "results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.md",
+      "html": "results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.html",
+      "json": "results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.OverlapAndLayerRemoval.B5",
+    "categories": [
+      "manuscript"
+    ],
+    "summary": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+    "status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "citations": [],
+    "relationship": "Compare the layer-removal argument in the Path Overlap manuscript. The estimate for the logarithm is used before averaging over layers. Overlap at a shorter horizon uses its own normalization.",
+    "featured": false,
+    "search_filters": [],
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Lemma 3.5, (3.18) and (3.23), pp. 14–15. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Lemma 3.5, (3.18) and (3.23), pp. 14–15",
+      "relationship": "Direct extension",
+      "reading": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+      "posted_version": null
+    }
+  }
+}

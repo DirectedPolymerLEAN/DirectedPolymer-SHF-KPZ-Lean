@@ -1,0 +1,187 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment",
+  "kind": "theorem",
+  "title": "Lower bound on the expected full-path overlap",
+  "group": "Tilting by the number of meetings",
+  "search_terms": [
+    "Tilting by the number of meetings",
+    "mixed second moments and overlap",
+    "B5",
+    "Theorem 13.19",
+    "[DP, Theorem 13.19]",
+    "A lower bound on expected full-path overlap",
+    "Lower bound on the expected full-path overlap"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5",
+  "lookup": "import DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5\n#check DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment",
+  "statement": "If σ(β)² is finite, W has a finite positive second moment b_N for each N ≥ 1. The sum of q_k(0,0) over 1 ≤ k ≤ N, divided by N b_N, is a lower bound for E[R_N].",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite.",
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "For two independent paths under the polymer law in the same environment, R_(N,k) is the probability of a meeting at time k with terminal time N. It is the sum of squared visit probabilities. R_N is its average over times 1 through N.",
+    "The meeting probability at step k from x and y is written q_k(x,y). The second moment at duration k for a single start is b_k.",
+    "B is the reciprocal of 1 − σ(β)² G in the strict second-moment regime.",
+    "The conditional exponential moment of the count of meetings through time N with parameter a is denoted by U_N(a)."
+  ],
+  "assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.",
+  "qualifications": [
+    "Two polymer paths are conditionally independent in the same environment. Their meeting count starts after time zero."
+  ],
+  "declaration": "theorem expected_full_path_overlap_ge_of_finite_second_moment : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (N : ℕ+),\n  let W : ℕ → Ω → ℝ≥0∞ := fun n η =>\n    normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η) 0 n (Nat.zero_le _) x\n  let w := fun η => gibbsFactor β (fun j => ω j η)\n  let R : Ω → ℝ := fun η =>\n    if hf : pointToPlanePartitionFunction p (w η) 0 N (Nat.zero_le _) x ≠ ∞ then\n      expectedIntervalOverlap p (w η) 0 N (Nat.zero_le _) x hf 1 N\n        (Nat.zero_le _) N.property le_rfl\n    else 0\n  let χ := normalizedDisorderWeightVariance ν β hExp\n  let b := ∫ η, (W N η).toReal ^ 2 ∂P\n  let GN := ∑ k ∈ Finset.Icc 1 (N : ℕ), (referenceWalkCollisionProbability p k).toReal\n  χ < ⊤ →\n  (∀ᵐ η ∂P, 0 < W N η ∧ W N η < ⊤ ∧\n    pointToPlanePartitionFunction p (w η) 0 N (Nat.zero_le _) x ≠ ∞) ∧\n  Integrable R P ∧ Integrable (fun η => (W N η).toReal ^ 2) P ∧ 0 < b ∧\n  GN / ((N : ℝ) * b) ≤ ∫ η, R η ∂P\n)",
+  "examples": [],
+  "proof_idea": "Multiply each polymer visit probability by the normalized partition function. Its disorder mean is then the reference walk probability of the visit. Cauchy–Schwarz bounds the square of this mean by the second moment of the partition function times the mean squared polymer visit probability. Summing over sites gives the reference meeting probability on the left. Sum over times and divide by the duration and the second moment.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Comets and Liu",
+      "work": "Two walks and spatial covariance",
+      "location": "Comets and Liu, journal, (4)–(5) and Proposition 2.1",
+      "scope": "Check the initial weight. Here meetings are counted strictly after the start. Unequal durations, spatial averaging and the tilted estimates require additional calculations.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its fixed-path averages, difference walk identities and renewal formulas.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "59cabdea44e9de89461510e44430ad35851e35e8c2c3d3225fc6564c33dfc482",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "2b937eed714d4aff2e42d777e003e582118e1546832c95eefe5c8138ab9de358"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.md",
+    "html": "results/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.html",
+    "json": "results/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.json"
+  },
+  "topic": "Spatial covariance and meetings of two paths",
+  "related": [
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds",
+    "DirectedPolymer.expected_full_path_overlap_le_of_log_moment",
+    "DirectedPolymer.uniform_exponential_moment_collisions_and_full_path_overlap",
+    "DirectedPolymer.measure_exists_full_path_overlap_ge_log_add_le",
+    "DirectedPolymer.polymer_collision_exponential_moment_and_full_path_overlap_gaussian",
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "59cabdea44e9de89461510e44430ad35851e35e8c2c3d3225fc6564c33dfc482",
+    "relationship": "Apply Cauchy–Schwarz to each weighted visit probability before summing. The reference collision count comes from the two-walk calculation. The lower bound concerns the expectation over the disorder of the normalized full-path overlap.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Two-walk background",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+        "scope": "The reference calculation averages the field for two independent reference walks. It does not by itself control probabilities under two normalized polymer laws, a maximum over durations or an infinite-volume polymer.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts. If σ(β)² is finite, W has a finite positive second moment b_N for each N ≥ 1. The sum of q_k(0,0) over 1 ≤ k ≤ N, divided by N b_N, is a lower bound for E[R_N].",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.html",
+    "json": "../maps/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.json",
+    "md": "../maps/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.md"
+  },
+  "number": "13.19",
+  "reference": "Theorem 13.19",
+  "topic_number": 13,
+  "ordinal": 19,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "13.19",
+    "title": "Lower bound on the expected full-path overlap",
+    "reference": "Theorem 13.19",
+    "citation": "[DP, Theorem 13.19]",
+    "citation_latex": "\\cite[Theorem~13.19]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "13.19",
+    "reference": "Theorem 13.19",
+    "lean_name": "DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment",
+    "title": "Lower bound on the expected full-path overlap",
+    "topic": "Spatial covariance and meetings of two paths",
+    "pages": {
+      "md": "results/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.md",
+      "html": "results/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.html",
+      "json": "results/DirectedPolymer.expected_full_path_overlap_ge_of_finite_second_moment.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Apply Cauchy–Schwarz to the weighted visit probability at each site before summing over sites and times.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "8",
+        "role": "Two-walk background",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+        "scope": "The reference calculation averages the field for two independent reference walks. It does not by itself control probabilities under two normalized polymer laws, a maximum over durations or an infinite-volume polymer.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "relationship": "Apply Cauchy–Schwarz to each weighted visit probability before summing. The reference collision count comes from the two-walk calculation. The lower bound concerns the expectation over the disorder of the normalized full-path overlap.",
+    "featured": false,
+    "search_filters": []
+  }
+}

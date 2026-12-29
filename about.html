@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>About the library · Directed Polymer, SHF and KPZ</title><style>:root{--navy:#172f50;--ink:#162e4e;--text:#283f5c;--muted:#506480;--blue:#23568f;--rule:#cddae8;--tint:#f0f5fc;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{background:#fff;color:var(--text);font:17px/1.65 var(--sans);margin:0;overflow-wrap:anywhere}
+html{scroll-padding-top:25px}
+[hidden]{display:none!important}
+a,button{color:var(--blue);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover,button:hover{text-decoration:underline;text-decoration-thickness:2px}
+button,input{font:inherit}
+button{border:none;background:none;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible,input:focus-visible,pre:focus-visible,.notation label:has(:focus-visible){outline:3px solid #306db4;outline-offset:4px;border-radius:3px}
+.frame{width:min(1110px,90%);margin-inline:auto}
+.actions,.spread,.suggestions,.searchbar,.copybox>div{display:flex;align-items:center}
+h1,h2,h3,p,figure,ol,dl,dd,pre{margin:0}
+h1,h2,h3{font:normal 1em/1.17 var(--serif);color:var(--ink);letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(2.9rem,4.52vw,3.8rem);letter-spacing:-.034em;margin:13px 0 17px}
+h2{font-size:clamp(1.75rem,2.4vw,2.05rem)}
+h3{font-size:1.44rem}
+.eyebrow,.over,.ordinal,.samples a span{font:600 .77rem/1.45 var(--sans);letter-spacing:.115em;text-transform:uppercase;color:var(--blue)}
+.lead{font:normal 1.45rem/1.43 var(--serif);letter-spacing:-.006em;color:var(--ink)}
+.wash{background:linear-gradient(105deg,#f4f8fd,#edf4fc);border-bottom:1px solid var(--rule)}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:4.5%;align-items:center;padding-block:clamp(42px,4.1vw,60px)}
+.hero>div>p:not(.lead,.eyebrow){max-width:61ch;margin:14px 0 0;line-height:1.65}
+.hero h1{font-size:clamp(2.1rem,4vw,3.22rem)}.hero .lead{max-width:52ch}
+.actions{gap:14px 27px;flex-wrap:wrap;margin-top:24px}
+.actions a,.primary,.more,.strip a{font-size:15px;font-weight:550;text-decoration:none}
+.actions a:hover,.more:hover,.strip a:hover{ text-decoration:underline }
+.primary{display:inline-flex;align-items:center;gap:15px;background:#1c477c;color:white;padding:11px 20px;border-radius:5px;line-height:1.55}
+a.primary:hover{background:#15345c;text-decoration:none}
+.arr{display:inline-block;font-size:1.1em;font-weight:normal;transition:transform .16s ease}
+a:hover .arr{transform:translateX(3px)}
+.walks{width:100%;height:auto;display:block;overflow:visible}
+.walks text{font:15px var(--sans);fill:#304f73}
+figcaption{text-align:center;text-wrap:balance;font-size:.875rem;color:#425978;line-height:1.65;margin-top:8px}
+figcaption a{font-size:.88rem}
+.home,.article{padding-bottom:64px}
+#search{padding-top:34px}
+.spread,.copybox>div{justify-content:space-between;gap:10px;flex-wrap:wrap}
+#found,.secondary{color:var(--muted);font-size:15px}
+.searchbar{gap:14px;padding:0 19px;margin:15px 0 8px;border:1.5px solid #7896b9;border-radius:6px;background:white;min-height:58px;box-shadow:0 2px 4px #1937620b;color:#315783}
+.searchbar:focus-within{outline:2px solid #315eaa;outline-offset:1px}
+.searchbar input{flex:1;min-width:0;background:none;padding:13px 0;border:0;outline:none;font-size:18px;color:var(--ink)}
+.searchbar input::placeholder{color:#5a6c84;opacity:1}
+.searchbar input::-webkit-search-cancel-button{display:none}
+.searchbar button{font-size:15px;min-height:36px;padding-left:16px;border-left:1px solid var(--rule)}
+.suggestions{gap:4px 19px;font-size:14px;flex-wrap:wrap;color:var(--muted)}
+.suggestions button{text-decoration:underline;min-height:34px;text-align:left}
+.suggestions button:hover{text-decoration-thickness:2px}
+.suggestions .more{margin-left:auto;font-size:14px}
+.hint{font-size:15px;background:var(--tint);padding:14px;border-left:3px solid #5280b6;margin-top:1em}
+#topics,#results-heading{margin-top:31px}
+.topics{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;list-style:none;padding:0;margin-top:19px}
+.topics a{display:grid;grid-template-columns:2rem 1fr auto 1.2rem;gap:8px;align-items:center;padding:16px 2px;border-top:1px solid var(--rule);height:100%;text-decoration:none;font:1.19rem/1.28 var(--serif);color:var(--ink)}
+.topics a:hover{background:#f5f9ff;color:var(--blue)}
+.ordinal{font-size:.88rem;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.total{font:14px var(--sans);color:var(--muted);white-space:nowrap}
+.topics .arr{justify-self:end;font:18px var(--sans);color:var(--blue)}
+.strip{padding:29px 33px;background:var(--tint);border-left:3px solid var(--blue);margin-top:38px}
+.strip p{max-width:80ch;margin-top:12px}
+.strip .actions{margin-top:13px}
+#hits{display:grid;grid-template-columns:1fr 1fr;column-gap:34px}
+.tile{min-width:0;margin-top:20px;border-top:1px solid var(--rule);padding-top:18px;font-size:15px}
+.tile h3{margin:7px 0 12px}.tile .over{font-size:12px;letter-spacing:.065em}
+.tile h3 a{color:var(--ink)}.tile p{margin:9px 0}.identifier{display:block;margin:7px 0;color:#455d7a;font:13px/1.55 ui-monospace,Menlo,monospace}
+.tile .row{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
+.tile.single{grid-column:1/-1;max-width:83ch;font-size:16px}
+.single h3{font-size:1.7rem}
+.statement{font-size:17px;line-height:1.68;margin:17px 0}
+.statement .conditions{background:var(--tint);border-left:3px solid #5280b6;padding:12px 17px}
+
+.statement .conditions{margin-bottom:15px}
+.statement .equation.display,.statement .equation.cases{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px .15em;margin:17px auto;max-width:100%;font-size:1.07em;line-height:1.3}
+.statement math[display=block]{margin:0}
+.statement .equation.cases{column-gap:.75em;margin-block:22px}
+.statement .equation.display:has(math[displaystyle]){display:block;text-align:center;line-height:1.6;white-space:normal}
+.statement .equation.display math[displaystyle]{font-size:1em}
+@media(max-width:400px){
+ .statement .equation.display{font-size:clamp(15px,4.8vw,1.07em)}
+ .statement .equation.cases{font-size:1em;margin-block:15px}
+}
+.full-entry,.criteria{display:block;width:fit-content;margin:7px 0;font-weight:550}
+body:has(#plain:checked) .punctuated{white-space:normal}
+.dp-condition{display:block;margin-top:6px;font:normal 1.05rem/1.4 var(--serif)}
+.opening{padding:51px 0 35px;border-bottom:1px solid var(--rule)}
+.opening .lead{max-width:67ch}
+.columns{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(250px,1fr);gap:8%;margin-top:39px;align-items:start}
+.columns h2{font-size:1.9rem;margin:1.35em 0 12px}
+.columns article>h2:first-child,.columns section h2,.columns aside h2{margin-top:0}
+.columns article p{margin:0 0 17px}
+.facts{background:var(--tint);padding:23px 26px 27px;border-top:3px solid var(--blue)}
+.facts h2,.samples h2{font-size:1.55rem;margin-bottom:9px}
+.facts dl>div{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #c4d4e7;padding:7px 0}
+.facts dt,.facts p,.facts a{font-size:15px}
+.facts dd{font:1.55rem var(--serif);color:var(--ink)}
+.facts p{margin:18px 0 4px}
+.samples{margin-top:36px}
+.samples a{display:block;border-top:1px solid var(--rule);padding:14px 0;font:1.15rem/1.28 var(--serif);text-decoration:none}
+.samples a:hover{text-decoration:underline}
+.samples a span{display:block;font-size:11.5px;margin-bottom:5px;letter-spacing:.08em;color:var(--muted)}
+.start{grid-template-columns:1fr minmax(0,3fr);gap:7%}
+.start aside{position:sticky;top:24px}
+.contents{border-left:2px solid #b6cbe4;padding-left:19px}
+.contents a{display:block;font-size:16px;line-height:1.5;padding:6px 0;text-decoration:none}
+.contents a:hover{text-decoration:underline}.contents p{margin-bottom:8px}
+.start section+section{border-top:1px solid var(--rule);padding-top:32px;margin-top:34px}
+.mathpanel{background:var(--tint);padding:24px 28px;margin:22px 0;border-left:3px solid #376599}
+.mathpanel h3{font-size:1.62rem;margin:10px 0 15px}
+.mathpanel .eyebrow,.mathpanel p:last-child{margin-bottom:0}
+.columns article .mathpanel .eyebrow{margin:0}
+math{font-family:"Latin Modern Math","STIX Two Math","Cambria Math",math;font-size:1.08em}
+.equation,.punctuated{white-space:nowrap}
+.formula{font:1.32em var(--serif);color:var(--ink);text-align:center;margin:0 0 21px}
+.unformatted,.notation{display:none}
+@supports selector(body:has(input:checked)){
+ .notation{display:inline-flex;background:#dfe8f6;border-radius:6px;gap:3px;padding:3px}
+ .notation label{font-size:13px;font-weight:500;position:relative;padding:4px 10px;cursor:pointer;border-radius:4px}
+ .notation label:has(:checked){background:white;color:#173f77}
+ .notation input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+ body:has(#plain:checked) .equation{display:none}
+ body:has(#plain:checked) .unformatted{display:inline}
+}
+code,pre{font: .92em/1.55 ui-monospace,Menlo,monospace}
+.copybox{margin:17px 0;background:#f2f6fc;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.copybox>div{padding:6px 17px;border-bottom:1px solid var(--rule);font-size:14px;font-weight:550}
+.copybox button{font-size:14px;padding:5px 10px;background:white;border:1px solid #9cb3ce;border-radius:4px}
+pre{padding:18px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font:inherit}
+#lookup{background:var(--navy);color:white;font-size:14px}
+#prompt{font:16px/1.58 var(--sans)}
+.copybox span[role=status]:not(:empty){display:block;margin:8px 16px;font-size:14px}
+@media(max-width:1030px){
+ .frame{width:92%}
+ .hero{gap:4%;grid-template-columns:1.24fr 1fr}.hero .lead{font-size:1.25rem}
+ .hero>div>p:not(.lead,.eyebrow){font-size:16px}h1{font-size:clamp(2.35rem,4.7vw,3.1rem)}
+ .topics{column-gap:28px}.topics a{font-size:1.11rem;grid-template-columns:1.6rem 1fr 1.2rem}.total{display:none}
+ .columns{gap:5%}
+}
+@media(max-width:930px){
+ .hero{grid-template-columns:1.27fr 1fr}.hero .actions{gap:14px}
+ .hero .actions a{font-size:14px}.hero .primary{padding:10px 14px}
+ figcaption,figcaption a{font-size:13px}
+ .start{grid-template-columns:200px minmax(0,1fr)}
+}
+@media(max-width:760px){
+ .frame{width:90%}.hero{grid-template-columns:1fr;gap:23px;padding:32px 0 24px}
+ .hero figure{max-width:410px;margin-inline:auto}.hero .lead{font-size:1.22rem}
+ .hero .actions{gap:14px 21px;margin-top:20px}
+ .topics,.columns,.start,#hits{grid-template-columns:1fr}.columns{gap:28px}
+ .topics{margin-top:14px}.topics a{grid-template-columns:1.9rem 1fr auto 1.1rem;padding:14px 0}
+ .total{display:inline}.opening{padding:35px 0 26px}.opening .lead{font-size:1.3rem}
+ .columns{margin-top:25px}.columns h2{font-size:1.62rem}.start aside{position:static}
+ .contents{display:flex;flex-wrap:wrap;gap:6px 20px;border:0;padding:0}
+ .contents a{font-size:15px;text-decoration:underline;padding:3px 0}.contents p{width:100%}
+ .suggestions .more{margin-left:0}
+ .mathpanel{padding:18px 20px}.strip{padding:18px}
+ .home,.article{padding-bottom:40px}
+}
+@media(max-width:590px){
+ body{font-size:16px}
+ .searchbar{min-height:50px;gap:9px;padding:0 11px}
+ .searchbar input{font-size:16px}.searchbar svg{width:19px}
+ .suggestions{gap:1px 15px}.suggestions button{min-height:31px}
+ #search{padding-top:23px}#topics{margin-top:24px}
+ .topics a{grid-template-columns:1.6rem 1fr 1.1rem}.total{display:none}
+ .secondary{font-size:14px}.spread{gap:6px}
+ .hero .actions a{font-size:14px}.hero .actions{gap:11px 14px}
+ .hero h1{font-size:clamp(1.56rem,7.7vw,2.75rem)}
+ .hero figure{width:100%;max-width:330px}.hero figure svg{max-height:157px}.hero .lead{font-size:1.16rem}
+ .mathpanel h3{font-size:1.38rem}.notation label{padding:4px 7px}
+ .columns h2{font-size:1.54rem}#lookup{font-size:13px}
+}
+@media(max-width:390px){
+ .hero .primary{padding:9px 12px}.hero .actions a{font-size:13px}
+ .actions{gap:10px}
+}
+@media(max-width:360px){.hero .actions{gap:9px}.hero .actions a{font-size:12.5px}}
+@media(prefers-reduced-motion:reduce){.arr{transition:none}}
+@media print{
+ header,footer,.copybox button,.suggestions,.searchbar,.contents,.notation,.actions{display:none}
+ .start,.columns{display:block}.frame{width:100%}.hero{padding:10px 0}.mathpanel,figure,pre{break-inside:avoid}
+}
+</style><style data-site="navigation">/* Shared with the index, dependency diagrams and the original numbered pages. */
+header.dp-head,.dp-end,.dp-skip{box-sizing:border-box;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:left;letter-spacing:normal;text-transform:none}
+.dp-head *,.dp-end *{box-sizing:border-box}
+a.dp-skip{position:fixed;top:10px;left:10px;transform:translateY(-180%);background:white;padding:10px 16px;z-index:50;color:#193855}
+a.dp-skip:focus{transform:none;outline:3px solid #306db4}
+header.dp-head{display:block;padding:0;margin:0;border:none;background:#172f50;color:white}
+.dp-head .dp-bar,.dp-head .dp-group,.dp-head a,.dp-head .dp-meta,.dp-end .dp-links,.dp-end .dp-version{display:flex;align-items:center}
+.dp-head .dp-bar,.dp-end .dp-links,.dp-end .dp-version{width:min(1110px,90%);margin-inline:auto}
+.dp-head .dp-bar{justify-content:space-between;min-height:74px;gap:22px}
+.dp-head a{color:#e7f0ff;font-size:15px;font-weight:400;line-height:1.25;text-decoration:none}
+.dp-head a:focus-visible{outline:3px solid #ffca87;outline-offset:3px;box-shadow:none}
+.dp-head .dp-brand{gap:11px;font:25px/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.55px;color:white;white-space:nowrap}
+.dp-head .dp-group{gap:clamp(18px,2.3vw,34px);align-self:stretch;align-items:stretch}
+.dp-group a{position:relative}
+.dp-group a:hover,.dp-group a[aria-current]{color:white}
+.dp-group a:after{position:absolute;content:'';height:3px;background:#efac78;inset:auto 0 0;opacity:0}
+.dp-group a:hover:after,.dp-group a[aria-current]:after{opacity:1}
+.dp-meta{gap:16px}
+.dp-head .dp-jump{justify-content:center;width:33px;height:36px}
+.dp-head .dp-jump:hover{color:#ffca87}
+.dp-edition{font-size:13px;color:#d9e6f8;border:1px solid #70849e;border-radius:3px;white-space:nowrap;padding:2px 10px}
+.dp-end{background:#f0f5fc;border-top:1px solid #cddae8;padding:25px 0}
+.dp-end .dp-links,.dp-end .dp-version{flex-wrap:wrap;gap:10px 24px;font-size:15px}
+.dp-end .dp-version{justify-content:space-between;border-top:1px solid #cddae8;margin-top:21px;padding-top:16px;color:#506480;font-size:14px}
+.dp-end a{color:#23568f;text-decoration:underline;text-underline-offset:4px}
+.dp-end a:focus-visible{outline:3px solid #306db4;outline-offset:4px}
+.dp-end a[aria-current]{font-weight:650}
+@media(max-width:1050px){
+ .dp-head .dp-bar{width:92%;gap:12px}.dp-head .dp-group{gap:15px}.dp-group a{font-size:14px}.dp-head .dp-brand{font-size:22px}
+}
+@media(max-width:930px){
+ .dp-head .dp-bar{flex-wrap:wrap;gap:0;min-height:0;padding-top:13px}
+ .dp-head .dp-group{order:3;flex-basis:100%;min-height:43px;justify-content:space-between;flex-wrap:wrap}
+ .dp-group a{font-size:15px;min-height:42px}
+}
+@media(max-width:590px){
+ .dp-head .dp-bar{width:90%}.dp-edition{padding:1px 6px;font-size:12px}
+ .dp-head .dp-brand{gap:8px;font-size:21px}.dp-brand svg{width:29px}
+ .dp-head .dp-group{gap:2px 10px;min-height:46px}
+ .dp-group a{font-size:14px}.dp-group a:last-child{display:none}.dp-meta{gap:9px}
+}
+@media(max-width:390px){
+ .dp-group a{font-size:13px}.dp-meta{gap:4px}.dp-head .dp-brand{font-size:19px}.dp-brand svg{width:25px}.dp-edition{font-size:11px}
+ .dp-head .dp-group{gap:3px 8px}
+}
+@media(max-width:360px){
+ .dp-edition{padding-inline:4px;font-size:10px}.dp-head .dp-brand{gap:4px;font-size:17px}.dp-brand svg{width:21px}
+ .dp-group a{font-size:12.5px}.dp-meta{gap:0}.dp-head .dp-jump{width:28px}
+}
+@media print{header.dp-head,.dp-end,a.dp-skip{display:none}}</style><style data-site="library-title">
+.dp-head .dp-brand{font-size:clamp(21px,2vw,25px);flex:none}
+.dp-head .dp-group a{white-space:nowrap}
+@media(min-width:1121px){.dp-head .dp-brand span{max-width:8.3em}}
+.dp-head .dp-brand span{white-space:normal;text-wrap:balance;letter-spacing:-.025em}
+.dp-head .dp-brand svg{flex:none}
+@media(min-width:931px) and (max-width:1120px){
+ .dp-head .dp-bar{flex-wrap:wrap;gap:0;min-height:0;padding-top:13px}
+ .dp-head .dp-group{order:3;flex-basis:100%;min-height:43px;justify-content:space-between}
+}
+@media(max-width:555px){
+ .dp-head .dp-brand{font-size:clamp(17px,4.9vw,21px)}
+ .dp-head .dp-brand span{max-width:8.1em}
+}
+</style><style data-site="logo">
+.dp-head .dp-brand svg.dp-logo{display:block;width:60px;height:auto;flex:none}
+@media(max-width:650px){
+ .dp-head .dp-bar{width:94%}
+ .dp-head .dp-brand svg.dp-logo{width:50px}
+}
+@media(max-width:374px){.dp-head .dp-brand svg.dp-logo{width:42px}}
+</style></head>
+<body><a class="dp-skip" href="#main">Skip to main content</a>
+<header class="dp-head"><div class="dp-bar" role="navigation" aria-label="Main">
+<a class="dp-brand" href="index.html"><svg xmlns="http://www.w3.org/2000/svg" class="dp-logo" aria-hidden="true" focusable="false" width="60" height="44" viewBox="10 34 180 132">
+<rect x="10" y="34" width="180" height="132" rx="17" fill="#172F50"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#4D81A3" stroke-width="1.2" d="M100 150L180 50M100 150L20 50M92 140L164 50M108 140L36 50M84 130L148 50M116 130L52 50M76 120L132 50M124 120L68 50M68 110L116 50M132 110L84 50M60 100L100 50M140 100L100 50M52 90L84 50M148 90L116 50M44 80L68 50M156 80L132 50M36 70L52 50M164 70L148 50M28 60L36 50M172 60L164 50"/>
+<path stroke="#84BDDD" stroke-width="1.4" d="M20 50H180"/>
+<path stroke="#94E5FF" opacity=".13" stroke-width="10.5" d="M108 120h0M76 100h0M116 90h0M148 90h0M124 80h0M148 70h0M28 60h0M44 60h0M108 60h0M68 50h0M116 130h0M68 110h0M116 110h0M140 100h0M52 90h0M132 70h0M164 70h0M52 50h0M84 50h0M164 50h0M156 60h0M20 50h0M148 50h0M92 100h0M100 50h0"/>
+<path stroke="#4C809E" stroke-width="3.1" d="M124 120h0M84 110h0M44 80h0M76 80h0M52 70h0M132 50h0"/>
+<path stroke="#608EBA" stroke-width="3.6" d="M60 100h0M36 70h0M100 70h0M76 60h0M180 50h0"/>
+<path stroke="#78B9D3" stroke-width="4.4" d="M84 130h0M132 110h0M124 100h0M84 90h0M60 80h0M156 80h0M140 60h0M36 50h0"/>
+<path stroke="#84DBDF" stroke-width="5.4" d="M108 120h0M76 100h0M116 90h0M148 90h0M124 80h0M148 70h0M28 60h0M44 60h0M108 60h0M68 50h0"/>
+<path stroke="#97F4E7" stroke-width="6.4" d="M116 130h0M68 110h0M116 110h0M140 100h0M52 90h0M132 70h0M164 70h0M52 50h0M84 50h0M164 50h0"/>
+<path stroke="#697CB2" stroke-width="3.2" d="M76 120h0M92 80h0M60 60h0"/>
+<path stroke="#838ECD" stroke-width="4" d="M92 140h0M68 90h0M140 80h0M84 70h0M92 60h0M172 60h0"/>
+<path stroke="#A3ADEA" stroke-width="4.7" d="M132 90h0M68 70h0"/>
+<path stroke="#B8C6FF" stroke-width="5.8" d="M156 60h0M20 50h0M148 50h0"/>
+<path stroke="#D4D4FF" stroke-width="6.3" d="M92 100h0M100 50h0"/>
+<path stroke="#172F50" stroke-width="8.3" d="M100 150 108 140 100 130 92 120 100 110 108 100 100 90 108 80 116 70 124 60 116 50"/>
+<path stroke="#FFD679" stroke-width="4.9" d="M100 150 108 140 100 130 92 120 100 110 108 100 100 90 108 80 116 70 124 60 116 50"/>
+<circle cx="100" cy="150" r="5.1" stroke="#FFD679" stroke-width="3.2" fill="#172F50"/>
+</g>
+<path fill="#FFD679" d="M109.1 41.4 128.2 50.1 119.6 54.5 113.2 61.4Z"/>
+</svg><span>Directed Polymer, SHF and KPZ</span></a>
+<div class="dp-group"><a href="index.html">Home</a><a href="about.html" aria-current="page">About the library</a><a href="getting-started.html">Getting started</a><a href="index.html#topics">Topics</a><a href="numbers.html">Numbered index</a></div>
+<div class="dp-meta"><a class="dp-jump" aria-label="Search the library" href="index.html#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a><span class="dp-edition">v0.1.0</span></div>
+</div></header><main id="main" tabindex="-1">
+    <div class="frame article">
+    <div class="opening"><p class="eyebrow">Directed Polymer, SHF and KPZ &nbsp; · &nbsp; Lean&nbsp;4.35.0</p><h1>About the library</h1>
+    <p class="lead">A common foundation for studying directed polymers in random environments and formalizing new results in Lean.</p></div>
+    <div class="columns"><article>
+    <h2>What is a directed polymer?</h2>
+    <p>Consider a random walk on the integer lattice with a fixed starting site and a fixed number of steps. The word <em>directed</em> refers to the time coordinate. Time advances by one at each step, even when the walk returns to a site it visited earlier.</p>
+    <p>The random environment assigns a positive weight to each site at each time. At each step the walk collects the weight at the site and time of arrival. The <a href="results/DirectedPolymer.pathWeight.html">path weight</a> is the product of these weights. The product excludes the weight at the starting time.</p>
+    <p>For a fixed environment, multiply the path weight by the probability of the path under the reference walk. This gives the <a href="results/DirectedPolymer.unnormalizedPolymerWeight.html">unnormalized mass of the path</a>. The sum of these masses over all paths is the <a href="results/DirectedPolymer.pointToPlanePartitionFunction.html">partition function</a>. If the sum is finite, dividing each mass by the partition function gives the <a href="results/DirectedPolymer.polymerMeasure.html">polymer measure</a>.</p>
+    <p>How does the environment affect the path of a long polymer? Does the endpoint spread out? If we sample two paths independently from the polymer measure in the same environment, how often do they meet?</p>
+    <h2>What this edition covers</h2>
+    <p>The library starts with <a href="topics/paths.html">paths and partition functions</a> and the properties of the underlying <a href="topics/walks.html">random walk</a>. It covers weak and strong disorder, critical inverse temperatures, free energy and path overlap.</p>
+    <p>Further topics include positive and negative moments of the normalized partition function, delocalization, infinite-volume polymer measures and invariance principles. The library also includes general results on renewal theory and polynomial chaos.</p>
+    <p>We plan to add results on the stochastic heat flow (SHF) and the Kardar–Parisi–Zhang (KPZ) equation in future editions.</p>
+    <h2>How to read a theorem</h2>
+    <p>Each theorem page states the result in mathematical language and outlines the proof. Lean checks the formal proof against the formal statement.</p>
+    <p>The guide explains how each theorem relates to earlier results or proof methods. Where a direct comparison is available, it identifies differences in the hypotheses and conclusions. For instance, a theorem may apply to a wider class of walks or require fewer moment assumptions.</p>
+    <p>The source notes distinguish the origin of the result, the proof method and earlier Lean implementations. They flag open questions about attribution. The <a href="companion.html">Path Overlap table</a> and the individual comparisons refer to the submission copy checked on 29 December 2026. Page numbers may change when the paper appears.</p>
+    <p><a href="results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html">Theorem 4.1</a> gives a necessary and sufficient condition for the second moments of the normalized partition function to be uniformly bounded over all durations. The <a href="results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html#comparison">comparison with the literature</a> describes the sufficient condition proved by Song and Zhou for simple symmetric random walk in dimension greater than two. The library proves both directions for general lattice walks.</p>
+    <h2>A shared mathematical resource</h2>
+    <p>Rongfeng Sun directed the library’s development with AI assistance. Earlier implementations are credited on the result pages.</p>
+    <p>The aim is to let researchers build on existing proofs and contribute further results. Each result has a permanent number so that readers can find it in later editions. To use a result in a Lean proof, refer to the declaration by its Lean name.</p>
+    <p>The <a href="companion.html">Path Overlap companion</a> uses the library to formalize a research paper. The companion’s results are listed separately from the 518 library entries.</p>
+    <a class="primary" href="getting-started.html">Getting started <span aria-hidden="true" class="arr">→</span></a>
+    </article>
+    <aside><div class="facts"><h2>This edition</h2><dl><div><dt>Theorems</dt><dd>423</dd></div><div><dt>Definitions</dt><dd>93</dd></div><div><dt>Abbreviations</dt><dd>2</dd></div></dl>
+    <p><strong>518 entries</strong> across 19 topics</p>
+    <a href="index.html#topics">Browse the topics <span aria-hidden="true" class="arr">→</span></a></div>
+    <div class="samples"><h2>Selected entries</h2><a href="results/DirectedPolymer.normalizedPointToPlanePartitionFunction.html"><span>Definition 1.3</span>Normalized partition function with a free endpoint</a><a href="results/DirectedPolymer.WeakDisorder.html"><span>Definition 3.1</span>Weak disorder</a><a href="results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.html"><span>Theorem 4.1</span>Sharp second-moment criterion</a><a href="results/DirectedPolymer.exists_infiniteVolumePolymerMeasure.html"><span>Theorem 16.1</span>Existence of the infinite-volume polymer measure</a><a href="results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.html"><span>Theorem 17.1</span>Finite-volume invariance principle in mean under weak disorder</a></div></aside></div></div></main><div class="dp-end"><div class="dp-links" role="navigation" aria-label="Further reading"><a href="numbers.html">Numbered index</a><a href="examples.html">31 worked examples</a><a href="comparisons.html">Literature comparisons</a><a href="maps.html">Dependency maps</a><a href="sources.html">Sources</a><a href="guide.html">Agent guide</a><a href="companion.html">Path Overlap</a><a href="licensing.html">Licensing and artwork</a></div><div class="dp-version"><span>Directed Polymer, SHF and KPZ · Version 0.1.0</span><a href="#main">Back to top ↑</a></div></div>
+</body></html>

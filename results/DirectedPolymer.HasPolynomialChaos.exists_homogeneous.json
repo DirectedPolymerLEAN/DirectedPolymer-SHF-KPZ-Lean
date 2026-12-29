@@ -1,0 +1,214 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+  "kind": "theorem",
+  "title": "Decomposition into homogeneous components",
+  "group": "Projection and resampling",
+  "search_terms": [
+    "Projection and resampling",
+    "polynomial chaos",
+    "PC2_3",
+    "Theorem 18.13",
+    "[DP, Theorem 18.13]",
+    "Decomposition into homogeneous components"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC2_3",
+  "lookup": "import DirectedPolymer.Frozen.PolynomialChaos.PC2_3\n#check DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+  "statement": "Collect the terms of each degree k. The components are mutually orthogonal and the sums through degree K converge in mean square as K increases. The mean squared error is the sum of the second moments above K.",
+  "setting": [
+    "A monomial is a product over a finite set of coordinates. Degree is the cardinality of that set. The empty product is one."
+  ],
+  "assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site.",
+  "qualifications": [
+    "The series converges in mean square. A coordinate with variance zero can prevent uniqueness of its coefficient."
+  ],
+  "declaration": "theorem HasPolynomialChaos.exists_homogeneous : (\n∀ {ι : Type uι} {Ω : Type uΩ} [MeasurableSpace Ω]\n  (P : Measure Ω) [IsProbabilityMeasure P] (ξ : ι → Ω → ℝ)\n  (hi : iIndepFun ξ P) (h₀ : ∀ i, ∫ η, ξ i η ∂P = 0)\n  (ψ : Finset ι → ℝ) (X : Ω → ℝ) (hX : HasPolynomialChaos P ξ ψ X),\n  let ψk := fun (k : ℕ) (A : Finset ι) => if A.card = k then ψ A else 0\n  ∃ Y : ℕ → Ω → ℝ, (∀ k, HasPolynomialChaos P ξ (ψk k) (Y k)) ∧\n    (Y 0 =ᵐ[P] fun _ => ψ ∅) ∧\n    HasSum (fun k : ℕ => ∫ η, (Y k η) ^ 2 ∂P) (∫ η, (X η) ^ 2 ∂P) ∧\n    (∀ k l, k ≠ l → (∫ η, Y k η * Y l η ∂P) = 0) ∧\n    (∀ k, HasSum (fun A => (ψk k A) ^ 2 * (∏ i ∈ A, ∫ η, (ξ i η) ^ 2 ∂P))\n      (∫ η, (Y k η) ^ 2 ∂P)) ∧\n    (∀ K : ℕ, HasSum (fun k => if K < k then ∫ η, (Y k η) ^ 2 ∂P else 0)\n      (∫ η, (X η - ∑ k ∈ Finset.range (K + 1), Y k η) ^ 2 ∂P)) ∧\n    Tendsto (fun K => eLpNorm (fun η =>\n      X η - ∑ k ∈ Finset.range (K + 1), Y k η) 2 P) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "Partition the finite index sets by cardinality. Terms of different degrees are orthogonal. The second moments of the degree components sum to the full second moment, so their tails give the error and tend to zero.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini",
+      "work": "Polynomial chaos and orthogonal expansions",
+      "location": "Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4",
+      "scope": "Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=12",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini",
+          "title": "Gaussian limits for subcritical chaos",
+          "url": "https://doi.org/10.1214/22-ejp798",
+          "work_id": "46"
+        },
+        {
+          "authors": "Francesco Caravenna, Anna Donadini",
+          "title": "Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow",
+          "url": "https://arxiv.org/pdf/2507.10379v2#page=16",
+          "work_id": "47"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The general expansion, projections and resampling use the library’s countable product and mean-square arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "5ed3b0468d14cb372b90ffc0f18bcbdb4a6ddceea108094526f0235568c0ebb9",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "a7fb7d4d885b0749a42e902558486608ea73fe1f331fa2885b042413282149e3"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.md",
+    "html": "results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.html",
+    "json": "results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums",
+    "DirectedPolymer.HasPolynomialChaos.condExp",
+    "DirectedPolymer.HasPolynomialChaos.resample"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolynomialChaos.PC2_3",
+    "DirectedPolymer.PolymerChaos.PathArrivalSites",
+    "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_3",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_2",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolynomialChaos.PC2_3",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "5ed3b0468d14cb372b90ffc0f18bcbdb4a6ddceea108094526f0235568c0ebb9",
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Selecting terms and grouping degrees",
+        "version": "journal",
+        "locator": "§2.1, (2.3)–(2.6) and (2.8), p. 3",
+        "scope": "Equation (2.4) groups positive degrees. The library includes degree zero and proves convergence in mean square as the cutoff increases for a fixed expansion. The paper’s condition (2.8) controls high degrees as the underlying expansion also varies.",
+        "version_note": "The grouping by degree is (2.4) in both versions. The comparison uses only the expansion and orthogonality, without a Gaussian limit claim.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.3)–(2.5), p. 2, and (2.6), (2.8), p. 3",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "For the orthogonal expansion use centered, square-integrable coordinates, independent across sites. Paired fields can be dependent at the same site. Collect the terms of each degree k. The components are mutually orthogonal and the sums through degree K converge in mean square as K increases. The mean squared error is the sum of the second moments above K.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.html",
+    "json": "../maps/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.json",
+    "md": "../maps/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.md"
+  },
+  "number": "18.13",
+  "reference": "Theorem 18.13",
+  "topic_number": 18,
+  "ordinal": 13,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.13",
+    "title": "Decomposition into homogeneous components",
+    "reference": "Theorem 18.13",
+    "citation": "[DP, Theorem 18.13]",
+    "citation_latex": "\\cite[Theorem~18.13]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.13",
+    "reference": "Theorem 18.13",
+    "lean_name": "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "title": "Decomposition into homogeneous components",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.md",
+      "html": "results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.html",
+      "json": "results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC2_3",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Selecting terms and grouping degrees",
+        "version": "journal",
+        "locator": "§2.1, (2.3)–(2.6) and (2.8), p. 3",
+        "scope": "Equation (2.4) groups positive degrees. The library includes degree zero and proves convergence in mean square as the cutoff increases for a fixed expansion. The paper’s condition (2.8) controls high degrees as the underlying expansion also varies.",
+        "version_note": "The grouping by degree is (2.4) in both versions. The comparison uses only the expansion and orthogonality, without a Gaussian limit claim.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.3)–(2.5), p. 2, and (2.6), (2.8), p. 3",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "featured": false,
+    "search_filters": []
+  }
+}

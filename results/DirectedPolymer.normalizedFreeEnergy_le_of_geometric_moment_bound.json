@@ -1,0 +1,227 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound",
+  "kind": "theorem",
+  "title": "Normalized free energy bound from geometric bounds on moments",
+  "group": "A block argument for negative free energy",
+  "search_terms": [
+    "fractional moment",
+    "power less than one",
+    "negative free energy",
+    "very strong disorder",
+    "A block argument for negative free energy",
+    "Theorem 7.4",
+    "[DP, Theorem 7.4]",
+    "From geometric decay of moments to free energy",
+    "Negative free energy from geometric decay of fractional moments",
+    "Normalized free energy bound from geometric bounds on moments"
+  ],
+  "recommended_import": "DirectedPolymer.CoarseGraining",
+  "lookup": "import DirectedPolymer.CoarseGraining\n#check DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound",
+  "statement": "Assume integrable disorder and an admissible inverse temperature. Fix a starting site and a positive block length n. Suppose that for all positive integers k the moment of order θ > 0 of the normalized partition function at duration kn is at most C qᵏ, with C and q fixed and positive. Then the normalized free energy is at most log q divided by θn, hence negative if q < 1.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "F(β) denotes normalized limiting free energy. The unnormalized limit includes λ(β). The phase threshold is β_(c) and the second-moment threshold is β₂."
+  ],
+  "assumptions": "Use admissible β and a positive integer duration. For the conclusions about free energy assume integrable disorder. The cell iteration uses measurable positive weights in the product environment and a positive factor q.",
+  "qualifications": [
+    "The iteration controls moments at multiples of the chosen duration. The criterion using distant cells requires the indicated uniform control and strictly positive weights."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_le_of_geometric_moment_bound : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hAbs : Integrable (fun r : ℝ => |r|) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (n : ℕ+) (θ C q : ℝ) (hθ : 0 < θ) (hC : 0 < C) (hq : 0 < q)\n  (hMoment : ∀ k : ℕ+,\n    (∫⁻ η, (normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η)\n      0 (k.val * n.val) (Nat.zero_le _) x) ^ θ ∂P) ≤ ENNReal.ofReal C * (ENNReal.ofReal q) ^ k.val),\n  normalizedFreeEnergy p ν β hExp hAbs ≤ Real.log q / (θ * (n.val : ℝ)) ∧\n    (q < 1 → normalizedFreeEnergy p ν β hExp hAbs < 0)\n)",
+  "examples": [],
+  "proof_idea": "Apply Jensen’s inequality to the logarithm of the given positive power. Substitute the geometric moment bound and divide by the power and the total duration. Along multiples of the block length the contribution of the fixed prefactor tends to zero.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "H. Lacoin",
+      "work": "New bounds for the free energy of directed polymers in dimension 1+1 and 1+2",
+      "location": "Communications in Mathematical Physics 294 · (2.1)–(2.3), p. 475 · (3.1)–(3.23), pp. 478–481 · (4.23)–(4.24), p. 486 · (4.36)–(4.48), pp. 488–489",
+      "scope": "Lacoin studies simple symmetric walk in one and two spatial dimensions. Coarse graining groups paths by the cells they reach at the block boundaries. A negative tilt in (3.19) requires a negative exponential moment beyond the positive parameters in (1.4). The library specifies the moments needed for each tilt. It treats the change of measure and the sum over destination cells separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proofs use earlier results on paths, fractional moments, changes of measure and sums in Mathlib. The short-block deduction uses the library’s construction along a distinguished path.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "365fde3f06385c4755b22ae95ccf802d60bc1bf7339ddc0b0466efd7daa8aed0",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "32b34950e377fc3ad28fd96391f3d4bd06011365454c9b30dacced246560f98d"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.exists_unique_normalized_free_energy_ae_L1_limit",
+    "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
+    "DirectedPolymer.referenceWalk_coarseLatticeCell_fractional_moment_tail",
+    "DirectedPolymer.normalized_free_energy_neg_of_endpoint_fractional_moment_sum_lt_one",
+    "DirectedPolymer.integrable_rpow_and_integral_rpow_le_change_of_measure",
+    "DirectedPolymer.fractional_moment_bound_of_coarse_graining"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CoarseGraining"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.CoarseGraining.GeometricMomentBound",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "365fde3f06385c4755b22ae95ccf802d60bc1bf7339ddc0b0466efd7daa8aed0",
+    "relationship": "Compare the endpoint decomposition of Comets and Vargas and the fractional-moment argument of Lacoin. Subadditivity of a power below one and Hölder’s inequality handle the path sum and change of law. The free-energy conclusion needs decay over blocks.",
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "15",
+        "role": "Fractional moments and free energy",
+        "version": "journal",
+        "locator": "Proposition 1.3, p. 473, (2.1)–(2.3), p. 475, and (2.6)–(2.7), p. 476",
+        "scope": "Use Jensen for the logarithm and pass to multiples of a fixed block length. A fixed prefactor disappears after division by duration. The library permits any positive order for this implication. The separate subadditivity argument needs an order at most one.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "Proposition 1.3, p. 3, (2.1)–(2.3), p. 5, and (2.6)–(2.7), p. 6",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use admissible β and a positive integer duration. For the conclusions about free energy assume integrable disorder. The cell iteration uses measurable positive weights in the product environment and a positive factor q. Assume integrable disorder and an admissible inverse temperature. Fix a starting site and a positive block length n. Suppose that for all positive integers k the moment of order θ > 0 of the normalized partition function at duration kn is at most C qᵏ, with C and q fixed and positive. Then the normalized free energy is at most log q divided by θn, hence negative if q < 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.md"
+  },
+  "number": "7.4",
+  "reference": "Theorem 7.4",
+  "topic_number": 7,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.4",
+    "title": "Normalized free energy bound from geometric bounds on moments",
+    "reference": "Theorem 7.4",
+    "citation": "[DP, Theorem 7.4]",
+    "citation_latex": "\\cite[Theorem~7.4]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "7.4",
+    "reference": "Theorem 7.4",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound",
+    "title": "Normalized free energy bound from geometric bounds on moments",
+    "topic": "Changes of measure and coarse graining",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_le_of_geometric_moment_bound.json"
+    },
+    "recommended_import": "DirectedPolymer.CoarseGraining",
+    "categories": [
+      "method"
+    ],
+    "summary": "The decomposition over cells separates the fractional moment iteration from the estimate needed on a single block.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "2",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      },
+      {
+        "work": "15",
+        "role": "Fractional moments and free energy",
+        "version": "journal",
+        "locator": "Proposition 1.3, p. 473, (2.1)–(2.3), p. 475, and (2.6)–(2.7), p. 476",
+        "scope": "Use Jensen for the logarithm and pass to multiples of a fixed block length. A fixed prefactor disappears after division by duration. The library permits any positive order for this implication. The separate subadditivity argument needs an order at most one.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "Proposition 1.3, p. 3, (2.1)–(2.3), p. 5, and (2.6)–(2.7), p. 6",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Compare the endpoint decomposition of Comets and Vargas and the fractional-moment argument of Lacoin. Subadditivity of a power below one and Hölder’s inequality handle the path sum and change of law. The free-energy conclusion needs decay over blocks.",
+    "featured": false,
+    "search_filters": []
+  }
+}

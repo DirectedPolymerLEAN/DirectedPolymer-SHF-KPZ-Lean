@@ -1,0 +1,277 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.integral_mul_ge_of_monotone_infinitePi",
+  "kind": "theorem",
+  "title": "Harris inequality on a countable product",
+  "group": "Replacing the initial increments",
+  "search_terms": [
+    "Replacing the initial increments",
+    "invariance principle",
+    "A1",
+    "Theorem 17.8",
+    "[DP, Theorem 17.8]",
+    "Harris inequality on a countable product"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.integral_mul_ge_of_monotone_infinitePi",
+  "statement": "On a countable product of real probability spaces, two nonnegative measurable increasing functions have nonnegative covariance if each function and their product are integrable. The coordinate laws may differ.",
+  "setting": [
+    "The coordinates are independent real random variables on a countable product."
+  ],
+  "assumptions": "Both increasing functions are nonnegative and measurable. Require integrability of the functions and their product.",
+  "qualifications": [
+    "This is a general correlation inequality. Its application to weighted path integrals is a separate step."
+  ],
+  "declaration": "theorem integral_mul_ge_of_monotone_infinitePi : (\n∀ {ι : Type u} [Countable ι] (μ : ι → Measure ℝ) [∀ i, IsProbabilityMeasure (μ i)]\n  (f g : (ι → ℝ) → ℝ) (hf : Measurable f) (hg : Measurable g)\n  (hfm : Monotone f) (hgm : Monotone g)\n  (hfn : ∀ y, 0 ≤ f y) (hgn : ∀ y, 0 ≤ g y),\n  let P := Measure.infinitePi μ\n  Integrable f P → Integrable g P → Integrable (fun y => f y * g y) P →\n    (∫ y, f y ∂P) * (∫ y, g y ∂P) ≤ ∫ y, f y * g y ∂P\n)",
+  "examples": [],
+  "proof_idea": "Truncate each function from above at the same positive integer. The truncations remain increasing, so the bounded Harris inequality applies. The original functions dominate their truncations and the original product dominates the product of the truncations. Dominated convergence gives the inequality for the three expectations.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Lacoin · Berger · Comets and Yoshida",
+      "work": "Transferring reference walk limits",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Q. Berger",
+          "title": "Random polymers in random environment: an introduction to disordered systems",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "work_id": "16"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The product correlation estimate uses the general Harris inequality retained from Critical2DKPZ, with earlier Lattice-Probability credit to Ahmed Bou-Rabee and the formal-math contributors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "bea7f76e59dbc4fa2ef7ec7216f202da78e141e53d3d743d3bd6f8b148a20abc",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "716f2f1c99a044ab5a18fa526e9b86db3b0398a9de4156623d567dfec51389e0"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md",
+    "html": "results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.html",
+    "json": "results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.integrable_weightedPathExpectation_and_integral",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.InvariancePrinciple.A1",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "bea7f76e59dbc4fa2ef7ec7216f202da78e141e53d3d743d3bd6f8b148a20abc",
+    "relationship": "First use positive association for finite independent families, then pass to countably many coordinates. For unbounded nonnegative functions, truncate both at the same positive level. As the level tends to infinity the two truncations and their product increase to their limits. Monotone convergence gives the covariance inequality under the stated integrability assumptions.",
+    "citations": [
+      {
+        "work": "78",
+        "role": "Association of finite independent families",
+        "version": "journal",
+        "locator": "Definition 1.1 and Theorem 2.1, pp. 1466–1467",
+        "scope": "Independent real variables form an associated family. The marginal laws may differ. Apply this result to every finite subfamily.",
+        "read_url": "https://stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf#page=3"
+      },
+      {
+        "work": "79",
+        "role": "Passage to a countable family",
+        "version": "journal",
+        "locator": "Definition 3.1(ii), (3.2), p. 358, and Theorem 3.3, p. 359",
+        "scope": "Positive association of all finite subfamilies suffices for a countable family. The real line with its usual order meets the ordered Polish space assumptions. Apply the result to bounded measurable increasing functions before truncation is removed.",
+        "read_url": "https://alea.impa.br/articles/v17/17-14.pdf#page=4"
+      },
+      {
+        "work": "43",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "§2.1, Lemma 2.1, (2.1)–(2.5), p. 4, and reference [9], p. 6",
+        "scope": "Lacoin conditions on the earlier layers and applies positive association to functions increasing in the remaining weights. He calls this the Harris/FKG inequality and refers to Preston, Theorem 3, for a continuous setting.",
+        "version_note": "The journal gives the conditional correlation step in (2.5) on p. 4.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§2.1, Lemma 2.1, (3)–(4), p. 3"
+      },
+      {
+        "work": "69",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "arXiv 1203.1024v2, example after (1)–(2), p. 1, and [4], p. 5",
+        "scope": "Riordan and Warnke attribute positive correlation of increasing events on a binary product space to Harris. Check the original formulation before extending that historical credit to functions of real coordinates.",
+        "via": "71"
+      },
+      {
+        "work": "70",
+        "via": "43",
+        "locator": "Proof of Lemma 2.1, (2.5), p. 4, and [9], p. 6",
+        "version": "indirect",
+        "role": "Historical lead",
+        "scope": "Lacoin points to Preston’s Theorem 3 for a continuous setting. The precise index set, marginal laws and integrability conditions in that theorem still need checking."
+      },
+      {
+        "work": "71",
+        "version": "preprint",
+        "role": "Historical account of positive association",
+        "locator": "(1)–(2) and the following example, p. 1, and references [4] and [9], p. 5",
+        "scope": "Positive association is an assumption in (1). The authors identify Harris’s lemma for increasing events on binary product spaces. The library proves the correlation inequality for nonnegative increasing functions of countably many independent real coordinates.",
+        "version_note": "The locations refer to arXiv 1203.1024v2. The published numbering has not been checked."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "indirect credit": "Compare Harris and Preston directly with the respective claims. The countable-product statement has a separate proof.",
+      "edition comparison": "Check the binary example and its historical reference in the journal edition."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Both increasing functions are nonnegative and measurable. Require integrability of the functions and their product. On a countable product of real probability spaces, two nonnegative measurable increasing functions have nonnegative covariance if each function and their product are integrable. The coordinate laws may differ.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.html",
+    "json": "../maps/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.json",
+    "md": "../maps/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md"
+  },
+  "number": "17.8",
+  "reference": "Theorem 17.8",
+  "topic_number": 17,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.integral_mul_ge_of_monotone_infinitePi",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.8",
+    "title": "Harris inequality on a countable product",
+    "reference": "Theorem 17.8",
+    "citation": "[DP, Theorem 17.8]",
+    "citation_latex": "\\cite[Theorem~17.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "17.8",
+    "reference": "Theorem 17.8",
+    "lean_name": "DirectedPolymer.integral_mul_ge_of_monotone_infinitePi",
+    "title": "Harris inequality on a countable product",
+    "topic": "Invariance principles and Brownian motion",
+    "pages": {
+      "md": "results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md",
+      "html": "results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.html",
+      "json": "results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.json"
+    },
+    "recommended_import": "DirectedPolymer.Donsker",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Esary, Proschan and Walkup treat finite independent families. Last, Szekli and Yogeshwaran give the passage to countably many coordinates. Truncation then covers the nonnegative functions here.",
+    "status": "open",
+    "questions": {
+      "indirect credit": "Compare Harris and Preston directly with the respective claims. The countable-product statement has a separate proof.",
+      "edition comparison": "Check the binary example and its historical reference in the journal edition."
+    },
+    "citations": [
+      {
+        "work": "78",
+        "role": "Association of finite independent families",
+        "version": "journal",
+        "locator": "Definition 1.1 and Theorem 2.1, pp. 1466–1467",
+        "scope": "Independent real variables form an associated family. The marginal laws may differ. Apply this result to every finite subfamily.",
+        "read_url": "https://stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf#page=3"
+      },
+      {
+        "work": "79",
+        "role": "Passage to a countable family",
+        "version": "journal",
+        "locator": "Definition 3.1(ii), (3.2), p. 358, and Theorem 3.3, p. 359",
+        "scope": "Positive association of all finite subfamilies suffices for a countable family. The real line with its usual order meets the ordered Polish space assumptions. Apply the result to bounded measurable increasing functions before truncation is removed.",
+        "read_url": "https://alea.impa.br/articles/v17/17-14.pdf#page=4"
+      },
+      {
+        "work": "43",
+        "role": "Proof method",
+        "version": "journal",
+        "locator": "§2.1, Lemma 2.1, (2.1)–(2.5), p. 4, and reference [9], p. 6",
+        "scope": "Lacoin conditions on the earlier layers and applies positive association to functions increasing in the remaining weights. He calls this the Harris/FKG inequality and refers to Preston, Theorem 3, for a continuous setting.",
+        "version_note": "The journal gives the conditional correlation step in (2.5) on p. 4.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§2.1, Lemma 2.1, (3)–(4), p. 3"
+      },
+      {
+        "work": "69",
+        "role": "Historical lead",
+        "version": "indirect",
+        "locator": "arXiv 1203.1024v2, example after (1)–(2), p. 1, and [4], p. 5",
+        "scope": "Riordan and Warnke attribute positive correlation of increasing events on a binary product space to Harris. Check the original formulation before extending that historical credit to functions of real coordinates.",
+        "via": "71"
+      },
+      {
+        "work": "70",
+        "via": "43",
+        "locator": "Proof of Lemma 2.1, (2.5), p. 4, and [9], p. 6",
+        "version": "indirect",
+        "role": "Historical lead",
+        "scope": "Lacoin points to Preston’s Theorem 3 for a continuous setting. The precise index set, marginal laws and integrability conditions in that theorem still need checking."
+      },
+      {
+        "work": "71",
+        "version": "preprint",
+        "role": "Historical account of positive association",
+        "locator": "(1)–(2) and the following example, p. 1, and references [4] and [9], p. 5",
+        "scope": "Positive association is an assumption in (1). The authors identify Harris’s lemma for increasing events on binary product spaces. The library proves the correlation inequality for nonnegative increasing functions of countably many independent real coordinates.",
+        "version_note": "The locations refer to arXiv 1203.1024v2. The published numbering has not been checked."
+      }
+    ],
+    "relationship": "First use positive association for finite independent families, then pass to countably many coordinates. For unbounded nonnegative functions, truncate both at the same positive level. As the level tends to infinity the two truncations and their product increase to their limits. Monotone convergence gives the covariance inequality under the stated integrability assumptions.",
+    "featured": false,
+    "search_filters": []
+  }
+}

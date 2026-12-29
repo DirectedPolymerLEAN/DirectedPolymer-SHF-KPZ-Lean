@@ -1,0 +1,288 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one",
+  "kind": "theorem",
+  "title": "Collision criterion for convergence in L²",
+  "group": "The criterion and its consequences",
+  "search_terms": [
+    "exact L2 convergence criterion",
+    "iff",
+    "collision bound",
+    "equality",
+    "L² convergence",
+    "bounded second moments",
+    "The criterion and its consequences",
+    "Theorem 4.14",
+    "[DP, Theorem 4.14]",
+    "The exact condition for convergence in L²",
+    "Collision criterion for convergence in L²"
+  ],
+  "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+  "lookup": "import DirectedPolymer.PredictiveOverlapAndSecondMoments\n#check DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one",
+  "statement": "Every Wₙ and W∞ belongs to L² and ‖Wₙ − W∞‖₂ → 0 if and only if σ(β)² G < 1.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite.",
+    "Starting at time m and site x, Wₙ is the walk average of the product of normalized weights Y at the next n arrivals, with free endpoint. The initial site carries no weight. Mₙ = E[Wₙ²] averages over the field.",
+    "W∞ denotes the almost sure limit for the same start. Lean uses the lower limit in the shifted field, and real representatives for L²."
+  ],
+  "assumptions": "Fix the starting time m and site x.",
+  "qualifications": [
+    "The equivalence is for convergence in L².",
+    "At equality the right hand side fails. This criterion does not determine the disorder phase."
+  ],
+  "declaration": "theorem normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d),\n  let W : ℕ → Ω → ℝ≥0∞ := fun k η =>\n    normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) m (m + k) (Nat.le_add_right m k) x\n  let Wlim : Ω → ℝ≥0∞ := fun η =>\n    normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp\n      (environmentShift m 0 (fun j => ω j η)) x\n  ((∀ k : ℕ, MemLp (fun η => (W k η).toReal) 2 P) ∧\n    MemLp (fun η => (Wlim η).toReal) 2 P ∧\n    Tendsto (fun k : ℕ => eLpNorm\n      (fun η => (W k η).toReal - (Wlim η).toReal) 2 P) atTop (𝓝 0)) ↔\n  normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p < 1\n)",
+  "examples": [],
+  "proof_idea": "Apply the L² martingale equivalence to the exact supremum of the finite-time second moments.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines earlier formalizations of martingales, sharp second moments and weak disorder.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "64091e599b6f58e9c076d4b94e6054f042192fc9f50d3bc58df7e887aa9e4b9b",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "4422761d4847967e242e6ce0cf3ac5914215c18e95310b32c81b33f160df05c9"
+  },
+  "related": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_tendsto_L2_of_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_eq_top_of_weakDisorder",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "DirectedPolymer.normalizedDisorderWeightVariance"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PredictiveOverlapAndSecondMoments.B1",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "64091e599b6f58e9c076d4b94e6054f042192fc9f50d3bc58df7e887aa9e4b9b",
+    "relationship": "Convergence in L² forces bounded L² norms by the triangle inequality. Conversely, uniform boundedness in L² gives martingale convergence in L². This equivalence concerns a mode of convergence and does not characterize the whole weak-disorder phase.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "(7)–(10) and the display after (10), pp. 3–4"
+      },
+      {
+        "work": "17",
+        "role": "Simple walk criterion",
+        "version": "preprint",
+        "locator": "pp. 2–3 · (1)–(2) and condition (L2)",
+        "scope": "For simple symmetric walk in dimension at least three with all exponential moments, (L2) describes convergence in mean square. The positive-time collision sum G equals π_d/(1−π_d), where π_d is the return probability, so the strict inequalities agree. The library allows arbitrary lattice increments.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      },
+      {
+        "work": "10",
+        "role": "Published threshold comparison",
+        "version": "journal",
+        "locator": "(2)–(4) and the paragraph following (4), pp. 89–91",
+        "scope": "Junk and Lacoin record necessity as well as sufficiency for bounded second moments under their standing hypotheses. The library considers a single admissible parameter and uses the martingale equivalence with convergence in mean square.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf#page=4"
+      },
+      {
+        "work": "9",
+        "role": "Earlier criterion in terms of the return probability",
+        "version": "journal",
+        "locator": "Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23",
+        "scope": "Birkner counts meetings at positive times and gives a strict logarithmic criterion for bounded second moments. The walk is irreducible and translation invariant and the disorder has all exponential moments. The ordinary criterion after the proposition uses two independent walks. Proposition 1 itself conditions on one walk. The equivalence with convergence in mean square also uses the martingale convergence theorem.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf"
+      },
+      {
+        "work": "11",
+        "role": "Strict second-moment condition for simple symmetric walk",
+        "version": "journal",
+        "locator": "(1.7)–(1.8) and the following discussion, p. 707",
+        "scope": "For simple symmetric walk in dimension at least three with nonconstant disorder and all exponential moments, (1.8) and the following paragraph identify the strict second-moment condition. Their q is the probability of no positive return. The return probability 1 − q equals the probability of a further meeting of two independent walks started together. Pair successive steps of the simple walk and use the fact that returns occur only at even times. The authors cite Song and Zhou for sufficiency and discuss Bolthausen and Sinai.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.7)–(1.8) and the following discussion, p. 3"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "earlier questions": "The criterion in terms of the return probability is explicit in Birkner. Check the remaining Cosco and Nakajima journal passage if available. No earliest-source claim is made."
+    },
+    "origin": "The simple walk criterion appears in Comets and Liu (2017) and Cosco and Nakajima (2021).",
+    "direct_source": "Library deduction from the sharp estimate and the L² martingale theorem.",
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Fix the starting time m and site x. Every Wₙ and W∞ belongs to L² and ‖Wₙ − W∞‖₂ → 0 if and only if σ(β)² G < 1.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.md"
+  },
+  "number": "4.14",
+  "reference": "Theorem 4.14",
+  "topic_number": 4,
+  "ordinal": 14,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.14",
+    "title": "Collision criterion for convergence in L²",
+    "reference": "Theorem 4.14",
+    "citation": "[DP, Theorem 4.14]",
+    "citation_latex": "\\cite[Theorem~4.14]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.14",
+    "reference": "Theorem 4.14",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one",
+    "title": "Collision criterion for convergence in L²",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.json"
+    },
+    "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Uniformly bounded second moments give martingale convergence in mean square. Conversely, convergence in mean square bounds the second moments by the triangle inequality.",
+    "status": "open",
+    "questions": {
+      "earlier questions": "The criterion in terms of the return probability is explicit in Birkner. Check the remaining Cosco and Nakajima journal passage if available. No earliest-source claim is made."
+    },
+    "citations": [
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "(7)–(10) and the display after (10), pp. 3–4"
+      },
+      {
+        "work": "17",
+        "role": "Simple walk criterion",
+        "version": "preprint",
+        "locator": "pp. 2–3 · (1)–(2) and condition (L2)",
+        "scope": "For simple symmetric walk in dimension at least three with all exponential moments, (L2) describes convergence in mean square. The positive-time collision sum G equals π_d/(1−π_d), where π_d is the return probability, so the strict inequalities agree. The library allows arbitrary lattice increments.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      },
+      {
+        "work": "10",
+        "role": "Published threshold comparison",
+        "version": "journal",
+        "locator": "(2)–(4) and the paragraph following (4), pp. 89–91",
+        "scope": "Junk and Lacoin record necessity as well as sufficiency for bounded second moments under their standing hypotheses. The library considers a single admissible parameter and uses the martingale equivalence with convergence in mean square.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf#page=4"
+      },
+      {
+        "work": "9",
+        "role": "Earlier criterion in terms of the return probability",
+        "version": "journal",
+        "locator": "Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23",
+        "scope": "Birkner counts meetings at positive times and gives a strict logarithmic criterion for bounded second moments. The walk is irreducible and translation invariant and the disorder has all exponential moments. The ordinary criterion after the proposition uses two independent walks. Proposition 1 itself conditions on one walk. The equivalence with convergence in mean square also uses the martingale convergence theorem.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf"
+      },
+      {
+        "work": "11",
+        "role": "Strict second-moment condition for simple symmetric walk",
+        "version": "journal",
+        "locator": "(1.7)–(1.8) and the following discussion, p. 707",
+        "scope": "For simple symmetric walk in dimension at least three with nonconstant disorder and all exponential moments, (1.8) and the following paragraph identify the strict second-moment condition. Their q is the probability of no positive return. The return probability 1 − q equals the probability of a further meeting of two independent walks started together. Pair successive steps of the simple walk and use the fact that returns occur only at even times. The authors cite Song and Zhou for sufficiency and discuss Bolthausen and Sinai.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.7)–(1.8) and the following discussion, p. 3"
+      }
+    ],
+    "relationship": "Convergence in L² forces bounded L² norms by the triangle inequality. Conversely, uniform boundedness in L² gives martingale convergence in L². This equivalence concerns a mode of convergence and does not characterize the whole weak-disorder phase.",
+    "featured": false,
+    "search_filters": []
+  }
+}

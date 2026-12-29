@@ -1,0 +1,212 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+  "kind": "theorem",
+  "title": "Approximation by finite sets of coordinates",
+  "group": "Expansions and orthogonality",
+  "search_terms": [
+    "Expansions and orthogonality",
+    "polynomial chaos",
+    "PC1_6",
+    "Theorem 18.10",
+    "[DP, Theorem 18.10]",
+    "Approximation by finite sets of coordinates"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_6",
+  "lookup": "import DirectedPolymer.Frozen.PolynomialChaos.PC1_6\n#check DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+  "statement": "Take finite sets of coordinates that eventually contain each given coordinate. The sums over all subsets of these sets converge in mean square to the expanded variable.",
+  "setting": [
+    "A monomial is a product over a finite set of coordinates. Degree is the cardinality of that set. The empty product is one."
+  ],
+  "assumptions": "Assume a polynomial chaos expansion in mean square. Each coordinate must belong to every sufficiently late finite set in the sequence.",
+  "qualifications": [
+    "The finite sets need not be nested. This implication takes the expansion as given and needs no additional independence or centering hypothesis."
+  ],
+  "declaration": "theorem HasPolynomialChaos.tendsto_powerset : (\n∀ {ι : Type uι} {Ω : Type uΩ} [MeasurableSpace Ω]\n  (P : Measure Ω) (ξ : ι → Ω → ℝ)\n  (ψ : Finset ι → ℝ) (X : Ω → ℝ) (hX : HasPolynomialChaos P ξ ψ X)\n  (Λ : ℕ → Finset ι) (hΛ : ∀ i, ∀ᶠ n in atTop, i ∈ Λ n),\n  Tendsto (fun n => eLpNorm (fun η =>\n    X η - ∑ A ∈ (Λ n).powerset, ψ A * chaosMonomial ξ A η) 2 P) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "Any finite family of monomials involves only finitely many coordinates. From some index onward every approximating set contains all these coordinates. Its subsets therefore include every monomial in the chosen family. The mean-square convergence of the expansion applies even when the approximating sets are not nested.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini",
+      "work": "Polynomial chaos and orthogonal expansions",
+      "location": "Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4",
+      "scope": "Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=12",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini",
+          "title": "Gaussian limits for subcritical chaos",
+          "url": "https://doi.org/10.1214/22-ejp798",
+          "work_id": "46"
+        },
+        {
+          "authors": "Francesco Caravenna, Anna Donadini",
+          "title": "Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow",
+          "url": "https://arxiv.org/pdf/2507.10379v2#page=16",
+          "work_id": "47"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The general expansion, projections and resampling use the library’s countable product and mean-square arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "9d45c6189faa0c4d1d182379597a082adfe3f1ecd3598e32479ccd720e020a8e",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "431c7b4b875e0d92cd16efddf78c99d6d201c9ac49c1618e89cac1e459148258"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.md",
+    "html": "results/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.html",
+    "json": "results/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.HasPolynomialChaos.ae_eq_iff",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_6",
+    "DirectedPolymer.PolymerChaos.PathArrivalSites",
+    "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_3",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_2",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolynomialChaos.PC1_6",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "9d45c6189faa0c4d1d182379597a082adfe3f1ecd3598e32479ccd720e020a8e",
+    "relationship": "Once convergence in mean square over all finite families of terms is given, an exhaustion that eventually contains each coordinate suffices. Neither orthogonality nor monotonicity of the sets is needed for this step.",
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Selecting terms and grouping degrees",
+        "version": "journal",
+        "locator": "§2.1, (2.3)–(2.6) and (2.8), p. 3",
+        "scope": "The library starts from convergence in mean square over finite families of terms. Every fixed finite family is eventually included if each coordinate is eventually present. The approximating sets need not be nested. This step uses no independence.",
+        "version_note": "The grouping by degree is (2.4) in both versions. The comparison uses only the expansion and orthogonality, without a Gaussian limit claim.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.3)–(2.5), p. 2, and (2.6), (2.8), p. 3",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume a polynomial chaos expansion in mean square. Each coordinate must belong to every sufficiently late finite set in the sequence. Take finite sets of coordinates that eventually contain each given coordinate. The sums over all subsets of these sets converge in mean square to the expanded variable.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.html",
+    "json": "../maps/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.json",
+    "md": "../maps/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.md"
+  },
+  "number": "18.10",
+  "reference": "Theorem 18.10",
+  "topic_number": 18,
+  "ordinal": 10,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.10",
+    "title": "Approximation by finite sets of coordinates",
+    "reference": "Theorem 18.10",
+    "citation": "[DP, Theorem 18.10]",
+    "citation_latex": "\\cite[Theorem~18.10]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "18.10",
+    "reference": "Theorem 18.10",
+    "lean_name": "DirectedPolymer.HasPolynomialChaos.tendsto_powerset",
+    "title": "Approximation by finite sets of coordinates",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.md",
+      "html": "results/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.html",
+      "json": "results/DirectedPolymer.HasPolynomialChaos.tendsto_powerset.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolynomialChaos.PC1_6",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Once the expansion converges in mean square, eventual inclusion of each coordinate suffices. The sets need not be nested.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Selecting terms and grouping degrees",
+        "version": "journal",
+        "locator": "§2.1, (2.3)–(2.6) and (2.8), p. 3",
+        "scope": "The library starts from convergence in mean square over finite families of terms. Every fixed finite family is eventually included if each coordinate is eventually present. The approximating sets need not be nested. This step uses no independence.",
+        "version_note": "The grouping by degree is (2.4) in both versions. The comparison uses only the expansion and orthogonality, without a Gaussian limit claim.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.3)–(2.5), p. 2, and (2.6), (2.8), p. 3",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Once convergence in mean square over all finite families of terms is given, an exhaustion that eventually contains each coordinate suffices. Neither orthogonality nor monotonicity of the sets is needed for this step.",
+    "featured": false,
+    "search_filters": []
+  }
+}

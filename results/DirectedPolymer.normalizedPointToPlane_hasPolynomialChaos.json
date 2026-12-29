@@ -1,0 +1,315 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+  "kind": "theorem",
+  "title": "Polynomial chaos expansion of the normalized partition function",
+  "group": "Arrival sites and polymer coefficients",
+  "search_terms": [
+    "Arrival sites and polymer coefficients",
+    "polymer chaos",
+    "PC4_4",
+    "polynomial chaos expansion directed polymer",
+    "Theorem 18.2",
+    "[DP, Theorem 18.2]",
+    "The polynomial chaos expansion of the partition function",
+    "Polynomial chaos expansion of the normalized partition function"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+  "lookup": "import DirectedPolymer.Frozen.PolymerChaos.PC4_4\n#check DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+  "statement": "The normalized partition function with free endpoint has a polynomial chaos expansion in the centered site weights Y − 1. The coefficient of each set of marks is its joint visit probability under the reference walk. For marks in (m,n] ordered by increasing time it is a product of transition probabilities. Terms of degree greater than n − m vanish.",
+  "setting": [
+    "G is the expected number of meetings at positive times for two independent reference walks started together. The variance of one normalized weight is σ(β)².",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use independent copies of a disorder with admissible β and finite variance of the normalized weight.",
+  "qualifications": [
+    "The degree counts distinct marked arrival times. The walk starts at the given site and the endpoint is free."
+  ],
+  "declaration": "theorem normalizedPointToPlane_hasPolynomialChaos : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (hσ : normalizedDisorderWeightVariance ν β hExp < ⊤)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ i, IdentDistrib (ω i) id P ν)\n  (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d),\n  let ξ := fun i η => (normalizedDisorderWeight ν β hExp (ω i η)).val - 1\n  let Z := fun x η => normalizedPointToPlanePartitionFunction p ν β hExp\n    (fun i => ω i η) m n hmn x\n  let ψ := referenceWalkVisitWeight p m n hmn x (fun _ => 1)\n  (∀ᵐ η ∂P, Z x η < ⊤) ∧\n  HasPolynomialChaos P ξ ψ (fun η => (Z x η).toReal) ∧\n  (∀ A : Finset (ℕ+ × LatticeSite d), A.card > n - m → ψ A = 0) ∧\n  (∀ (k : ℕ) (a : ℕ → ℕ+ × LatticeSite d),\n    let t := fun j : ℕ => if j = 0 then m else (a (j - 1)).1.val\n    let z := fun j : ℕ => if j = 0 then x else (a (j - 1)).2\n    (∀ j < k, t j < t (j + 1)) → t k ≤ n →\n    ψ ((Finset.range k).image a) =\n      ∏ j ∈ Finset.range k, (referenceWalkTransitionProbability p 0 (t (j + 1) - t j)\n        (Nat.zero_le _) (z j) (z (j + 1))).toReal)\n)",
+  "examples": [],
+  "proof_idea": "Write each site weight as one plus its centered value and expand the product over the arrival sites of a walk. Averaging over the walk gives the mean-square expansion with each coefficient equal to the probability of visiting all the prescribed sites at their specified times. The Markov property factors this probability into successive transitions for strictly increasing times. There is only one arrival per step, so every term of degree greater than the duration vanishes.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna, Cottini and Rossi · Alberts, Khanin and Quastel",
+      "work": "Directed polymer expansions",
+      "location": "Caravenna, Sun and Zygouras, Universality, (4.1)–(4.3), pp. 3069–3070, and after (5.7), p. 3075 · Polynomial chaos, §7, (7.4)–(7.5), pp. 46–47, with (3.3)–(3.4) on p. 20 for pinning · Caravenna, Cottini and Rossi, (2.2), p. 2609, and (3.4), p. 2612 · Alberts, Khanin and Quastel, (4)–(6), pp. 1217–1218, and proof of Proposition 5.4, pp. 1241–1242 · Caravenna, Sun and Zygouras, The Dickman subordinator, (3.15), p. 11, and (A.9)–(A.11), pp. 31–32",
+      "scope": "The first article expands the free endpoint sum. In the second, Section 7 conditions on the endpoint. In the third the walk starts at time zero even when the disorder acts later. The library can instead fix the position at the left boundary and include a function of the endpoint. The modified product in (6) gives the exponential model after substitution of the normalized weight from Proposition 5.4. The Dickman article sums squared coefficients for the planar simple walk.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Universality in marginally relevant disordered systems",
+          "url": "https://doi.org/10.1214/17-aap1276",
+          "work_id": "35"
+        },
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=46",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini, Maurizia Rossi",
+          "title": "Quasi-critical fluctuations for 2D directed polymers",
+          "url": "https://doi.org/10.1214/25-aap2182",
+          "work_id": "38"
+        },
+        {
+          "authors": "Tom Alberts, Konstantin Khanin, Jeremy Quastel",
+          "title": "The intermediate disorder regime for directed polymers in dimension 1+1",
+          "url": "https://doi.org/10.1214/13-AOP858",
+          "work_id": "57"
+        },
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The Dickman subordinator, renewal theorems, and disordered systems",
+          "url": "https://doi.org/10.1214/19-EJP353",
+          "work_id": "61"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The polymer coefficients use the general polynomial chaos formalization and the reference walk calculations.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "9d77911cb763740e92d6f7575206be7e1049b705c55b98dcc5255393f06e2ea4",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "448dc290ffe3a6ef4e3817aa0738eafb7dbec21354b2075aeef4bdc62e5a27aa"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment",
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.HasPolynomialChaos.exists_homogeneous",
+    "DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums",
+    "DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "9d77911cb763740e92d6f7575206be7e1049b705c55b98dcc5255393f06e2ea4",
+    "relationship": "Alberts, Khanin and Quastel expand a modified product over arrival times. Their proof of Proposition 5.4 explains how to use the centered exponential weight. Section 7 of Polynomial chaos and scaling limits of disordered systems treats a conditioned endpoint. The library proves convergence in mean square. The number of degrees is finite, but the number of spatial choices at one degree may be infinite.",
+    "citations": [
+      {
+        "work": "35",
+        "role": "Free endpoint expansion",
+        "version": "journal",
+        "locator": "Definition 2.1, p. 3055, and (4.1)–(4.2), p. 3069",
+        "scope": "Multiplying each noise variable in (4.2) by the corresponding temperature factor in (4.1) gives the centered weight used here. The finite-duration expansion needs independence and square integrability, without a marginal scaling assumption or a local limit theorem.",
+        "version_note": "The normalization agrees in both versions. The convention of treating the variance as one is discussed after (5.7), p. 3075 in print and p. 21 in the preprint.",
+        "earlier_version": "arXiv 1510.06287v3",
+        "earlier_locator": "Definition 2.1, p. 5, and (4.1)–(4.2), p. 16",
+        "earlier_url": "https://arxiv.org/pdf/1510.06287v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "38",
+        "role": "Expansion over an interval",
+        "version": "journal",
+        "locator": "(2.2), p. 2609, (3.1)–(3.4), p. 2612, and Remark 3.1, p. 2613",
+        "scope": "For the free endpoint expansion with a fixed starting site, set the left boundary to zero in (3.4), then translate time. With a positive left boundary the paper still averages over the unweighted initial walk. The library allows arbitrary lattice increments and proves convergence in mean square.",
+        "version_note": "The first transition in (3.4) runs from time zero in both versions. In the journal Remark 3.1 moves to the following page.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(2.2), p. 7, (3.1)–(3.4) and Remark 3.1, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "57",
+        "role": "Earlier expansion and normalization",
+        "version": "journal",
+        "locator": "(4)–(6), pp. 1217–1218, and proof of Proposition 5.4, pp. 1241–1242",
+        "scope": "Equation (6) expands the modified product for a simple walk in one dimension. The single-site identity in the later proof gives the normalized exponential product. The library treats arbitrary lattice increments at fixed duration and proves convergence in mean square.",
+        "version_note": "In both editions use the normalization in the proposition. When multiplying the single-site identity over all steps, divide the original partition function by its mean.",
+        "earlier_version": "arXiv 1202.4398v3",
+        "earlier_locator": "(4)–(6), pp. 6–7, and proof of Proposition 5.4, pp. 31–32",
+        "earlier_url": "https://arxiv.org/pdf/1202.4398v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47",
+        "scope": "The polymer expansion has a conditioned endpoint. Equations (3.3)–(3.4) concern pinning.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "56",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, (3.13)–(3.19), pp. 348–350",
+        "scope": "Equation (3.15) gives the expansion between two points. Equation (3.19) averages the endpoints. Disorder is sampled only at strictly interior times. The library includes the last arrival unless that layer is excluded.",
+        "version_note": "The equation numbers agree. See pp. 17–18 in the earlier text.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s00222-023-01184-7.pdf#page=24",
+        "earlier_locator": "(3.13)–(3.19)",
+        "earlier_version": "arXiv 2109.03766v3",
+        "earlier_url": "https://arxiv.org/pdf/2109.03766v3"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use independent copies of a disorder with admissible β and finite variance of the normalized weight. The normalized partition function with free endpoint has a polynomial chaos expansion in the centered site weights Y − 1. The coefficient of each set of marks is its joint visit probability under the reference walk. For marks in (m,n] ordered by increasing time it is a product of transition probabilities. Terms of degree greater than n − m vanish.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.md"
+  },
+  "number": "18.2",
+  "reference": "Theorem 18.2",
+  "topic_number": 18,
+  "ordinal": 2,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-18.2.bib",
+    "number": "18.2",
+    "title": "Polynomial chaos expansion of the normalized partition function",
+    "reference": "Theorem 18.2",
+    "citation": "[DP, Theorem 18.2]",
+    "citation_latex": "\\cite[Theorem~18.2]{DirectedPolymer010}",
+    "prose": "We use the mean-square expansion for arbitrary lattice increments with a free endpoint and finite site weight variance [DP, Theorem 18.2]. Compare the modified product and centered exponential weight in Alberts, Khanin and Quastel (2014, equation (6) and proof of Proposition 5.4).",
+    "latex": "We use the mean-square expansion for arbitrary lattice increments with a free endpoint and finite site weight variance~\\cite[Theorem~18.2]{DirectedPolymer010}. Compare the modified product and centered exponential weight in Alberts, Khanin and Quastel~\\cite[equation (6) and proof of Proposition 5.4]{AlbertsKhaninQuastel2014}.",
+    "article_bibtex": "@article{AlbertsKhaninQuastel2014,\n  author = {Tom Alberts and Konstantin Khanin and Jeremy Quastel},\n  title = {{The intermediate disorder regime for directed polymers in dimension 1+1}},\n  journal = {The Annals of Probability},\n  volume = {42},\n  number = {3},\n  year = {2014},\n  pages = {1212--1256},\n  doi = {10.1214/13-AOP858}\n}",
+    "theorem_citation": "[DP, Theorem 18.2]",
+    "theorem_latex": "\\cite[Theorem~18.2]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "57",
+    "authors": "Alberts, Khanin and Quastel (2014)",
+    "locator": "equation (6) and proof of Proposition 5.4",
+    "category": "Different setting",
+    "published_url": "https://doi.org/10.1214/13-AOP858",
+    "title": "Different setting",
+    "comparison": "Alberts, Khanin and Quastel expand a modified product for one-dimensional simple walk. The proof of their Proposition 5.4 also describes the centered exponential weight. For a free endpoint and finite site weight variance, the expansion here converges in mean square even with infinitely many possible spatial choices at a fixed degree.",
+    "source_scope": "Equation (6) expands the modified product for a simple walk in one dimension. The single-site identity in the later proof gives the normalized exponential product. The library treats arbitrary lattice increments at fixed duration and proves convergence in mean square.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "18.2",
+    "reference": "Theorem 18.2",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "title": "Polynomial chaos expansion of the normalized partition function",
+    "topic": "Polynomial chaos and the polymer expansion",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "categories": [
+      "setting"
+    ],
+    "summary": "Alberts, Khanin and Quastel expand a modified product for one-dimensional simple walk. For the normalized exponential product here, the mean-square expansion allows arbitrary lattice increments.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "35",
+        "role": "Free endpoint expansion",
+        "version": "journal",
+        "locator": "Definition 2.1, p. 3055, and (4.1)–(4.2), p. 3069",
+        "scope": "Multiplying each noise variable in (4.2) by the corresponding temperature factor in (4.1) gives the centered weight used here. The finite-duration expansion needs independence and square integrability, without a marginal scaling assumption or a local limit theorem.",
+        "version_note": "The normalization agrees in both versions. The convention of treating the variance as one is discussed after (5.7), p. 3075 in print and p. 21 in the preprint.",
+        "earlier_version": "arXiv 1510.06287v3",
+        "earlier_locator": "Definition 2.1, p. 5, and (4.1)–(4.2), p. 16",
+        "earlier_url": "https://arxiv.org/pdf/1510.06287v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "38",
+        "role": "Expansion over an interval",
+        "version": "journal",
+        "locator": "(2.2), p. 2609, (3.1)–(3.4), p. 2612, and Remark 3.1, p. 2613",
+        "scope": "For the free endpoint expansion with a fixed starting site, set the left boundary to zero in (3.4), then translate time. With a positive left boundary the paper still averages over the unweighted initial walk. The library allows arbitrary lattice increments and proves convergence in mean square.",
+        "version_note": "The first transition in (3.4) runs from time zero in both versions. In the journal Remark 3.1 moves to the following page.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(2.2), p. 7, (3.1)–(3.4) and Remark 3.1, p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "57",
+        "role": "Earlier expansion and normalization",
+        "version": "journal",
+        "locator": "(4)–(6), pp. 1217–1218, and proof of Proposition 5.4, pp. 1241–1242",
+        "scope": "Equation (6) expands the modified product for a simple walk in one dimension. The single-site identity in the later proof gives the normalized exponential product. The library treats arbitrary lattice increments at fixed duration and proves convergence in mean square.",
+        "version_note": "In both editions use the normalization in the proposition. When multiplying the single-site identity over all steps, divide the original partition function by its mean.",
+        "earlier_version": "arXiv 1202.4398v3",
+        "earlier_locator": "(4)–(6), pp. 6–7, and proof of Proposition 5.4, pp. 31–32",
+        "earlier_url": "https://arxiv.org/pdf/1202.4398v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "45",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47",
+        "scope": "The polymer expansion has a conditioned endpoint. Equations (3.3)–(3.4) concern pinning.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "56",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§3.3, (3.13)–(3.19), pp. 348–350",
+        "scope": "Equation (3.15) gives the expansion between two points. Equation (3.19) averages the endpoints. Disorder is sampled only at strictly interior times. The library includes the last arrival unless that layer is excluded.",
+        "version_note": "The equation numbers agree. See pp. 17–18 in the earlier text.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s00222-023-01184-7.pdf#page=24",
+        "earlier_locator": "(3.13)–(3.19)",
+        "earlier_version": "arXiv 2109.03766v3",
+        "earlier_url": "https://arxiv.org/pdf/2109.03766v3"
+      }
+    ],
+    "relationship": "Alberts, Khanin and Quastel expand a modified product over arrival times. Their proof of Proposition 5.4 explains how to use the centered exponential weight. Section 7 of Polynomial chaos and scaling limits of disordered systems treats a conditioned endpoint. The library proves convergence in mean square. The number of degrees is finite, but the number of spatial choices at one degree may be infinite.",
+    "featured": true,
+    "search_filters": [],
+    "work": "57",
+    "locator": "equation (6) and proof of Proposition 5.4",
+    "authors": "Alberts, Khanin and Quastel (2014)",
+    "comparison": "Alberts, Khanin and Quastel expand a modified product for one-dimensional simple walk. The proof of their Proposition 5.4 also describes the centered exponential weight. For a free endpoint and finite site weight variance, the expansion here converges in mean square even with infinitely many possible spatial choices at a fixed degree.",
+    "bibliography": "citations/theorem-18.2.bib"
+  }
+}

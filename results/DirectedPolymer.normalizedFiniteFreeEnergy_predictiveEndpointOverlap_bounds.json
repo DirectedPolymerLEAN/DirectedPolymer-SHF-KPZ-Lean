@@ -1,0 +1,188 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds",
+  "kind": "theorem",
+  "title": "Finite-volume free energy and predictive overlap",
+  "group": "Predicting the next endpoint",
+  "search_terms": [
+    "finite free energy comparison",
+    "average predictive overlap",
+    "fixed temperature",
+    "Predicting the next endpoint",
+    "Theorem 4.33",
+    "[DP, Theorem 4.33]",
+    "Expected free energy and predictive overlap",
+    "Finite-volume free energy and predictive overlap"
+  ],
+  "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+  "lookup": "import DirectedPolymer.PredictiveOverlapAndSecondMoments\n#check DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds",
+  "statement": "Assume Y is not almost surely one and both E[Y²] and E[(max(0,−log Y))²] are finite. The field has finite first absolute moment and each predictive overlap is integrable. For every N ≥ 1, c A_N ≤ −F_N ≤ C A_N.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "From time zero at x, W_N is the free partition function with normalized arrival weights. F_N = E[log W_N]/N. A_N averages the expected predictive overlaps at steps 1 through N, for N ≥ 1.",
+    "For each step convolve the previous endpoint law with p, then sum its squared probabilities before weighting the new layer. Lean uses zero on the exceptional event that the previous partition function is infinite."
+  ],
+  "assumptions": "Assume Y is not almost surely one and both E[Y²] and E[(max(0,−log Y))²] are finite.",
+  "qualifications": [
+    "Positive c and C depend only on ν and β. The bounds hold for all dimensions, step laws, model realizations, start sites and lengths."
+  ],
+  "declaration": "theorem normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν),\n  let Y : ℝ → ℝ := fun r => (normalizedDisorderWeight ν β hExp r).val\n  (¬ (∀ᵐ r ∂ν, Y r = 1)) →\n  Integrable (fun r => Y r ^ 2) ν →\n  Integrable (fun r => (max 0 (-Real.log (Y r))) ^ 2) ν →\n  ∃ hAbs : Integrable (fun r : ℝ => |r|) ν,\n  ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d) (N : ℕ+),\n  let I : ℕ → Ω → ℝ := fun k η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    if h : pointToPlanePartitionFunction p w 0 k (Nat.zero_le k) x ≠ ∞ then\n      predictiveEndpointOverlap p w 0 (k + 1) (Nat.zero_lt_succ k) x h\n    else 0\n  let A : ℝ := (∑ k ∈ Finset.range (N : ℕ), ∫ η, I k η ∂P) / (N : ℝ)\n  let F := normalizedFiniteFreeEnergy p ν β hExp hAbs P ω hLaw hIndep x N\n  (∀ k, Integrable (I k) P) ∧ c * A ≤ -F ∧ -F ≤ C * A\n)",
+  "examples": [],
+  "proof_idea": "Apply the logarithmic bounds conditionally to each new layer and telescope the log ratios.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These proofs are part of the library. The polymer application uses earlier library results on endpoint probabilities and free energy.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "32768b7b33e89f44704077c60a1e9f837325f01ab72bf95217952de7d3387d97",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "2ac15f9251d176d25c4b559e9c2687080506e8e29711be32b65345902df3ab75"
+  },
+  "related": [
+    "DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap",
+    "DirectedPolymer.predictiveEndpointOverlap",
+    "DirectedPolymer.weightedMean_log_expectation_and_second_moment_le",
+    "DirectedPolymer.weightedMean_neg_log_expectation_ge",
+    "DirectedPolymer.normalizedPointToPlane_ratio_eq_predictive_weighted_mean",
+    "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds_on_Icc"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PredictiveOverlapAndSecondMoments.A5",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.md",
+    "html": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.html",
+    "json": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "32768b7b33e89f44704077c60a1e9f837325f01ab72bf95217952de7d3387d97",
+    "relationship": "Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Weighted sums and logarithms",
+        "version": "journal",
+        "locator": "Lemma 3.1, (3.1)–(3.3), p. 711, and (3.8)–(3.11), pp. 712–713",
+        "scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Lemma 2.1, (2.1)–(2.3), p. 7, and (2.8)–(2.11), p. 9"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Assume Y is not almost surely one and both E[Y²] and E[(max(0,−log Y))²] are finite. The field has finite first absolute moment and each predictive overlap is integrable. For every N ≥ 1, c A_N ≤ −F_N ≤ C A_N.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.html",
+    "json": "../maps/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.json",
+    "md": "../maps/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.md"
+  },
+  "number": "4.33",
+  "reference": "Theorem 4.33",
+  "topic_number": 4,
+  "ordinal": 33,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.33",
+    "title": "Finite-volume free energy and predictive overlap",
+    "reference": "Theorem 4.33",
+    "citation": "[DP, Theorem 4.33]",
+    "citation_latex": "\\cite[Theorem~4.33]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.33",
+    "reference": "Theorem 4.33",
+    "lean_name": "DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds",
+    "title": "Finite-volume free energy and predictive overlap",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.md",
+      "html": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.html",
+      "json": "results/DirectedPolymer.normalizedFiniteFreeEnergy_predictiveEndpointOverlap_bounds.json"
+    },
+    "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Applying the one-step estimates to the predictive distribution and summing over time gives the free energy bounds.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "11",
+        "role": "Weighted sums and logarithms",
+        "version": "journal",
+        "locator": "Lemma 3.1, (3.1)–(3.3), p. 711, and (3.8)–(3.11), pp. 712–713",
+        "scope": "Lemma 3.1 uses a finite family of independent, identically distributed positive nonconstant mean-one variables with finite third moment and square-integrable logarithm. The countable estimates, changed moment assumptions and any uniformity in temperature must be checked separately.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Lemma 2.1, (2.1)–(2.3), p. 7, and (2.8)–(2.11), p. 9"
+      }
+    ],
+    "relationship": "Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.",
+    "featured": false,
+    "search_filters": []
+  }
+}

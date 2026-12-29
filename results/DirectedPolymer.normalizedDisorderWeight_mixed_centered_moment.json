@@ -1,0 +1,177 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment",
+  "kind": "theorem",
+  "title": "Mixed centered moments at different inverse temperatures",
+  "group": "Changing the inverse temperature",
+  "search_terms": [
+    "Changing the inverse temperature",
+    "disorder moments",
+    "M13_2",
+    "Theorem 15.4",
+    "[DP, Theorem 15.4]",
+    "Mixed centered moments at different inverse temperatures"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.DisorderMoments.M13_2",
+  "lookup": "import DirectedPolymer.Frozen.DisorderMoments.M13_2\n#check DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment",
+  "statement": "The product of the centered normalized weights at a single site is integrable. Its expectation is the alternating sum over subsets of the exponential moment at the sum of the selected temperatures divided by the product of their individual exponential moments. The sign is negative for an odd number of omitted indices.",
+  "setting": [
+    "Here Y is the single-site exponential weight divided by its expectation. The parameter varies only when taking a limit or comparing temperatures."
+  ],
+  "assumptions": "Every subset sum of the finitely many inverse temperatures must have a finite exponential moment, including the full sum.",
+  "qualifications": [
+    "These are statements about one disorder variable. They do not impose a moment assumption on the walk."
+  ],
+  "declaration": "theorem normalizedDisorderWeight_mixed_centered_moment : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  {ι : Type uι} (s : Finset ι) (β : ι → ℝ)\n  (hs : ∀ A ∈ s.powerset, Integrable (fun r : ℝ => Real.exp ((∑ i ∈ A, β i) * r)) ν),\n  let X := fun r : ℝ => ∏ i ∈ s, (Real.exp (β i * r - cgf id ν (β i)) - 1)\n  Integrable X ν ∧ (∫ r, X r ∂ν) =\n    ∑ A ∈ s.powerset, (-1 : ℝ) ^ (s.card - A.card) *\n      Real.exp (cgf id ν (∑ i ∈ A, β i) - ∑ i ∈ A, cgf id ν (β i))\n)",
+  "examples": [],
+  "proof_idea": "Expand each centered factor as the normalized weight minus one. For each subset of retained weights, combine the exponentials of the same disorder variable before taking expectation. Every omitted weight contributes a minus sign.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "Caravenna, Cottini and Rossi",
+      "work": "Single-site normalization in quasi-critical fluctuations",
+      "location": "Caravenna, Cottini and Rossi, (1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+      "scope": "The paper gives the mean and variance of a centered weight. The library treats real orders and mixed temperatures. For the right derivative at zero in a specified Lᵖ space, the corresponding moment of the negative part is an explicit assumption. The comparison does not use the higher moment bound in (3.2).",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini, Maurizia Rossi",
+          "title": "Quasi-critical fluctuations for 2D directed polymers",
+          "url": "https://doi.org/10.1214/25-aap2182",
+          "work_id": "38"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its normalized weight calculations using Mathlib integration and moment generating functions.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "a00a862b8907798ff2daa1a6fd15a7a28dfa9f74e90686cb1f8d18d34836636a",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "ae08479cf69011c3f058729bd35140d204a8358323a43d9d1214526de5aba9ae"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.md",
+    "html": "results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.html",
+    "json": "results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.json"
+  },
+  "topic": "Site weights, Gaussian disorder and concentration",
+  "related": [
+    "DirectedPolymer.normalizedDisorderWeight_real_moment",
+    "DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp",
+    "DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian",
+    "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.DisorderMoments.M13_2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.DisorderMoments.M13_2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "a00a862b8907798ff2daa1a6fd15a7a28dfa9f74e90686cb1f8d18d34836636a",
+    "relationship": "Compare the normalization of one weight in Caravenna, Cottini and Rossi. The limit of σ(β)² divided by β² as β decreases to zero includes infinite variance. The right derivative in Lᵖ has its own integrability assumption.",
+    "citations": [
+      {
+        "work": "38",
+        "role": "Normalized site weights",
+        "version": "journal",
+        "locator": "(1.1)–(1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+        "scope": "The paper uses one temperature. The library takes several weights built from the same disorder value and expands the product of their centered versions. Finiteness at every subset sum justifies the termwise integration.",
+        "version_note": "The equation numbers agree. The comparison uses the mean and variance in (3.2). It does not rely on the higher moment estimate in that display.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(1.1)–(1.2), p. 1, (1.7), p. 2, and (3.1)–(3.2), p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Every subset sum of the finitely many inverse temperatures must have a finite exponential moment, including the full sum. The product of the centered normalized weights at a single site is integrable. Its expectation is the alternating sum over subsets of the exponential moment at the sum of the selected temperatures divided by the product of their individual exponential moments. The sign is negative for an odd number of omitted indices.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.html",
+    "json": "../maps/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.json",
+    "md": "../maps/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.md"
+  },
+  "number": "15.4",
+  "reference": "Theorem 15.4",
+  "topic_number": 15,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "15.4",
+    "title": "Mixed centered moments at different inverse temperatures",
+    "reference": "Theorem 15.4",
+    "citation": "[DP, Theorem 15.4]",
+    "citation_latex": "\\cite[Theorem~15.4]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "15.4",
+    "reference": "Theorem 15.4",
+    "lean_name": "DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment",
+    "title": "Mixed centered moments at different inverse temperatures",
+    "topic": "Site weights, Gaussian disorder and concentration",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.md",
+      "html": "results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.html",
+      "json": "results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.DisorderMoments.M13_2",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Expand the centered factors and sum over subsets. Different indices may carry the same inverse temperature. The exponential moment is required at each subset sum.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "38",
+        "role": "Normalized site weights",
+        "version": "journal",
+        "locator": "(1.1)–(1.2), p. 2604, (1.7), p. 2605, and (3.1)–(3.2), p. 2612",
+        "scope": "The paper uses one temperature. The library takes several weights built from the same disorder value and expands the product of their centered versions. Finiteness at every subset sum justifies the termwise integration.",
+        "version_note": "The equation numbers agree. The comparison uses the mean and variance in (3.2). It does not rely on the higher moment estimate in that display.",
+        "earlier_version": "arXiv 2307.02453v3",
+        "earlier_locator": "(1.1)–(1.2), p. 1, (1.7), p. 2, and (3.1)–(3.2), p. 10",
+        "earlier_url": "https://arxiv.org/pdf/2307.02453v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "relationship": "Compare the normalization of one weight in Caravenna, Cottini and Rossi. The limit of σ(β)² divided by β² as β decreases to zero includes infinite variance. The right derivative in Lᵖ has its own integrability assumption.",
+    "featured": false,
+    "search_filters": []
+  }
+}

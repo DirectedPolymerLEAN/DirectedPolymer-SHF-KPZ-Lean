@@ -1,0 +1,253 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.disorder_zero_one_law",
+  "kind": "theorem",
+  "title": "Zero-one law for weak disorder",
+  "group": "Identifying the phase",
+  "search_terms": [
+    "Identifying the phase",
+    "phase dichotomy",
+    "weak or strong disorder",
+    "Theorem 3.19",
+    "[DP, Theorem 3.19]",
+    "The zero-one law for the phase",
+    "Zero-one law for weak disorder"
+  ],
+  "recommended_import": "DirectedPolymer.DisorderPhases",
+  "lookup": "import DirectedPolymer.DisorderPhases\n#check DirectedPolymer.disorder_zero_one_law",
+  "statement": "Work from time zero at a fixed site with admissible β and a measurable independent field of common law ν. The event that the limiting normalized partition function is zero has probability zero or one. Exactly one of weak and strong disorder holds.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "Weak disorder means an almost surely positive finite limit from time zero at the indicated site. Strong disorder means the limit is zero almost surely."
+  ],
+  "assumptions": "Work from time zero at a fixed site with admissible β and a measurable independent field of common law ν.",
+  "qualifications": [
+    "Uniform integrability concerns the entire family indexed by duration. Almost sure finiteness of the limit alone does not give it."
+  ],
+  "declaration": "theorem disorder_zero_one_law : (\n∀ {d : ℕ+} {Ω : Type*} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hMeas : ∀ j, Measurable (ω j))\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  (P {η : Ω | normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp (fun j => ω j η) x = 0} = 0 ∨\n   P {η : Ω | normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp (fun j => ω j η) x = 0} = 1) ∧\n  (WeakDisorder p ν β hExp P ω x ∨ StrongDisorder p ν β hExp P ω x) ∧\n  ¬ (WeakDisorder p ν β hExp P ω x ∧ StrongDisorder p ν β hExp P ω x)\n)",
+  "examples": [],
+  "proof_idea": "After any fixed time choose a reachable site. Vanishing of the limit forces vanishing of the continuation limit there. The two events have the same probability by shift invariance, so they agree up to a null set. Independence of the time layers gives the zero-one law.",
+  "construction": null,
+  "comparison": "Different setting",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The martingale and phase arguments use the library’s real version and Mathlib convergence theory.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "bc024dc4b6e25c1ac7b20d952f38945f6269b53f5eac773b26d2645051e6e02f",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "4881ea876cc6d5bebfbba2561413084dda5e8341339d18be35b9ce6bebbb6687"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.disorder_zero_one_law.md",
+    "html": "results/DirectedPolymer.disorder_zero_one_law.html",
+    "json": "results/DirectedPolymer.disorder_zero_one_law.json"
+  },
+  "topic": "Martingales and disorder phases",
+  "related": [
+    "DirectedPolymer.disorderPhases_iff_canonical",
+    "DirectedPolymer.WeakDisorder",
+    "DirectedPolymer.StrongDisorder",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_uniformIntegrable_iff",
+    "DirectedPolymer.disorderPhases_iff_lowerLimit",
+    "DirectedPolymer.disorderPhases_iff_uniformIntegrable"
+  ],
+  "available_imports": [
+    "DirectedPolymer.DisorderPhases"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.DisorderPhases.DisorderZeroOneLaw",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "bc024dc4b6e25c1ac7b20d952f38945f6269b53f5eac773b26d2645051e6e02f",
+    "relationship": "Comets and Yoshida relate positivity, convergence in mean and uniform integrability. Carmona and Hu give an earlier result for Gaussian disorder. The zero-one argument is needed to identify the complementary phase.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751 and Proposition 3.1, p. 1751",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "11",
+        "role": "Disorder phases",
+        "version": "journal",
+        "locator": "(1.6)–(1.7) and the following paragraph, p. 707",
+        "scope": "For the normalized martingale the authors use the time tail to obtain the zero-one law and define the two phases. The shift identities, general increment law and separate limit or integrability statements here need their own arguments.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.6)–(1.7) and the paragraph following them, p. 3"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "49",
+        "via": "3",
+        "locator": "p. 1748, text before (1.3), and [5], p. 1769",
+        "version": "indirect",
+        "role": "Historical lead",
+        "scope": "Comets and Yoshida explicitly credit Bolthausen with the zero-one alternative for the limiting martingale. The library also formulates the two phases at a fixed starting site for general increments."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "historical source": "Compare the martingale dichotomy with the 1989 paper."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Work from time zero at a fixed site with admissible β and a measurable independent field of common law ν. The event that the limiting normalized partition function is zero has probability zero or one. Exactly one of weak and strong disorder holds.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.disorder_zero_one_law.html",
+    "json": "../maps/DirectedPolymer.disorder_zero_one_law.json",
+    "md": "../maps/DirectedPolymer.disorder_zero_one_law.md"
+  },
+  "number": "3.19",
+  "reference": "Theorem 3.19",
+  "topic_number": 3,
+  "ordinal": 19,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.disorder_zero_one_law.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.disorder_zero_one_law",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "3.19",
+    "title": "Zero-one law for weak disorder",
+    "reference": "Theorem 3.19",
+    "citation": "[DP, Theorem 3.19]",
+    "citation_latex": "\\cite[Theorem~3.19]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "3.19",
+    "reference": "Theorem 3.19",
+    "lean_name": "DirectedPolymer.disorder_zero_one_law",
+    "title": "Zero-one law for weak disorder",
+    "topic": "Martingales and disorder phases",
+    "pages": {
+      "md": "results/DirectedPolymer.disorder_zero_one_law.md",
+      "html": "results/DirectedPolymer.disorder_zero_one_law.html",
+      "json": "results/DirectedPolymer.disorder_zero_one_law.json"
+    },
+    "recommended_import": "DirectedPolymer.DisorderPhases",
+    "categories": [
+      "setting"
+    ],
+    "summary": "The phase comparison uses a fixed starting site and an admissible parameter for arbitrary lattice increments. The zero-one law identifies the complementary phase.",
+    "status": "open",
+    "questions": {
+      "historical source": "Compare the martingale dichotomy with the 1989 paper."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751 and Proposition 3.1, p. 1751",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "11",
+        "role": "Disorder phases",
+        "version": "journal",
+        "locator": "(1.6)–(1.7) and the following paragraph, p. 707",
+        "scope": "For the normalized martingale the authors use the time tail to obtain the zero-one law and define the two phases. The shift identities, general increment law and separate limit or integrability statements here need their own arguments.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.6)–(1.7) and the paragraph following them, p. 3"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "The disorder in this comparison is Gaussian.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "49",
+        "via": "3",
+        "locator": "p. 1748, text before (1.3), and [5], p. 1769",
+        "version": "indirect",
+        "role": "Historical lead",
+        "scope": "Comets and Yoshida explicitly credit Bolthausen with the zero-one alternative for the limiting martingale. The library also formulates the two phases at a fixed starting site for general increments."
+      }
+    ],
+    "relationship": "Comets and Yoshida relate positivity, convergence in mean and uniform integrability. Carmona and Hu give an earlier result for Gaussian disorder. The zero-one argument is needed to identify the complementary phase.",
+    "featured": false,
+    "search_filters": []
+  }
+}

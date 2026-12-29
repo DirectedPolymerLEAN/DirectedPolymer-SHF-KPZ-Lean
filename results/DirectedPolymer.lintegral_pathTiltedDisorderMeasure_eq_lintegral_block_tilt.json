@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt",
+  "kind": "theorem",
+  "title": "Restricting a path tilt to a finite block",
+  "group": "A tilt along a path",
+  "search_terms": [
+    "A tilt along a path",
+    "path tilt and single cell",
+    "BlockRestriction",
+    "Theorem 19.5",
+    "[DP, Theorem 19.5]",
+    "Restricting a path tilt to a finite block"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.BlockRestriction",
+  "lookup": "import DirectedPolymer.Frozen.PathTiltAndSingleCell.BlockRestriction\n#check DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt",
+  "statement": "For any nonnegative measurable function of finitely many disorder coordinates, its integral under the full path tilt equals its integral under the tilt on the observed arrivals alone.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use independent coordinates of common law ν, admissible β, and a nonnegative measurable function of the disorder in the specified finite block.",
+  "qualifications": [
+    "The tilted sites are the arrivals along the path. The bias for a free endpoint averages over the walk."
+  ],
+  "declaration": "theorem lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d)\n  (a : PathIncrements d (n - m)) (B : Finset (ℕ+ × LatticeSite d))\n  (g : (↥B → ℝ) → ℝ≥0∞) (hg : Measurable g),\n  let X := fun η (j : ↥B) => ω j.val η\n  let Pblock := P.withDensity (fun η => ENNReal.ofReal\n    (finiteEnvironmentTiltDensity (fun _ : ↥B => ν)\n      (Finset.univ.filter (fun j : ↥B => j.val ∈ spineSites m n hmn x a))\n      (fun _ => β) (fun _ _ => hExp) (X η)))\n  (∫⁻ η, g (X η) ∂(pathTiltedDisorderMeasure ν β hExp P ω m n hmn x a)) =\n    ∫⁻ η, g (X η) ∂Pblock\n)",
+  "examples": [],
+  "proof_idea": "The two tilts give the same joint law on the observed coordinates. Integrating the nonnegative function against this common law gives the same value even if the integral is infinite.",
+  "construction": null,
+  "comparison": "Related argument",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk and Lacoin",
+      "work": "Change of measure on a starting cell",
+      "location": "Lacoin, (4.41)–(4.48), pp. 488–489 · Junk and Lacoin, Lemma 3.2, p. 96",
+      "scope": "The existence of one event for all starting sites in a cell is a hypothesis. No specific successful event is asserted.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        },
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proof uses library results on product measures, tilts and fractional moments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "d9ef0f64aad89b7737a0b2c2e78555bd008e47ced3dfb67d399630e45099c1a8",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "e783f12fd9095d5430ab818a185683906239e6e19aef0199cbb099a3848eeb86"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.md",
+    "html": "results/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.html",
+    "json": "results/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_eq_tsum_pathTiltedDisorderMeasure",
+    "DirectedPolymer.lintegral_mul_normalizedPointToPlanePartitionFunction_le_of_good_paths",
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PathTiltAndSingleCell.BlockRestriction"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PathTiltAndSingleCell.BlockRestriction",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "d9ef0f64aad89b7737a0b2c2e78555bd008e47ced3dfb67d399630e45099c1a8",
+    "relationship": "Compare coarse graining in Lacoin and size bias in Junk and Lacoin. The library separates the pathwise tilt from restriction to one block. The sufficient criterion requires a bound uniform over the specified starting sites.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Tilt along a fixed path",
+        "version": "journal",
+        "locator": "(4.41), p. 488, and (4.42)–(4.45), p. 489",
+        "scope": "Under the tilted law, only arrivals inside the observed block affect a function of the disorder in that block. The library proves the integral identity for every nonnegative measurable function of the selected coordinates.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.41)–(4.45), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use independent coordinates of common law ν, admissible β, and a nonnegative measurable function of the disorder in the specified finite block. For any nonnegative measurable function of finitely many disorder coordinates, its integral under the full path tilt equals its integral under the tilt on the observed arrivals alone.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.html",
+    "json": "../maps/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.json",
+    "md": "../maps/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.md"
+  },
+  "number": "19.5",
+  "reference": "Theorem 19.5",
+  "topic_number": 19,
+  "ordinal": 5,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.5",
+    "title": "Restricting a path tilt to a finite block",
+    "reference": "Theorem 19.5",
+    "citation": "[DP, Theorem 19.5]",
+    "citation_latex": "\\cite[Theorem~19.5]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.5",
+    "reference": "Theorem 19.5",
+    "lean_name": "DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt",
+    "title": "Restricting a path tilt to a finite block",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.md",
+      "html": "results/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.html",
+      "json": "results/DirectedPolymer.lintegral_pathTiltedDisorderMeasure_eq_lintegral_block_tilt.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.BlockRestriction",
+    "categories": [
+      "method"
+    ],
+    "summary": "These steps separate a pathwise tilt, restriction to a block and control of the exceptional paths. A cell estimate must cover the specified starting sites.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "15",
+        "role": "Tilt along a fixed path",
+        "version": "journal",
+        "locator": "(4.41), p. 488, and (4.42)–(4.45), p. 489",
+        "scope": "Under the tilted law, only arrivals inside the observed block affect a function of the disorder in that block. The library proves the integral identity for every nonnegative measurable function of the selected coordinates.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.41)–(4.45), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "Compare coarse graining in Lacoin and size bias in Junk and Lacoin. The library separates the pathwise tilt from restriction to one block. The sufficient criterion requires a bound uniform over the specified starting sites.",
+    "featured": false,
+    "search_filters": []
+  }
+}

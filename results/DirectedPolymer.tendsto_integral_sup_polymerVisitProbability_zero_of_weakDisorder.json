@@ -1,0 +1,272 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+  "kind": "theorem",
+  "title": "Delocalization in weak disorder via the expected supremum of visit probabilities",
+  "group": "Visit probabilities and overlap",
+  "search_terms": [
+    "Visit probabilities and overlap",
+    "endpoint overlap and weak disorder",
+    "B2",
+    "endpoint delocalization",
+    "maximal visit probability",
+    "delocalization",
+    "delocalisation",
+    "Theorem 14.1",
+    "[DP, Theorem 14.1]",
+    "Visit probabilities in weak disorder",
+    "Vanishing maximal visit probability uniformly over later horizons",
+    "Delocalization uniformly over terminal times",
+    "Delocalization in weak disorder via the expected supremum of visit probabilities"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B2",
+  "lookup": "import DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B2\n#check DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+  "statement": "Write μ_N^ω for the polymer law of length N in environment ω and S_k for the position at time k. As k tends to infinity, E[sup over N ≥ k and x of μ_N^ω(S_k = x)] → 0. For each environment, first take the supremum of the visit probability at time k over all sites x and all terminal times N ≥ k. Then average over the disorder.",
+  "setting": [
+    "Weak disorder means that the normalized partition function converges almost surely to a finite, strictly positive limit as the duration tends to infinity.",
+    "The overlap at time k is the probability that two independent paths sampled from μ_N^ω meet at that time."
+  ],
+  "assumptions": "Fix the starting site of a lattice walk with independent, identically distributed increments. The disorder variables at the space-time sites are independent and have the same law. Write ω(1,0) for the disorder at time one at the origin. Fix the inverse temperature β such that the weight exp(βω(1,0)) is nonconstant and has finite mean. Assume weak disorder.",
+  "qualifications": [
+    "As k increases, the walk law, disorder law, inverse temperature and starting site stay fixed. For each k, the supremum includes all lengths N ≥ k.",
+    "Almost surely, the partition functions are finite for every positive length. The supremum in the display is integrable for each k ≥ 1."
+  ],
+  "declaration": "theorem tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder : (\n∀ (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n  (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν),\n  let Y : ℝ → ℝ := fun r => (normalizedDisorderWeight ν β hExp r).val\n  (¬ (∀ᵐ r ∂ν, Y r = 1)) →\n  ∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω] (p : PMF (LatticeSite d))\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (x : LatticeSite d),\n  WeakDisorder p ν β hExp P ω x →\n  let M : ℕ+ → Ω → ℝ := fun k η =>\n    let w := gibbsFactor β (fun j => ω j η)\n    ⨆ N : {N : ℕ // (k : ℕ) ≤ N},\n      if h : pointToPlanePartitionFunction p w 0 N.val (Nat.zero_le _) x ≠ ∞ then\n        ⨆ y : LatticeSite d, polymerVisitProbability p w 0 N.val (Nat.zero_le _) x h\n          ⟨(k : ℕ), Nat.zero_le _, N.property⟩ y\n      else 0\n  (∀ᵐ η ∂P, ∀ N : ℕ+,\n    pointToPlanePartitionFunction p (gibbsFactor β (fun j => ω j η))\n      0 N (Nat.zero_le _) x ≠ ∞) ∧\n  (∀ k : ℕ+, Integrable (M k) P) ∧\n  Tendsto (fun k : ℕ+ => ∫ η, M k η ∂P) atTop (𝓝 0)\n)",
+  "examples": [],
+  "proof_idea": "Fix the visit time. As the terminal time increases, the supremum over sites of the visit probabilities multiplied by the normalized partition function is a nonnegative submartingale. The visit estimate and convergence of the partition functions in mean make its expectations uniformly small for late visit times. Apply the maximal inequality. The almost sure positive limit controls small denominators uniformly over later terminal times. Since visit probabilities are bounded by one, convergence in probability of their supremum gives convergence in mean.",
+  "construction": null,
+  "comparison": "Uniformity · Different hypotheses or conclusions",
+  "literature": [
+    {
+      "authors": "Carmona and Hu · Comets, Shiga and Yoshida · Comets",
+      "work": "Endpoint overlap and disorder",
+      "location": "Carmona and Hu (2002), p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 · Comets, Shiga and Yoshida, Theorem 2.1 and Corollary 2.2, pp. 708–709 · math/0603390v1, Theorem 6.2 and Corollary 6.3, pp. 16–17",
+      "scope": "For simple symmetric walk and standard Gaussian disorder at positive inverse temperature, Carmona and Hu characterize weak disorder by almost sure summability of the weighted endpoint overlaps. Each term uses its own terminal time. Comets, Shiga and Yoshida use the predictive endpoint before applying the current weights. Comets defines localization by a positive lower limit of averages of the largest predictive mass. The predictive overlap lies between the square of that mass and the mass itself. Weighted endpoints and uniform estimates over later horizons require separate arguments.",
+      "review": "Comparison of endpoint conventions",
+      "references": [
+        {
+          "authors": "Philippe Carmona, Yueyun Hu",
+          "title": "On the partition function of a directed polymer in a Gaussian random environment",
+          "url": "https://link.springer.com/article/10.1007/s004400200213",
+          "work_id": "37"
+        },
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        },
+        {
+          "authors": "Francis Comets",
+          "title": "Weak disorder for low dimensional polymers: The model of stable laws",
+          "url": "https://arxiv.org/pdf/math/0603390v1#page=16",
+          "work_id": "21"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library uses earlier endpoint, predictive overlap and layer removal calculations.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "26a79c9e24f127241a0b12f42807cf6485630803ae507480c24a197144e9ce24",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "0f7649dc8f2801db2b5be33b9fde04427888ffed5ee301bc0574c94c5a462ff3"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.md",
+    "html": "results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.html",
+    "json": "results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.json"
+  },
+  "topic": "Delocalization and removal of a layer",
+  "related": [
+    "DirectedPolymer.polymerPrefixProbability_totalVariation_uniform",
+    "DirectedPolymer.ae_tendsto_polymerVisitProbability_totalVariation",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap",
+    "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le",
+    "DirectedPolymer.tendsto_expected_sup_single_time_overlap_zero_of_weakDisorder",
+    "DirectedPolymer.polymerVisitProbability"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B2"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "26a79c9e24f127241a0b12f42807cf6485630803ae507480c24a197144e9ce24",
+    "relationship": "Carmona and Hu’s endpoint result implies convergence in mean for the largest endpoint probability. Here the supremum also includes every later horizon. The proof uses a weighted visit bound, a submartingale maximal inequality and control of small denominators. The infinite-volume polymer provides a related comparison.",
+    "citations": [
+      {
+        "work": "11",
+        "role": "Earlier overlap criterion",
+        "version": "journal",
+        "locator": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+        "scope": "These concern the sum of predictive overlaps. A visit at a given time can also depend on future weights. Uniformity over longer terminal times, full paths and long subintervals requires further estimates.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1 and Corollary 1.2, pp. 4–5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "For simple symmetric walk in standard Gaussian disorder at positive inverse temperature, Carmona and Hu obtain almost sure summability of the endpoint overlaps in weak disorder. The largest endpoint probability is bounded by the square root of the endpoint overlap. It therefore tends to zero almost surely and, by bounded convergence, in mean. The library extends this last conclusion in mean to a supremum over later horizons.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix the starting site of a lattice walk with independent, identically distributed increments. The disorder variables at the space-time sites are independent and have the same law. Write ω(1,0) for the disorder at time one at the origin. Fix the inverse temperature β such that the weight exp(βω(1,0)) is nonconstant and has finite mean. Assume weak disorder. Write μ_N^ω for the polymer law of length N in environment ω and S_k for the position at time k. As k tends to infinity, E[sup over N ≥ k and x of μ_N^ω(S_k = x)] → 0. For each environment, first take the supremum of the visit probability at time k over all sites x and all terminal times N ≥ k. Then average over the disorder.",
+  "reader_help": {
+    "note": null,
+    "compare": [
+      {
+        "lean_name": "DirectedPolymer.integral_normalizedPointToPlane_mul_sup_polymerVisitProbability_le",
+        "what": "Weighted estimate for each fixed terminal time"
+      }
+    ]
+  },
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.html",
+    "json": "../maps/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.json",
+    "md": "../maps/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.md"
+  },
+  "literature_comparison": {
+    "category": "uniformity over terminal times",
+    "title": "What changes when the polymer continues beyond the observation time?",
+    "shared": "If N = k, the position at time k is the endpoint. If N > k, the disorder after time k can also affect the probability of visiting a given site at time k.",
+    "preceding": "For simple symmetric walk in standard Gaussian disorder at β > 0, weak disorder implies that the sum of the endpoint overlaps is finite almost surely. Consequently, the largest endpoint probability tends to zero almost surely and in mean.",
+    "here": "In weak disorder, the expected supremum of the visit probabilities at time k tends to zero even when the supremum includes every length N ≥ k. This holds for any lattice increment law and nonconstant site weights of finite mean.",
+    "display": "E[sup over N ≥ k and x of μ_N^ω(S_k = x)] → 0",
+    "limit": "The polymer length can therefore be chosen after observing the environment. Restricting the supremum to N = k gives convergence in mean for the largest endpoint probability.",
+    "deduction": "For a polymer of length k, the endpoint overlap is the sum of the squared endpoint probabilities. This sum bounds the square of the largest endpoint probability. Since the overlaps are summable, they tend to zero almost surely. The largest endpoint probability therefore tends to zero almost surely and, by bounded convergence, in mean.",
+    "work": "37",
+    "authors": "Carmona and Hu (2002)",
+    "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+    "published_url": "https://doi.org/10.1007/s004400200213",
+    "formula_tex": "\\mathbb{E}[\\sup_{N\\ge k}\\sup_{x}\\mu_{N}^{\\omega}(S_{k}=x)]\\to 0",
+    "scope": "Comparison with the cited statement only. Historical priority has not been inferred."
+  },
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/visits.bib",
+    "theorem_citation": "[DP, Theorem 14.1]",
+    "theorem_latex": "\\cite[Theorem~14.1]{DirectedPolymer010}",
+    "prose": "For simple symmetric walk in standard Gaussian disorder at β > 0, Carmona and Hu (2002, Proposition 5.1) prove that the endpoint overlaps are almost surely summable in weak disorder. For visits at time k, we use a result that also covers longer polymers. In each environment, take the supremum of the visit probability at time k over all sites and all lengths N ≥ k. In weak disorder with nonconstant site weights of finite mean, the expectation of this supremum tends to zero as k tends to infinity. See [DP, Theorem 14.1].",
+    "latex": "For simple symmetric walk in standard Gaussian disorder at \\(\\beta > 0\\), Carmona and Hu~\\cite[Proposition~5.1]{CarmonaHu2002} prove that the endpoint overlaps are almost surely summable in weak disorder. For visits at time \\(k\\), we use a result that also covers longer polymers. In each environment, take the supremum of the visit probability at time \\(k\\) over all sites and all lengths \\(N \\ge k\\). In weak disorder with nonconstant site weights of finite mean, the expectation of this supremum tends to zero as \\(k\\) tends to infinity. See \\cite[Theorem~14.1]{DirectedPolymer010}.",
+    "article_bibtex": "@article{CarmonaHu2002,\n  author = {Philippe Carmona and Yueyun Hu},\n  title = {On the partition function of a directed polymer in a {Gaussian} random environment},\n  journal = {Probability Theory and Related Fields},\n  volume = {124},\n  number = {3},\n  year = {2002},\n  pages = {431--457},\n  doi = {10.1007/s004400200213}\n}",
+    "number": "14.1",
+    "title": "Delocalization in weak disorder via the expected supremum of visit probabilities",
+    "reference": "Theorem 14.1",
+    "citation": "[DP, Theorem 14.1]",
+    "citation_latex": "\\cite[Theorem~14.1]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "number": "14.1",
+  "reference": "Theorem 14.1",
+  "topic_number": 14,
+  "ordinal": 1,
+  "comparison_review": {
+    "number": "14.1",
+    "reference": "Theorem 14.1",
+    "lean_name": "DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder",
+    "title": "Delocalization in weak disorder via the expected supremum of visit probabilities",
+    "topic": "Delocalization and removal of a layer",
+    "pages": {
+      "md": "results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.md",
+      "html": "results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.html",
+      "json": "results/DirectedPolymer.tendsto_integral_sup_polymerVisitProbability_zero_of_weakDisorder.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.EndpointOverlapAndWeakDisorder.B2",
+    "categories": [
+      "uniformity",
+      "different"
+    ],
+    "summary": "The comparison concerns the mean of the largest endpoint probability, a consequence of Carmona and Hu’s summability result. Here the supremum includes all later horizons before averaging. This does not imply their almost sure summability conclusion.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "11",
+        "role": "Earlier overlap criterion",
+        "version": "journal",
+        "locator": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+        "scope": "These concern the sum of predictive overlaps. A visit at a given time can also depend on future weights. Uniformity over longer terminal times, full paths and long subintervals requires further estimates.",
+        "version_note": "The results and estimates have moved to Sections 2 and 3 of the journal article. The overlap still uses the weights through the preceding time.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "Theorem 1.1 and Corollary 1.2, pp. 4–5"
+      },
+      {
+        "work": "37",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+        "scope": "For simple symmetric walk in standard Gaussian disorder at positive inverse temperature, Carmona and Hu obtain almost sure summability of the endpoint overlaps in weak disorder. The largest endpoint probability is bounded by the square root of the endpoint overlap. It therefore tends to zero almost surely and, by bounded convergence, in mean. The library extends this last conclusion in mean to a supremum over later horizons.",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "§4, (4.1)–(4.3) and Proposition 4.1, p. 1756, Proposition 4.3 and (4.7), p. 1758",
+        "scope": "Proposition 4.3 already takes the supremum over initial segment lengths after averaging over disorder. The proof first controls the weighted variation.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "relationship": "Carmona and Hu’s endpoint result implies convergence in mean for the largest endpoint probability. Here the supremum also includes every later horizon. The proof uses a weighted visit bound, a submartingale maximal inequality and control of small denominators. The infinite-volume polymer provides a related comparison.",
+    "featured": true,
+    "search_filters": [
+      "later"
+    ],
+    "work": "37",
+    "locator": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+    "authors": "Carmona and Hu (2002)",
+    "comparison": "In weak disorder, the expected supremum of the visit probabilities at time k tends to zero even when the supremum includes every length N ≥ k. This holds for any lattice increment law and nonconstant site weights of finite mean.",
+    "bibliography": "citations/visits.bib"
+  }
+}

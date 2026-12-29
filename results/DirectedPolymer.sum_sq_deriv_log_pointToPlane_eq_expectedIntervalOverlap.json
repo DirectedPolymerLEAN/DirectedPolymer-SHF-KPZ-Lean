@@ -1,0 +1,238 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap",
+  "kind": "theorem",
+  "title": "Squared derivatives of the log partition function and expected interval overlap",
+  "group": "Differentiating at a single site",
+  "search_terms": [
+    "derivative",
+    "sensitivity",
+    "site perturbation",
+    "Differentiating at a single site",
+    "Theorem 1.30",
+    "[DP, Theorem 1.30]",
+    "Squared derivatives and interval overlap",
+    "Squared derivatives of the log partition function and expected interval overlap"
+  ],
+  "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+  "lookup": "import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap",
+  "statement": "For a free endpoint, sum the squared derivatives over all sites and times from a through b, with m < a ≤ b ≤ N. The result is β² times the number b − a + 1 of times multiplied by the expected fraction of meetings there. The starting time m has no arrival weight.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Use Gibbs weights and a positive finite partition function under the selected terminal condition. When a coordinate varies all other coordinates and the observable stay fixed.",
+  "qualifications": [
+    "Derivative sums concern arrival times. An overlap interval in the separate definition may also include the initial time."
+  ],
+  "declaration": "theorem sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap : (\n∀ {d : ℕ+} (p : PMF (LatticeSite d)) (β : ℝ) (ω : ℕ+ × LatticeSite d → ℝ)\n    (m N : ℕ) (hmN : m ≤ N) (x : LatticeSite d)\n    (hf : pointToPlanePartitionFunction p (gibbsFactor β ω) m N hmN x ≠ ∞)\n    (a b : ℕ) (hma : m < a) (hab : a ≤ b) (hbN : b ≤ N),\n  let time := fun k : ↥(Finset.Icc a b) =>\n    (⟨k.val, lt_of_le_of_lt (Nat.zero_le m)\n      (hma.trans_le (Finset.mem_Icc.mp k.property).1)⟩ : ℕ+)\n  (∑ k : ↥(Finset.Icc a b), ∑' y : LatticeSite d,\n    (deriv (fun r : ℝ => Real.log\n      (pointToPlanePartitionFunction p\n        (gibbsFactor β (Function.update ω (time k, y) r)) m N hmN x).toReal)\n      (ω (time k, y))) ^ 2) =\n    β ^ 2 * ((Finset.Icc a b).card : ℝ) *\n      expectedIntervalOverlap p (gibbsFactor β ω) m N hmN x hf a b hma.le hab hbN\n)",
+  "examples": [],
+  "proof_idea": "Specialize the sum of squared derivatives to a free endpoint. The sum of squared visit probabilities at each time is the meeting probability of two independent polymer paths. Averaging over the interval gives the expected overlap.",
+  "construction": null,
+  "comparison": "Deduction",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    },
+    {
+      "authors": "F. Caravenna, R. Sun and N. Zygouras",
+      "work": "The two-dimensional KPZ equation in the entire subcritical regime",
+      "location": "(1.21)–(1.22), p. 1091 · (2.1), p. 1092 · (3.5)–(3.6), p. 1096 · proof of Lemma 3.3, display after (3.22), p. 1098",
+      "scope": "Caravenna, Sun and Zygouras count meetings at the sites where disorder acts. To observe only part of a path under the full law, keep every weight and select the gradient components in the interval. The squared gradient sum gives the expected meeting count times the square of the inverse temperature. Divide the count by the number of times to obtain the expected fraction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The two-dimensional KPZ equation in the entire subcritical regime",
+          "url": "https://doi.org/10.1214/19-aop1383",
+          "work_id": "6"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "df9ed3b41a094826cac88fb781711f347c02671b77af5136bf1454144074a92f",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "01121c0b64b5a2dfe12b641cd8d16fd270832eda4015ec3fded6c69d0754115c"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.md",
+    "html": "results/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.html",
+    "json": "results/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.partitionFunction_mul_site_weight",
+    "DirectedPolymer.expectedIntervalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths",
+    "DirectedPolymer.sum_sq_deriv_log_partitionFunction_eq_sum_sq_visit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolymerAndWalkIdentities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerAndWalkIdentities.A7",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "df9ed3b41a094826cac88fb781711f347c02671b77af5136bf1454144074a92f",
+    "relationship": "Compare Chatterjee’s site differentiation and the squared-gradient calculation of Caravenna, Sun and Zygouras. The library separates the deterministic path calculation from averaging over a particular disorder law.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Squared visit probabilities",
+        "version": "journal",
+        "locator": "§2, p. 711, before (2.2), and proof of Lemma 2.6, p. 712",
+        "scope": "The library sums the meeting probabilities over the specified arrival times and divides by the number of times to define the interval overlap. Multiplying back by this number and the squared inverse temperature yields the gradient identity.",
+        "version_note": "The visit derivative alone is not the squared gradient of the logarithm.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§2, p. 9, before (2.2), and proof of Lemma 2.6, p. 11",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Two paths in one environment",
+        "version": "journal",
+        "locator": "(2.1), p. 1092, (3.5)–(3.6), p. 1096, and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "Keep all weights fixed and restrict the sum of squared derivatives to the chosen arrivals. The paper counts meetings. For the library’s fraction, multiply the expected fraction by the number of observed times before applying the squared inverse temperature.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(2.1), p. 7, (3.5)–(3.6), p. 11, and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "37",
+        "version": "journal",
+        "role": "Earlier comparison for Gaussian disorder",
+        "locator": "Proof of Theorem 1.5, after (4.3), pp. 443–444",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=13",
+        "scope": "Carmona and Hu bound a change of environment by Cauchy–Schwarz using the expected meeting count of two paths. The squared visit probabilities enter this bound over the whole duration. The derivative identity on a chosen interval requires a separate calculation."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use Gibbs weights and a positive finite partition function under the selected terminal condition. When a coordinate varies all other coordinates and the observable stay fixed. For a free endpoint, sum the squared derivatives over all sites and times from a through b, with m < a ≤ b ≤ N. The result is β² times the number b − a + 1 of times multiplied by the expected fraction of meetings there. The starting time m has no arrival weight.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.html",
+    "json": "../maps/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.json",
+    "md": "../maps/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.md"
+  },
+  "number": "1.30",
+  "reference": "Theorem 1.30",
+  "topic_number": 1,
+  "ordinal": 30,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.30",
+    "title": "Squared derivatives of the log partition function and expected interval overlap",
+    "reference": "Theorem 1.30",
+    "citation": "[DP, Theorem 1.30]",
+    "citation_latex": "\\cite[Theorem~1.30]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "1.30",
+    "reference": "Theorem 1.30",
+    "lean_name": "DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap",
+    "title": "Squared derivatives of the log partition function and expected interval overlap",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.md",
+      "html": "results/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.html",
+      "json": "results/DirectedPolymer.sum_sq_deriv_log_pointToPlane_eq_expectedIntervalOverlap.json"
+    },
+    "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+    "categories": [
+      "deduction"
+    ],
+    "summary": "Squaring the site derivatives and summing expresses the squared gradient through visit probabilities. The observation interval can be specified separately.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "5",
+        "role": "Squared visit probabilities",
+        "version": "journal",
+        "locator": "§2, p. 711, before (2.2), and proof of Lemma 2.6, p. 712",
+        "scope": "The library sums the meeting probabilities over the specified arrival times and divides by the number of times to define the interval overlap. Multiplying back by this number and the squared inverse temperature yields the gradient identity.",
+        "version_note": "The visit derivative alone is not the squared gradient of the logarithm.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§2, p. 9, before (2.2), and proof of Lemma 2.6, p. 11",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Two paths in one environment",
+        "version": "journal",
+        "locator": "(2.1), p. 1092, (3.5)–(3.6), p. 1096, and proof of Lemma 3.3, display after (3.22), p. 1098",
+        "scope": "Keep all weights fixed and restrict the sum of squared derivatives to the chosen arrivals. The paper counts meetings. For the library’s fraction, multiply the expected fraction by the number of observed times before applying the squared inverse temperature.",
+        "version_note": "The calculation is unnumbered in both versions. Equation (3.22) itself bounds a probability.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(2.1), p. 7, (3.5)–(3.6), p. 11, and proof of Lemma 3.3, display after (3.22), p. 14",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "37",
+        "version": "journal",
+        "role": "Earlier comparison for Gaussian disorder",
+        "locator": "Proof of Theorem 1.5, after (4.3), pp. 443–444",
+        "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf#page=13",
+        "scope": "Carmona and Hu bound a change of environment by Cauchy–Schwarz using the expected meeting count of two paths. The squared visit probabilities enter this bound over the whole duration. The derivative identity on a chosen interval requires a separate calculation."
+      }
+    ],
+    "relationship": "Compare Chatterjee’s site differentiation and the squared-gradient calculation of Caravenna, Sun and Zygouras. The library separates the deterministic path calculation from averaging over a particular disorder law.",
+    "featured": false,
+    "search_filters": []
+  }
+}

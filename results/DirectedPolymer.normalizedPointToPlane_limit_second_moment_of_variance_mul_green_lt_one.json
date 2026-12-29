@@ -1,0 +1,249 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+  "kind": "theorem",
+  "title": "Second moment of the limit in the L² regime",
+  "group": "The criterion and its consequences",
+  "search_terms": [
+    "limit second moment formula",
+    "infinite horizon",
+    "finite branch",
+    "The criterion and its consequences",
+    "Theorem 4.15",
+    "[DP, Theorem 4.15]",
+    "Second moment of the limit below the threshold",
+    "Second moment of the limit in the L² regime"
+  ],
+  "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+  "lookup": "import DirectedPolymer.PredictiveOverlapAndSecondMoments\n#check DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+  "statement": "Fix m and x and suppose σ(β)² G < 1. E[W∞²] = 1/(1 − σ(β)² G).",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "The disorder variables at distinct space-time sites are independent with common probability law ν. Expectations of functions of the field use its probability law P.",
+    "For real β assume E[exp(βω)] is finite at a single site. Define λ(β) = log E[exp(βω)], Y = exp(βω − λ(β)) and σ(β)² = E[(Y − 1)²], allowing infinite variance.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite.",
+    "Starting at time m and site x, Wₙ is the walk average of the product of normalized weights Y at the next n arrivals, with free endpoint. The initial site carries no weight. Mₙ = E[Wₙ²] averages over the field.",
+    "W∞ denotes the almost sure limit for the same start. Lean uses the lower limit in the shifted field, and real representatives for L²."
+  ],
+  "assumptions": "Fix m and x and suppose σ(β)² G < 1.",
+  "qualifications": [
+    "The same expression holds at each fixed start. The limit and the supremum of the finite-time second moments agree here by L² convergence.",
+    "The time-one convention matters. See the Comets–Liu and Cosco–Nakajima comparisons below."
+  ],
+  "declaration": "theorem normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d)\n  (hSmall : normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p < 1),\n  let Wlim : Ω → ℝ≥0∞ := fun η =>\n    normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp\n      (environmentShift m 0 (fun j => ω j η)) x\n  (∫⁻ η, (Wlim η) ^ 2 ∂P) = (1 - normalizedDisorderWeightVariance ν β hExp * referenceWalkCollisionGreenFunction p)⁻¹\n)",
+  "examples": [
+    {
+      "title": "Compute the limit second moment",
+      "explanation": "Here m and x come before the proof of smallness. Keep the integral in the extended nonnegative reals.",
+      "imports": [
+        "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+      ],
+      "code": "import DirectedPolymer.PredictiveOverlapAndSecondMoments\n\nopen MeasureTheory ProbabilityTheory Filter DirectedPolymer\nopen scoped ENNReal Topology\n\nvariable {d : ℕ+} {Ω : Type} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n\nexample (m : ℕ) (x : LatticeSite d)\n    (hSmall : normalizedDisorderWeightVariance ν β hExp *\n      referenceWalkCollisionGreenFunction p < 1) :\n    let Wlim := fun η : Ω =>\n      normalizedPointToPlanePartitionFunctionLowerLimit p ν β hExp\n        (environmentShift m 0 (fun j => ω j η)) x\n    (∫⁻ η, (Wlim η) ^ 2 ∂P) =\n      (1 - normalizedDisorderWeightVariance ν β hExp *\n        referenceWalkCollisionGreenFunction p)⁻¹ := by\n  exact normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one\n    p ν β hExp P ω hIndep hLaw m x hSmall\n"
+    }
+  ],
+  "proof_idea": "Identify the limit second moment with the supremum and evaluate the geometric series.",
+  "construction": null,
+  "comparison": "Choice of convention",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "C. Cosco and S. Nakajima",
+      "work": "Gaussian fluctuations for the directed polymer partition function for d ≥ 3 and in the whole L²-region",
+      "location": "1903.00997v2 · pp. 2–3, 9–10, 12 and 17 · (2)–(3), (22), Theorem 2.2 (25), (26)–(27), Proposition 3.1 (35) and (39)",
+      "scope": "For simple symmetric walk in dimension d ≥ 3 and nonconstant disorder with all exponential moments, fix 0 < β < β₂. The site variance σ(β)² in this guide is κ₂(β) in (27). The authors use σ² in (39) for the fluctuation variance. The first weight in (2) is at time one. Use E[W∞²] = 1/(1 − σ(β)² G) as after (39). In v2 the finite branch of (3) has an extra factor 1 + σ(β)². Its other branch cannot describe W∞ in strong disorder. For the mean squared error Dₙ take expectations in the L¹ convergence in (25) and apply (22). Thus n^((d−2)/2) Dₙ tends to the fluctuation variance times E[W∞²]. The error decays as n^(1−d/2). In v2 the power in (26) has the opposite sign. With Rₙ the sum of meeting probabilities strictly after n, Proposition 3.1 gives a positive limit for n^((d−2)/2) Rₙ. By (39) this limit times σ(β)² E[W∞²] is the fluctuation variance. Division gives Dₙ/Rₙ → σ(β)²/(1 − σ(β)² G)². These comments refer to the preprint.",
+      "review": "Derivation checked against arXiv v2",
+      "references": [
+        {
+          "authors": "Clément Cosco, Shuta Nakajima",
+          "title": "Gaussian fluctuations for the directed polymer partition function for d ≥ 3 and in the whole L²-region",
+          "url": "https://arxiv.org/pdf/1903.00997v2#page=10",
+          "work_id": "17"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines earlier formalizations of martingales, sharp second moments and weak disorder.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "ef755689050a48afe5ddcf3c2f9398de3fd45887a7f99b93308dfb17794bf5fc",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5ace6afc91222ae7b3d00b13cf90b4446200eab9d7611dfd3a1e4bac09da34d1"
+  },
+  "related": [
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_limit_second_moment_and_mean_square_error",
+    "DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one",
+    "DirectedPolymer.normalizedPointToPlane_limit_second_moment_eq_top_of_weakDisorder",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PredictiveOverlapAndSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PredictiveOverlapAndSecondMoments.B2",
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "ef755689050a48afe5ddcf3c2f9398de3fd45887a7f99b93308dfb17794bf5fc",
+    "relationship": "The limit in mean square identifies the second moment of the limiting variable with the limit of the finite-time second moments. A weight at the initial site would change this value.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "17",
+        "role": "Second moment with the first weight at time one",
+        "version": "preprint",
+        "locator": "pp. 2–3 and 17 · (2), (3), (39) and the line after (39)",
+        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Use the value after (39). For the time-one convention of (2), the finite branch of (3) in v2 carries an extra factor 1 + σ(β)². That factor would arise from an independent weight at the initial site.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Fix m and x and suppose σ(β)² G < 1. E[W∞²] = 1/(1 − σ(β)² G).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.md"
+  },
+  "number": "4.15",
+  "reference": "Theorem 4.15",
+  "topic_number": 4,
+  "ordinal": 15,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.15",
+    "title": "Second moment of the limit in the L² regime",
+    "reference": "Theorem 4.15",
+    "citation": "[DP, Theorem 4.15]",
+    "citation_latex": "\\cite[Theorem~4.15]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "4.15",
+    "reference": "Theorem 4.15",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one",
+    "title": "Second moment of the limit in the L² regime",
+    "topic": "Second moments and convergence",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_limit_second_moment_of_variance_mul_green_lt_one.json"
+    },
+    "recommended_import": "DirectedPolymer.PredictiveOverlapAndSecondMoments",
+    "categories": [
+      "convention"
+    ],
+    "summary": "The two-walk calculation begins at the first arrival. Counting an additional initial weight, as in Comets and Liu, changes the second moment.",
+    "status": "open",
+    "questions": {
+      "edition comparison": "Check the passage in the published edition before quoting its numbering there."
+    },
+    "citations": [
+      {
+        "work": "3",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "8",
+        "role": "Second moment comparison",
+        "version": "journal",
+        "locator": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+        "scope": "The paper uses simple symmetric walk in dimension at least three. For duration n in the library take duration n + 1 there and divide the second moment by 1 + σ(β)². The initial weight is independent. The display after (10) includes divergence at equality.",
+        "version_note": "The article and the earlier copy agree on the time convention. The initial meeting is counted in both.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      },
+      {
+        "work": "17",
+        "role": "Second moment with the first weight at time one",
+        "version": "preprint",
+        "locator": "pp. 2–3 and 17 · (2), (3), (39) and the line after (39)",
+        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Use the value after (39). For the time-one convention of (2), the finite branch of (3) in v2 carries an extra factor 1 + σ(β)². That factor would arise from an independent weight at the initial site.",
+        "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
+      }
+    ],
+    "relationship": "The limit in mean square identifies the second moment of the limiting variable with the limit of the finite-time second moments. A weight at the initial site would change this value.",
+    "featured": false,
+    "search_filters": []
+  }
+}

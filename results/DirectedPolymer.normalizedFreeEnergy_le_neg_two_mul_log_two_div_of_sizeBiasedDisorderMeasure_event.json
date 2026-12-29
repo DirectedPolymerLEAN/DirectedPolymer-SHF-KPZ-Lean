@@ -1,0 +1,200 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event",
+  "kind": "theorem",
+  "title": "Single-event criterion at exponent one half for negative normalized free energy",
+  "group": "A tilt along a path",
+  "search_terms": [
+    "A tilt along a path",
+    "path tilt and single cell",
+    "HalfMomentCriterion",
+    "Theorem 19.8",
+    "[DP, Theorem 19.8]",
+    "The single-event criterion at exponent one half",
+    "Single-event criterion at exponent one half",
+    "Single-event criterion for negative normalized free energy at exponent one half"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.HalfMomentCriterion",
+  "lookup": "import DirectedPolymer.Frozen.PathTiltAndSingleCell.HalfMomentCriterion\n#check DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event",
+  "statement": "Assume integrable disorder at an admissible inverse temperature. The duration is positive and at most the square of the cell side length. For θ = 1/2 there is a threshold 0 < ε < 1 depending only on dimension and the common subgaussian parameter. Use one measurable event for the cell containing the origin. If its original probability and the size-biased probability of its complement for every start in this cell are at most ε, the normalized free energy is at most −2 log 2 divided by n.",
+  "setting": [
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Fix dimension d and a common bound c > 0 on the subgaussian parameter of each step coordinate itself, before any centering. Use integrable disorder, admissible β and a positive duration at most the square of the cell side length.",
+  "qualifications": [
+    "One choice must work over all starts in the specified cell. These implications do not construct an event or a weight."
+  ],
+  "declaration": "theorem normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event : (\n∀ (d : ℕ+) (c : ℝ≥0) (hc : 0 < c),\n  ∃ ε : ℝ, 0 < ε ∧ ε < 1 ∧\n    ∀ (p : PMF (LatticeSite d))\n      (hSub : ∀ b : Fin d.val,\n        HasSubgaussianMGF (fun z : LatticeSite d => (z b : ℝ)) c p.toMeasure)\n      (ν : Measure ℝ) [IsProbabilityMeasure ν]\n      (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n      (hAbs : Integrable (fun r : ℝ => |r|) ν)\n      (l n : ℕ+) (hn : n.val ≤ l.val ^ 2)\n      (A : Set ((ℕ+ × LatticeSite d) → ℝ)) (hA : MeasurableSet A),\n      let P := Measure.infinitePi (fun _ : ℕ+ × LatticeSite d => ν)\n      P A ≤ ENNReal.ofReal ε →\n      (∀ x ∈ coarseLatticeCell l 0,\n        sizeBiasedDisorderMeasure p ν β hExp P (fun j η => η j)\n          0 n.val (Nat.zero_le _) x Aᶜ ≤ ENNReal.ofReal ε) →\n      normalizedFreeEnergy p ν β hExp hAbs ≤ -(2 * Real.log 2) / (n.val : ℝ) ∧\n        normalizedFreeEnergy p ν β hExp hAbs < 0\n)",
+  "examples": [],
+  "proof_idea": "Set the fractional moment order equal to one half in the event criterion for a single cell. The event still has to work for every starting site in the cell. Substituting this order gives the stated free energy bound.",
+  "construction": null,
+  "comparison": "Specialization",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk and Lacoin",
+      "work": "Change of measure on a starting cell",
+      "location": "Lacoin, (4.41)–(4.48), pp. 488–489 · Junk and Lacoin, Lemma 3.2, p. 96",
+      "scope": "The existence of one event for all starting sites in a cell is a hypothesis. No specific successful event is asserted.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2",
+          "url": "https://doi.org/10.1007/s00220-009-0957-3",
+          "work_id": "15"
+        },
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proof uses library results on product measures, tilts and fractional moments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "8c2289a47f4a534bdddcbc933fad781d847ae1bcf454ae57165a703e6ed54f03",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "4f0f82355fe72485a98fed4b0d3802a1fc877fa212ff60e3fc3affd9b709f66b"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.md",
+    "html": "results/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.html",
+    "json": "results/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.json"
+  },
+  "topic": "Changes of measure and negative free energy",
+  "related": [
+    "DirectedPolymer.normalizedFreeEnergy_neg_of_sizeBiasedDisorderMeasure_event_one_cell",
+    "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+    "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PathTiltAndSingleCell.HalfMomentCriterion"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PathTiltAndSingleCell.HalfMomentCriterion",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8c2289a47f4a534bdddcbc933fad781d847ae1bcf454ae57165a703e6ed54f03",
+    "relationship": "The same event must work for every start in a cell. This is a conditional deduction from the weighted criterion. It supplies no construction of the event. The exponent one half is a specialization.",
+    "citations": [
+      {
+        "work": "15",
+        "role": "Single starting cell",
+        "version": "journal",
+        "locator": "(4.36)–(4.41), p. 488, and (4.42)–(4.48), p. 489",
+        "scope": "This is the conditional event criterion at power one half. The same event must work for every starting site in the cell. The factor two comes from dividing the logarithmic bound by the fractional power.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.36)–(4.48), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix dimension d and a common bound c > 0 on the subgaussian parameter of each step coordinate itself, before any centering. Use integrable disorder, admissible β and a positive duration at most the square of the cell side length. Assume integrable disorder at an admissible inverse temperature. The duration is positive and at most the square of the cell side length. For θ = 1/2 there is a threshold 0 < ε < 1 depending only on dimension and the common subgaussian parameter. Use one measurable event for the cell containing the origin. If its original probability and the size-biased probability of its complement for every start in this cell are at most ε, the normalized free energy is at most −2 log 2 divided by n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.html",
+    "json": "../maps/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.json",
+    "md": "../maps/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.md"
+  },
+  "number": "19.8",
+  "reference": "Theorem 19.8",
+  "topic_number": 19,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "19.8",
+    "title": "Single-event criterion at exponent one half for negative normalized free energy",
+    "reference": "Theorem 19.8",
+    "citation": "[DP, Theorem 19.8]",
+    "citation_latex": "\\cite[Theorem~19.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "comparison_review": {
+    "number": "19.8",
+    "reference": "Theorem 19.8",
+    "lean_name": "DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event",
+    "title": "Single-event criterion at exponent one half for negative normalized free energy",
+    "topic": "Changes of measure and negative free energy",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.md",
+      "html": "results/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.html",
+      "json": "results/DirectedPolymer.normalizedFreeEnergy_le_neg_two_mul_log_two_div_of_sizeBiasedDisorderMeasure_event.json"
+    },
+    "recommended_import": "DirectedPolymer.Frozen.PathTiltAndSingleCell.HalfMomentCriterion",
+    "categories": [
+      "specialization"
+    ],
+    "summary": "Take exponent one half in the single-event criterion, keeping the same event for every start in the cell.",
+    "status": "checked",
+    "questions": {},
+    "citations": [
+      {
+        "work": "15",
+        "role": "Single starting cell",
+        "version": "journal",
+        "locator": "(4.36)–(4.41), p. 488, and (4.42)–(4.48), p. 489",
+        "scope": "This is the conditional event criterion at power one half. The same event must work for every starting site in the cell. The factor two comes from dividing the logarithmic bound by the fractional power.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 0901.0699v3",
+        "earlier_locator": "(4.36)–(4.48), pp. 17–18",
+        "earlier_url": "https://arxiv.org/pdf/0901.0699v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "Lemma 3.2, p. 96",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "relationship": "The same event must work for every start in a cell. This is a conditional deduction from the weighted criterion. It supplies no construction of the event. The exponent one half is a specialization.",
+    "featured": false,
+    "search_filters": []
+  }
+}

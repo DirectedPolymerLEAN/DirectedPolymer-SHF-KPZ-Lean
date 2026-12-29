@@ -1,0 +1,185 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.pathPosition",
+  "kind": "definition",
+  "title": "Walk position at a given time",
+  "group": "Reference paths and weights",
+  "search_terms": [
+    "Reference paths and weights",
+    "Definition 1.6",
+    "[DP, Definition 1.6]",
+    "Position at a specified time",
+    "Walk position at a given time"
+  ],
+  "recommended_import": "DirectedPolymer",
+  "lookup": "import DirectedPolymer\n#check DirectedPolymer.pathPosition",
+  "statement": "Start at x at time m. For any time k with m ≤ k ≤ n, add the first k − m increments to x to obtain the position at time k. In particular the position at m is x.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Work on the integer lattice in dimension d ≥ 1. With times m ≤ n, each step arrives at exactly one site. The increment law p can have infinite support.",
+  "qualifications": [
+    "These definitions allow arbitrary finite positive site weights. The exponential model is one specialization."
+  ],
+  "declaration": "def pathPosition {d : ℕ+} (m n : ℕ) (x : LatticeSite d)\n    (a : PathIncrements d (n - m)) (k : Set.Icc m n) : LatticeSite d :=\n  x + ∑ j : Fin (n - m), if m + j.val + 1 ≤ k.val then a j else 0",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "E. Bates",
+      "work": "Localization of directed polymers with general reference walk",
+      "location": "Electronic Journal of Probability 23, paper 30 · §1.1, pp. 2–3 · Proposition 2.1 and Lemmas 2.2–2.3, pp. 9–10 · Proposition 2.4 and Remark 2.5, p. 11",
+      "scope": "Bates excludes deterministic steps and constant disorder. In §2.1 he assumes finite exponential moments at both β and −β. The expected logarithm is superadditive. In its lower bound on p. 10 each step contributes the same mean, so the bound must include the duration. The threshold in §2.2 concerns the gap between annealed and quenched free energy. The library uses weaker moment assumptions for several results.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Erik Bates",
+          "title": "Localization of directed polymers with general reference walk",
+          "url": "https://doi.org/10.1214/18-ejp158",
+          "work_id": "1"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The finite-path construction uses Mathlib probability mass functions and extended nonnegative sums.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "a1fadace1341083615117f6b00912d01a2c2fbc4c6b2be32a7babab080bfa34b",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c7fa3b7499845a71fa985d08a4f18ffe06cbcd2ad07815e4ea261ea7fe6ca223"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.pathPosition.md",
+    "html": "results/DirectedPolymer.pathPosition.html",
+    "json": "results/DirectedPolymer.pathPosition.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.pointToPointPartitionFunction",
+    "DirectedPolymer.pointToPlanePartitionFunction_eq_tsum",
+    "DirectedPolymer.gibbsFactor",
+    "DirectedPolymer.PathIncrements",
+    "DirectedPolymer.referencePathProbability"
+  ],
+  "available_imports": [
+    "DirectedPolymer"
+  ],
+  "defining_module": "DirectedPolymer.Foundations.PathPosition",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "a1fadace1341083615117f6b00912d01a2c2fbc4c6b2be32a7babab080bfa34b",
+    "relationship": "The walk and endpoint conventions can be compared with Bates and with Comets and Vargas. Here a path is a finite list of increments. The definitions allow general positive weights and put the first weight at the first arrival.",
+    "citations": [
+      {
+        "work": "1",
+        "role": "Walk convention",
+        "version": "journal",
+        "locator": "§1.1, (1.1), p. 2, and the partition function on p. 3",
+        "scope": "Bates uses a homogeneous lattice walk starting at the origin and excludes a deterministic increment. The library represents a path by its increments, permits any starting site and includes deterministic increments.",
+        "version_note": "The model starts on p. 2 in both versions. The journal continues the definitions on p. 3.",
+        "read_medium": "Published PDF",
+        "earlier_locator": "§1.1, (1.1) and the definitions following it, p. 2",
+        "earlier_version": "arXiv 1708.03713v4",
+        "earlier_url": "https://arxiv.org/pdf/1708.03713v4"
+      },
+      {
+        "work": "2",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+    },
+    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Section 1.1, before (1.1), p. 2. The library records a finite path by its increments. Adding their partial sums to the specified starting site gives the walk in the paper.",
+    "submission_comparison": {
+      "title": "Full-path overlap for directed polymers in strong disorder",
+      "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
+      "edition": "Submission copy checked on 29 December 2026",
+      "checked_on": "2026-12-29",
+      "locator": "Section 1.1, before (1.1), p. 2",
+      "relationship": "Representation",
+      "reading": "The library records a finite path by its increments. Adding their partial sums to the specified starting site gives the walk in the paper.",
+      "posted_version": null
+    }
+  },
+  "reading_with_assumptions": "Work on the integer lattice in dimension d ≥ 1. With times m ≤ n, each step arrives at exactly one site. The increment law p can have infinite support. Start at x at time m. For any time k with m ≤ k ≤ n, add the first k − m increments to x to obtain the position at time k. In particular the position at m is x.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.pathPosition.html",
+    "json": "../maps/DirectedPolymer.pathPosition.json",
+    "md": "../maps/DirectedPolymer.pathPosition.md"
+  },
+  "number": "1.6",
+  "reference": "Definition 1.6",
+  "topic_number": 1,
+  "ordinal": 6,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.pathPosition.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.pathPosition",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.6",
+    "title": "Walk position at a given time",
+    "reference": "Definition 1.6",
+    "citation": "[DP, Definition 1.6]",
+    "citation_latex": "\\cite[Definition~1.6]{DirectedPolymer010}",
+    "doi_status": null
+  }
+}

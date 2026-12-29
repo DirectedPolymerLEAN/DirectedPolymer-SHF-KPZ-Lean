@@ -1,0 +1,293 @@
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability",
+  "kind": "theorem",
+  "title": "Second-moment criterion via the meeting probability",
+  "group": "Equivalent second-moment criteria",
+  "search_terms": [
+    "return probability",
+    "further meeting",
+    "meeting probability criterion",
+    "Equivalent second-moment criteria",
+    "Theorem 1.50",
+    "[DP, Theorem 1.50]",
+    "The second-moment criterion in terms of the meeting probability",
+    "Second-moment criterion via the meeting probability"
+  ],
+  "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+  "lookup": "import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability",
+  "statement": "Write σ(β)² for the variance of a normalized site weight, allowing infinity. For a fixed starting time and site the second moments of the normalized partition function are bounded over all durations exactly when σ(β)² = 0 or (1 + σ(β)²)π(p) < 1. Zero variance gives a constant normalized partition function even in the recurrent case. Infinite variance precludes the bound.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "For two independent copies of the reference walk, rⱼ is the probability of a meeting at time j. G sums rⱼ over j ≥ 1 and excludes time zero. The variance of Y is σ(β)²."
+  ],
+  "assumptions": "Take the independent field with common law ν and a finite exponential moment at β. Use the same starting time and site for all durations. Write π(p) for the probability that two independent walks with step law p, both starting at the origin, meet again at a strictly positive time.",
+  "qualifications": [
+    "Keep zero variance separate when π(p) = 1. Otherwise an algebraic cancellation at the recurrent endpoint can give the wrong criterion."
+  ],
+  "declaration": "theorem normalizedPointToPlane_second_moment_iff_meeting_probability : (\n∀ {d : ℕ+} {Ω : Type u} [MeasurableSpace Ω]\n  (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n  (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n  (P : Measure Ω) [IsProbabilityMeasure P]\n  (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n  (hIndep : iIndepFun ω P) (hLaw : ∀ j, IdentDistrib (ω j) id P ν)\n  (m : ℕ) (x : LatticeSite d),\n  let M : ℕ → ℝ≥0∞ := fun n =>\n    ∫⁻ η, (normalizedPointToPlanePartitionFunction p ν β hExp\n      (fun j => ω j η) m (m + n) (Nat.le_add_right m n) x) ^ 2 ∂P\n  let V := normalizedDisorderWeightVariance ν β hExp\n  (⨆ n : ℕ, M n) < ∞ ↔ V = 0 ∨ (1 + V) * referenceWalkMeetingProbability p < 1\n)",
+  "examples": [],
+  "proof_idea": "Start with the criterion in terms of the variance of one normalized weight and the expected number of positive-time meetings. Treat zero variance separately. Otherwise substitute the geometric sum for the meeting count, with divergence when a further meeting is certain.",
+  "construction": null,
+  "comparison": "Weaker assumptions · Different setting",
+  "literature": [
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is our Wₙ times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner",
+      "work": "A condition for weak disorder for directed polymers in random environment",
+      "location": "Electronic Communications in Probability 9 (2004), 22–25 · p. 23, discussion following Proposition 1 and p. 24, Lemma 1 · DOI 10.1214/ECP.v9-1104",
+      "scope": "For a transient difference walk, the paragraph after Proposition 1 gives the ordinary second-moment criterion in terms of positive-time meetings. Proposition 1 itself conditions on one of the two walks and gives a sufficient condition for weak disorder. Birkner uses a translation-invariant irreducible walk and assumes all real exponential moments of the disorder are finite. If the normalized weight is constant, the second moment is one even for a recurrent difference walk. Lemma 1 constructs the size-biased partition function in distribution by replacing weights along one reference path. Statements about the joint law of the path and the entire field require further arguments.",
+      "review": "Comparison with the journal article",
+      "references": [
+        {
+          "authors": "M. Birkner",
+          "title": "A condition for weak disorder for directed polymers in random environment",
+          "url": "https://doi.org/10.1214/ECP.v9-1104",
+          "work_id": "9"
+        }
+      ]
+    },
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "99dc0258ec7594c0f1c1daa23d2bbbbc76dd923b175f117d15306f0e4a0a3b55",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Full declared type applied",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "5f26420f0bd02d633ffd7b80beff86cf8880efe6ba75f387c8daae5b3450cb29"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "DirectedPolymer.referenceWalkMeetingProbability",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_meeting_probability_div",
+    "DirectedPolymer.normalizedDisorderWeight_second_moment_and_variance",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_iff_exp_mul_meeting_probability"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolymerAndWalkIdentities"
+  ],
+  "defining_module": "DirectedPolymer.Frozen.PolymerAndWalkIdentities.C8",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "99dc0258ec7594c0f1c1daa23d2bbbbc76dd923b175f117d15306f0e4a0a3b55",
+    "relationship": "Birkner states the ordinary return-probability criterion after Proposition 1. Sinai gives the geometric series for simple walk. Neither comparison assigns historical priority. Here a constant normalized weight also works when another meeting is certain.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, and the discussion immediately after (4)",
+        "scope": "The threshold is a supremum defined with a non-strict inequality. The fixed-parameter calculation uses a strict inequality, except that a constant normalized weight always has bounded second moments. The library allows restricted exponential moment domains.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176",
+        "scope": "Sinai uses two independent simple walks, sums over positive meeting times and obtains a convergent geometric series under a strict inequality. Converting the sum to the probability of another meeting gives the return formulation.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      },
+      {
+        "work": "9",
+        "role": "Earlier criterion in terms of the return probability",
+        "version": "journal",
+        "locator": "Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23",
+        "scope": "Birkner counts meetings at positive times and gives a strict logarithmic criterion for bounded second moments. The walk is irreducible and translation invariant and the disorder has all exponential moments. The ordinary criterion after the proposition uses two independent walks. Proposition 1 itself conditions on one walk. Here constant weights are separated explicitly, including recurrent walks.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf"
+      },
+      {
+        "work": "11",
+        "role": "Strict second-moment condition for simple symmetric walk",
+        "version": "journal",
+        "locator": "(1.7)–(1.8) and the following discussion, p. 707",
+        "scope": "For simple symmetric walk in dimension at least three with nonconstant disorder and all exponential moments, (1.8) and the following paragraph identify the strict second-moment condition. Their q is the probability of no positive return. The return probability 1 − q equals the probability of a further meeting of two independent walks started together. Pair successive steps of the simple walk and use the fact that returns occur only at even times. The authors cite Song and Zhou for sufficiency and discuss Bolthausen and Sinai.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.7)–(1.8) and the following discussion, p. 3"
+      }
+    ],
+    "review_status": "open",
+    "questions": {
+      "historical source": "Birkner gives the usual strict inequality. Historical priority for its first formulation is unverified."
+    },
+    "follow_up_on": "2026-12-27"
+  },
+  "reading_with_assumptions": "Take the independent field with common law ν and a finite exponential moment at β. Use the same starting time and site for all durations. Write π(p) for the probability that two independent walks with step law p, both starting at the origin, meet again at a strictly positive time. Write σ(β)² for the variance of a normalized site weight, allowing infinity. For a fixed starting time and site the second moments of the normalized partition function are bounded over all durations exactly when σ(β)² = 0 or (1 + σ(β)²)π(p) < 1. Zero variance gives a constant normalized partition function even in the recurrent case. Infinite variance precludes the bound.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.md"
+  },
+  "number": "1.50",
+  "reference": "Theorem 1.50",
+  "topic_number": 1,
+  "ordinal": 50,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/theorem-1.50.bib",
+    "number": "1.50",
+    "title": "Second-moment criterion via the meeting probability",
+    "reference": "Theorem 1.50",
+    "citation": "[DP, Theorem 1.50]",
+    "citation_latex": "\\cite[Theorem~1.50]{DirectedPolymer010}",
+    "prose": "For the criterion that also covers constant normalized weights and recurrent walks, see [DP, Theorem 1.50]. Compare the return criterion in Birkner (2004, paragraph after Proposition 1, p. 23).",
+    "latex": "For the criterion that also covers constant normalized weights and recurrent walks, see~\\cite[Theorem~1.50]{DirectedPolymer010}. Compare the return criterion in Birkner~\\cite[paragraph after Proposition 1, p. 23]{Birkner2004}.",
+    "article_bibtex": "@article{Birkner2004,\n  author = {Matthias Birkner},\n  title = {{A Condition for Weak Disorder for Directed Polymers in Random Environment}},\n  journal = {Electronic Communications in Probability},\n  volume = {9},\n  year = {2004},\n  pages = {22--25},\n  doi = {10.1214/ecp.v9-1104}\n}",
+    "theorem_citation": "[DP, Theorem 1.50]",
+    "theorem_latex": "\\cite[Theorem~1.50]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "literature_comparison": {
+    "work": "9",
+    "authors": "Birkner (2004)",
+    "locator": "paragraph after Proposition 1, p. 23",
+    "category": "Weaker assumptions",
+    "published_url": "https://doi.org/10.1214/ecp.v9-1104",
+    "title": "Weaker assumptions",
+    "comparison": "Birkner assumes all exponential moments and an irreducible walk. Here the variance of a normalized weight may be infinite. If it vanishes, even a recurrent difference walk gives bounded second moments. Otherwise the strict inequality is decisive.",
+    "source_scope": "Birkner counts meetings at positive times and gives a strict logarithmic criterion for bounded second moments. The walk is irreducible and translation invariant and the disorder has all exponential moments. The ordinary criterion after the proposition uses two independent walks. Proposition 1 itself conditions on one walk. Here constant weights are separated explicitly, including recurrent walks.",
+    "scope": "This comparison concerns the specified passage. It establishes no priority claim."
+  },
+  "comparison_review": {
+    "number": "1.50",
+    "reference": "Theorem 1.50",
+    "lean_name": "DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability",
+    "title": "Second-moment criterion via the meeting probability",
+    "topic": "Paths and partition functions",
+    "pages": {
+      "md": "results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.md",
+      "html": "results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.html",
+      "json": "results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.json"
+    },
+    "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+    "categories": [
+      "weaker",
+      "setting"
+    ],
+    "summary": "Birkner assumes all exponential moments. Here constant normalized weights are handled even when a further meeting is certain, and infinite variance is allowed in the criterion.",
+    "status": "open",
+    "questions": {
+      "historical source": "Birkner gives the usual strict inequality. Historical priority for its first formulation is unverified."
+    },
+    "citations": [
+      {
+        "work": "10",
+        "role": "Comparison",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, and the discussion immediately after (4)",
+        "scope": "The threshold is a supremum defined with a non-strict inequality. The fixed-parameter calculation uses a strict inequality, except that a constant normalized weight always has bounded second moments. The library allows restricted exponential moment domains.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176",
+        "scope": "Sinai uses two independent simple walks, sums over positive meeting times and obtains a convergent geometric series under a strict inequality. Converting the sum to the probability of another meeting gives the return formulation.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      },
+      {
+        "work": "9",
+        "role": "Earlier criterion in terms of the return probability",
+        "version": "journal",
+        "locator": "Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23",
+        "scope": "Birkner counts meetings at positive times and gives a strict logarithmic criterion for bounded second moments. The walk is irreducible and translation invariant and the disorder has all exponential moments. The ordinary criterion after the proposition uses two independent walks. Proposition 1 itself conditions on one walk. Here constant weights are separated explicitly, including recurrent walks.",
+        "read_url": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf"
+      },
+      {
+        "work": "11",
+        "role": "Strict second-moment condition for simple symmetric walk",
+        "version": "journal",
+        "locator": "(1.7)–(1.8) and the following discussion, p. 707",
+        "scope": "For simple symmetric walk in dimension at least three with nonconstant disorder and all exponential moments, (1.8) and the following paragraph identify the strict second-moment condition. Their q is the probability of no positive return. The return probability 1 − q equals the probability of a further meeting of two independent walks started together. Pair successive steps of the simple walk and use the fact that returns occur only at even times. The authors cite Song and Zhou for sufficiency and discuss Bolthausen and Sinai.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.7)–(1.8) and the following discussion, p. 3"
+      }
+    ],
+    "relationship": "Birkner states the ordinary return-probability criterion after Proposition 1. Sinai gives the geometric series for simple walk. Neither comparison assigns historical priority. Here a constant normalized weight also works when another meeting is certain.",
+    "featured": true,
+    "search_filters": [
+      "moments"
+    ],
+    "work": "9",
+    "locator": "paragraph after Proposition 1, p. 23",
+    "authors": "Birkner (2004)",
+    "comparison": "Birkner assumes all exponential moments and an irreducible walk. Here the variance of a normalized weight may be infinite. If it vanishes, even a recurrent difference walk gives bounded second moments. Otherwise the strict inequality is decisive.",
+    "bibliography": "citations/theorem-1.50.bib"
+  }
+}
