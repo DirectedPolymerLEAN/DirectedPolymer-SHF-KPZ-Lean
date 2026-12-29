@@ -37,45 +37,50 @@ for(const container of all('.filterset')){
 }
 document.documentElement.classList.add('enabled');
 if(!board)return;
+// Each pair is an ingredient and the declaration or proof step that uses it.
+// The card number identifies its detail panel. The DOM follows the proof order.
 const edges=JSON.parse(board.dataset.edges);
 const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
 svg.setAttribute('aria-hidden','true');svg.setAttribute('class','wires');board.prepend(svg);
 let marked=null;
 function render(){
  if (!board.clientWidth) return;
- const br=board.getBoundingClientRect(), w=board.clientWidth,h=board.clientHeight;
- svg.setAttribute('width',w);svg.setAttribute('height',h);svg.replaceChildren();
+ svg.replaceChildren();
+ if (!edges.length || matchMedia('(max-width:699px)').matches) return;
+ const br=board.getBoundingClientRect();
+ svg.setAttribute('width',board.clientWidth);
+ svg.setAttribute('height',board.clientHeight);
  const pos=nodes.map(node=>{
    const r=node.getBoundingClientRect();
    const l=r.left-br.left-board.clientLeft,y=r.top-br.top-board.clientTop;
-   return {x:l+r.width/2,y,b:y+r.height,cy:y+r.height/2,l};
+   return {x:l+r.width/2,top:y,bottom:y+r.height,width:r.width};
  });
- function stroke(d,i,j,x,y) {
-   const g=document.createElementNS(ns,'g'),p=document.createElementNS(ns,'path'),end=document.createElementNS(ns,'circle');
-   const active=marked!==null && (i===marked||j===marked);
-   const color=active?'#135ea3':nodes[j].classList.contains('series')?'#a27343':nodes[j].classList.contains('green')?'#46867f':'#708eb1';
-   p.setAttribute('d',d); p.setAttribute('fill','none');p.setAttribute('stroke',color);
-   p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-width',active?2.6:1.7);
-   end.setAttribute('cx',x);end.setAttribute('cy',y);end.setAttribute('r',active?4.3:3.1);
-   end.setAttribute('fill',color);g.append(p,end);svg.append(g);
+ // Distribute arrowheads along the card in the order the branches appear.
+ function port(i,j,source){
+   const others=edges.filter(pair=>pair[source?0:1]===i)
+     .map(pair=>pair[source?1:0]).sort((a,b)=>pos[a].x-pos[b].x);
+   const spread=Math.min(others.length===2 ? 144 : 102,pos[i].width/others.length);
+   return pos[i].x+(others.indexOf(j)-(others.length-1)/2)*spread;
  }
- if(pos.length===1)return;
- if (matchMedia('(max-width:699px)').matches) {
-   const x=pos[0].l+8;
-   for(let j=1;j<pos.length;j++){
-    const t=pos[j],y=t.cy;
-    stroke('M'+x+' '+pos[0].b+' V'+(y-7)+' Q'+x+' '+y+' '+(x+7)+' '+y+' H'+t.l,0,j,t.l,y);
-   }
- } else {
-   const incoming=t=>edges.filter(pair=>pair[1]===t).map(pair=>pair[0]).sort((i,j)=>i-j);
-   edges.sort(([a,b],[c,d])=>Number([a,b].includes(marked))-Number([c,d].includes(marked)));
-   for(const [i,j] of edges) {
-    const a=pos[i],b=pos[j],mid=(a.b+b.y)/2,parents=incoming(j),x=b.x+(parents.indexOf(i)-(parents.length-1)/2)*38;
-    const bend=Math.sign(x-a.x)*Math.min(10,Math.abs(x-a.x)/2);
-    if(Math.abs(x-a.x)<2){stroke('M'+a.x+' '+a.b+' L'+x+' '+b.y,i,j,x,b.y);continue}
-    stroke('M'+a.x+' '+a.b+' V'+(mid-9)+' Q'+a.x+' '+mid+' '+(a.x+bend)+' '+mid+' H'+(x-bend)+' Q'+x+' '+mid+' '+x+' '+(mid+9)+' V'+b.y,i,j,x,b.y);
-   }
+ for(const [i,j] of edges){
+   const x=port(i,j,true),y=pos[i].bottom,tx=port(j,i,false),ty=pos[j].top-2;
+   const g=document.createElementNS(ns,'g'),p=document.createElementNS(ns,'path'),
+         tip=document.createElementNS(ns,'path');
+   g.dataset.from=i;g.dataset.to=j;
+   if(i===marked||j===marked)g.classList.add('emphasis');
+   const end=ty-9,mid=(y+end)/2;
+   const dx=Math.sign(tx-x)*Math.min(12,Math.abs(tx-x)/2);
+   // Individual rounded bends keep each branch separate right up to the tip.
+   const line=Math.abs(x-tx)<1 ? 'M'+x+' '+y+' L'+tx+' '+(end+1)
+      : 'M'+x+' '+y+' V'+(mid-10)+' Q'+x+' '+mid+' '+(x+dx)+' '+mid+
+        ' H'+(tx-dx)+' Q'+tx+' '+mid+' '+tx+' '+(mid+10)+' V'+(end+1);
+   p.setAttribute('d',line);
+   p.setAttribute('class','shaft');
+   tip.setAttribute('d','M'+(tx-5.5)+' '+(ty-10)+' L'+tx+' '+ty+' L'+(tx+5.5)+' '+(ty-10)+' Z');
+   tip.setAttribute('class','tip');
+   g.append(p,tip);svg.append(g);
  }
+ board.classList.add('drawn');
 }
 const plain=e=>e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.shiftKey;
 

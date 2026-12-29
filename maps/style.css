@@ -279,3 +279,50 @@ dialog .exit{background:#f8faff}
 .board .series{background:#fffaf2}
 .board:not(.pilot) .node.series .micro{color:#774916}
 @media(max-width:699px){.reason{font-size:15px;padding:11px 13px}}
+
+/* Dependency maps. The markup also gives the relationships in words. */
+.instructions .direction{color:var(--ink)}
+.direction .example{color:#1f487b;font-weight:650;white-space:nowrap}
+.direction .note{color:var(--soft)}
+.fork{height:54px}
+.wires g{color:#436896}
+.wires .shaft{stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.wires .tip{fill:currentColor}
+.wires .emphasis{color:#104f9b}
+.wires .emphasis .shaft{stroke-width:3}
+@media(forced-colors:active){
+ .wires g{color:CanvasText;forced-color-adjust:none}
+ .wires .emphasis{color:LinkText}
+}
+.board .relation{display:block;font:500 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#31547b;margin-top:9px}
+.board .criterion .relation{color:#dcecff}
+.board .node:focus-visible{outline:3px solid #245499;outline-offset:3px}
+.board .node .identifier{overflow-wrap:anywhere}
+.board .node.series .micro{color:#744714}
+.board .node.series .lean .identifier{color:#764a1f}
+@media screen and (min-width:700px){
+ .board.drawn .relation{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap;margin:0}
+ .board:not(.drawn) .fork{height:18px}
+ .board.users .tier.mid .criterion{width:initial;max-width:77%}
+ .board.pilot .tier.mid .node{max-width:44%}
+}
+@media(max-width:699px){
+ .board .wires,.direction .wide{display:none}
+ .board .tier,.board:not(.pilot) .tier{display:flex;flex-direction:column;gap:12px}
+ .board .tier .node,.board:not(.pilot) .tier .node,.board:not(.pilot) .tier .node:not(.criterion),.board .node+.node,.board .node:not(.criterion){
+   width:100%;margin:0;min-height:0;align-items:flex-start;padding:13px 14px;text-align:left
+ }
+ .board .fork{display:block;height:12px}
+ .board .criterion .relation{border-top:1px solid #6382a8}
+ .board .relation{display:block;width:100%;border-top:1px solid #cedaeb;padding-top:7px;font-size:13px}
+ .board .node .cardtitle{overflow-wrap:anywhere}
+ .board .node .micro{margin-right:20px}
+}
+@media(min-width:700px){.direction .narrow{display:none}}
+@media print{
+ .board .wires,.direction .wide{display:none}
+ .board .relation{display:block}
+ .board .criterion .relation{color:inherit}
+ .board,.tier,.node{break-inside:avoid}
+ .board .fork{height:16px}
+}
