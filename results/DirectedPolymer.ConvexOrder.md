@@ -87,6 +87,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 11.4 in the bibliography](../bibliography.html?q=11.4)
+
+- [Hubert Lacoin · Section 5.2, equations (5.7)–(5.8) (Lac26)](../bibliography.html#Lac26-r1)
+- [Moshe Shaked, J. George Shanthikumar · Section 3.A.1, equations (3.A.1)–(3.A.2) (SS07)](../bibliography.html#SS07-r1)
+
 The library requires finite first moments and compares convex functions that are integrable under both laws. The two affine functions x and −x force the means to agree.
 
 **Definition of convex order** · Moshe Shaked, J. George Shanthikumar · [Stochastic Orders](https://doi.org/10.1007/978-0-387-34675-5) · [Springer Series in Statistics, Springer (2007)](https://doi.org/10.1007/978-0-387-34675-5) · Book · [Chapter 3](https://doi.org/10.1007/978-0-387-34675-5_3)

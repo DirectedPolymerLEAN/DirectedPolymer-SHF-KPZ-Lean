@@ -75,6 +75,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 7.7 in the bibliography](../bibliography.html?q=7.7)
+
+- [Francis Comets, Vincent Vargas · Proof of Theorem 3.3, equation (3.4) (CV06)](../bibliography.html#CV06-r2)
+- [Hubert Lacoin · (3.1)–(3.3), p. 478, and (4.1)–(4.3), p. 482 (Lac10)](../bibliography.html#Lac10-sd)
+
 Compare the endpoint decomposition of Comets and Vargas and the fractional-moment argument of Lacoin. Subadditivity of a power below one and Hölder’s inequality handle the path sum and change of law. The free-energy conclusion needs decay over blocks.
 
 **Comparison** · Francis Comets, Vincent Vargas · [Majorizing multiplicative cascades for directed polymers in random media](https://alea.impa.br/articles/v2/02-11.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 2 (2006), 267–277](https://alea.impa.br/articles/v2/02-11.pdf) · [Article text](https://alea.impa.br/articles/v2/02-11.pdf#page=7) · [arXiv math/0510525v1](https://arxiv.org/pdf/math/0510525v1)

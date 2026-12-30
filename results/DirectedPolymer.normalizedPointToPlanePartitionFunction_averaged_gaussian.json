@@ -192,5 +192,19 @@
     "relationship": "Liu and Xie consider finite sums with positive coefficients. The library also allows a countable average over starting sites, with the endpoint free. Finiteness of the first and second moments follows from the Gaussian model. No additional moment hypothesis on this average is needed.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "(2.4)–(2.5), Lemma 3.2 and §§3.3–3.4",
+      "page": "bibliography.html#BCC+26-se"
+    },
+    {
+      "work": "39",
+      "key": "LX26",
+      "heading": "Lemma 3.1",
+      "page": "bibliography.html#LX26-r5"
+    }
+  ]
 }

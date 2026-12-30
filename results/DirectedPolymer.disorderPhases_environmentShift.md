@@ -82,6 +82,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 3.20 in the bibliography](../bibliography.html?q=3.20)
+
+- [Philippe Carmona, Yueyun Hu · p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 (CH02)](../bibliography.html#CH02-sd)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (1.6)–(1.7) and the following paragraph, p. 707 (CSY03)](../bibliography.html#CSY03-sd)
+- [Francis Comets, Nobuo Yoshida · §§ 1–2 (CY06)](../bibliography.html#r-model)
+
 Comets and Yoshida relate positivity, convergence in mean and uniform integrability. Carmona and Hu give an earlier result for Gaussian disorder. The zero-one argument is needed to identify the complementary phase.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

@@ -123,7 +123,7 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "Lemma 3.2, p. 96",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 19.1 also needs the same event for every starting site in the chosen cell.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
@@ -192,12 +192,26 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "Lemma 3.2, p. 96",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 19.1 also needs the same event for every starting site in the chosen cell.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
     "relationship": "The same event must work for every start in a cell. This is a conditional deduction from the weighted criterion. It supplies no construction of the event. The exponent one half is a specialization.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Lemma 3.2",
+      "page": "bibliography.html#JL26a-r3"
+    },
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "Section 4, equations (4.36)–(4.49)",
+      "page": "bibliography.html#Lac10-r3"
+    }
+  ]
 }

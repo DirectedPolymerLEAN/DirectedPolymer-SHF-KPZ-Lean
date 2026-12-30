@@ -1,1 +1,182 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.blockPartitionFunctionExceedanceEvent","kind":"definition","title":"Exceedance event over successive blocks","group":"Short blocks and strict exceedance","search_terms":["Short blocks and strict exceedance","Definition 7.13","[DP, Definition 7.13]","Exceeding a threshold in a family of blocks","Exceedance event over successive blocks"],"recommended_import":"DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent","lookup":"import DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent\n#check DirectedPolymer.blockPartitionFunctionExceedanceEvent","statement":"Evaluate the normalized point-to-plane partition function for k blocks of duration s, starting at times m, m + s, …, m + (k − 1)s and at each site in a finite set Λ. The event occurs if at least one value strictly exceeds u. With no blocks or no sites the event is empty.","setting":["In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.","Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit."],"assumptions":"Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field.","qualifications":["The index k counts blocks. The set Λ specifies sites, and every block starts from each prescribed site separately."],"declaration":"noncomputable def blockPartitionFunctionExceedanceEvent {d : ℕ+}\n    {Ω : Type u} (p : PMF (LatticeSite d))\n    (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n    (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n    (m s k : ℕ) (Λ : Finset (LatticeSite d)) (u : ℝ≥0∞) : Set Ω :=\n  {η | ∃ i : Fin k, ∃ y ∈ Λ,\n    u < normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η)\n      (m + i.val * s) (m + i.val * s + s) (Nat.le_add_right _ _) y}","examples":[],"proof_idea":null,"construction":null,"comparison":"Convention","literature":[{"authors":"S. Junk and H. Lacoin","work":"Coincidence of critical points for directed polymers for general environments and random walks","location":"Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99","scope":"The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.","review":"Pilot comparison","references":[{"authors":"Stefan Junk, Hubert Lacoin","title":"Coincidence of critical points for directed polymers for general environments and random walks","url":"https://doi.org/10.2140/om.2026.3.89","work_id":"10"}]},{"authors":"F. Comets and V. Vargas","work":"Majorizing multiplicative cascades for directed polymers in random media","location":"Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273","scope":"The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.","review":"Passage checked","references":[{"authors":"Francis Comets, Vincent Vargas","title":"Majorizing multiplicative cascades for directed polymers in random media","url":"https://alea.impa.br/articles/v2/02-11.pdf#page=4","work_id":"2"}]}],"implementation_credit":"The proofs use earlier results on paths, fractional moments, changes of measure and sums in Mathlib. The short-block deduction uses the library’s construction along a distinguished path.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"a02a30a721fca48f4dc273d288bd8198986dc84474b06f703e4b1ed2f359898a","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Source excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"101391e096e0275f014990f5893b79628cde09e949dbbd69e1c9ee3fdd965948"},"pages":{"md":"results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.md","html":"results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.html","json":"results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.json"},"topic":"Changes of measure and coarse graining","related":["DirectedPolymer.normalized_free_energy_neg_of_endpoint_fractional_moment_sum_lt_one","DirectedPolymer.integral_rpow_normalizedPointToPlanePartitionFunction_le_of_sizeBiasedDisorderMeasure_event","DirectedPolymer.probability_all_partitionFunctions_along_spine_le","DirectedPolymer.exists_small_sqrt_moment_simpleSymmetric_of_logarithmic_short_block_tail","DirectedPolymer.HasLogarithmicShortBlockTail"],"available_imports":["DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent"],"defining_module":"DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent","attribution":{"checked_on":"2026-12-26","source_file_sha256":"a02a30a721fca48f4dc273d288bd8198986dc84474b06f703e4b1ed2f359898a","relationship":"Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.","citations":[{"work":"10","role":"Convention","version":"journal","locator":"(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3","scope":"Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.","read_url":"https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"},{"work":"2","role":"Convention","version":"journal","locator":"(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273","scope":"The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.","version_note":"Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.","read_url":"https://alea.impa.br/articles/v2/02-11.pdf#page=7","earlier_locator":"(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8","earlier_version":"arXiv math/0510525v1","earlier_url":"https://arxiv.org/pdf/math/0510525v1"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field. Evaluate the normalized point-to-plane partition function for k blocks of duration s, starting at times m, m + s, …, m + (k − 1)s and at each site in a finite set Λ. The event occurs if at least one value strictly exceeds u. With no blocks or no sites the event is empty.","dependency_map":{"html":"../maps/DirectedPolymer.blockPartitionFunctionExceedanceEvent.html","json":"../maps/DirectedPolymer.blockPartitionFunctionExceedanceEvent.json","md":"../maps/DirectedPolymer.blockPartitionFunctionExceedanceEvent.md"},"number":"7.13","reference":"Definition 7.13","topic_number":7,"ordinal":13,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.blockPartitionFunctionExceedanceEvent","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"7.13","title":"Exceedance event over successive blocks","reference":"Definition 7.13","citation":"[DP, Definition 7.13]","citation_latex":"\\cite[Definition~7.13]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.blockPartitionFunctionExceedanceEvent",
+  "kind": "definition",
+  "title": "Exceedance event over successive blocks",
+  "group": "Short blocks and strict exceedance",
+  "search_terms": [
+    "Short blocks and strict exceedance",
+    "Definition 7.13",
+    "[DP, Definition 7.13]",
+    "Exceeding a threshold in a family of blocks",
+    "Exceedance event over successive blocks"
+  ],
+  "recommended_import": "DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent",
+  "lookup": "import DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent\n#check DirectedPolymer.blockPartitionFunctionExceedanceEvent",
+  "statement": "Evaluate the normalized point-to-plane partition function for k blocks of duration s, starting at times m, m + s, …, m + (k − 1)s and at each site in a finite set Λ. The event occurs if at least one value strictly exceeds u. With no blocks or no sites the event is empty.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit."
+  ],
+  "assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field.",
+  "qualifications": [
+    "The index k counts blocks. The set Λ specifies sites, and every block starts from each prescribed site separately."
+  ],
+  "declaration": "noncomputable def blockPartitionFunctionExceedanceEvent {d : ℕ+}\n    {Ω : Type u} (p : PMF (LatticeSite d))\n    (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n    (ω : (ℕ+ × LatticeSite d) → Ω → ℝ)\n    (m s k : ℕ) (Λ : Finset (LatticeSite d)) (u : ℝ≥0∞) : Set Ω :=\n  {η | ∃ i : Fin k, ∃ y ∈ Λ,\n    u < normalizedPointToPlanePartitionFunction p ν β hExp (fun j => ω j η)\n      (m + i.val * s) (m + i.val * s + s) (Nat.le_add_right _ _) y}",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments. Lemma 3.3 describes replacement along the walk. Section 4.3 uses independent translated blocks. The lower bound (25) concerns a value at least u. The library assumes a value strictly larger than u. To transfer such a lower bound, take level 2u with a smaller exponent loss, then absorb the constant and log 2 for sufficiently large u. This is a mathematical comparison only.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and V. Vargas",
+      "work": "Majorizing multiplicative cascades for directed polymers in random media",
+      "location": "Journal article · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "The simple-walk decomposition cuts a normalized path at a deterministic time. In the fractional moment argument one sums the endpoint contributions after raising each to a power less than one. The library also gives deterministic identities with arbitrary positive weights, infinite sums and a separate endpoint criterion.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francis Comets, Vincent Vargas",
+          "title": "Majorizing multiplicative cascades for directed polymers in random media",
+          "url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
+          "work_id": "2"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The proofs use earlier results on paths, fractional moments, changes of measure and sums in Mathlib. The short-block deduction uses the library’s construction along a distinguished path.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "a02a30a721fca48f4dc273d288bd8198986dc84474b06f703e4b1ed2f359898a",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "101391e096e0275f014990f5893b79628cde09e949dbbd69e1c9ee3fdd965948"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.md",
+    "html": "results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.html",
+    "json": "results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.json"
+  },
+  "topic": "Changes of measure and coarse graining",
+  "related": [
+    "DirectedPolymer.normalized_free_energy_neg_of_endpoint_fractional_moment_sum_lt_one",
+    "DirectedPolymer.integral_rpow_normalizedPointToPlanePartitionFunction_le_of_sizeBiasedDisorderMeasure_event",
+    "DirectedPolymer.probability_all_partitionFunctions_along_spine_le",
+    "DirectedPolymer.exists_small_sqrt_moment_simpleSymmetric_of_logarithmic_short_block_tail",
+    "DirectedPolymer.HasLogarithmicShortBlockTail"
+  ],
+  "available_imports": [
+    "DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent"
+  ],
+  "defining_module": "DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "a02a30a721fca48f4dc273d288bd8198986dc84474b06f703e4b1ed2f359898a",
+    "relationship": "Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "2",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+        "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
+        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
+        "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
+        "earlier_version": "arXiv math/0510525v1",
+        "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field. Evaluate the normalized point-to-plane partition function for k blocks of duration s, starting at times m, m + s, …, m + (k − 1)s and at each site in a finite set Λ. The event occurs if at least one value strictly exceeds u. With no blocks or no sites the event is empty.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.blockPartitionFunctionExceedanceEvent.html",
+    "json": "../maps/DirectedPolymer.blockPartitionFunctionExceedanceEvent.json",
+    "md": "../maps/DirectedPolymer.blockPartitionFunctionExceedanceEvent.md"
+  },
+  "number": "7.13",
+  "reference": "Definition 7.13",
+  "topic_number": 7,
+  "ordinal": 13,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.blockPartitionFunctionExceedanceEvent.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.blockPartitionFunctionExceedanceEvent",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "7.13",
+    "title": "Exceedance event over successive blocks",
+    "reference": "Definition 7.13",
+    "citation": "[DP, Definition 7.13]",
+    "citation_latex": "\\cite[Definition~7.13]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    }
+  ]
+}

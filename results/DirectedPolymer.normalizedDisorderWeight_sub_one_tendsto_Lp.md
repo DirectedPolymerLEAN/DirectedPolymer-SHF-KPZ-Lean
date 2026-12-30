@@ -85,6 +85,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.5 in the bibliography](../bibliography.html?q=15.5)
+
+- [Francesco Caravenna, Francesca Cottini, Maurizia Rossi · Equations (1.1)–(1.2), (1.7) and (3.1)–(3.2) (CCR25)](../bibliography.html#CCR25-r1)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · (3.1), p. 19, and (6.7), p. 44 (CSZ17a)](../bibliography.html#CSZ17a-sa)
+
 For a fixed order, the negative part of the disorder needs the corresponding power moment. A positive exponential moment controls the other tail for sufficiently small positive inverse temperatures. These estimates give the derivative from the right.
 
 **Normalized site weights** · Francesco Caravenna, Francesca Cottini, Maurizia Rossi · [Quasi-critical fluctuations for 2D directed polymers](https://doi.org/10.1214/25-aap2182) · [The Annals of Applied Probability 35(4) (2025), 2604–2643](https://doi.org/10.1214/25-aap2182) · Published text · [arXiv 2307.02453v3](https://arxiv.org/pdf/2307.02453v3)

@@ -225,5 +225,19 @@
     "relationship": "The exponential tail controls the displacement required to reach a distant cell. Compare the use of coarse graining by Lacoin.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "13",
+      "key": "HRMS20",
+      "heading": "Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281",
+      "page": "bibliography.html#HRMS20-sb"
+    },
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "(3.14), p. 480, and (4.23), p. 486",
+      "page": "bibliography.html#Lac10-sb"
+    }
+  ]
 }

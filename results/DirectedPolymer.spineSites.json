@@ -171,5 +171,25 @@
     "citation": "[DP, Definition 7.25]",
     "citation_latex": "\\cite[Definition~7.25]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Lemma 1, p. 24",
+      "page": "bibliography.html#Bir04-sd"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "§3.3, Lemma 3.3, p. 97",
+      "page": "bibliography.html#JL26a-sg"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1 after (A.7), p. 30",
+      "page": "bibliography.html#ms-ref-2-21"
+    }
+  ]
 }

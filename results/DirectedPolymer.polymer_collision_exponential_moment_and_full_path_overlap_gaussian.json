@@ -198,5 +198,19 @@
     "relationship": "The collision representation is compared with Comets and Liu. The specialization to Gaussian disorder uses the exponential moment of a Gaussian variable. Distinguish an exponential bound for two sampled paths from one for their conditional mean.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+      "page": "bibliography.html#CH02-sd"
+    },
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sg"
+    }
+  ]
 }

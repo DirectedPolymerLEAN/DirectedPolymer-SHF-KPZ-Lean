@@ -87,6 +87,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 5.3 in the bibliography](../bibliography.html?q=5.3)
+
+- [Francis Comets, Nobuo Yoshida · Theorem A and (6.3) (CY06)](../bibliography.html#r-sec)
+- [Stefan Junk, Hubert Lacoin · (2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94 (JL26a)](../bibliography.html#JL26a-se)
+
 At a finite threshold the library proves finiteness of the exponential moment at twice the threshold and a product at most one. Equality is guaranteed at a positive threshold if a moment exists beyond twice that value.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)

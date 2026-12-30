@@ -83,6 +83,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 19.17 in the bibliography](../bibliography.html?q=19.17)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3 (JL26a)](../bibliography.html#JL26a-sk)
+- [Path Overlap submission · Second maximum in (A.3), p. 29 (MS)](../bibliography.html#ms-ref-19-17)
+
 The second maximum in the paper ranges over endpoints as well as time.
 
 Li, Sun, Wei and Zhang, submission copy, Second maximum in (A.3), p. 29. Both the time and the endpoint vary. The library takes a countable supremum to accommodate general increment laws. The empty path is included.

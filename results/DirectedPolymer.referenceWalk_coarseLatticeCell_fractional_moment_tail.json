@@ -246,5 +246,19 @@
     "authors": "Lacoin (2010)",
     "comparison": "Lacoin uses simple walks in dimensions one and two. Fix the dimension, subgaussian bound, power and tolerance. One cutoff then works for every such step law, starting cell, width and duration up to the square of the width. Maximize over starts separately for each destination before summing.",
     "bibliography": "citations/theorem-2.32.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "13",
+      "key": "HRMS20",
+      "heading": "Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281",
+      "page": "bibliography.html#HRMS20-sb"
+    },
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "(3.14), p. 480, and (4.23), p. 486",
+      "page": "bibliography.html#Lac10-sb"
+    }
+  ]
 }

@@ -101,6 +101,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 13.4 in the bibliography](../bibliography.html?q=13.4)
+
+- [Francis Comets, Quansheng Liu · §1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317 (CL17)](../bibliography.html#CL17-se)
+- [Path Overlap submission · Equation (A.2) and the identity after it, p. 28 (MS)](../bibliography.html#ms-ref-13-4)
+
 Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.
 
 Li, Sun, Wei and Zhang, submission copy, Equation (A.2) and the identity after it, p. 28. For the simple symmetric walk, the meeting probability equals a transition probability at twice the elapsed time. The library uses the two-walk formula for general increments. Only positive times contribute to the Green kernel.

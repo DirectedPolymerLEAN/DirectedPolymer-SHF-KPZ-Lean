@@ -122,8 +122,8 @@
         "work": "42",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 2.1, p. 134",
-        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+        "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+        "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library takes terminal weight one and assumes a finite negative moment of the normalized site weight."
       }
     ],
     "review_status": "checked",
@@ -207,8 +207,8 @@
         "work": "42",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 2.1, p. 134",
-        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+        "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+        "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library takes terminal weight one and assumes a finite negative moment of the normalized site weight."
       }
     ],
     "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
@@ -221,5 +221,19 @@
     "authors": "Liu and Watbled (2009)",
     "comparison": "Liu and Watbled assume finite exponential moments of the disorder at β and −β for simple walk. Here general lattice increments are allowed and the moments at β and −sβ suffice for some 0 < s ≤ 1. The range of the exponential estimate for the centered logarithm depends on s.",
     "bibliography": "citations/theorem-4.24.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "Theorem 6.1 and Lemma 6.4",
+      "page": "bibliography.html#LW09-r2"
+    },
+    {
+      "work": "42",
+      "key": "Wat12",
+      "heading": "Theorem 1.2, equations (1.15)–(1.16)",
+      "page": "bibliography.html#Wat12-r1"
+    }
+  ]
 }

@@ -87,6 +87,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 11.2 in the bibliography](../bibliography.html?q=11.2)
+
+- [Francis Comets, Nobuo Yoshida · Lemma 3.3(b) (CY06)](../bibliography.html#lem-3-3)
+- [Hubert Lacoin · Lemmas 5.1–5.2 (Lac26)](../bibliography.html#Lac26-r2)
+
 Comets and Yoshida prove monotonicity for smooth concave functions with a growth bound. Lacoin states the convex order comparison for simple random walk. Here the step distribution is arbitrary and only the exponential moment at the larger inverse temperature is required.
 
 **Comparison** · Hubert Lacoin · [The localization transition for the directed polymer in a random environment is smooth](https://doi.org/10.5802/pmihes.28) · [Publications Mathématiques de l’IHÉS, online first (2026), 1–27](https://doi.org/10.5802/pmihes.28) · [Article text](https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=17) · [arXiv 2505.13382v2](https://arxiv.org/pdf/2505.13382v2)

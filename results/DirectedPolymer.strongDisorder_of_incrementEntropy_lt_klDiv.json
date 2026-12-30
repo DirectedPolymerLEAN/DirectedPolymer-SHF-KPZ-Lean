@@ -268,5 +268,37 @@
     "relationship": "Viveros uses one sampled path under a change of measure to compare the entropy of a step with the gain from tilting the disorder. The library uses relative entropy directly, even when it is infinite. The comparison is strict and gives strong disorder. Comets obtains a free energy conclusion under additional hypotheses.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Lemma 1, p. 24",
+      "page": "bibliography.html#Bir04-sd"
+    },
+    {
+      "work": "21",
+      "key": "Com07",
+      "heading": "Proposition 5.1",
+      "page": "bibliography.html#Com07-r1"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Theorem 2.3(a)",
+      "page": "bibliography.html#CSY03-r4"
+    },
+    {
+      "work": "27",
+      "key": "Lac12",
+      "heading": "§4.1, (4.1)–(4.3) and Proposition 4.1, p. 11",
+      "page": "bibliography.html#Lac12-sa"
+    },
+    {
+      "work": "26",
+      "key": "Viv23",
+      "heading": "Theorem 1.2 and Proposition 3.2",
+      "page": "bibliography.html#Viv23-r1"
+    }
+  ]
 }

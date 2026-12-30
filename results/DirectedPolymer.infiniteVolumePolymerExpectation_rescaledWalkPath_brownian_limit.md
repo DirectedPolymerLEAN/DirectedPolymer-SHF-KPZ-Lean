@@ -112,6 +112,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 17.2 in the bibliography](../bibliography.html?q=17.2)
+
+- [Francis Comets, Nobuo Yoshida · Theorem 5.1 (CY06)](../bibliography.html#thm-5-1)
+- [Monroe D. Donsker · [Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6 (Don51)](../bibliography.html#Don51-sa)
+- [U. Einmahl · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6 (Ein09)](../bibliography.html#Ein09-sa)
+- [Hubert Lacoin · Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4 (Lac25)](../bibliography.html#Lac25-sa)
+
 Comets and Yoshida give the weak-disorder polymer limit. Donsker’s theorem concerns the underlying walk.
 
 The infinite-volume law is fixed. Pass to its finite initial segments using uniformity over deterministic terminal times. The walk may have drift and singular covariance.
@@ -128,7 +135,7 @@ Published version · Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2,
 
 For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 concerns the finite polymer horizon. Infinite volume requires a separate passage to the limit.
 
-**Reference walk** · U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4), 311–327](https://www.mathnet.ru/eng/znsl3149) · Published text
+**Reference walk** · U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4) (2010), 311–327](https://www.mathnet.ru/eng/znsl3149) · Published text
 
 §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6
 
@@ -148,7 +155,7 @@ These references concern the topic. See the comparison above for this theorem.
 
 **Einmahl · Comets and Yoshida · Lacoin**. Donsker’s theorem and polymer diffusivity. Einmahl, §1, pp. 5–6 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3) and Remark 5.1, p. 1759 · Lacoin, Theorem 1.1, p. 2. Comparison from the recorded source review. Einmahl describes the reference walk limit. The polymer result of Comets and Yoshida concerns simple random walk in dimension at least three under weak disorder. For a fixed bounded continuous function, it gives convergence in probability over the environment, both at terminal time n and in infinite volume.
 
-- U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4), 311–327](https://www.mathnet.ru/eng/znsl3149) · [Passage](https://www.mathnet.ru/eng/znsl3149)
+- U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4) (2010), 311–327](https://www.mathnet.ru/eng/znsl3149) · [Passage](https://www.mathnet.ru/eng/znsl3149)
 
 - Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [arXiv math/0411223v2](https://arxiv.org/pdf/math/0411223v2) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf) · [Passage](https://doi.org/10.1214/009117905000000828)
 

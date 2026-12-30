@@ -110,6 +110,13 @@ We use the return criterion in~\cite[Theorem~1.51]{DirectedPolymer010}. The diff
 
 ## Mathematical sources
 
+[Find Theorem 1.51 in the bibliography](../bibliography.html?q=1.51)
+
+- [Matthias Birkner · Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23 (Bir04)](../bibliography.html#Bir04-sb)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (1.7)–(1.8) and the following discussion, p. 707 (CSY03)](../bibliography.html#CSY03-sb)
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, and the discussion immediately after (4) (JL26a)](../bibliography.html#JL26a-sa)
+- [Yakov G. Sinai · Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176 (Sin95)](../bibliography.html#Sin95-sa)
+
 Birkner states the ordinary return-probability criterion after Proposition 1. Sinai gives the geometric series for simple walk. Neither comparison assigns historical priority. The logarithmic comparison assumes a transient difference walk. The first meeting counted is after time zero.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)

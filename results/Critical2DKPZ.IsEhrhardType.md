@@ -73,6 +73,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 15.7 in the bibliography](../bibliography.html?q=15.7)
+
+- [Quentin Berger and coauthors · Lemma 3.2 and Remark 3.7 (BCC+26)](../bibliography.html#BCC+26-r2)
+- [Antoine Ehrhard · Theorems 3.2 and 4.1 (Ehr83)](../bibliography.html#Ehr83-r1)
+- [Ziyang Liu, Zuodi Xie · Definition 2.4 and Lemma 2.5 (LX26)](../bibliography.html#LX26-r2)
+
 Berger and coauthors explicitly include constant variables. This convention includes point masses.
 
 **Convention** · Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras · [The Critical 2D KPZ Process](https://arxiv.org/pdf/2610.31614v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2610.31614v1](https://arxiv.org/pdf/2610.31614v1)

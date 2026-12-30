@@ -1,1 +1,176 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.exponentiallyTiltedRenewalKernel","kind":"definition","title":"Normalization of exponentially tilted gap weights","group":"Renewal mass and tilting","search_terms":["Renewal mass and tilting","Definition 9.6","[DP, Definition 9.6]","Normalizing an exponential tilt","Normalization of exponentially tilted gap weights"],"recommended_import":"DirectedPolymer.Renewal.BasicEstimates","lookup":"import DirectedPolymer.Renewal.BasicEstimates\n#check DirectedPolymer.exponentiallyTiltedRenewalKernel","statement":"For nonnegative gap weights, multiply each weight at gap length r by exp(br). Divide by the sum of the tilted weights, assumed finite and strictly positive.","setting":["A positive gap r takes the starting time m to m + r. Homogeneous weights depend only on r. Renewal mass includes the empty sequence at zero elapsed time."],"assumptions":"A positive gap advances the time by at least one. Homogeneous weights are independent of the starting time. Defective weights here are nonnegative with sum strictly less than one.","qualifications":["The mass at zero elapsed time includes the empty sequence. A normalized exponential tilt requires a finite positive normalizing sum."],"declaration":"@[expose] noncomputable def exponentiallyTiltedRenewalKernel\n    (p : ℕ+ → ℝ) (b : ℝ)\n    (_hp : ∀ r, 0 ≤ p r)\n    (_hsum : Summable (fun r : ℕ+ => Real.exp (b * ((r : ℕ) : ℝ)) * p r))\n    (_hpos : 0 < ∑' r : ℕ+, Real.exp (b * ((r : ℕ) : ℝ)) * p r)\n    (r : ℕ+) : ℝ :=\n  Real.exp (b * ((r : ℕ) : ℝ)) * p r /\n    (∑' s : ℕ+, Real.exp (b * ((s : ℕ) : ℝ)) * p s)","examples":[],"proof_idea":null,"construction":null,"comparison":"Convention","literature":[{"authors":"S. P. Lalley","work":"Renewal Theory","location":"University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6","scope":"The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.","review":"Passage checked","references":[{"authors":"S. P. Lalley","title":"Renewal Theory","url":"https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6","work_id":"22"}]},{"authors":"M. Birkner and R. Sun","work":"Annealed vs Quenched Critical Points for a Random Walk Pinning Model","location":"Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441","scope":"Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.","review":"Passage checked","references":[{"authors":"Matthias Birkner, Rongfeng Sun","title":"Annealed vs quenched critical points for a random walk pinning model","url":"https://doi.org/10.1214/09-aihp319","work_id":"20"}]}],"implementation_credit":"Several convolution and tilt arguments adapt Google DeepMind’s formal-papers project. The source notes distinguish adaptations from later uses.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"8f06610926592d77de4d3eb8fd2ad428cc1d77d86b85ebabd1be37526d24452e","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Source excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"db3bd4f9f3d73bd25025aa75755b858c122ddf36329774b29f1c86c544cba308"},"pages":{"md":"results/DirectedPolymer.exponentiallyTiltedRenewalKernel.md","html":"results/DirectedPolymer.exponentiallyTiltedRenewalKernel.html","json":"results/DirectedPolymer.exponentiallyTiltedRenewalKernel.json"},"topic":"Renewal equations and second moments","related":["DirectedPolymer.renewalKernelConvolution","DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail","DirectedPolymer.renewalMassFunction_self","DirectedPolymer.renewalMassFunction","DirectedPolymer.renewalKernelConvolution_nonneg"],"available_imports":["DirectedPolymer.Renewal.BasicEstimates"],"defining_module":"DirectedPolymer.Renewal.ExponentiallyTiltedRenewalKernel","attribution":{"checked_on":"2026-12-26","source_file_sha256":"8f06610926592d77de4d3eb8fd2ad428cc1d77d86b85ebabd1be37526d24452e","relationship":"Lalley discusses the ordinary renewal equation. Here the gap weights can have total mass below one and can be tilted. The term at zero is separated from positive gaps when summing the renewal mass.","citations":[{"work":"22","role":"Convention","version":"other","locator":"§1 and §4.1, equation (13), PDF pp. 1 and 6","scope":"The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."},{"work":"20","role":"Convention","version":"journal","locator":"(4.8)–(4.9), p. 429, and Proposition A.1, p. 440","scope":"The paper uses a renewal estimate in a pinning model. The present convolution or mass identity uses its own gap weights and includes the empty sequence at the starting time.","read_url":"https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"A positive gap advances the time by at least one. Homogeneous weights are independent of the starting time. Defective weights here are nonnegative with sum strictly less than one. For nonnegative gap weights, multiply each weight at gap length r by exp(br). Divide by the sum of the tilted weights, assumed finite and strictly positive.","dependency_map":{"html":"../maps/DirectedPolymer.exponentiallyTiltedRenewalKernel.html","json":"../maps/DirectedPolymer.exponentiallyTiltedRenewalKernel.json","md":"../maps/DirectedPolymer.exponentiallyTiltedRenewalKernel.md"},"number":"9.6","reference":"Definition 9.6","topic_number":9,"ordinal":6,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.exponentiallyTiltedRenewalKernel.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.exponentiallyTiltedRenewalKernel","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"9.6","title":"Normalization of exponentially tilted gap weights","reference":"Definition 9.6","citation":"[DP, Definition 9.6]","citation_latex":"\\cite[Definition~9.6]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.exponentiallyTiltedRenewalKernel",
+  "kind": "definition",
+  "title": "Normalization of exponentially tilted gap weights",
+  "group": "Renewal mass and tilting",
+  "search_terms": [
+    "Renewal mass and tilting",
+    "Definition 9.6",
+    "[DP, Definition 9.6]",
+    "Normalizing an exponential tilt",
+    "Normalization of exponentially tilted gap weights"
+  ],
+  "recommended_import": "DirectedPolymer.Renewal.BasicEstimates",
+  "lookup": "import DirectedPolymer.Renewal.BasicEstimates\n#check DirectedPolymer.exponentiallyTiltedRenewalKernel",
+  "statement": "For nonnegative gap weights, multiply each weight at gap length r by exp(br). Divide by the sum of the tilted weights, assumed finite and strictly positive.",
+  "setting": [
+    "A positive gap r takes the starting time m to m + r. Homogeneous weights depend only on r. Renewal mass includes the empty sequence at zero elapsed time."
+  ],
+  "assumptions": "A positive gap advances the time by at least one. Homogeneous weights are independent of the starting time. Defective weights here are nonnegative with sum strictly less than one.",
+  "qualifications": [
+    "The mass at zero elapsed time includes the empty sequence. A normalized exponential tilt requires a finite positive normalizing sum."
+  ],
+  "declaration": "@[expose] noncomputable def exponentiallyTiltedRenewalKernel\n    (p : ℕ+ → ℝ) (b : ℝ)\n    (_hp : ∀ r, 0 ≤ p r)\n    (_hsum : Summable (fun r : ℕ+ => Real.exp (b * ((r : ℕ) : ℝ)) * p r))\n    (_hpos : 0 < ∑' r : ℕ+, Real.exp (b * ((r : ℕ) : ℝ)) * p r)\n    (r : ℕ+) : ℝ :=\n  Real.exp (b * ((r : ℕ) : ℝ)) * p r /\n    (∑' s : ℕ+, Real.exp (b * ((s : ℕ) : ℝ)) * p s)",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "S. P. Lalley",
+      "work": "Renewal Theory",
+      "location": "University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "scope": "The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "S. P. Lalley",
+          "title": "Renewal Theory",
+          "url": "https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6",
+          "work_id": "22"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Several convolution and tilt arguments adapt Google DeepMind’s formal-papers project. The source notes distinguish adaptations from later uses.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "8f06610926592d77de4d3eb8fd2ad428cc1d77d86b85ebabd1be37526d24452e",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "db3bd4f9f3d73bd25025aa75755b858c122ddf36329774b29f1c86c544cba308"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.exponentiallyTiltedRenewalKernel.md",
+    "html": "results/DirectedPolymer.exponentiallyTiltedRenewalKernel.html",
+    "json": "results/DirectedPolymer.exponentiallyTiltedRenewalKernel.json"
+  },
+  "topic": "Renewal equations and second moments",
+  "related": [
+    "DirectedPolymer.renewalKernelConvolution",
+    "DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail",
+    "DirectedPolymer.renewalMassFunction_self",
+    "DirectedPolymer.renewalMassFunction",
+    "DirectedPolymer.renewalKernelConvolution_nonneg"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Renewal.BasicEstimates"
+  ],
+  "defining_module": "DirectedPolymer.Renewal.ExponentiallyTiltedRenewalKernel",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "8f06610926592d77de4d3eb8fd2ad428cc1d77d86b85ebabd1be37526d24452e",
+    "relationship": "Lalley discusses the ordinary renewal equation. Here the gap weights can have total mass below one and can be tilted. The term at zero is separated from positive gaps when summing the renewal mass.",
+    "citations": [
+      {
+        "work": "22",
+        "role": "Convention",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+        "scope": "The paper uses a renewal estimate in a pinning model. The present convolution or mass identity uses its own gap weights and includes the empty sequence at the starting time.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "A positive gap advances the time by at least one. Homogeneous weights are independent of the starting time. Defective weights here are nonnegative with sum strictly less than one. For nonnegative gap weights, multiply each weight at gap length r by exp(br). Divide by the sum of the tilted weights, assumed finite and strictly positive.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.exponentiallyTiltedRenewalKernel.html",
+    "json": "../maps/DirectedPolymer.exponentiallyTiltedRenewalKernel.json",
+    "md": "../maps/DirectedPolymer.exponentiallyTiltedRenewalKernel.md"
+  },
+  "number": "9.6",
+  "reference": "Definition 9.6",
+  "topic_number": 9,
+  "ordinal": 6,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.exponentiallyTiltedRenewalKernel.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.exponentiallyTiltedRenewalKernel",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "9.6",
+    "title": "Normalization of exponentially tilted gap weights",
+    "reference": "Definition 9.6",
+    "citation": "[DP, Definition 9.6]",
+    "citation_latex": "\\cite[Definition~9.6]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+      "page": "bibliography.html#BS10-sc"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "page": "bibliography.html#Lal-sa"
+    }
+  ]
+}

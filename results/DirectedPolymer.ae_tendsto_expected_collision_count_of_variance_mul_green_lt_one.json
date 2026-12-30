@@ -257,5 +257,31 @@
       "reading": "The paper studies the disorder mean of a fraction. The library proves almost sure convergence of the conditional mean number of meetings in the strict second-moment regime.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sg"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 4 and § 5",
+      "page": "bibliography.html#r-count"
+    },
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "(19), p. 1094, and proof of Theorem 2.1(iv), p. 1095",
+      "page": "bibliography.html#Jun22-sg"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.11) and (1.13), pp. 3 and 5",
+      "page": "bibliography.html#ms-ref-13-22"
+    }
+  ]
 }

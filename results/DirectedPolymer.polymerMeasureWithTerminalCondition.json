@@ -1,1 +1,186 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.polymerMeasureWithTerminalCondition","kind":"definition","title":"Polymer law with a terminal condition","group":"Changing one site weight","search_terms":["Changing one site weight","Definition 1.23","[DP, Definition 1.23]","The polymer law under a terminal condition","Polymer law with a terminal condition"],"recommended_import":"DirectedPolymer.PolymerAndWalkIdentities","lookup":"import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.polymerMeasureWithTerminalCondition","statement":"Normalize the weights for the chosen endpoint condition. The selected partition function must be positive and finite. For a bridge this imposes no extra finiteness assumption on the free endpoint sum.","setting":["The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.","For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."],"assumptions":"Select a free or fixed endpoint. For probabilities and reweighting assume the selected total mass is positive and finite and the site is at an arrival time.","qualifications":["The calculation is deterministic. No distribution of the environment is needed."],"declaration":"noncomputable def polymerMeasureWithTerminalCondition {d : ℕ+}\n    (p : PMF (LatticeSite d)) (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d) (v : Option (LatticeSite d))\n    (hp : 0 < partitionFunctionWithTerminalCondition p w m n hmn x v)\n    (hf : partitionFunctionWithTerminalCondition p w m n hmn x v ≠ ∞) :\n    PMF (PathIncrements d (n - m)) :=\n  match v, hp, hf with\n  | none, _, h => polymerMeasure p w m n hmn x h\n  | some y, h, g => pointToPointPolymerMeasure p w m n hmn x y h g","examples":[],"proof_idea":null,"construction":null,"comparison":"Convention","literature":[{"authors":"S. Chatterjee","work":"Proof of the Path Localization Conjecture for Directed Polymers","location":"Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713","scope":"Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.","review":"Passage checked","references":[{"authors":"Sourav Chatterjee","title":"Proof of the Path Localization Conjecture for Directed Polymers","url":"https://doi.org/10.1007/s00220-019-03533-1","work_id":"5"}]},{"authors":"F. Caravenna, R. Sun and N. Zygouras","work":"The two-dimensional KPZ equation in the entire subcritical regime","location":"(1.21)–(1.22), p. 1091 · (2.1), p. 1092 · (3.5)–(3.6), p. 1096 · proof of Lemma 3.3, display after (3.22), p. 1098","scope":"Caravenna, Sun and Zygouras count meetings at the sites where disorder acts. To observe only part of a path under the full law, keep every weight and select the gradient components in the interval. The squared gradient sum gives the expected meeting count times the square of the inverse temperature. Divide the count by the number of times to obtain the expected fraction.","review":"Passage checked","references":[{"authors":"Francesco Caravenna, Rongfeng Sun, Nikos Zygouras","title":"The two-dimensional KPZ equation in the entire subcritical regime","url":"https://doi.org/10.1214/19-aop1383","work_id":"6"}]}],"implementation_credit":"The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"a3d5e84742589b1c028efa0f51af0315e371d32f669addd8abbfbff0cca87e54","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Source excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"6b03ee3a3f11e4f296d316ae43dff6de946b506b27dbb11cf155b5bbe4ed50a1"},"pages":{"md":"results/DirectedPolymer.polymerMeasureWithTerminalCondition.md","html":"results/DirectedPolymer.polymerMeasureWithTerminalCondition.html","json":"results/DirectedPolymer.polymerMeasureWithTerminalCondition.json"},"topic":"Paths and partition functions","related":["DirectedPolymer.polymerVisitProbability_update_site_from_zero","DirectedPolymer.hasDerivAt_log_partitionFunction_update_site","DirectedPolymer.pointToPointPolymerMeasure","DirectedPolymer.partitionFunctionWithTerminalCondition","DirectedPolymer.partitionFunction_mul_site_weight"],"available_imports":["DirectedPolymer.PolymerAndWalkIdentities"],"defining_module":"DirectedPolymer.PolymerAndWalkIdentities.D2","attribution":{"checked_on":"2026-12-26","source_file_sha256":"a3d5e84742589b1c028efa0f51af0315e371d32f669addd8abbfbff0cca87e54","relationship":"The comparison with polymer localization concerns the Gibbs law. The identities for a change at one site follow by splitting the sum into paths that visit that site and paths that do not. They allow the terminal condition displayed here.","citations":[{"work":"5","role":"Gibbs law","version":"journal","locator":"§1.1, p. 703, and §1.2, p. 705","scope":"For simple symmetric walk the common reference probability cancels in the Gibbs law. The library allows general increment laws and normalizes either endpoint condition separately, requiring a positive finite mass for the condition used.","version_note":"Both versions omit the starting site from the energy.","earlier_version":"arXiv 1806.04220v2","earlier_locator":"§1.1, p. 1, and §1.2, p. 3","earlier_url":"https://arxiv.org/pdf/1806.04220v2","read_medium":"Published PDF"},{"work":"6","role":"Choice of path weights","version":"journal","locator":"(1.21)–(1.22), p. 1091, and (2.1), p. 1092","scope":"Normalizing the active path weights in the paper gives a free endpoint law. For a bridge the library needs a positive finite sum over paths to the chosen endpoint. The free endpoint sum need not be finite.","version_note":"The relevant equation numbers agree. Page references differ.","earlier_version":"arXiv 1812.03911v3","earlier_locator":"(1.21)–(1.22), p. 6, and (2.1), p. 7","earlier_url":"https://arxiv.org/pdf/1812.03911v3","read_medium":"Published PDF"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Select a free or fixed endpoint. For probabilities and reweighting assume the selected total mass is positive and finite and the site is at an arrival time. Normalize the weights for the chosen endpoint condition. The selected partition function must be positive and finite. For a bridge this imposes no extra finiteness assumption on the free endpoint sum.","dependency_map":{"html":"../maps/DirectedPolymer.polymerMeasureWithTerminalCondition.html","json":"../maps/DirectedPolymer.polymerMeasureWithTerminalCondition.json","md":"../maps/DirectedPolymer.polymerMeasureWithTerminalCondition.md"},"number":"1.23","reference":"Definition 1.23","topic_number":1,"ordinal":23,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerMeasureWithTerminalCondition.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.polymerMeasureWithTerminalCondition","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"1.23","title":"Polymer law with a terminal condition","reference":"Definition 1.23","citation":"[DP, Definition 1.23]","citation_latex":"\\cite[Definition~1.23]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.polymerMeasureWithTerminalCondition",
+  "kind": "definition",
+  "title": "Polymer law with a terminal condition",
+  "group": "Changing one site weight",
+  "search_terms": [
+    "Changing one site weight",
+    "Definition 1.23",
+    "[DP, Definition 1.23]",
+    "The polymer law under a terminal condition",
+    "Polymer law with a terminal condition"
+  ],
+  "recommended_import": "DirectedPolymer.PolymerAndWalkIdentities",
+  "lookup": "import DirectedPolymer.PolymerAndWalkIdentities\n#check DirectedPolymer.polymerMeasureWithTerminalCondition",
+  "statement": "Normalize the weights for the chosen endpoint condition. The selected partition function must be positive and finite. For a bridge this imposes no extra finiteness assumption on the free endpoint sum.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Two copies used for meeting probabilities start together.",
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites."
+  ],
+  "assumptions": "Select a free or fixed endpoint. For probabilities and reweighting assume the selected total mass is positive and finite and the site is at an arrival time.",
+  "qualifications": [
+    "The calculation is deterministic. No distribution of the environment is needed."
+  ],
+  "declaration": "noncomputable def polymerMeasureWithTerminalCondition {d : ℕ+}\n    (p : PMF (LatticeSite d)) (w : ℕ+ × LatticeSite d → {r : ℝ // 0 < r})\n    (m n : ℕ) (hmn : m ≤ n) (x : LatticeSite d) (v : Option (LatticeSite d))\n    (hp : 0 < partitionFunctionWithTerminalCondition p w m n hmn x v)\n    (hf : partitionFunctionWithTerminalCondition p w m n hmn x v ≠ ∞) :\n    PMF (PathIncrements d (n - m)) :=\n  match v, hp, hf with\n  | none, _, h => polymerMeasure p w m n hmn x h\n  | some y, h, g => pointToPointPolymerMeasure p w m n hmn x y h g",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    },
+    {
+      "authors": "F. Caravenna, R. Sun and N. Zygouras",
+      "work": "The two-dimensional KPZ equation in the entire subcritical regime",
+      "location": "(1.21)–(1.22), p. 1091 · (2.1), p. 1092 · (3.5)–(3.6), p. 1096 · proof of Lemma 3.3, display after (3.22), p. 1098",
+      "scope": "Caravenna, Sun and Zygouras count meetings at the sites where disorder acts. To observe only part of a path under the full law, keep every weight and select the gradient components in the interval. The squared gradient sum gives the expected meeting count times the square of the inverse temperature. Divide the count by the number of times to obtain the expected fraction.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "The two-dimensional KPZ equation in the entire subcritical regime",
+          "url": "https://doi.org/10.1214/19-aop1383",
+          "work_id": "6"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library combines its finite-path, conditioning and collision arguments. The forward and backward formulas use the same reference step law.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "a3d5e84742589b1c028efa0f51af0315e371d32f669addd8abbfbff0cca87e54",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "6b03ee3a3f11e4f296d316ae43dff6de946b506b27dbb11cf155b5bbe4ed50a1"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.polymerMeasureWithTerminalCondition.md",
+    "html": "results/DirectedPolymer.polymerMeasureWithTerminalCondition.html",
+    "json": "results/DirectedPolymer.polymerMeasureWithTerminalCondition.json"
+  },
+  "topic": "Paths and partition functions",
+  "related": [
+    "DirectedPolymer.polymerVisitProbability_update_site_from_zero",
+    "DirectedPolymer.hasDerivAt_log_partitionFunction_update_site",
+    "DirectedPolymer.pointToPointPolymerMeasure",
+    "DirectedPolymer.partitionFunctionWithTerminalCondition",
+    "DirectedPolymer.partitionFunction_mul_site_weight"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolymerAndWalkIdentities"
+  ],
+  "defining_module": "DirectedPolymer.PolymerAndWalkIdentities.D2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "a3d5e84742589b1c028efa0f51af0315e371d32f669addd8abbfbff0cca87e54",
+    "relationship": "The comparison with polymer localization concerns the Gibbs law. The identities for a change at one site follow by splitting the sum into paths that visit that site and paths that do not. They allow the terminal condition displayed here.",
+    "citations": [
+      {
+        "work": "5",
+        "role": "Gibbs law",
+        "version": "journal",
+        "locator": "§1.1, p. 703, and §1.2, p. 705",
+        "scope": "For simple symmetric walk the common reference probability cancels in the Gibbs law. The library allows general increment laws and normalizes either endpoint condition separately, requiring a positive finite mass for the condition used.",
+        "version_note": "Both versions omit the starting site from the energy.",
+        "earlier_version": "arXiv 1806.04220v2",
+        "earlier_locator": "§1.1, p. 1, and §1.2, p. 3",
+        "earlier_url": "https://arxiv.org/pdf/1806.04220v2",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "6",
+        "role": "Choice of path weights",
+        "version": "journal",
+        "locator": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092",
+        "scope": "Normalizing the active path weights in the paper gives a free endpoint law. For a bridge the library needs a positive finite sum over paths to the chosen endpoint. The free endpoint sum need not be finite.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 1812.03911v3",
+        "earlier_locator": "(1.21)–(1.22), p. 6, and (2.1), p. 7",
+        "earlier_url": "https://arxiv.org/pdf/1812.03911v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Select a free or fixed endpoint. For probabilities and reweighting assume the selected total mass is positive and finite and the site is at an arrival time. Normalize the weights for the chosen endpoint condition. The selected partition function must be positive and finite. For a bridge this imposes no extra finiteness assumption on the free endpoint sum.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.polymerMeasureWithTerminalCondition.html",
+    "json": "../maps/DirectedPolymer.polymerMeasureWithTerminalCondition.json",
+    "md": "../maps/DirectedPolymer.polymerMeasureWithTerminalCondition.md"
+  },
+  "number": "1.23",
+  "reference": "Definition 1.23",
+  "topic_number": 1,
+  "ordinal": 23,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.polymerMeasureWithTerminalCondition.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.polymerMeasureWithTerminalCondition",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "1.23",
+    "title": "Polymer law with a terminal condition",
+    "reference": "Definition 1.23",
+    "citation": "[DP, Definition 1.23]",
+    "citation_latex": "\\cite[Definition~1.23]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "6",
+      "key": "CSZ20",
+      "heading": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092",
+      "page": "bibliography.html#CSZ20-sa"
+    },
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "§1.1, p. 703, and §1.2, p. 705",
+      "page": "bibliography.html#Cha19-sa"
+    }
+  ]
+}

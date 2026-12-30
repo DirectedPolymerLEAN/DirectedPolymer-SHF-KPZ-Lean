@@ -200,5 +200,19 @@
     "relationship": "Birkner, Lemma 1, replaces weights. Junk and Lacoin, Lemma 3.3, replace the disorder along a sampled path. The library first retains the sampled path in the joint law and then integrates it out.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Lemma 1",
+      "page": "bibliography.html#Bir04-r2"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Lemma 3.3",
+      "page": "bibliography.html#JL26a-r4"
+    }
+  ]
 }

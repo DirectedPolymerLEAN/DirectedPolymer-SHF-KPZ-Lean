@@ -256,5 +256,25 @@
     "relationship": "The intermediate endpoint decomposition isolates the endpoint masses. For a power strictly between zero and one, subadditivity of that power and independence of successive time blocks yield the fractional moment criterion. This step is separate from the concentration estimate.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§2.1, Lemma 2.2, (2.2)–(2.3), pp. 9–10",
+      "page": "bibliography.html#Bat18-sg"
+    },
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "Proof of Theorem 3.3, equation (3.4)",
+      "page": "bibliography.html#CV06-r2"
+    },
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "§6, (6.1)–(6.3), pp. 3119–3120",
+      "page": "bibliography.html#LW09-sa"
+    }
+  ]
 }

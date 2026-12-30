@@ -250,5 +250,25 @@
     "authors": "Comets, Shiga and Yoshida (2003)",
     "comparison": "With the duration as normalizing sequence the cited comparison concerns predictive overlap. Identifying the limit with normalized free energy and comparing successive endpoint laws gives the criterion for weighted endpoint overlaps as well. The positive lower limit concerns averages in time.",
     "bibliography": "citations/theorem-14.3.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+      "page": "bibliography.html#CH02-sd"
+    },
+    {
+      "work": "21",
+      "key": "Com07",
+      "heading": "Corollary 6.3",
+      "page": "bibliography.html#Com07-r3"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Corollary 2.2",
+      "page": "bibliography.html#CSY03-r3"
+    }
+  ]
 }

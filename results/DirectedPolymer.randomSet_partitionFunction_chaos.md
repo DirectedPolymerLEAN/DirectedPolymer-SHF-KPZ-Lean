@@ -100,6 +100,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 18.17 in the bibliography](../bibliography.html?q=18.17)
+
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · §2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7) (CSZ17a)](../bibliography.html#CSZ17a-sb)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Equations (3.15), (A.9) and (A.11) (CSZ19b)](../bibliography.html#CSZ19b-r1)
+
 Averaging the expansion over the set law gives inclusion probabilities. Squaring each coefficient counts subsets common to two independent sets. This count also works when the variance is zero. The planar polymer calculation is one example.
 
 **Comparison** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Polynomial chaos and scaling limits of disordered systems](https://doi.org/10.4171/jems/660) · [Journal of the European Mathematical Society 19(1) (2017), 1–65](https://doi.org/10.4171/jems/660) · [Article text](https://ems.press/content/serial-article-files/32169)

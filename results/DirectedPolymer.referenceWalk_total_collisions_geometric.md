@@ -82,6 +82,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 1.48 in the bibliography](../bibliography.html?q=1.48)
+
+- [Matthias Birkner · Proposition 1 and following paragraph, p. 23, and (4)–(5) (Bir04)](../bibliography.html#Bir04-sa)
+- [Francis Comets, Quansheng Liu · §1.2, (4)–(5), (8) and (10), pp. 314–315 (CL17)](../bibliography.html#CL17-sa)
+
 The geometric series comes from successive returns to the common site of the difference walk. Comets and Liu count the meeting at the initial time. Birkner’s conditional comparison has a different conditioning law.
 
 **Comparison** · Matthias Birkner · [A Condition for Weak Disorder for Directed Polymers in Random Environment](https://doi.org/10.1214/ecp.v9-1104) · [Electronic Communications in Probability 9 (2004), 22–25](https://doi.org/10.1214/ecp.v9-1104) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=2)

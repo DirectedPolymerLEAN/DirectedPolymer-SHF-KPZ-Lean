@@ -98,6 +98,11 @@ For the uniform cutoff in the sum over distant cells we use~\cite[Theorem~2.32]{
 
 ## Mathematical sources
 
+[Find Theorem 2.32 in the bibliography](../bibliography.html?q=2.32)
+
+- [Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon · Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281 (HRMS20)](../bibliography.html#HRMS20-sb)
+- [Hubert Lacoin · (3.14), p. 480, and (4.23), p. 486 (Lac10)](../bibliography.html#Lac10-sb)
+
 Taking the supremum before summation requires a bound uniform over the starting cell. The tail comparison gives a cutoff independent of the side length and duration.
 
 **Input to the summable tail estimate** · Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon · [Time-uniform Chernoff bounds via nonnegative supermartingales](https://doi.org/10.1214/18-ps321) · [Probability Surveys 17 (2020), 257–317](https://doi.org/10.1214/18-ps321) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf) · [arXiv 1808.03204v9](https://arxiv.org/pdf/1808.03204v9)

@@ -86,6 +86,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 3.17 in the bibliography](../bibliography.html?q=3.17)
+
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (1.6)–(1.7) and the following paragraph, p. 707 (CSY03)](../bibliography.html#CSY03-sd)
+- [Francis Comets, Nobuo Yoshida · §§ 1–2 (CY06)](../bibliography.html#r-model)
+
 The phase conventions are classical. Shifting both the field and the start identifies partition functions path by path. Invariance in distribution then uses identical independent coordinates.
 
 **Disorder phases** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)

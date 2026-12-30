@@ -170,5 +170,13 @@
       "reading": "The paper credits Junk’s Corollary 1 for the comparison. Condition on the omitted increment, translate later layers and apply Jensen’s inequality. The library allows general increments and integrable disorder at an admissible inverse temperature.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma 3.3 and Remark 3.4",
+      "page": "bibliography.html#PO-Lemma-3-3-and-Remark-3-4"
+    }
+  ]
 }

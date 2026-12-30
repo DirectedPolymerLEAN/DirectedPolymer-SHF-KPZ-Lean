@@ -202,5 +202,19 @@
       "reading": "The library bounds the supremum over permitted target paths for a countable path law. The paper’s simultaneous choice of a family of favorite paths in Section 5 involves a different requirement.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "Proposition 1.4",
+      "page": "bibliography.html#Cha19-r1"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.11) and (2.2), pp. 3 and 7",
+      "page": "bibliography.html#ms-ref-6-9"
+    }
+  ]
 }

@@ -96,6 +96,11 @@ We use the event estimate for a general mean-one density~\cite[Theorem~7.20]{Dir
 
 ## Mathematical sources
 
+[Find Theorem 7.20 in the bibliography](../bibliography.html?q=7.20)
+
+- [Matthias Birkner · Lemma 1, p. 24 (Bir04)](../bibliography.html#Bir04-sd)
+- [Stefan Junk, Hubert Lacoin · Lemma 3.2 (JL26a)](../bibliography.html#JL26a-r3)
+
 Junk and Lacoin, Lemma 3.2, split the integral over an event and its complement. The same Hölder and Jensen argument works for a general density of mean one. The polymer version takes the partition function as density.
 
 **Proof method** · Matthias Birkner · [A Condition for Weak Disorder for Directed Polymers in Random Environment](https://doi.org/10.1214/ecp.v9-1104) · [Electronic Communications in Probability 9 (2004), 22–25](https://doi.org/10.1214/ecp.v9-1104) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3)
@@ -108,7 +113,7 @@ The path replacement gives the law of the biased field. Conditional independence
 
 §3.2, definition of the size-biased law and Lemma 3.2, p. 96
 
-The density is the normalized partition function. The authors trace the event estimate to earlier work in the proof of Lemma 3.2.
+Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 7.20 treats a general mean-one density. Theorem 7.21 takes this density to be the normalized partition function.
 
 ## Other comparisons for the topic
 

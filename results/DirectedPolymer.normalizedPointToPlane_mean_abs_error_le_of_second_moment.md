@@ -108,6 +108,11 @@ For a bound on the mean absolute error under the ordinary strict second-moment c
 
 ## Mathematical sources
 
+[Find Theorem 17.36 in the bibliography](../bibliography.html?q=17.36)
+
+- [Francis Comets, Quansheng Liu · §2.1, Proposition 2.1, (17)–(19), p. 317 (CL17)](../bibliography.html#CL17-sh)
+- [Frank Spitzer · Chapter II, §7, P5 and P6, pp. 70–73, especially P6 (3)–(4) and footnote 3 on p. 72 (Spi76)](../bibliography.html#Spi76-sa)
+
 The rate here uses the strict second-moment condition. In the simple walk comparison, Proposition 2.1 of Comets and Liu assumes a stronger bound on the second cumulant difference. The proof here uses a collision estimate in the affine dimension of the step support.
 
 **Rate comparison** · Francis Comets, Quansheng Liu · [Rate of convergence for polymers in a weak disorder](https://doi.org/10.1016/j.jmaa.2017.05.043) · [Journal of Mathematical Analysis and Applications 455(1) (2017), 312–335](https://doi.org/10.1016/j.jmaa.2017.05.043) · [Article text](https://www.sciencedirect.com/science/article/pii/S0022247X17305036) · [arXiv 1605.05108v2](https://arxiv.org/pdf/1605.05108v2)

@@ -184,5 +184,25 @@
     "citation": "[DP, Definition 5.11]",
     "citation_latex": "\\cite[Definition~5.11]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "6",
+      "key": "CSZ20",
+      "heading": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+      "page": "bibliography.html#CSZ20-sb"
+    },
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "§2, p. 711, before (2.2), and proof of Lemma 2.5, pp. 711–712",
+      "page": "bibliography.html#Cha19-se"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.11) and (2.1), pp. 3 and 7",
+      "page": "bibliography.html#ms-ref-5-11"
+    }
+  ]
 }

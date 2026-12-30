@@ -187,5 +187,13 @@
     "relationship": "The same dimension-independent bound applies at the terminal time alone.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "14",
+      "key": "Dur19",
+      "heading": "Theorem 2.5.5",
+      "page": "bibliography.html#Dur19-r1"
+    }
+  ]
 }

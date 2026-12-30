@@ -107,6 +107,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 14.14 in the bibliography](../bibliography.html?q=14.14)
+
+- [Path Overlap submission · Lemma 3.3 and Remark 3.4 (MS)](../bibliography.html#PO-Lemma-3-3-and-Remark-3-4)
+
 Compare the layer-removal argument in the Path Overlap manuscript. The estimate for the logarithm is used before averaging over layers. Overlap at a shorter horizon uses its own normalization.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, (3.15)–(3.17), pp. 13–14. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.

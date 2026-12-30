@@ -101,13 +101,18 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.14 in the bibliography](../bibliography.html?q=15.14)
+
+- [Erik Bates, Sourav Chatterjee · Corollary 3.10, (3.13), p. 2772, proof pp. 2772–2773 (BC20)](../bibliography.html#BC20-sa)
+- [Philippe Carmona, Yueyun Hu · Lemma 7.1 and proof, pp. 454–455 (CH02)](../bibliography.html#CH02-sf)
+
 Carmona and Hu give the finite-volume derivative calculation for Gaussian disorder. Account for the variance of the Gaussian disorder and subtraction of the annealed term. Convergence of the mean overlap uses differentiability of the limit at the specified nonzero parameter.
 
 **Comparison** · Philippe Carmona, Yueyun Hu · [On the partition function of a directed polymer in a Gaussian random environment](https://doi.org/10.1007/s004400200213) · [Probability Theory and Related Fields 124(3) (2002), 431–457](https://doi.org/10.1007/s004400200213) · [Article text](https://link.springer.com/content/pdf/10.1007/s004400200213.pdf)
 
-Lemma 7.1, p. 454
+§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)
 
-The disorder in this comparison is Gaussian.
+Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.
 
 **Comparison** · Erik Bates, Sourav Chatterjee · [Localization in Gaussian disordered systems at low temperature](https://doi.org/10.1214/20-aop1436) · [The Annals of Probability 48(6) (2020), 2755–2806](https://doi.org/10.1214/20-aop1436) · [Article text](https://par.nsf.gov/servlets/purl/10223283#page=18) · [arXiv 1906.05502v4](https://arxiv.org/pdf/1906.05502v4)
 
@@ -119,7 +124,7 @@ This is a limiting identity. For the finite derivative compare Carmona and Hu. I
 
 These references concern the topic. See the comparison above for this theorem.
 
-**Carmona and Hu · Bates and Chatterjee**. Free energy and overlap for Gaussian disorder. Carmona and Hu (2002), Lemma 7.1, p. 454 · Bates and Chatterjee, journal, Corollary 3.10, (3.13), p. 2772. Comparison of derivative identities for Gaussian disorder. Carmona and Hu keep the terminal time fixed and count meetings at all positive times through that horizon. For simple symmetric walk, standard Gaussian disorder and positive inverse temperature, subtract the derivative of the annealed term from their formula to obtain the normalized derivative. The more general model, integration and the limit at differentiability points require further arguments.
+**Carmona and Hu · Bates and Chatterjee**. Free energy and overlap for Gaussian disorder. Carmona and Hu (2002), §7, Lemma 7.1 and proof, pp. 454–455, especially (7.1) · Bates and Chatterjee, journal, Corollary 3.10, (3.13), p. 2772. Comparison of derivative identities for Gaussian disorder. Carmona and Hu keep the terminal time fixed and count meetings at all positive times through that horizon. For simple symmetric walk, standard Gaussian disorder and positive inverse temperature, subtract the derivative of the annealed term from their formula to obtain the normalized derivative. The more general model, integration and the limit at differentiability points require further arguments.
 
 - Philippe Carmona, Yueyun Hu · [On the partition function of a directed polymer in a Gaussian random environment](https://doi.org/10.1007/s004400200213) · [Probability Theory and Related Fields 124(3) (2002), 431–457](https://doi.org/10.1007/s004400200213) · [Article text](https://link.springer.com/content/pdf/10.1007/s004400200213.pdf) · [Passage](https://link.springer.com/article/10.1007/s004400200213)
 

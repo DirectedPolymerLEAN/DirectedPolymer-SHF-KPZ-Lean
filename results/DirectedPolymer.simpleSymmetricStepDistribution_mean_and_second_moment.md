@@ -82,6 +82,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.25 in the bibliography](../bibliography.html?q=2.25)
+
+- [Rick Durrett · §2.5, Theorem 2.5.5 and proof, p. 84, PDF p. 92 (Dur19)](../bibliography.html#Dur19-sa)
+
 Symmetry and unit step length give the input to the simple symmetric walk estimates.
 
 **Context for the later application** · Rick Durrett · [Probability: Theory and Examples](https://doi.org/10.1017/9781108591034) · [Cambridge University Press, 5th edition (2019)](https://doi.org/10.1017/9781108591034) · [Passage checked in Author copy, version 5, 11 January 2019](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)

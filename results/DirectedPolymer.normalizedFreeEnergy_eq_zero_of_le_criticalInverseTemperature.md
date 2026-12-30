@@ -126,6 +126,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 5.2 in the bibliography](../bibliography.html?q=5.2)
+
+- [Erik Bates · Proposition 2.4 and Remark 2.5 (Bat18)](../bibliography.html#Bat18-r3)
+- [Francis Comets, Nobuo Yoshida · Theorem 3.2 (CY06)](../bibliography.html#thm-3-2)
+- [Path Overlap submission · Equations (1.7)–(1.9), p. 3, and Remark A.2, p. 30 (MS)](../bibliography.html#ms-ref-5-2)
+
 Use convexity for the unnormalized free energy. Subtract the one-site log moment only after making the convex comparison. Passing to an endpoint requires admissibility there.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (1.7)–(1.9), p. 3, and Remark A.2, p. 30. Weak disorder gives zero normalized free energy below the critical point. Continuity gives the same equality at a finite admissible positive endpoint. Deciding weak disorder there takes a further argument.

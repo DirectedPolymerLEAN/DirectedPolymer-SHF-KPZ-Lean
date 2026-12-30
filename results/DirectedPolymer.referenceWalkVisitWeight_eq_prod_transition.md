@@ -86,6 +86,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 18.21 in the bibliography](../bibliography.html?q=18.21)
+
+- [Tom Alberts, Konstantin Khanin, Jeremy Quastel · Equations (4)–(6) and the proof of Proposition 5.4 (AKQ14)](../bibliography.html#AKQ14-r1)
+- [Francesco Caravenna, Francesca Cottini, Maurizia Rossi · (2.2), p. 2609, (3.1)–(3.4), p. 2612, and Remark 3.1, p. 2613 (CCR25)](../bibliography.html#CCR25-sc)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · §7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47 (CSZ17a)](../bibliography.html#CSZ17a-sc)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Definition 2.1 and equations (4.1)–(4.2) (CSZ17b)](../bibliography.html#CSZ17b-r1)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Section 3.3, equations (3.15) and (3.19) (CSZ23)](../bibliography.html#CSZ23-r1)
+
 Alberts, Khanin and Quastel expand a modified product over arrival times. Their proof of Proposition 5.4 explains how to use the centered exponential weight. Section 7 of Polynomial chaos and scaling limits of disordered systems treats a conditioned endpoint.
 
 **Free endpoint expansion** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Universality in marginally relevant disordered systems](https://doi.org/10.1214/17-aap1276) · [The Annals of Applied Probability 27(5) (2017), 3050–3112](https://doi.org/10.1214/17-aap1276) · Published text · [arXiv 1510.06287v3](https://arxiv.org/pdf/1510.06287v3)

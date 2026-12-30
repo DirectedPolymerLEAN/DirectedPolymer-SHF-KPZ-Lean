@@ -68,6 +68,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 1.22 in the bibliography](../bibliography.html?q=1.22)
+
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · (1.21)–(1.22), p. 1091, and (2.1), p. 1092 (CSZ20)](../bibliography.html#CSZ20-sa)
+- [Sourav Chatterjee · §1.1, p. 703, and §1.2, p. 705 (Cha19)](../bibliography.html#Cha19-sa)
+
 The comparison with polymer localization concerns the Gibbs law. The identities for a change at one site follow by splitting the sum into paths that visit that site and paths that do not. They allow the terminal condition displayed here.
 
 **Gibbs law** · Sourav Chatterjee · [Proof of the Path Localization Conjecture for Directed Polymers](https://doi.org/10.1007/s00220-019-03533-1) · [Communications in Mathematical Physics 370(2) (2019), 703–717](https://doi.org/10.1007/s00220-019-03533-1) · Published text · [arXiv 1806.04220v2](https://arxiv.org/pdf/1806.04220v2)

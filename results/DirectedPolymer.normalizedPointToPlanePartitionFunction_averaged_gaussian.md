@@ -101,6 +101,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.13 in the bibliography](../bibliography.html?q=15.13)
+
+- [Quentin Berger and coauthors · (2.4)–(2.5), Lemma 3.2 and §§3.3–3.4 (BCC+26)](../bibliography.html#BCC+26-se)
+- [Ziyang Liu, Zuodi Xie · Lemma 3.1 (LX26)](../bibliography.html#LX26-r5)
+
 Liu and Xie consider finite sums with positive coefficients. The library also allows a countable average over starting sites, with the endpoint free. Finiteness of the first and second moments follows from the Gaussian model. No additional moment hypothesis on this average is needed.
 
 **Comparison** · Ziyang Liu, Zuodi Xie · [Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC](https://arxiv.org/pdf/2609.12820v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2609.12820v1](https://arxiv.org/pdf/2609.12820v1) · [Version 2](https://arxiv.org/pdf/2609.12820v2)

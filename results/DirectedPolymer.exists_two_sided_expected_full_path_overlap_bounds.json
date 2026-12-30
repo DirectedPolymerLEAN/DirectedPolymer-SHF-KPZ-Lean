@@ -106,15 +106,15 @@
     "questions": {
       "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
     },
-    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Theorem 1.2(2), (1.13), p. 5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Assumption (1.6), p. 3, and Theorem 1.2(2), (1.13), pp. 4–5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
     "submission_comparison": {
       "title": "Full-path overlap for directed polymers in strong disorder",
       "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
       "edition": "Submission copy checked on 29 December 2026",
       "checked_on": "2026-12-29",
-      "locator": "Theorem 1.2(2), (1.13), p. 5",
+      "locator": "Assumption (1.6), p. 3, and Theorem 1.2(2), (1.13), pp. 4–5",
       "relationship": "Additional library estimate",
-      "reading": "The paper proves that the mean overlap tends to zero. In the strict second-moment regime the library bounds the mean above and below by positive constants divided by the duration, assuming also integrability of the negative part of the logarithm of a normalized site weight.",
+      "reading": "The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. For Theorem 13.3 let G be the expected number of positive-time meetings of two independent reference walks started together. Let σ(β)² be the variance of a normalized site weight. Assume that G is finite, σ(β)² G < 1 and the negative part of the logarithm of a normalized site weight is integrable. For a fixed model and admissible inverse temperature, the expected full-path overlap lies between two positive constants times 1/N, uniformly over durations N ≥ 1.",
       "posted_version": null
     }
   },
@@ -159,7 +159,7 @@
     "categories": [
       "manuscript"
     ],
-    "summary": "The paper proves that the mean overlap tends to zero. In the strict second-moment regime the library bounds the mean above and below by positive constants divided by the duration, assuming also integrability of the negative part of the logarithm of a normalized site weight.",
+    "summary": "The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. For Theorem 13.3 let G be the expected number of positive-time meetings of two independent reference walks started together. Let σ(β)² be the variance of a normalized site weight. Assume that G is finite, σ(β)² G < 1 and the negative part of the logarithm of a normalized site weight is integrable. For a fixed model and admissible inverse temperature, the expected full-path overlap lies between two positive constants times 1/N, uniformly over durations N ≥ 1.",
     "status": "open",
     "questions": {
       "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
@@ -168,16 +168,24 @@
     "relationship": "The comparison is with the accompanying Path Overlap manuscript. A stopping and restart estimate controls logarithmic loss without requiring a separate negative moment. The two-sided bounds use the stated assumptions on the walk and weights.",
     "featured": false,
     "search_filters": [],
-    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Theorem 1.2(2), (1.13), p. 5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+    "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Assumption (1.6), p. 3, and Theorem 1.2(2), (1.13), pp. 4–5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
     "submission_comparison": {
       "title": "Full-path overlap for directed polymers in strong disorder",
       "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
       "edition": "Submission copy checked on 29 December 2026",
       "checked_on": "2026-12-29",
-      "locator": "Theorem 1.2(2), (1.13), p. 5",
+      "locator": "Assumption (1.6), p. 3, and Theorem 1.2(2), (1.13), pp. 4–5",
       "relationship": "Additional library estimate",
-      "reading": "The paper proves that the mean overlap tends to zero. In the strict second-moment regime the library bounds the mean above and below by positive constants divided by the duration, assuming also integrability of the negative part of the logarithm of a normalized site weight.",
+      "reading": "The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. For Theorem 13.3 let G be the expected number of positive-time meetings of two independent reference walks started together. Let σ(β)² be the variance of a normalized site weight. Assume that G is finite, σ(β)² G < 1 and the negative part of the logarithm of a normalized site weight is integrable. For a fixed model and admissible inverse temperature, the expected full-path overlap lies between two positive constants times 1/N, uniformly over durations N ≥ 1.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Theorem 1.2(2)",
+      "page": "bibliography.html#PO-Theorem-1-2-2-"
+    }
+  ]
 }

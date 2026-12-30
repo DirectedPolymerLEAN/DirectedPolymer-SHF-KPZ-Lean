@@ -95,6 +95,10 @@ We use the comparison with a supremum over the support of a countable path law~\
 
 ## Mathematical sources
 
+[Find Theorem 6.11 in the bibliography](../bibliography.html?q=6.11)
+
+- [Sourav Chatterjee · Proposition 1.4 (Cha19)](../bibliography.html#Cha19-r1)
+
 Chatterjee compares overlap with the best deterministic target. Here the path law can be countable and the observation times form the specified finite family. Taking a supremum requires no prior existence of a maximizer.
 
 **Deterministic overlap comparison** · Sourav Chatterjee · [Proof of the Path Localization Conjecture for Directed Polymers](https://doi.org/10.1007/s00220-019-03533-1) · [Communications in Mathematical Physics 370(2) (2019), 703–717](https://doi.org/10.1007/s00220-019-03533-1) · Published text · [arXiv 1806.04220v2](https://arxiv.org/pdf/1806.04220v2)

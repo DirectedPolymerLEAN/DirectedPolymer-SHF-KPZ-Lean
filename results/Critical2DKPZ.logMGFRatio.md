@@ -77,6 +77,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 8.1 in the bibliography](../bibliography.html?q=8.1)
+
+- [Quentin Berger and coauthors · Equation (3.1) (BCC+26)](../bibliography.html#BCC+26-r1)
+- [Wei-Kuo Chen · Theorem 1 (Che26)](../bibliography.html#Che26-r1)
+
 This definition records how the logarithm of an exponential moment is divided by the parameter, including its value at zero. Convexity of that function needs further hypotheses.
 
 **Convention** · Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras · [The Critical 2D KPZ Process](https://arxiv.org/pdf/2610.31614v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2610.31614v1](https://arxiv.org/pdf/2610.31614v1)

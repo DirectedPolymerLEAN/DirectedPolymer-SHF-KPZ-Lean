@@ -200,5 +200,19 @@
     "relationship": "The positive renewal count here agrees with (4.17) of Birkner and Sun. Their appendix includes time zero, multiplying the transform by exp(−a) for penalty a. This factor tends to one for the decreasing penalties of Proposition A.1.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "Proposition A.1, equations (A.1)–(A.3)",
+      "page": "bibliography.html#BS10-r3"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "Section 4.1, equation (13)",
+      "page": "bibliography.html#Lal-r1"
+    }
+  ]
 }

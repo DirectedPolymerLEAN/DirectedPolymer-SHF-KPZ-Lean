@@ -241,5 +241,25 @@
     "relationship": "Pathwise Jensen gives the lower bound on the expected logarithm and the mean-one property gives the upper bound. The library assumes integrability directly and treats all starting sites and durations.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "Lemma 2.2 and its proof",
+      "page": "bibliography.html#Bat18-r2"
+    },
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "§6, (6.1)–(6.3), pp. 3119–3120",
+      "page": "bibliography.html#LW09-sa"
+    }
+  ]
 }

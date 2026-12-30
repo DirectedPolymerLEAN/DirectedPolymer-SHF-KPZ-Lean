@@ -130,7 +130,7 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "§3.2, definition of the size-biased law and Lemma 3.2, p. 96",
-        "scope": "The density is the normalized partition function. The authors trace the event estimate to earlier work in the proof of Lemma 3.2.",
+        "scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 7.20 treats a general mean-one density. Theorem 7.21 takes this density to be the normalized partition function.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
@@ -176,7 +176,7 @@
     "published_url": "https://doi.org/10.2140/om.2026.3.89",
     "title": "Different setting",
     "comparison": "Junk and Lacoin apply the event bound to the normalized partition function. Splitting the integral over the event and its complement works for any nonnegative density of mean one. Theorem 7.21 specializes this inequality to the polymer.",
-    "source_scope": "The density is the normalized partition function. The authors trace the event estimate to earlier work in the proof of Lemma 3.2.",
+    "source_scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 7.20 treats a general mean-one density. Theorem 7.21 takes this density to be the normalized partition function.",
     "scope": "This comparison concerns the specified passage. It establishes no priority claim."
   },
   "comparison_review": {
@@ -211,7 +211,7 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "§3.2, definition of the size-biased law and Lemma 3.2, p. 96",
-        "scope": "The density is the normalized partition function. The authors trace the event estimate to earlier work in the proof of Lemma 3.2.",
+        "scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 7.20 treats a general mean-one density. Theorem 7.21 takes this density to be the normalized partition function.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
@@ -223,5 +223,19 @@
     "authors": "Junk and Lacoin (2026)",
     "comparison": "Junk and Lacoin apply the event bound to the normalized partition function. Splitting the integral over the event and its complement works for any nonnegative density of mean one. Theorem 7.21 specializes this inequality to the polymer.",
     "bibliography": "citations/theorem-7.20.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Lemma 1, p. 24",
+      "page": "bibliography.html#Bir04-sd"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Lemma 3.2",
+      "page": "bibliography.html#JL26a-r3"
+    }
+  ]
 }

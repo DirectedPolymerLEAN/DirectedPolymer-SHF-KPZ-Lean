@@ -98,6 +98,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 19.29 in the bibliography](../bibliography.html?q=19.29)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3 (JL26a)](../bibliography.html#JL26a-sk)
+- [Path Overlap submission · Proof of Proposition 1.1, argument following (A.7), p. 30 (MS)](../bibliography.html#ms-ref-19-29)
+
 Junk and Lacoin assume exponential moments at all real parameters in (2) and use nonnegative inverse temperatures. Theorem 2.1 and Remark 2.2 separate threshold equality from weak disorder at criticality under a strict gap. Here the implication concerns a fixed admissible parameter of either sign.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, argument following (A.7), p. 30.

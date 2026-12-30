@@ -91,6 +91,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 5.22 in the bibliography](../bibliography.html?q=5.22)
+
+- [Erik Bates · Lemma 2.2 and its proof (Bat18)](../bibliography.html#Bat18-r2)
+- [Francis Comets, Vincent Vargas · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 (CV06)](../bibliography.html#CV06-sa)
+- [Quansheng Liu, Frédérique Watbled · §6, (6.1)–(6.3), pp. 3119–3120 (LW09)](../bibliography.html#LW09-sa)
+
 Pathwise Jensen gives the lower bound on the expected logarithm and the mean-one property gives the upper bound. The library assumes integrability directly and treats all starting sites and durations.
 
 **Log integrability** · Erik Bates · [Localization of directed polymers with general reference walk](https://doi.org/10.1214/18-ejp158) · [Electronic Journal of Probability 23 (2018), paper 30, 1–45](https://doi.org/10.1214/18-ejp158) · Published text · [arXiv 1708.03713v4](https://arxiv.org/pdf/1708.03713v4)

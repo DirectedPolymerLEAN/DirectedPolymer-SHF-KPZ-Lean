@@ -88,6 +88,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 19.19 in the bibliography](../bibliography.html?q=19.19)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3 (JL26a)](../bibliography.html#JL26a-sk)
+- [Path Overlap submission · Proof of Proposition 1.1, between (A.6) and (A.7), p. 29 (MS)](../bibliography.html#ms-ref-19-19)
+
 Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, between (A.6) and (A.7), p. 29.

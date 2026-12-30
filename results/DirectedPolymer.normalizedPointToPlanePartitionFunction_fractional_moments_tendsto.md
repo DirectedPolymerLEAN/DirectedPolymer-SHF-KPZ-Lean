@@ -90,6 +90,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 3.24 in the bibliography](../bibliography.html?q=3.24)
+
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (1.6)–(1.7) and the following paragraph, p. 707 (CSY03)](../bibliography.html#CSY03-sd)
+- [Francis Comets, Nobuo Yoshida · Equation (3.1) (CY06)](../bibliography.html#fraction)
+
 These are consequences of nonnegative martingale convergence and the separate disorder dichotomy. Uniform integrability is needed to retain the first moment. Fractional powers can have better integrability than the martingale itself.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

@@ -224,5 +224,25 @@
       "reading": "The library obtains summability by taking the increasing limit of the finite partial sums. The paper refers to earlier work for the boundary argument.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+      "page": "bibliography.html#BS10-sc"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "page": "bibliography.html#Lal-sa"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
+      "page": "bibliography.html#ms-ref-9-30"
+    }
+  ]
 }

@@ -102,6 +102,11 @@ We use the exponential bound for the centered log partition function in~\cite[Th
 
 ## Mathematical sources
 
+[Find Theorem 4.24 in the bibliography](../bibliography.html?q=4.24)
+
+- [Quansheng Liu, Frédérique Watbled · Theorem 6.1 and Lemma 6.4 (LW09)](../bibliography.html#LW09-r2)
+- [Frédérique Watbled · Theorem 1.2, equations (1.15)–(1.16) (Wat12)](../bibliography.html#Wat12-r1)
+
 Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.
 
 **Concentration method** · Quansheng Liu, Frédérique Watbled · [Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment](https://doi.org/10.1016/j.spa.2009.05.001) · [Stochastic Processes and their Applications 119(10) (2009), 3101–3132](https://doi.org/10.1016/j.spa.2009.05.001) · Published text · [arXiv 0812.1719v1](https://arxiv.org/pdf/0812.1719v1)
@@ -112,9 +117,9 @@ The paper treats a simple walk with a finite exponential moment in both directio
 
 **Comparison** · Frédérique Watbled · [Concentration inequalities for disordered models](https://alea.impa.br/articles/v9/09-06.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 9 (2012), 129–140](https://alea.impa.br/articles/v9/09-06.pdf) · Published text
 
-Theorem 2.1, p. 134
+Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136
 
-The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately.
+For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library takes terminal weight one and assumes a finite negative moment of the normalized site weight.
 
 ## Other comparisons for the topic
 

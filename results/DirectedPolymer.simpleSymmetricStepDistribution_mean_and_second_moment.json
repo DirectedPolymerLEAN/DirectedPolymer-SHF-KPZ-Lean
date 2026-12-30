@@ -188,5 +188,13 @@
     "relationship": "Symmetry and unit step length give the input to the simple symmetric walk estimates.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "14",
+      "key": "Dur19",
+      "heading": "§2.5, Theorem 2.5.5 and proof, p. 84, PDF p. 92",
+      "page": "bibliography.html#Dur19-sa"
+    }
+  ]
 }

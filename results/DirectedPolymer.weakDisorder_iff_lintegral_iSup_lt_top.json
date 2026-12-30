@@ -236,5 +236,19 @@
     "authors": "Junk (2022)",
     "comparison": "Junk derives integrability of the all-time maximum from weak disorder. For the reverse direction the maximum dominates the martingale. Uniform integrability preserves the mean and yields weak disorder. The equivalence here permits arbitrary lattice increments.",
     "bibliography": "citations/theorem-11.16.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "Theorem 1.1(i)",
+      "page": "bibliography.html#Jun22-r1"
+    },
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+      "page": "bibliography.html#Lac26-sb"
+    }
+  ]
 }

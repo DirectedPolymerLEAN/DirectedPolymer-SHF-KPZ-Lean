@@ -87,6 +87,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 12.7 in the bibliography](../bibliography.html?q=12.7)
+
+- [Stefan Junk · Theorem 2.1, condition (8) and the stopping argument (Jun22)](../bibliography.html#Jun22-r4)
+- [Stefan Junk, Hubert Lacoin · §2.3, definition before (2.11), p. 5 (JL25)](../bibliography.html#JL25-sc)
+
 A crossing includes equality at a positive time. Its value can exceed the level. If the process never crosses, the time is infinite and the recorded value is zero.
 
 **First upward crossing** · Stefan Junk, Hubert Lacoin · [The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase](https://doi.org/10.1007/s00220-025-05246-0) · [Communications in Mathematical Physics 406(3) (2025), article 48](https://doi.org/10.1007/s00220-025-05246-0) · Published text · [arXiv 2405.04335v3](https://arxiv.org/pdf/2405.04335v3)

@@ -200,5 +200,19 @@
     "relationship": "The covariance computation uses only the simple symmetric step law. The historical reference is identified through Einmahl.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "53",
+      "key": "Don51",
+      "heading": "[Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Don51-sa"
+    },
+    {
+      "work": "44",
+      "key": "Ein09",
+      "heading": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Ein09-sa"
+    }
+  ]
 }

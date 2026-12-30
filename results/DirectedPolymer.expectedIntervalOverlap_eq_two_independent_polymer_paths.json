@@ -267,5 +267,31 @@
       "reading": "Two paths are sampled independently under the same polymer law. The full interval of a polymer of length N contains N observation times, beginning at time one.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "6",
+      "key": "CSZ20",
+      "heading": "(2.1), p. 1092, (3.5)–(3.6), p. 1096, and proof of Lemma 3.3, display after (3.22), p. 1098",
+      "page": "bibliography.html#CSZ20-sd"
+    },
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "Proof of Theorem 1.5, after (4.3), pp. 443–444",
+      "page": "bibliography.html#CH02-sb"
+    },
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "Definition 1.1 and (1.1), p. 704, proof of Proposition 1.4, pp. 707–708, and §2, p. 711",
+      "page": "bibliography.html#Cha19-sf"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "The display and identity in (1.11), p. 3",
+      "page": "bibliography.html#ms-ref-5-19"
+    }
+  ]
 }

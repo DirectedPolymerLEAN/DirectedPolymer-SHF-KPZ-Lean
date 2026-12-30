@@ -202,5 +202,19 @@
     "relationship": "Comets and Yoshida use smooth functions of the normalized partition function in Lemma 3.3. A cutoff requires a separate truncation argument. By almost sure convergence and bounded convergence, the expectation of the minimum of the normalized partition function and one tends to zero exactly when the martingale limit is zero almost surely.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Proposition 3.1 and Theorem 3.2",
+      "page": "bibliography.html#r-phases"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    }
+  ]
 }

@@ -1,1 +1,179 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.renewalCountLaplaceTransform","kind":"definition","title":"Laplace transform of the renewal count","group":"Counting renewals","search_terms":["renewal count","Laplace transform","initial renewal","Counting renewals","Definition 9.3","[DP, Definition 9.3]","Laplace transform of the renewal count"],"recommended_import":"DirectedPolymer.Renewal.Counts","lookup":"import DirectedPolymer.Renewal.Counts\n#check DirectedPolymer.renewalCountLaplaceTransform","statement":"Let Nₙ count renewals at positive times through n. For real a the transform is E[exp(−aNₙ)] for independent gaps of law K.","setting":["A renewal occurs at each successive sum of the positive gaps. The count at horizon n includes a renewal at n and omits the starting time."],"assumptions":"Let the gaps be independent with a common law K on the positive integers. The count excludes the initial time and includes renewals exactly at the horizon.","qualifications":["Birkner and Sun count the initial time as well. For penalty a their discrete transform is exp(−a) times this one."],"declaration":"@[expose] noncomputable def renewalCountLaplaceTransform\n    (K : PMF ℕ+) (a : ℝ) (n : ℕ) : ℝ :=\n  letI : MeasurableSpace ℕ+ := ⊤\n  ∫ r : ↥(Finset.Icc (1 : ℕ) n) → ℕ+,\n    Real.exp (-a * (renewalCount n r : ℝ))\n    ∂MeasureTheory.Measure.pi (fun _ : ↥(Finset.Icc (1 : ℕ) n) => K.toMeasure)","examples":[],"proof_idea":null,"construction":null,"comparison":"Convention","literature":[{"authors":"M. Birkner and R. Sun","work":"Annealed vs Quenched Critical Points for a Random Walk Pinning Model","location":"Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441","scope":"Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.","review":"Passage checked","references":[{"authors":"Matthias Birkner, Rongfeng Sun","title":"Annealed vs quenched critical points for a random walk pinning model","url":"https://doi.org/10.1214/09-aihp319","work_id":"20"}]},{"authors":"S. P. Lalley","work":"Renewal Theory","location":"University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6","scope":"The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.","review":"Passage checked","references":[{"authors":"S. P. Lalley","title":"Renewal Theory","url":"https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6","work_id":"22"}]}],"implementation_credit":"Earlier proofs from the Path Overlap companion were adapted for the library’s positive renewal count.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"90a9fdc1344f292112171da114fa8e9b80bf72ec5e57c71ea6654595a4a3ddc3","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Source excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"78e4e58605ccf84d842ce5443e207432120b3733d4daf44c0c18d014c54b6c7f"},"pages":{"md":"results/DirectedPolymer.renewalCountLaplaceTransform.md","html":"results/DirectedPolymer.renewalCountLaplaceTransform.html","json":"results/DirectedPolymer.renewalCountLaplaceTransform.json"},"topic":"Renewal equations and second moments","related":["DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail","DirectedPolymer.renewalCountLaplaceTransform_le_of_finite_gap_moment","DirectedPolymer.renewalCountLaplaceTransform_le_exp_add_truncated_gap_mean","DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics","DirectedPolymer.renewalCount","DirectedPolymer.renewalCount_le_horizon"],"available_imports":["DirectedPolymer.Renewal.Counts"],"defining_module":"DirectedPolymer.Renewal.RenewalCountLaplaceTransform","attribution":{"checked_on":"2026-12-26","source_file_sha256":"90a9fdc1344f292112171da114fa8e9b80bf72ec5e57c71ea6654595a4a3ddc3","relationship":"The positive renewal count here agrees with (4.17) of Birkner and Sun. Their appendix includes time zero, multiplying the transform by exp(−a) for penalty a. This factor tends to one for the decreasing penalties of Proposition A.1.","citations":[{"work":"20","role":"Convention","version":"journal","locator":"Discussion before (4.16) and (4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441","scope":"The library uses positive renewal times and states the exact finite-horizon conventions. Formula (4.17) counts positive renewals. Proposition A.1 also counts time zero.","read_url":"https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"},{"work":"22","role":"Convention","version":"other","locator":"§1, (2), p. 1, and §4.1, (13), p. 6","scope":"Lalley excludes the initial renewal in the counting process. The ordinary renewal equation gives the background for splitting at the first gap."}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Let the gaps be independent with a common law K on the positive integers. The count excludes the initial time and includes renewals exactly at the horizon. Let Nₙ count renewals at positive times through n. For real a the transform is E[exp(−aNₙ)] for independent gaps of law K.","dependency_map":{"html":"../maps/DirectedPolymer.renewalCountLaplaceTransform.html","json":"../maps/DirectedPolymer.renewalCountLaplaceTransform.json","md":"../maps/DirectedPolymer.renewalCountLaplaceTransform.md"},"number":"9.3","reference":"Definition 9.3","topic_number":9,"ordinal":3,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.renewalCountLaplaceTransform.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.renewalCountLaplaceTransform","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"9.3","title":"Laplace transform of the renewal count","reference":"Definition 9.3","citation":"[DP, Definition 9.3]","citation_latex":"\\cite[Definition~9.3]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.renewalCountLaplaceTransform",
+  "kind": "definition",
+  "title": "Laplace transform of the renewal count",
+  "group": "Counting renewals",
+  "search_terms": [
+    "renewal count",
+    "Laplace transform",
+    "initial renewal",
+    "Counting renewals",
+    "Definition 9.3",
+    "[DP, Definition 9.3]",
+    "Laplace transform of the renewal count"
+  ],
+  "recommended_import": "DirectedPolymer.Renewal.Counts",
+  "lookup": "import DirectedPolymer.Renewal.Counts\n#check DirectedPolymer.renewalCountLaplaceTransform",
+  "statement": "Let Nₙ count renewals at positive times through n. For real a the transform is E[exp(−aNₙ)] for independent gaps of law K.",
+  "setting": [
+    "A renewal occurs at each successive sum of the positive gaps. The count at horizon n includes a renewal at n and omits the starting time."
+  ],
+  "assumptions": "Let the gaps be independent with a common law K on the positive integers. The count excludes the initial time and includes renewals exactly at the horizon.",
+  "qualifications": [
+    "Birkner and Sun count the initial time as well. For penalty a their discrete transform is exp(−a) times this one."
+  ],
+  "declaration": "@[expose] noncomputable def renewalCountLaplaceTransform\n    (K : PMF ℕ+) (a : ℝ) (n : ℕ) : ℝ :=\n  letI : MeasurableSpace ℕ+ := ⊤\n  ∫ r : ↥(Finset.Icc (1 : ℕ) n) → ℕ+,\n    Real.exp (-a * (renewalCount n r : ℝ))\n    ∂MeasureTheory.Measure.pi (fun _ : ↥(Finset.Icc (1 : ℕ) n) => K.toMeasure)",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    },
+    {
+      "authors": "S. P. Lalley",
+      "work": "Renewal Theory",
+      "location": "University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "scope": "The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "S. P. Lalley",
+          "title": "Renewal Theory",
+          "url": "https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6",
+          "work_id": "22"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Earlier proofs from the Path Overlap companion were adapted for the library’s positive renewal count.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "90a9fdc1344f292112171da114fa8e9b80bf72ec5e57c71ea6654595a4a3ddc3",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "78e4e58605ccf84d842ce5443e207432120b3733d4daf44c0c18d014c54b6c7f"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.renewalCountLaplaceTransform.md",
+    "html": "results/DirectedPolymer.renewalCountLaplaceTransform.html",
+    "json": "results/DirectedPolymer.renewalCountLaplaceTransform.json"
+  },
+  "topic": "Renewal equations and second moments",
+  "related": [
+    "DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail",
+    "DirectedPolymer.renewalCountLaplaceTransform_le_of_finite_gap_moment",
+    "DirectedPolymer.renewalCountLaplaceTransform_le_exp_add_truncated_gap_mean",
+    "DirectedPolymer.tendsto_rpow_mul_renewalCountLaplaceTransform_of_gap_asymptotics",
+    "DirectedPolymer.renewalCount",
+    "DirectedPolymer.renewalCount_le_horizon"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Renewal.Counts"
+  ],
+  "defining_module": "DirectedPolymer.Renewal.RenewalCountLaplaceTransform",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "90a9fdc1344f292112171da114fa8e9b80bf72ec5e57c71ea6654595a4a3ddc3",
+    "relationship": "The positive renewal count here agrees with (4.17) of Birkner and Sun. Their appendix includes time zero, multiplying the transform by exp(−a) for penalty a. This factor tends to one for the decreasing penalties of Proposition A.1.",
+    "citations": [
+      {
+        "work": "20",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "Discussion before (4.16) and (4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+        "scope": "The library uses positive renewal times and states the exact finite-horizon conventions. Formula (4.17) counts positive renewals. Proposition A.1 also counts time zero.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      },
+      {
+        "work": "22",
+        "role": "Convention",
+        "version": "other",
+        "locator": "§1, (2), p. 1, and §4.1, (13), p. 6",
+        "scope": "Lalley excludes the initial renewal in the counting process. The ordinary renewal equation gives the background for splitting at the first gap."
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Let the gaps be independent with a common law K on the positive integers. The count excludes the initial time and includes renewals exactly at the horizon. Let Nₙ count renewals at positive times through n. For real a the transform is E[exp(−aNₙ)] for independent gaps of law K.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.renewalCountLaplaceTransform.html",
+    "json": "../maps/DirectedPolymer.renewalCountLaplaceTransform.json",
+    "md": "../maps/DirectedPolymer.renewalCountLaplaceTransform.md"
+  },
+  "number": "9.3",
+  "reference": "Definition 9.3",
+  "topic_number": 9,
+  "ordinal": 3,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.renewalCountLaplaceTransform.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.renewalCountLaplaceTransform",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "9.3",
+    "title": "Laplace transform of the renewal count",
+    "reference": "Definition 9.3",
+    "citation": "[DP, Definition 9.3]",
+    "citation_latex": "\\cite[Definition~9.3]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "Proposition A.1, equations (A.1)–(A.3)",
+      "page": "bibliography.html#BS10-r3"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "Section 4.1, equation (13)",
+      "page": "bibliography.html#Lal-r1"
+    }
+  ]
+}

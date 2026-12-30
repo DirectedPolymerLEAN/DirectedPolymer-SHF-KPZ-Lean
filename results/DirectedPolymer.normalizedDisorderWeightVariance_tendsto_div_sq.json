@@ -198,5 +198,13 @@
     "authors": "Caravenna, Cottini and Rossi (2025)",
     "comparison": "Caravenna, Cottini and Rossi obtain limit one for centered disorder of unit variance. As the positive parameter approaches zero through admissible values, the ratio here tends to the variance for square-integrable disorder. It tends to infinity if the second moment is infinite.",
     "bibliography": "citations/theorem-15.6.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "38",
+      "key": "CCR25",
+      "heading": "Equations (1.1)–(1.2), (1.7) and (3.1)–(3.2)",
+      "page": "bibliography.html#CCR25-r1"
+    }
+  ]
 }

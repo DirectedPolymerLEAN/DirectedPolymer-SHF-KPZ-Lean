@@ -285,5 +285,37 @@
       "reading": "In dimension at least three, weak disorder at and below the second-moment boundary forces the strict collision inequality under strong disorder. Equation (A.4) compares maxima.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "28",
+      "key": "BT10",
+      "heading": "Theorem 2.8 and Remark 2.11",
+      "page": "bibliography.html#BT10-r1"
+    },
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Lemma 1, p. 24",
+      "page": "bibliography.html#Bir04-sd"
+    },
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "Theorem 1.3",
+      "page": "bibliography.html#BS10-r1"
+    },
+    {
+      "work": "29",
+      "key": "JL26b",
+      "heading": "Theorem B",
+      "page": "bibliography.html#JL26b-r1"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1, p. 29, just before (A.5)",
+      "page": "bibliography.html#ms-ref-10-14"
+    }
+  ]
 }

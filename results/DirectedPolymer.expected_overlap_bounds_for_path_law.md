@@ -83,6 +83,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 6.9 in the bibliography](../bibliography.html?q=6.9)
+
+- [Sourav Chatterjee · Proposition 1.4 (Cha19)](../bibliography.html#Cha19-r1)
+- [Path Overlap submission · Equations (1.11) and (2.2), pp. 3 and 7 (MS)](../bibliography.html#ms-ref-6-9)
+
 Chatterjee compares overlap with the best deterministic target. Here the path law can be countable and the observation times form the specified finite family. Taking a supremum requires no prior existence of a maximizer.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (2.2), pp. 3 and 7. The library bounds the supremum over permitted target paths for a countable path law. The paper’s simultaneous choice of a family of favorite paths in Section 5 involves a different requirement.

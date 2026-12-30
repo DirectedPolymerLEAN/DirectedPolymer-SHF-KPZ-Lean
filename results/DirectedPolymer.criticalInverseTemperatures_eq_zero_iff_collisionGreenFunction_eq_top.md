@@ -81,13 +81,25 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 10.7 in the bibliography](../bibliography.html?q=10.7)
+
+- [Francis Comets, Nobuo Yoshida · Theorem 1.1 (CY06)](../bibliography.html#thm-1-1)
+- [Francis Comets, Nobuo Yoshida · Theorem 3.2 (CY06)](../bibliography.html#thm-3-2)
+- [Stefan Junk, Hubert Lacoin · Theorem 2.9 (JL26a)](../bibliography.html#JL26a-r2)
+
 Junk and Lacoin, Theorem 2.9, prove one implication under (9). The reverse follows from the order of the two thresholds. If no positive parameter is admissible, both thresholds are zero by definition. Equivalence with recurrence additionally needs nonconstant disorder and a positive admissible parameter.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
 
 Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109
 
-Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.
+For nonconstant disorder with a finite exponential moment at some positive parameter, Theorem 2.9 gives vanishing of the weak-disorder threshold when the second-moment threshold vanishes. The converse follows from the ordering of the two thresholds. The quantitative bound using a bounded statistic requires a separate argument.
+
+**Part of the low-dimensional argument** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · The Annals of Probability 34(5) (2006), 1746–1770
+
+Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755
+
+For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 10.7 relates the vanishing of both thresholds to divergence of the collision sum. Apply Theorems 2.13 and 10.8 for simple symmetric walk. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b).
 
 ## Other comparisons for the topic
 

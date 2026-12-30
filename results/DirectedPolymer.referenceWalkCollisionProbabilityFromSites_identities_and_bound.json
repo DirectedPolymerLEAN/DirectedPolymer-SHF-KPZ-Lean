@@ -196,5 +196,13 @@
     "relationship": "Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+      "page": "bibliography.html#CL17-se"
+    }
+  ]
 }

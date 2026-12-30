@@ -240,5 +240,19 @@
     "relationship": "A positive martingale limit has zero logarithmic growth per unit time. Combine this with the established free-energy limit to obtain the phase implication in the stated direction.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§1.1, p. 3, §2.1, Proposition 2.1, p. 9, and §2.2, Proposition 2.4, p. 11",
+      "page": "bibliography.html#Bat18-sn"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Equation (3.8) and Theorem 3.2(b)",
+      "page": "bibliography.html#r-energy"
+    }
+  ]
 }

@@ -235,5 +235,31 @@
     "relationship": "Ehrhard uses the increasing rearrangement of a convex function. The converse here starts with a law and constructs a nondecreasing convex function by a generalized inverse. The conclusion is equality in distribution.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "Definition 3.5 and Lemma 3.6",
+      "page": "bibliography.html#BCC+26-r3"
+    },
+    {
+      "work": "68",
+      "key": "Ehr83",
+      "heading": "Theorems 3.2 and 4.1",
+      "page": "bibliography.html#Ehr83-r1"
+    },
+    {
+      "work": "40",
+      "key": "FMP25",
+      "heading": "Theorem 4.3",
+      "page": "bibliography.html#FMP25-r2"
+    },
+    {
+      "work": "39",
+      "key": "LX26",
+      "heading": "Definition 2.4 and Lemma 2.5",
+      "page": "bibliography.html#LX26-r2"
+    }
+  ]
 }

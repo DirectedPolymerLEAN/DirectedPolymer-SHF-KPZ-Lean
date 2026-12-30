@@ -177,5 +177,13 @@
     "relationship": "Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "(2.1), p. 708, and (3.7)–(3.11), pp. 712–713",
+      "page": "bibliography.html#CSY03-sf"
+    }
+  ]
 }

@@ -229,5 +229,25 @@
     "relationship": "Viveros assumes an almost sure limit in the published lemma. Without that hypothesis the tail criterion under size bias for positive mean-one variables characterizes convergence to zero in probability. Here the martingale converges almost surely. Testing every positive threshold makes strict and non-strict cutoffs equivalent.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "§3.3, Lemma 3.3, p. 97",
+      "page": "bibliography.html#JL26a-sg"
+    },
+    {
+      "work": "27",
+      "key": "Lac12",
+      "heading": "Propositions 2.3 and 4.2(i)",
+      "page": "bibliography.html#Lac12-r1"
+    },
+    {
+      "work": "26",
+      "key": "Viv23",
+      "heading": "Lemma 3.1",
+      "page": "bibliography.html#Viv23-r2"
+    }
+  ]
 }

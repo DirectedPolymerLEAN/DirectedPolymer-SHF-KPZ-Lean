@@ -115,6 +115,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 5.46 in the bibliography](../bibliography.html?q=5.46)
+
+- [Francis Comets, Nobuo Yoshida · Theorem 1.1 (CY06)](../bibliography.html#thm-1-1)
+- [Francis Comets, Nobuo Yoshida · Theorem 3.2 (CY06)](../bibliography.html#thm-3-2)
+- [Stefan Junk, Hubert Lacoin · (2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94 (JL26a)](../bibliography.html#JL26a-se)
+
 Affine dimension at least three suffices for the finiteness of the positive-time meeting sum. The walk need not have a finite second moment. Constant disorder is allowed.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)

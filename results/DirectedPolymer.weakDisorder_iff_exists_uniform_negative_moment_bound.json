@@ -145,9 +145,9 @@
         "work": "58",
         "role": "Statement comparison",
         "version": "preprint",
-        "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, pp. 5–6",
-        "scope": "For simple random walk in dimension at least three, positive inverse temperature and all absolute exponential moments, the authors state that weak disorder gives uniform bounds on moments of the reciprocal for all sufficiently small positive orders. The library uses a separate proof with one finite negative moment of the normalized site weight.",
-        "version_note": "The location is in arXiv 2212.06029v1. The library proof does not use the limit of the series after (2.13)."
+        "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, especially the step after (2.13), pp. 5–6",
+        "scope": "For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just below zero. Theorem 12.2 uses a separate proof with one finite negative moment of the normalized site weight.",
+        "version_note": "After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria."
       },
       {
         "work": "59",
@@ -267,9 +267,9 @@
         "work": "58",
         "role": "Statement comparison",
         "version": "preprint",
-        "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, pp. 5–6",
-        "scope": "For simple random walk in dimension at least three, positive inverse temperature and all absolute exponential moments, the authors state that weak disorder gives uniform bounds on moments of the reciprocal for all sufficiently small positive orders. The library uses a separate proof with one finite negative moment of the normalized site weight.",
-        "version_note": "The location is in arXiv 2212.06029v1. The library proof does not use the limit of the series after (2.13)."
+        "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, especially the step after (2.13), pp. 5–6",
+        "scope": "For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just below zero. Theorem 12.2 uses a separate proof with one finite negative moment of the normalized site weight.",
+        "version_note": "After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria."
       },
       {
         "work": "59",
@@ -290,5 +290,31 @@
     "authors": "Junk (2022)",
     "comparison": "At positive inverse temperature Junk assumes that the disorder is bounded below. A normalized site weight then has all negative moments. Here a single finite negative moment suffices for arbitrary lattice increments. In weak disorder one obtains a bound over all durations at some negative order closer to zero. See also the distinct hypotheses and conclusions of the other comparisons below.",
     "bibliography": "citations/theorem-12.2.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "58",
+      "key": "BM22",
+      "heading": "Theorem 1.1",
+      "page": "bibliography.html#BM22-r1"
+    },
+    {
+      "work": "34",
+      "key": "FJ23",
+      "heading": "Theorem 2.1 and Remark 2.3",
+      "page": "bibliography.html#FJ23-r1"
+    },
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "Theorem 1.1(iii)",
+      "page": "bibliography.html#Jun22-r3"
+    },
+    {
+      "work": "59",
+      "key": "JN25",
+      "heading": "Theorem 1.2",
+      "page": "bibliography.html#JN25-r1"
+    }
+  ]
 }

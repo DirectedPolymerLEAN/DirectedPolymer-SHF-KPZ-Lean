@@ -1,1 +1,218 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.referenceWalkCollisionGreenFunction","kind":"definition","title":"Collision Green function","group":"Two walks in one environment","search_terms":["collision Green function","positive time meetings","recurrence","time zero excluded","finite Green function","finite expected meetings","transient","collision sum","Two walks in one environment","Definition 4.6","[DP, Definition 4.6]","Expected number of meetings at positive times","Collision Green function"],"recommended_import":"DirectedPolymer.CollisionSecondMoments","lookup":"import DirectedPolymer.CollisionSecondMoments\n#check DirectedPolymer.referenceWalkCollisionGreenFunction","statement":"G is the sum of rⱼ over j ≥ 1. It may be infinite.","setting":["The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.","Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite."],"assumptions":"Any step law p.","qualifications":["This Green function is the expected meeting count of the two walks after time zero. It can exceed one.","The positive-time meeting count has expectation G. Counting time zero as well would give 1 + G."],"declaration":"noncomputable def referenceWalkCollisionGreenFunction {d : ℕ+}\n    (p : PMF (LatticeSite d)) : ℝ≥0∞ :=\n  ∑' j : ℕ+, referenceWalkCollisionProbability p (j : ℕ)","examples":[],"proof_idea":null,"construction":"Sum the one-time meeting probabilities.","comparison":"Convention","literature":[{"authors":"S. Junk and H. Lacoin","work":"Coincidence of critical points for directed polymers for general environments and random walks","location":"Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99","scope":"The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments.","review":"Pilot comparison","references":[{"authors":"Stefan Junk, Hubert Lacoin","title":"Coincidence of critical points for directed polymers for general environments and random walks","url":"https://doi.org/10.2140/om.2026.3.89","work_id":"10"}]},{"authors":"F. Comets and Q. Liu","work":"Rate of convergence for polymers in a weak disorder","location":"Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)","scope":"Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.","review":"Pilot comparison","references":[{"authors":"Francis Comets, Quansheng Liu","title":"Rate of convergence for polymers in a weak disorder","url":"https://www.sciencedirect.com/science/article/pii/S0022247X17305036","work_id":"8"}]},{"authors":"M. Birkner","work":"A condition for weak disorder for directed polymers in random environment","location":"Electronic Communications in Probability 9 (2004), 22–25 · p. 23, discussion following Proposition 1 · DOI 10.1214/ECP.v9-1104","scope":"For a transient difference walk, the paragraph after Proposition 1 gives the ordinary second-moment criterion in terms of positive-time meetings. Proposition 1 itself conditions on one of the two walks and gives a sufficient condition for weak disorder. Birkner uses a translation-invariant irreducible walk and assumes all real exponential moments of the disorder are finite. If the normalized weight is constant, the second moment is one even for a recurrent difference walk.","review":"Comparison with the journal article","references":[{"authors":"M. Birkner","title":"A condition for weak disorder for directed polymers in random environment","url":"https://doi.org/10.1214/ECP.v9-1104","work_id":"9"}]}],"implementation_credit":"The collision identities and two-path integration are part of the library’s own development. The geometric estimate is reused in the sharp criterion.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"aa08b01d09043cde036ae25cd193da48748e45a65d819982f4641322d2992495","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Definition excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"031d8e65c527064d50fbff50868339085165d078e4f4f13568bdf776bd6bce5a"},"related":["DirectedPolymer.referenceWalkCollisionGreenFunction_eq_meeting_probability_div","DirectedPolymer.referenceWalkCollisionProbability","DirectedPolymer.referenceWalkCollisionProbability_eq_tsum_transitionProbability_sq","DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion","DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites","DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp","DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top"],"available_imports":["DirectedPolymer.CollisionSecondMoments"],"defining_module":"DirectedPolymer.ReferenceWalk.CollisionGreenFunction","pages":{"md":"results/DirectedPolymer.referenceWalkCollisionGreenFunction.md","html":"results/DirectedPolymer.referenceWalkCollisionGreenFunction.html","json":"results/DirectedPolymer.referenceWalkCollisionGreenFunction.json"},"topic":"Second moments and convergence","attribution":{"checked_on":"2026-12-26","source_file_sha256":"aa08b01d09043cde036ae25cd193da48748e45a65d819982f4641322d2992495","relationship":"The two-walk identity uses meetings strictly after the start. The variance of one normalized weight is the excess factor at a meeting. Sinai uses this factor for simple walk. Junk and Lacoin use a positive-time sum for more general walks.","citations":[{"work":"3","role":"Convention","version":"journal","locator":"(6.3), p. 1765","scope":"Check the simple symmetric reference law and the moment assumptions before transferring a result.","read_url":"https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"},{"work":"10","role":"Convention","version":"journal","locator":"(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3","scope":"Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.","read_url":"https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"},{"work":"51","role":"Earlier argument","version":"journal","locator":"Assumption (1), Theorems 1 and 3, pp. 175–176","scope":"The proof sums squared norms over selected meeting times for simple walk.","read_url":"https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Any step law p. G is the sum of rⱼ over j ≥ 1. It may be infinite.","dependency_map":{"html":"../maps/DirectedPolymer.referenceWalkCollisionGreenFunction.html","json":"../maps/DirectedPolymer.referenceWalkCollisionGreenFunction.json","md":"../maps/DirectedPolymer.referenceWalkCollisionGreenFunction.md"},"number":"4.6","reference":"Definition 4.6","topic_number":4,"ordinal":6,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkCollisionGreenFunction.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.referenceWalkCollisionGreenFunction","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"4.6","title":"Collision Green function","reference":"Definition 4.6","citation":"[DP, Definition 4.6]","citation_latex":"\\cite[Definition~4.6]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalkCollisionGreenFunction",
+  "kind": "definition",
+  "title": "Collision Green function",
+  "group": "Two walks in one environment",
+  "search_terms": [
+    "collision Green function",
+    "positive time meetings",
+    "recurrence",
+    "time zero excluded",
+    "finite Green function",
+    "finite expected meetings",
+    "transient",
+    "collision sum",
+    "Two walks in one environment",
+    "Definition 4.6",
+    "[DP, Definition 4.6]",
+    "Expected number of meetings at positive times",
+    "Collision Green function"
+  ],
+  "recommended_import": "DirectedPolymer.CollisionSecondMoments",
+  "lookup": "import DirectedPolymer.CollisionSecondMoments\n#check DirectedPolymer.referenceWalkCollisionGreenFunction",
+  "statement": "G is the sum of rⱼ over j ≥ 1. It may be infinite.",
+  "setting": [
+    "The walk has independent increments with common law p on the integer lattice in dimension d ≥ 1.",
+    "Two independent reference walks with law p start together at the origin. Write rⱼ for the probability they meet at time j and G for the sum of rⱼ over j ≥ 1. Thus G excludes the initial meeting and may be infinite."
+  ],
+  "assumptions": "Any step law p.",
+  "qualifications": [
+    "This Green function is the expected meeting count of the two walks after time zero. It can exceed one.",
+    "The positive-time meeting count has expectation G. Counting time zero as well would give 1 + G."
+  ],
+  "declaration": "noncomputable def referenceWalkCollisionGreenFunction {d : ℕ+}\n    (p : PMF (LatticeSite d)) : ℝ≥0∞ :=\n  ∑' j : ℕ+, referenceWalkCollisionProbability p (j : ℕ)",
+  "examples": [],
+  "proof_idea": null,
+  "construction": "Sum the one-time meeting probabilities.",
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "S. Junk and H. Lacoin",
+      "work": "Coincidence of critical points for directed polymers for general environments and random walks",
+      "location": "Journal, (4), p. 91, Lemma 3.3, p. 97, (25)–(26), p. 98, and §4.3, starting on p. 99",
+      "scope": "The meeting sum starts at one for a general step law. Their definition of the critical parameter takes a supremum over β ≥ 0 using a non-strict inequality. At a fixed β where the product equals one the geometric series diverges. The library considers admissible real β individually, without requiring all exponential moments.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets and Q. Liu",
+      "work": "Rate of convergence for polymers in a weak disorder",
+      "location": "Comets and Liu, journal §§1.2–2.1, pp. 314–317 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (17)–(19)",
+      "scope": "Their simple symmetric walk in d ≥ 3 collects weights at times 0 through n − 1. At length n + 1 their partition function is Wₙ here times an independent initial weight of mean one. Both the second moment and the mean squared error acquire a factor 1 + σ(β)². For their rate comparison the additional restriction λ(2β) − 2λ(β) < (2/d) log(1/π_(d)) is important. Here π_(d) is the positive return probability of the simple walk.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner",
+      "work": "A condition for weak disorder for directed polymers in random environment",
+      "location": "Electronic Communications in Probability 9 (2004), 22–25 · p. 23, discussion following Proposition 1 · DOI 10.1214/ECP.v9-1104",
+      "scope": "For a transient difference walk, the paragraph after Proposition 1 gives the ordinary second-moment criterion in terms of positive-time meetings. Proposition 1 itself conditions on one of the two walks and gives a sufficient condition for weak disorder. Birkner uses a translation-invariant irreducible walk and assumes all real exponential moments of the disorder are finite. If the normalized weight is constant, the second moment is one even for a recurrent difference walk.",
+      "review": "Comparison with the journal article",
+      "references": [
+        {
+          "authors": "M. Birkner",
+          "title": "A condition for weak disorder for directed polymers in random environment",
+          "url": "https://doi.org/10.1214/ECP.v9-1104",
+          "work_id": "9"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The collision identities and two-path integration are part of the library’s own development. The geometric estimate is reused in the sharp criterion.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "aa08b01d09043cde036ae25cd193da48748e45a65d819982f4641322d2992495",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Definition excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "031d8e65c527064d50fbff50868339085165d078e4f4f13568bdf776bd6bce5a"
+  },
+  "related": [
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_meeting_probability_div",
+    "DirectedPolymer.referenceWalkCollisionProbability",
+    "DirectedPolymer.referenceWalkCollisionProbability_eq_tsum_transitionProbability_sq",
+    "DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion",
+    "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp",
+    "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top"
+  ],
+  "available_imports": [
+    "DirectedPolymer.CollisionSecondMoments"
+  ],
+  "defining_module": "DirectedPolymer.ReferenceWalk.CollisionGreenFunction",
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalkCollisionGreenFunction.md",
+    "html": "results/DirectedPolymer.referenceWalkCollisionGreenFunction.html",
+    "json": "results/DirectedPolymer.referenceWalkCollisionGreenFunction.json"
+  },
+  "topic": "Second moments and convergence",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "aa08b01d09043cde036ae25cd193da48748e45a65d819982f4641322d2992495",
+    "relationship": "The two-walk identity uses meetings strictly after the start. The variance of one normalized weight is the excess factor at a meeting. Sinai uses this factor for simple walk. Junk and Lacoin use a positive-time sum for more general walks.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(6.3), p. 1765",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "10",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "51",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+        "scope": "The proof sums squared norms over selected meeting times for simple walk.",
+        "read_url": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Any step law p. G is the sum of rⱼ over j ≥ 1. It may be infinite.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalkCollisionGreenFunction.html",
+    "json": "../maps/DirectedPolymer.referenceWalkCollisionGreenFunction.json",
+    "md": "../maps/DirectedPolymer.referenceWalkCollisionGreenFunction.md"
+  },
+  "number": "4.6",
+  "reference": "Definition 4.6",
+  "topic_number": 4,
+  "ordinal": 6,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkCollisionGreenFunction.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "4.6",
+    "title": "Collision Green function",
+    "reference": "Definition 4.6",
+    "citation": "[DP, Definition 4.6]",
+    "citation_latex": "\\cite[Definition~4.6]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem A and (6.3)",
+      "page": "bibliography.html#d-collision"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    },
+    {
+      "work": "51",
+      "key": "Sin95",
+      "heading": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+      "page": "bibliography.html#Sin95-sc"
+    }
+  ]
+}

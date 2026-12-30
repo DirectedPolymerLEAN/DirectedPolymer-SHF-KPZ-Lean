@@ -131,6 +131,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.19 in the bibliography](../bibliography.html?q=4.19)
+
+- [Matthias Birkner · p. 23, paragraph following Proposition 1 (Bir04)](../bibliography.html#Bir04-sc)
+- [Erwin Bolthausen · [CL17] · §1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335 (Bol89)](../bibliography.html#Bol89-sb)
+- [Francis Comets, Quansheng Liu · §1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316 (CL17)](../bibliography.html#CL17-sc)
+- [Yakov G. Sinai · Theorems 1 and 3 (Sin95)](../bibliography.html#Sin95-r1)
+- [Renming Song, Xian Yin Zhou · Lemma 1 (SZ96)](../bibliography.html#SZ96-r1)
+
 Sinai gives an orthogonal series argument. Song and Zhou give an early sufficient condition for L² convergence.
 
 The same constant applies at any fixed starting time and site. The proof needs a bound for all durations. Controlling only the limit would leave a gap.

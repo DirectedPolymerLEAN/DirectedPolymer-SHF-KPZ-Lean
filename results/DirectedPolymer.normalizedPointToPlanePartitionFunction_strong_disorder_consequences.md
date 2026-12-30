@@ -160,6 +160,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 3.25 in the bibliography](../bibliography.html?q=3.25)
+
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (1.6)–(1.7) and the following paragraph, p. 707 (CSY03)](../bibliography.html#CSY03-sd)
+- [Francis Comets, Nobuo Yoshida · Proposition 3.1 and Theorem 3.2 (CY06)](../bibliography.html#r-phases)
+- [Path Overlap submission · Proof of Proposition 1.1 before (A.5), p. 29 (MS)](../bibliography.html#ms-ref-3-25)
+
 These are consequences of nonnegative martingale convergence and the separate disorder dichotomy. Uniform integrability is needed to retain the first moment. Fractional powers can have better integrability than the martingale itself.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1 before (A.5), p. 29. The paper uses failure of uniform integrability to deduce infinite expected supremum. The library also proves decay of each fixed fractional moment of order between zero and one.

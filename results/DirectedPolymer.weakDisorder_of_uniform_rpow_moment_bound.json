@@ -215,5 +215,19 @@
       "reading": "A uniform bound on moments of one fixed order above one gives the uniform integrability used in the paper. This is a sufficient condition for general walks.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Proposition 3.1 and Theorem 3.2",
+      "page": "bibliography.html#r-phases"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
+      "page": "bibliography.html#ms-ref-9-30"
+    }
+  ]
 }

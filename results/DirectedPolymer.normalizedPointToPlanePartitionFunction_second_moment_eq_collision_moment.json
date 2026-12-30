@@ -282,5 +282,37 @@
     "relationship": "Two independent walks use the same field. At each common arrival the environment average gives the second moment of one normalized weight. Comets and Liu credit the calculation to Bolthausen. Their convention counts the initial meeting. The library starts at the first arrival.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "16",
+      "key": "Ber26",
+      "heading": "Proposition 3.2",
+      "page": "bibliography.html#Ber26-r1"
+    },
+    {
+      "work": "49",
+      "key": "Bol89",
+      "heading": "Two-walk calculation reported by Comets and Liu",
+      "page": "bibliography.html#Bol89-r2"
+    },
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "Equations (7)–(11) and Remark 1.2",
+      "page": "bibliography.html#CL17-r1"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Equation (6.3), in the proof of Proposition 6.1",
+      "page": "bibliography.html#collision"
+    },
+    {
+      "work": "48",
+      "key": "SZ96",
+      "heading": "Lemma 1",
+      "page": "bibliography.html#SZ96-r1"
+    }
+  ]
 }

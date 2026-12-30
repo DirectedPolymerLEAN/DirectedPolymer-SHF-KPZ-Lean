@@ -198,5 +198,19 @@
       "reading": "For a fixed walk the strict inequality for the full collision sum already holds at some finite cutoff. The constant may depend on the walk. It is uniform over starts and horizons, even if the normalized weight has infinite variance.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma A.1, (A.4), p. 29",
+      "page": "bibliography.html#ms-ref-19-25"
+    }
+  ]
 }

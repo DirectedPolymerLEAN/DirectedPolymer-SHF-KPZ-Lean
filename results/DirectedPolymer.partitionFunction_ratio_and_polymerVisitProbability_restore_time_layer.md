@@ -91,6 +91,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 14.9 in the bibliography](../bibliography.html?q=14.9)
+
+- [Path Overlap submission · Lemma 3.3 and Remark 3.4 (MS)](../bibliography.html#PO-Lemma-3-3-and-Remark-3-4)
+
 The Path Overlap manuscript motivates removing one layer. The ratio after restoring the layer is a weighted mean. At the terminal time the law before restoration is the predictive endpoint law.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, display after (3.17), p. 14. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.

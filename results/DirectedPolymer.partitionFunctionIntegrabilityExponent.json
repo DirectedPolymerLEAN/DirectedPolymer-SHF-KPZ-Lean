@@ -1,1 +1,203 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.partitionFunctionIntegrabilityExponent","kind":"definition","title":"Integrability exponent of the normalized partition function","group":"Consequences at large times","search_terms":["Consequences at large times","polymer comparisons","PartitionFunctionIntegrabilityExponent","Definition 11.17","[DP, Definition 11.17]","Integrability exponent of the normalized partition function"],"recommended_import":"DirectedPolymer.Frozen.PolymerComparisons.A3","lookup":"import DirectedPolymer.Frozen.PolymerComparisons.A3\n#check DirectedPolymer.partitionFunctionIntegrabilityExponent","statement":"The integrability exponent is the supremum of the orders r ≥ 1 for which the moments of order r of W_n are bounded uniformly in n.","setting":["W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.","The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."],"assumptions":"Use a fixed increment law and a fixed disorder law at an admissible inverse temperature.","qualifications":["The supremum over orders defining the exponent uses uniform bounds over all finite durations. Its endpoint need not satisfy such a bound."],"declaration":"noncomputable def partitionFunctionIntegrabilityExponent {d : ℕ+}\n    (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν) : ℝ≥0∞ :=\n  sSup {b : ℝ≥0∞ | ∃ r : ℝ, 1 ≤ r ∧ b = ENNReal.ofReal r ∧\n    (⨆ N : ℕ, ∫⁻ w, (ENNReal.ofReal w) ^ r ∂normalizedPointToPlanePartitionFunctionLaw p ν β hExp N) < ∞}","examples":[],"proof_idea":null,"construction":null,"comparison":"Definition and convention","literature":[{"authors":"Lacoin · Junk (2020, 2022)","work":"Convex order and comparison of polymer laws","location":"Lacoin, §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 · Junk (2020), Theorem 1 and Corollary 1, p. 99, and Corollary 2, p. 101 · Junk (2022), Theorem 1.1(i), p. 1089, and (8), p. 1091","scope":"Lacoin compares site weights. Junk compares walks by adding an independent walk. These are different ways to order partition functions. The criterion for an all-time maximum has separate hypotheses.","review":"Comparison from the recorded source review","references":[{"authors":"Hubert Lacoin","title":"The localization transition for the directed polymer in a random environment is smooth","url":"https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16","work_id":"30"},{"authors":"Stefan Junk","title":"Comparison of partition functions in a space–time random environment","url":"https://doi.org/10.1007/s10955-020-02566-4","work_id":"31"},{"authors":"Stefan Junk","title":"New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments","url":"https://doi.org/10.1007/s00220-021-04259-9","work_id":"32"}]}],"implementation_credit":"The implementation combines Mathlib convexity with local partition function and conditional expectation arguments.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.","source_file_sha256":"cddb1fafcb370c9d83eaa5212364f9f4f7d9d79390a8b560ce65c4fe7ebe03a7","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Compiled and compared with the approved declaration in stage one.","previous_modes":[],"individual_import_modes":["module"],"registered_sha256":"7a781f46389c4c1d407750a90a7badb896ae0a0bc3c3acf2cdeae46306715f31"},"pages":{"md":"results/DirectedPolymer.partitionFunctionIntegrabilityExponent.md","html":"results/DirectedPolymer.partitionFunctionIntegrabilityExponent.html","json":"results/DirectedPolymer.partitionFunctionIntegrabilityExponent.json"},"topic":"Convex order and disorder phases","related":["DirectedPolymer.weakDisorder_iff_lintegral_iSup_lt_top","DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder","DirectedPolymer.convexOrder_iff_integral_posPart_le","DirectedPolymer.convexOrder_of_inverseTemperature_le","DirectedPolymer.disorderPhases_of_convexOrder"],"available_imports":["DirectedPolymer.Frozen.PolymerComparisons.A3","DirectedPolymer.Frozen.PolymerComparisons.A1","DirectedPolymer.Frozen.PolymerComparisons.A2","DirectedPolymer.Frozen.PolymerComparisons.A4","DirectedPolymer.Frozen.PolymerComparisons.A5","DirectedPolymer.Frozen.PolymerComparisons.A6","DirectedPolymer.Frozen.StoppedMoments.B3","DirectedPolymer.Frozen.FirstCrossings.A1","DirectedPolymer.Frozen.FirstCrossings.A2","DirectedPolymer.Frozen.FirstCrossings.A3","DirectedPolymer.Frozen.NegativeMoments.B3","DirectedPolymer.Frozen.NegativeMoments.B4","DirectedPolymer.Frozen.PolymerComparisons.B1","DirectedPolymer.Frozen.PolymerComparisons.B2","DirectedPolymer.Frozen.PolymerComparisons.B5","DirectedPolymer.Frozen.PolymerComparisons.B4","DirectedPolymer.Frozen.PolymerComparisons.B6","DirectedPolymer.Frozen.PolymerComparisons.C6","DirectedPolymer.Frozen.PolymerComparisons.B3","DirectedPolymer.Frozen.PolymerComparisons.C7","DirectedPolymer.Frozen.NegativeMoments.A3","DirectedPolymer.Frozen.StoppedMoments.C3","DirectedPolymer.Frozen.NegativeMomentsAndCollisions.A4"],"defining_module":"DirectedPolymer.PolymerComparisons.PartitionFunctionIntegrabilityExponent","attribution":{"checked_on":"2026-12-26","source_file_sha256":"cddb1fafcb370c9d83eaa5212364f9f4f7d9d79390a8b560ce65c4fe7ebe03a7","relationship":"Junk uses a supremum over orders with a uniform moment bound. Junk and Lacoin use the infimum of orders with unbounded moments. Finiteness at any order implies finiteness at smaller positive orders, so the two thresholds agree without deciding the endpoint.","citations":[{"work":"67","role":"Definition of the integrability exponent","version":"journal","locator":"(4), p. 559","scope":"Junk takes the supremum of the orders at least one with moments bounded uniformly over durations. This is the definition used here. It does not decide boundedness at the endpoint.","version_note":"Equation (4) has the same definition in both editions. The subsequent discussion of positive moments is separate.","earlier_version":"arXiv 2202.02907v3","earlier_locator":"(4), p. 2","earlier_url":"https://arxiv.org/pdf/2202.02907v3","read_medium":"Published PDF"},{"work":"33","role":"Integrability exponent","version":"journal","locator":"(2.3), p. 3, and (2.6) with the following paragraph, p. 4","scope":"Junk and Lacoin credit Junk for the exponent. They take the infimum of orders with unbounded moments. The library takes the supremum of uniformly bounded orders from one onward. Unit mean and monotonicity of moment norms identify the thresholds, including infinity, without deciding boundedness at the threshold.","version_note":"The relevant equation numbers agree. Page references differ.","earlier_version":"arXiv 2405.04335v3","earlier_locator":"(2.3) and (2.6) with the following paragraph, p. 3","earlier_url":"https://arxiv.org/pdf/2405.04335v3","read_medium":"Published PDF"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Use a fixed increment law and a fixed disorder law at an admissible inverse temperature. The integrability exponent is the supremum of the orders r ≥ 1 for which the moments of order r of W_n are bounded uniformly in n.","dependency_map":{"html":"../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent.html","json":"../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent.json","md":"../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent.md"},"number":"11.17","reference":"Definition 11.17","topic_number":11,"ordinal":17,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.partitionFunctionIntegrabilityExponent.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.partitionFunctionIntegrabilityExponent","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"11.17","title":"Integrability exponent of the normalized partition function","reference":"Definition 11.17","citation":"[DP, Definition 11.17]","citation_latex":"\\cite[Definition~11.17]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+  "kind": "definition",
+  "title": "Integrability exponent of the normalized partition function",
+  "group": "Consequences at large times",
+  "search_terms": [
+    "Consequences at large times",
+    "polymer comparisons",
+    "PartitionFunctionIntegrabilityExponent",
+    "Definition 11.17",
+    "[DP, Definition 11.17]",
+    "Integrability exponent of the normalized partition function"
+  ],
+  "recommended_import": "DirectedPolymer.Frozen.PolymerComparisons.A3",
+  "lookup": "import DirectedPolymer.Frozen.PolymerComparisons.A3\n#check DirectedPolymer.partitionFunctionIntegrabilityExponent",
+  "statement": "The integrability exponent is the supremum of the orders r ≥ 1 for which the moments of order r of W_n are bounded uniformly in n.",
+  "setting": [
+    "W_n is the normalized partition function with free endpoint from the specified start. W∞ denotes its martingale limit. A single normalized site weight Y has mean one.",
+    "The environment consists of independent copies of the disorder at space-time sites. Admissibility of β means that the exponential moment at β is finite."
+  ],
+  "assumptions": "Use a fixed increment law and a fixed disorder law at an admissible inverse temperature.",
+  "qualifications": [
+    "The supremum over orders defining the exponent uses uniform bounds over all finite durations. Its endpoint need not satisfy such a bound."
+  ],
+  "declaration": "noncomputable def partitionFunctionIntegrabilityExponent {d : ℕ+}\n    (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν]\n    (β : ℝ) (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν) : ℝ≥0∞ :=\n  sSup {b : ℝ≥0∞ | ∃ r : ℝ, 1 ≤ r ∧ b = ENNReal.ofReal r ∧\n    (⨆ N : ℕ, ∫⁻ w, (ENNReal.ofReal w) ^ r ∂normalizedPointToPlanePartitionFunctionLaw p ν β hExp N) < ∞}",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Definition and convention",
+  "literature": [
+    {
+      "authors": "Lacoin · Junk (2020, 2022)",
+      "work": "Convex order and comparison of polymer laws",
+      "location": "Lacoin, §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 · Junk (2020), Theorem 1 and Corollary 1, p. 99, and Corollary 2, p. 101 · Junk (2022), Theorem 1.1(i), p. 1089, and (8), p. 1091",
+      "scope": "Lacoin compares site weights. Junk compares walks by adding an independent walk. These are different ways to order partition functions. The criterion for an all-time maximum has separate hypotheses.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "The localization transition for the directed polymer in a random environment is smooth",
+          "url": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16",
+          "work_id": "30"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "Comparison of partition functions in a space–time random environment",
+          "url": "https://doi.org/10.1007/s10955-020-02566-4",
+          "work_id": "31"
+        },
+        {
+          "authors": "Stefan Junk",
+          "title": "New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments",
+          "url": "https://doi.org/10.1007/s00220-021-04259-9",
+          "work_id": "32"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The implementation combines Mathlib convexity with local partition function and conditional expectation arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "cddb1fafcb370c9d83eaa5212364f9f4f7d9d79390a8b560ce65c4fe7ebe03a7",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "7a781f46389c4c1d407750a90a7badb896ae0a0bc3c3acf2cdeae46306715f31"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent.md",
+    "html": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent.html",
+    "json": "results/DirectedPolymer.partitionFunctionIntegrabilityExponent.json"
+  },
+  "topic": "Convex order and disorder phases",
+  "related": [
+    "DirectedPolymer.weakDisorder_iff_lintegral_iSup_lt_top",
+    "DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder",
+    "DirectedPolymer.convexOrder_iff_integral_posPart_le",
+    "DirectedPolymer.convexOrder_of_inverseTemperature_le",
+    "DirectedPolymer.disorderPhases_of_convexOrder"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.PolymerComparisons.A3",
+    "DirectedPolymer.Frozen.PolymerComparisons.A1",
+    "DirectedPolymer.Frozen.PolymerComparisons.A2",
+    "DirectedPolymer.Frozen.PolymerComparisons.A4",
+    "DirectedPolymer.Frozen.PolymerComparisons.A5",
+    "DirectedPolymer.Frozen.PolymerComparisons.A6",
+    "DirectedPolymer.Frozen.StoppedMoments.B3",
+    "DirectedPolymer.Frozen.FirstCrossings.A1",
+    "DirectedPolymer.Frozen.FirstCrossings.A2",
+    "DirectedPolymer.Frozen.FirstCrossings.A3",
+    "DirectedPolymer.Frozen.NegativeMoments.B3",
+    "DirectedPolymer.Frozen.NegativeMoments.B4",
+    "DirectedPolymer.Frozen.PolymerComparisons.B1",
+    "DirectedPolymer.Frozen.PolymerComparisons.B2",
+    "DirectedPolymer.Frozen.PolymerComparisons.B5",
+    "DirectedPolymer.Frozen.PolymerComparisons.B4",
+    "DirectedPolymer.Frozen.PolymerComparisons.B6",
+    "DirectedPolymer.Frozen.PolymerComparisons.C6",
+    "DirectedPolymer.Frozen.PolymerComparisons.B3",
+    "DirectedPolymer.Frozen.PolymerComparisons.C7",
+    "DirectedPolymer.Frozen.NegativeMoments.A3",
+    "DirectedPolymer.Frozen.StoppedMoments.C3",
+    "DirectedPolymer.Frozen.NegativeMomentsAndCollisions.A4"
+  ],
+  "defining_module": "DirectedPolymer.PolymerComparisons.PartitionFunctionIntegrabilityExponent",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "cddb1fafcb370c9d83eaa5212364f9f4f7d9d79390a8b560ce65c4fe7ebe03a7",
+    "relationship": "Junk uses a supremum over orders with a uniform moment bound. Junk and Lacoin use the infimum of orders with unbounded moments. Finiteness at any order implies finiteness at smaller positive orders, so the two thresholds agree without deciding the endpoint.",
+    "citations": [
+      {
+        "work": "67",
+        "role": "Definition of the integrability exponent",
+        "version": "journal",
+        "locator": "(4), p. 559",
+        "scope": "Junk takes the supremum of the orders at least one with moments bounded uniformly over durations. This is the definition used here. It does not decide boundedness at the endpoint.",
+        "version_note": "Equation (4) has the same definition in both editions. The subsequent discussion of positive moments is separate.",
+        "earlier_version": "arXiv 2202.02907v3",
+        "earlier_locator": "(4), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2202.02907v3",
+        "read_medium": "Published PDF"
+      },
+      {
+        "work": "33",
+        "role": "Integrability exponent",
+        "version": "journal",
+        "locator": "Moment hypothesis (2.3), p. 3. Definition (2.6) and the following paragraph, p. 4",
+        "scope": "Junk and Lacoin credit Junk for the exponent. They take the infimum of orders with unbounded moments. The library takes the supremum of uniformly bounded orders from one onward. Unit mean and monotonicity of moment norms identify the thresholds, including infinity, without deciding boundedness at the threshold.",
+        "version_note": "The relevant equation numbers agree. Page references differ.",
+        "earlier_version": "arXiv 2405.04335v3",
+        "earlier_locator": "(2.3) and (2.6) with the following paragraph, p. 3",
+        "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use a fixed increment law and a fixed disorder law at an admissible inverse temperature. The integrability exponent is the supremum of the orders r ≥ 1 for which the moments of order r of W_n are bounded uniformly in n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent.html",
+    "json": "../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent.json",
+    "md": "../maps/DirectedPolymer.partitionFunctionIntegrabilityExponent.md"
+  },
+  "number": "11.17",
+  "reference": "Definition 11.17",
+  "topic_number": 11,
+  "ordinal": 17,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.partitionFunctionIntegrabilityExponent.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.partitionFunctionIntegrabilityExponent",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "11.17",
+    "title": "Integrability exponent of the normalized partition function",
+    "reference": "Definition 11.17",
+    "citation": "[DP, Definition 11.17]",
+    "citation_latex": "\\cite[Definition~11.17]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "67",
+      "key": "Jun25",
+      "heading": "Equation (4)",
+      "page": "bibliography.html#Jun25-r1"
+    },
+    {
+      "work": "33",
+      "key": "JL25",
+      "heading": "Equation (2.6) and the following paragraph",
+      "page": "bibliography.html#JL25-r1"
+    }
+  ]
+}

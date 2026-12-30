@@ -41,7 +41,7 @@
     {
       "authors": "Lacoin · Berger · Comets and Yoshida",
       "work": "Transferring reference walk limits",
-      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
       "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
       "review": "Comparison from the recorded source review",
       "references": [
@@ -54,7 +54,7 @@
         {
           "authors": "Q. Berger",
           "title": "Random polymers in random environment: an introduction to disordered systems",
-          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40",
           "work_id": "16"
         },
         {
@@ -127,8 +127,9 @@
         "work": "16",
         "role": "Comparison",
         "version": "other",
-        "locator": "Theorem 2.24 and Lemma 2.25",
-        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+        "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+        "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+        "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
       }
     ],
     "review_status": "checked",
@@ -195,12 +196,27 @@
         "work": "16",
         "role": "Comparison",
         "version": "other",
-        "locator": "Theorem 2.24 and Lemma 2.25",
-        "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+        "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+        "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+        "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
       }
     ],
     "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "16",
+      "key": "Ber26",
+      "heading": "Theorem 2.24 and Lemma 2.25",
+      "page": "bibliography.html#Ber26-r2"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Lemma 2.1",
+      "page": "bibliography.html#Lac25-r3"
+    }
+  ]
 }

@@ -240,5 +240,25 @@
     "relationship": "For a free endpoint, summing squared transition probabilities over positions gives the meeting probability for each positive gap. The total of the gaps cannot exceed the duration. Orthogonality gives the exact truncation error by adding the second moments of the omitted degrees.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "45",
+      "key": "CSZ17a",
+      "heading": "Proof of Theorem 3.8, equations (7.4)–(7.5)",
+      "page": "bibliography.html#CSZ17a-r2"
+    },
+    {
+      "work": "35",
+      "key": "CSZ17b",
+      "heading": "Equation (2.7) and the expansion in Section 4",
+      "page": "bibliography.html#CSZ17b-r2"
+    },
+    {
+      "work": "61",
+      "key": "CSZ19b",
+      "heading": "Equations (3.15), (A.9) and (A.11)",
+      "page": "bibliography.html#CSZ19b-r1"
+    }
+  ]
 }

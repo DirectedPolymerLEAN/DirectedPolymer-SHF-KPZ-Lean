@@ -1,1 +1,148 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform","kind":"definition","title":"Laplace transform of the collision count","group":"Recurrence of collisions","search_terms":["Recurrence of collisions","recurrent collisions","ReferenceWalkCollisionLocalTimeLaplaceTransform","Definition 10.5","[DP, Definition 10.5]","Laplace transform of the collision count"],"recommended_import":"DirectedPolymer.AlmostSureInvariance","lookup":"import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform","statement":"Write L_n for the number of meetings of these two independent walks at times 1 through n. For any real b, H_n(b) is the expectation of exp(−b L_n).","setting":["The two reference walks start together at the origin and have independent increments with the same step law."],"assumptions":"Fix any step law, a duration n and a real parameter b.","qualifications":["The time-zero meeting probability is defined separately. Accumulated collision counts in the library start at positive times."],"declaration":"noncomputable def referenceWalkCollisionLocalTimeLaplaceTransform {d : ℕ+}\n    (p : PMF (LatticeSite d)) (n : ℕ) (b : ℝ) : ℝ :=\n  ∑' z : PathIncrements d n × PathIncrements d n,\n    (referencePathProbability p z.1).toReal * (referencePathProbability p z.2).toReal *\n      Real.exp (-b * (pathCollisionLocalTime n z.1 z.2 : ℝ))","examples":[],"proof_idea":null,"construction":null,"comparison":"Definition and convention","literature":[{"authors":"Junk and Lacoin","work":"Recurrent collisions and the critical point","location":"Junk and Lacoin, (9), p. 93, Theorem 2.9, p. 94, and §6, starting on p. 109","scope":"Theorem 2.9 assumes (9) and treats the implication between zero critical values. The fixed-temperature result and quantitative fractional moment bound use an additional argument with a bounded statistic.","review":"Comparison from the recorded source review","references":[{"authors":"Stefan Junk, Hubert Lacoin","title":"Coincidence of critical points for directed polymers for general environments and random walks","url":"https://doi.org/10.2140/om.2026.3.89","work_id":"10"}]}],"implementation_credit":"The local calculation combines collision estimates, exponential bounds for bounded variables and the library’s phase criteria.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.","source_file_sha256":"93f7ad65f59cd20b0597b44072ad6e652becc91bec5c95b8b28f4794370e45d8","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Compiled and compared with the approved declaration in stage two.","previous_modes":[],"individual_import_modes":["module"],"registered_sha256":"9c5bfb1aef9b61714bab38435c62b6bf92002aa92d2215a20509e872bfee5dc3"},"pages":{"md":"results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.md","html":"results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.html","json":"results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.json"},"topic":"Collision and entropy criteria","related":["DirectedPolymer.disorderTiltTotalVariationDistance","DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top","DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv","DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one"],"available_imports":["DirectedPolymer.Frozen.RecurrentCollisions.A2","DirectedPolymer.Frozen.RecurrentCollisions.A3","DirectedPolymer.Frozen.RecurrentCollisions.A4","DirectedPolymer.AlmostSureInvariance"],"defining_module":"DirectedPolymer.RecurrentCollisions.ReferenceWalkCollisionLocalTimeLaplaceTransform","attribution":{"checked_on":"2026-12-26","source_file_sha256":"93f7ad65f59cd20b0597b44072ad6e652becc91bec5c95b8b28f4794370e45d8","relationship":"Junk and Lacoin prove the qualitative implication for the critical inverse temperatures under their positive exponential moment assumption. The proof here uses the event that a weight exceeds one and a quantitative fractional moment estimate. The fixed-parameter conclusion and the two threshold statements have different hypotheses.","citations":[{"work":"10","role":"Convention","version":"journal","locator":"Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109","scope":"Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.","read_url":"https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Fix any step law, a duration n and a real parameter b. Write L_n for the number of meetings of these two independent walks at times 1 through n. For any real b, H_n(b) is the expectation of exp(−b L_n).","dependency_map":{"html":"../maps/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.html","json":"../maps/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.json","md":"../maps/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.md"},"number":"10.5","reference":"Definition 10.5","topic_number":10,"ordinal":5,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"10.5","title":"Laplace transform of the collision count","reference":"Definition 10.5","citation":"[DP, Definition 10.5]","citation_latex":"\\cite[Definition~10.5]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+  "kind": "definition",
+  "title": "Laplace transform of the collision count",
+  "group": "Recurrence of collisions",
+  "search_terms": [
+    "Recurrence of collisions",
+    "recurrent collisions",
+    "ReferenceWalkCollisionLocalTimeLaplaceTransform",
+    "Definition 10.5",
+    "[DP, Definition 10.5]",
+    "Laplace transform of the collision count"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+  "statement": "Write L_n for the number of meetings of these two independent walks at times 1 through n. For any real b, H_n(b) is the expectation of exp(−b L_n).",
+  "setting": [
+    "The two reference walks start together at the origin and have independent increments with the same step law."
+  ],
+  "assumptions": "Fix any step law, a duration n and a real parameter b.",
+  "qualifications": [
+    "The time-zero meeting probability is defined separately. Accumulated collision counts in the library start at positive times."
+  ],
+  "declaration": "noncomputable def referenceWalkCollisionLocalTimeLaplaceTransform {d : ℕ+}\n    (p : PMF (LatticeSite d)) (n : ℕ) (b : ℝ) : ℝ :=\n  ∑' z : PathIncrements d n × PathIncrements d n,\n    (referencePathProbability p z.1).toReal * (referencePathProbability p z.2).toReal *\n      Real.exp (-b * (pathCollisionLocalTime n z.1 z.2 : ℝ))",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Definition and convention",
+  "literature": [
+    {
+      "authors": "Junk and Lacoin",
+      "work": "Recurrent collisions and the critical point",
+      "location": "Junk and Lacoin, (9), p. 93, Theorem 2.9, p. 94, and §6, starting on p. 109",
+      "scope": "Theorem 2.9 assumes (9) and treats the implication between zero critical values. The fixed-temperature result and quantitative fractional moment bound use an additional argument with a bounded statistic.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Stefan Junk, Hubert Lacoin",
+          "title": "Coincidence of critical points for directed polymers for general environments and random walks",
+          "url": "https://doi.org/10.2140/om.2026.3.89",
+          "work_id": "10"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The local calculation combines collision estimates, exponential bounds for bounded variables and the library’s phase criteria.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "93f7ad65f59cd20b0597b44072ad6e652becc91bec5c95b8b28f4794370e45d8",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "9c5bfb1aef9b61714bab38435c62b6bf92002aa92d2215a20509e872bfee5dc3"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.md",
+    "html": "results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.html",
+    "json": "results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.json"
+  },
+  "topic": "Collision and entropy criteria",
+  "related": [
+    "DirectedPolymer.disorderTiltTotalVariationDistance",
+    "DirectedPolymer.strongDisorder_of_collisionGreenFunction_eq_top",
+    "DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv",
+    "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Frozen.RecurrentCollisions.A2",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A3",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A4",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.RecurrentCollisions.ReferenceWalkCollisionLocalTimeLaplaceTransform",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "93f7ad65f59cd20b0597b44072ad6e652becc91bec5c95b8b28f4794370e45d8",
+    "relationship": "Junk and Lacoin prove the qualitative implication for the critical inverse temperatures under their positive exponential moment assumption. The proof here uses the event that a weight exceeds one and a quantitative fractional moment estimate. The fixed-parameter conclusion and the two threshold statements have different hypotheses.",
+    "citations": [
+      {
+        "work": "10",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
+        "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+        "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix any step law, a duration n and a real parameter b. Write L_n for the number of meetings of these two independent walks at times 1 through n. For any real b, H_n(b) is the expectation of exp(−b L_n).",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.html",
+    "json": "../maps/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.json",
+    "md": "../maps/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.md"
+  },
+  "number": "10.5",
+  "reference": "Definition 10.5",
+  "topic_number": 10,
+  "ordinal": 5,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalkCollisionLocalTimeLaplaceTransform",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "10.5",
+    "title": "Laplace transform of the collision count",
+    "reference": "Definition 10.5",
+    "citation": "[DP, Definition 10.5]",
+    "citation_latex": "\\cite[Definition~10.5]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
+      "page": "bibliography.html#JL26a-si"
+    }
+  ]
+}

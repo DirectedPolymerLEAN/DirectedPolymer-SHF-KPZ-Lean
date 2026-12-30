@@ -296,5 +296,31 @@
     "authors": "Bates (2018)",
     "comparison": "Bates assumes finite exponential moments of the disorder at β and −β and obtains convergence in every finite moment order p ≥ 1. Here integrability of the disorder and finite exponential moments at β and −δβ for some 0 < δ ≤ 1 suffice for almost sure convergence at all starts simultaneously and convergence in mean at each fixed start.",
     "bibliography": "citations/theorem-5.26.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "Proposition 2.1",
+      "page": "bibliography.html#Bat18-r1"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Proposition 2.5",
+      "page": "bibliography.html#CSY03-r5"
+    },
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "Theorems 1.4, 6.1 and 6.5",
+      "page": "bibliography.html#LW09-r1"
+    }
+  ]
 }

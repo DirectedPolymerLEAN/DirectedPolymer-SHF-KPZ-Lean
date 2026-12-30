@@ -149,8 +149,8 @@
         "work": "17",
         "role": "Rate for simple symmetric walk",
         "version": "preprint",
-        "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 (25), (27), Proposition 3.1 (35) and (39)",
-        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.",
+        "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 and (25)–(27) on p. 10, Proposition 3.1 (35) and (39)",
+        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) and using (22) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.",
         "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
       },
       {
@@ -230,8 +230,8 @@
         "work": "17",
         "role": "Rate for simple symmetric walk",
         "version": "preprint",
-        "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 (25), (27), Proposition 3.1 (35) and (39)",
-        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.",
+        "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 and (25)–(27) on p. 10, Proposition 3.1 (35) and (39)",
+        "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) and using (22) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.",
         "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
       },
       {
@@ -245,5 +245,25 @@
     "relationship": "The error decays at the simple walk rate in Comets and Liu and Cosco and Nakajima when the step support has full affine dimension. The general exponent uses the affine dimension of that support.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "Proposition 2.1, equations (17)–(19)",
+      "page": "bibliography.html#CL17-r2"
+    },
+    {
+      "work": "17",
+      "key": "CN21",
+      "heading": "Theorem 2.2, equations (25)–(26), and Proposition 3.1, equation (35)",
+      "page": "bibliography.html#CN21-r2"
+    },
+    {
+      "work": "19",
+      "key": "FKZ13",
+      "heading": "Theorems 3.29(i) and 3.37",
+      "page": "bibliography.html#FKZ13-r1"
+    }
+  ]
 }

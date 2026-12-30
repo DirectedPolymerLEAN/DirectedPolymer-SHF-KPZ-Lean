@@ -90,6 +90,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 1.63 in the bibliography](../bibliography.html?q=1.63)
+
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · §1, pp. 705–707, (1.1)–(1.6) (CSY03)](../bibliography.html#CSY03-sc)
+- [Francis Comets, Nobuo Yoshida · § 2 · (1.3), (2.1) (CY06)](../bibliography.html#mart)
+
 The classical normalized partition function is a martingale in the duration. The filtration here observes all sites through the current time. Passing to a real version requires the integrability stated in the library.
 
 **Model and martingale** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)

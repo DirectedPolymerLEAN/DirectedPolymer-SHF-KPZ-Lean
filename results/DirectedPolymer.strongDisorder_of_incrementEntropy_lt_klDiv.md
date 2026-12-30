@@ -90,6 +90,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 10.2 in the bibliography](../bibliography.html?q=10.2)
+
+- [Matthias Birkner · Lemma 1, p. 24 (Bir04)](../bibliography.html#Bir04-sd)
+- [Francis Comets · Proposition 5.1 (Com07)](../bibliography.html#Com07-r1)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Theorem 2.3(a) (CSY03)](../bibliography.html#CSY03-r4)
+- [Hubert Lacoin · §4.1, (4.1)–(4.3) and Proposition 4.1, p. 11 (Lac12)](../bibliography.html#Lac12-sa)
+- [Roberto Viveros · Theorem 1.2 and Proposition 3.2 (Viv23)](../bibliography.html#Viv23-r1)
+
 Viveros uses one sampled path under a change of measure to compare the entropy of a step with the gain from tilting the disorder. The library uses relative entropy directly, even when it is infinite. The comparison is strict and gives strong disorder. Comets obtains a free energy conclusion under additional hypotheses.
 
 **Entropy criterion and proof** · Roberto Viveros · [Directed polymer for very heavy tailed random walks](https://doi.org/10.1214/22-aap1821) · [The Annals of Applied Probability 33(1) (2023), 490–506](https://doi.org/10.1214/22-aap1821) · Published text · [arXiv 2003.14280v1](https://arxiv.org/pdf/2003.14280v1)

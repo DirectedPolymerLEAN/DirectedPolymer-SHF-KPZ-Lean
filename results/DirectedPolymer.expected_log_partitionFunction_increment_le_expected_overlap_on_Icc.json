@@ -171,5 +171,13 @@
       "reading": "Removing any one layer controls the logarithmic loss when the last step is added. To estimate the loss at that layer, the library uses the restored visit probabilities at the original terminal time.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma 3.3 and Remark 3.4",
+      "page": "bibliography.html#PO-Lemma-3-3-and-Remark-3-4"
+    }
+  ]
 }

@@ -81,6 +81,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 1.21 in the bibliography](../bibliography.html?q=1.21)
+
+- [Francis Comets, Vincent Vargas · Equations (2.1)–(2.3) (CV06)](../bibliography.html#CV06-r1)
+- [Christopher Janjigian, Firas Rassoul-Agha · §2.2, p. 782, and Lemma 3.11, p. 788 (JR20a)](../bibliography.html#JR20a-sa)
+
 The decomposition used by Comets and Vargas is the starting comparison. Cutting an increment sequence leaves two pieces with independent reference probabilities. A zero-length piece carries no arrival weight.
 
 **Comparison** · Francis Comets, Vincent Vargas · [Majorizing multiplicative cascades for directed polymers in random media](https://alea.impa.br/articles/v2/02-11.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 2 (2006), 267–277](https://alea.impa.br/articles/v2/02-11.pdf) · [Article text](https://alea.impa.br/articles/v2/02-11.pdf#page=4) · [arXiv math/0510525v1](https://arxiv.org/pdf/math/0510525v1)

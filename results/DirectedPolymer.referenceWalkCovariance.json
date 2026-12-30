@@ -156,5 +156,19 @@
     "citation": "[DP, Definition 17.19]",
     "citation_latex": "\\cite[Definition~17.19]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "53",
+      "key": "Don51",
+      "heading": "[Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Don51-sa"
+    },
+    {
+      "work": "44",
+      "key": "Ein09",
+      "heading": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Ein09-sa"
+    }
+  ]
 }

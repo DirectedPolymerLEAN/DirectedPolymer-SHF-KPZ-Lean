@@ -199,5 +199,19 @@
     "relationship": "The path replacement comparison identifies a marginal law. Here summing over paths recovers the biased field. Integrating over the field retains the reference path probability because the fixed path uses independent layers of mean-one weights.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Lemma 1",
+      "page": "bibliography.html#Bir04-r2"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "§3.3, Lemma 3.3, p. 97",
+      "page": "bibliography.html#JL26a-sg"
+    }
+  ]
 }

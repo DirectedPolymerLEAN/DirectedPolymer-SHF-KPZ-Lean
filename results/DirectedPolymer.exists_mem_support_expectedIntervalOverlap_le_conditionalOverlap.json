@@ -227,5 +227,19 @@
       "reading": "Averaging supplies a path for an individual interval. Its choice can depend on the interval. In Theorem 1.3 one selected favorite path must work across all eligible intervals for the sampled path.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "Proposition 1.4",
+      "page": "bibliography.html#Cha19-r1"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Theorem 1.3",
+      "page": "bibliography.html#PO-Theorem-1-3"
+    }
+  ]
 }

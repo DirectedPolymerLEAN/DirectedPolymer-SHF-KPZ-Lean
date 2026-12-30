@@ -81,11 +81,15 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 12.11 in the bibliography](../bibliography.html?q=12.11)
+
+- [Stefan Junk, Hubert Lacoin · Equations (3.12) and (3.24) (JL25)](../bibliography.html#JL25-r3)
+
 Jensen’s inequality under the reference path law and independence between layers give the finite-duration estimate. Compare the conditional one-step estimate in Junk and Lacoin. The bound may grow with duration.
 
 **Conditional moment estimate** · Stefan Junk, Hubert Lacoin · [The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase](https://doi.org/10.1007/s00220-025-05246-0) · [Communications in Mathematical Physics 406(3) (2025), article 48](https://doi.org/10.1007/s00220-025-05246-0) · Published text · [arXiv 2405.04335v3](https://arxiv.org/pdf/2405.04335v3)
 
-Published version · (3.1), p. 12, and (3.12), p. 13 · arXiv 2405.04335v3 · (3.1), p. 11, and (3.12), p. 12 · The factor involving the crossing level in (3.12) comes from the previous value of the partition function. It is absent from the library’s estimate over a fixed duration.
+Published version · Ratio (3.1), p. 12, and conditional Jensen estimate (3.12), p. 13 · arXiv 2405.04335v3 · (3.1), p. 11, and (3.12), p. 12 · The factor involving the crossing level in (3.12) comes from the previous value of the partition function. It is absent from the library’s estimate over a fixed duration.
 
 The paper applies conditional Jensen at order twice the chosen power before crossing. The library applies Jensen to the path average at any real order at least one and uses independence across times. The resulting upper bound can grow with the duration.
 

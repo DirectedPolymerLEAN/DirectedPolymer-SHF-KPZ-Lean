@@ -252,5 +252,37 @@
     "relationship": "Ehrhard’s Theorem 4.1 proves convexity of the increasing Gaussian rearrangement. The distribution comparison here includes a constant image and uses strict sublevel sets.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "Definition 3.5 and Lemma 3.6",
+      "page": "bibliography.html#BCC+26-r3"
+    },
+    {
+      "work": "68",
+      "key": "Ehr83",
+      "heading": "Theorems 3.2 and 4.1",
+      "page": "bibliography.html#Ehr83-r1"
+    },
+    {
+      "work": "40",
+      "key": "FMP25",
+      "heading": "Lemma 3.1",
+      "page": "bibliography.html#FMP25-r1"
+    },
+    {
+      "work": "39",
+      "key": "LX26",
+      "heading": "Corollary 2.2",
+      "page": "bibliography.html#LX26-r1"
+    },
+    {
+      "work": "60",
+      "key": "NP20",
+      "heading": "Corollary 4.2 and Lemma 4.5",
+      "page": "bibliography.html#NP20-r1"
+    }
+  ]
 }

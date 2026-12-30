@@ -197,5 +197,19 @@
       "reading": "Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1, paragraph before (A.5), p. 29",
+      "page": "bibliography.html#ms-ref-19-26"
+    }
+  ]
 }

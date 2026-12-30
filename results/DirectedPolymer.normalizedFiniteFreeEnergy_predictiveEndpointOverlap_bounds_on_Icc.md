@@ -105,6 +105,10 @@ For bounds in terms of predictive overlap uniform on the specified closed interv
 
 ## Mathematical sources
 
+[Find Theorem 4.34 in the bibliography](../bibliography.html?q=4.34)
+
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Lemma 3.1 (CSY03)](../bibliography.html#CSY03-r6)
+
 Comets, Shiga and Yoshida predict the next endpoint before adding its weights. Their logarithmic comparison motivates the estimates here. Check the moment assumptions for each direction and the interval of temperatures for a common constant.
 
 **Weighted sums and logarithms** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)

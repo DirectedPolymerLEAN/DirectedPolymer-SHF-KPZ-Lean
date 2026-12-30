@@ -78,6 +78,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 1.43 in the bibliography](../bibliography.html?q=1.43)
+
+- [Gregory F. Lawler, Vlada Limic · Proposition 4.2.2, first identity (LL10)](../bibliography.html#LL10-r6)
+
 At the first return, restart the walk at the origin. The remaining duration is allowed to be zero.
 
 **Renewal at the first return** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge chapter 4](https://doi.org/10.1017/CBO9780511750854.005) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

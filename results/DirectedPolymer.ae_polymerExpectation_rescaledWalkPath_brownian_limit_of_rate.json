@@ -261,5 +261,25 @@
     "authors": "Lacoin (2025)",
     "comparison": "Lacoin obtains convergence in probability and almost sure convergence along a subsequence. The additional polynomial rate in mean for the partition function here permits almost sure convergence along the full sequence. For each fixed bounded continuous function the convergence is uniform over later terminal times.",
     "bibliography": "citations/theorem-17.34.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+      "page": "bibliography.html#CL17-sh"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem A and § 5",
+      "page": "bibliography.html#r-as"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4",
+      "page": "bibliography.html#Lac25-sb"
+    }
+  ]
 }

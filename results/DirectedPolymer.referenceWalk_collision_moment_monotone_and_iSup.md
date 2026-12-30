@@ -80,6 +80,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.12 in the bibliography](../bibliography.html?q=4.12)
+
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, and the discussion immediately after (4) (JL26a)](../bibliography.html#JL26a-sa)
+- [Yakov G. Sinai · Theorems 1 and 3 (Sin95)](../bibliography.html#Sin95-r1)
+- [Renming Song, Xian Yin Zhou · Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283. (SZ96)](../bibliography.html#SZ96-sa)
+
 The successive positive gaps between selected meetings give a geometric series. The fixed-parameter bound requires a strict inequality. The non-strict inequality defining a supremum in the literature has a different purpose.
 
 **Earlier argument** · Yakov G. Sinai · [A remark concerning random walks with random potentials](https://doi.org/10.4064/fm-147-2-173-180) · [Fundamenta Mathematicae 147(2) (1995), 173–180](https://doi.org/10.4064/fm-147-2-173-180) · [Article text](https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf)

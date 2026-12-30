@@ -78,6 +78,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.7 in the bibliography](../bibliography.html?q=2.7)
+
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
+- [Gregory F. Lawler, Vlada Limic · §1.1, pp. 1–3 (LL10)](../bibliography.html#LL10-sc)
+
 Negating the second set of increments preserves their joint law by symmetry. This gives the same position law as a single walk of twice the duration.
 
 **Symmetry and sums of increments** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge excerpt](https://assets.cambridge.org/97805215/19182/excerpt/9780521519182_excerpt.pdf#page=1) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

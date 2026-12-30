@@ -241,5 +241,25 @@
     "relationship": "Jensen gives a lower bound linear in the duration for the expected logarithm. After division by the duration this yields the stated uniform lower bound. Normalization and Jensen give the upper bound zero.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10",
+      "page": "bibliography.html#Bat18-sh"
+    },
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "§6, (6.1)–(6.3), pp. 3119–3120",
+      "page": "bibliography.html#LW09-sa"
+    }
+  ]
 }

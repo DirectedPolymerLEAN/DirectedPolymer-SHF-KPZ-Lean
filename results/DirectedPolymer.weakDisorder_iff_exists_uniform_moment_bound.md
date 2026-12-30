@@ -51,6 +51,10 @@ Junk and Lacoin assume all nonnegative exponential moments. At a fixed positive 
 
 [All comparisons](../comparisons.html#n12.1)
 
+**Outstanding reference question**
+
+- Publication of the Bazaes and Mukherjee preprint was unconfirmed in the search of 28 December 2026. Its numbering refers to arXiv 2212.06029v1.
+
 ## Setting and notation
 
 - Weak disorder means that the normalized partition function converges almost surely to a finite, strictly positive limit as the duration tends to infinity.
@@ -127,6 +131,12 @@ Let \(W_{N}\) be the normalized partition function for a polymer of length \(N\)
 
 ## Mathematical sources
 
+[Find Theorem 12.1 in the bibliography](../bibliography.html?q=12.1)
+
+- [Rodrigo Bazaes, Chiranjib Mukherjee · Theorem 1.1 (BM22)](../bibliography.html#BM22-r1)
+- [Stefan Junk · Theorem 1.1(ii) (Jun22)](../bibliography.html#Jun22-r2)
+- [Stefan Junk, Hubert Lacoin · Proposition 2.19 and Corollary 2.20(i) (JL25)](../bibliography.html#JL25-r2)
+
 Junk and Lacoin treat arbitrary independent identically distributed lattice increments in Corollary 2.20(i). Their argument uses an integrable maximum and a lower bound on the crossing probability. The library controls a stopped second moment directly.
 
 **Positive moments** · Stefan Junk · [New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments](https://doi.org/10.1007/s00220-021-04259-9) · [Communications in Mathematical Physics 389(2) (2022), 1087–1097](https://doi.org/10.1007/s00220-021-04259-9) · Published text · [arXiv 2105.03107v1](https://arxiv.org/pdf/2105.03107v1)
@@ -140,6 +150,14 @@ Junk controls the overshoot by a deterministic upper bound on the one-step ratio
 Published version · (2.3), p. 3, §2.7, (2.29) and Proposition 2.19, p. 10, Corollary 2.20(i), p. 11, and Remark 3.3, p. 16 · arXiv 2405.04335v3 · (2.3), p. 3, §2.7, (2.29), Proposition 2.19 and Corollary 2.20(i), p. 9, and Remark 3.3, p. 14 · Corollary 2.20(i) keeps its number. The library controls an unconditional stopped second moment. The paper’s conditional overshoot bound in Proposition 2.3 is a different estimate.
 
 For independent identically distributed lattice increments, weak disorder gives an exponent above one under all nonnegative exponential moments. The library needs only the exponential moment at twice the inverse temperature. It obtains some order strictly between one and two, uniformly over durations for the fixed model and start. The converse follows by uniform integrability.
+
+**Comparison with the positive moment statement** · Rodrigo Bazaes, Chiranjib Mukherjee · [Positive and negative moments for directed polymers in random environment in weak disorder](https://arxiv.org/pdf/2212.06029v1) · arXiv 2212.06029v1
+
+(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.1, especially the step after (2.10), pp. 4–6
+
+For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just above one. Theorem 12.1 allows arbitrary lattice increments and assumes a finite exponential moment at twice the inverse temperature.
+
+After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria.
 
 ## Other comparisons for the topic
 

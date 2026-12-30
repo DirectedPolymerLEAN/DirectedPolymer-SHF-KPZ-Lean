@@ -84,6 +84,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 18.10 in the bibliography](../bibliography.html?q=18.10)
+
+- [Francesco Caravenna, Francesca Cottini · Section 2.1, equations (2.3)–(2.6) (CC22)](../bibliography.html#CC22-r2)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · §2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7) (CSZ17a)](../bibliography.html#CSZ17a-sb)
+
 Once convergence in mean square over all finite families of terms is given, an exhaustion that eventually contains each coordinate suffices. Neither orthogonality nor monotonicity of the sets is needed for this step.
 
 **Comparison** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Polynomial chaos and scaling limits of disordered systems](https://doi.org/10.4171/jems/660) · [Journal of the European Mathematical Society 19(1) (2017), 1–65](https://doi.org/10.4171/jems/660) · [Article text](https://ems.press/content/serial-article-files/32169)

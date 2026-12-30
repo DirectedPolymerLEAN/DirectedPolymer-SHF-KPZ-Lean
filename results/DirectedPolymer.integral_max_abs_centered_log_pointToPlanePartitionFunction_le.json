@@ -121,8 +121,8 @@
         "work": "42",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 2.1, p. 134",
-        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+        "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+        "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The estimate for the maximum over a finite family uses a further bound on the exponential moment of the maximum."
       }
     ],
     "review_status": "open",
@@ -205,8 +205,8 @@
         "work": "42",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 2.1, p. 134",
-        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+        "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+        "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The estimate for the maximum over a finite family uses a further bound on the exponential moment of the maximum."
       }
     ],
     "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
@@ -222,5 +222,25 @@
       "reading": "The paper takes the maximum over a box of sites. The library allows an arbitrary finite collection of deterministic starting sites and intervals of bounded duration.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "Theorem 6.1 and Lemma 6.4",
+      "page": "bibliography.html#LW09-r2"
+    },
+    {
+      "work": "42",
+      "key": "Wat12",
+      "heading": "Theorem 1.2, p. 132, Theorem 2.1, p. 134 and Lemma 4.1, p. 136",
+      "page": "bibliography.html#Wat12-sa"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19",
+      "page": "bibliography.html#ms-ref-4-26"
+    }
+  ]
 }

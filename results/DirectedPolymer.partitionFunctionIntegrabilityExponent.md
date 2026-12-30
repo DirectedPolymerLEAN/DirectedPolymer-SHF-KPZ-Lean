@@ -90,6 +90,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 11.17 in the bibliography](../bibliography.html?q=11.17)
+
+- [Stefan Junk · Equation (4) (Jun25)](../bibliography.html#Jun25-r1)
+- [Stefan Junk, Hubert Lacoin · Equation (2.6) and the following paragraph (JL25)](../bibliography.html#JL25-r1)
+
 Junk uses a supremum over orders with a uniform moment bound. Junk and Lacoin use the infimum of orders with unbounded moments. Finiteness at any order implies finiteness at smaller positive orders, so the two thresholds agree without deciding the endpoint.
 
 **Definition of the integrability exponent** · Stefan Junk · [Fluctuations of partition functions of directed polymers in weak disorder beyond the L²-phase](https://doi.org/10.1214/24-AOP1716) · [The Annals of Probability 53(2) (2025), 557–596](https://doi.org/10.1214/24-AOP1716) · Published text · [arXiv 2202.02907v3](https://arxiv.org/pdf/2202.02907v3)
@@ -100,7 +105,7 @@ Junk takes the supremum of the orders at least one with moments bounded uniforml
 
 **Integrability exponent** · Stefan Junk, Hubert Lacoin · [The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase](https://doi.org/10.1007/s00220-025-05246-0) · [Communications in Mathematical Physics 406(3) (2025), article 48](https://doi.org/10.1007/s00220-025-05246-0) · Published text · [arXiv 2405.04335v3](https://arxiv.org/pdf/2405.04335v3)
 
-Published version · (2.3), p. 3, and (2.6) with the following paragraph, p. 4 · arXiv 2405.04335v3 · (2.3) and (2.6) with the following paragraph, p. 3 · The relevant equation numbers agree. Page references differ.
+Published version · Moment hypothesis (2.3), p. 3. Definition (2.6) and the following paragraph, p. 4 · arXiv 2405.04335v3 · (2.3) and (2.6) with the following paragraph, p. 3 · The relevant equation numbers agree. Page references differ.
 
 Junk and Lacoin credit Junk for the exponent. They take the infimum of orders with unbounded moments. The library takes the supremum of uniformly bounded orders from one onward. Unit mean and monotonicity of moment norms identify the thresholds, including infinity, without deciding boundedness at the threshold.
 

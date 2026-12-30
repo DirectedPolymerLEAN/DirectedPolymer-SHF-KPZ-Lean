@@ -204,5 +204,13 @@
     "authors": "Chatterjee (2019)",
     "comparison": "Chatterjee compares the overlap with the best deterministic target. For the stated interval and fixed environment the library takes a supremum over paths of positive probability. This works for countable support without an assumption that the supremum is attained.",
     "bibliography": "citations/theorem-6.11.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "Proposition 1.4",
+      "page": "bibliography.html#Cha19-r1"
+    }
+  ]
 }

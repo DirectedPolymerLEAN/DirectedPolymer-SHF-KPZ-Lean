@@ -125,6 +125,12 @@ For the characterization by the time averages of endpoint overlaps we use~\cite[
 
 ## Mathematical sources
 
+[Find Theorem 14.3 in the bibliography](../bibliography.html?q=14.3)
+
+- [Philippe Carmona, Yueyun Hu · p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 (CH02)](../bibliography.html#CH02-sd)
+- [Francis Comets · Corollary 6.3 (Com07)](../bibliography.html#Com07-r3)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Corollary 2.2 (CSY03)](../bibliography.html#CSY03-r3)
+
 Comets, Shiga and Yoshida, Corollary 2.2 in the journal edition, give a related predictive criterion when the normalizing sequence equals the duration. Comets compares free energy with the largest predictive mass. Here the positive lower limit of the averages is characterized for both predictive and weighted endpoint overlaps.
 
 **Predictive overlap** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)

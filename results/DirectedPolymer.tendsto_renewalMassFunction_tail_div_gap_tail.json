@@ -181,5 +181,13 @@
     "relationship": "This is a deduction from the two cited results on heavy tails. Normalize the defective gap law and use an independent geometric number of gaps. The strict tail and the normalization factor both matter for the constant.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "19",
+      "key": "FKZ13",
+      "heading": "Theorems 3.29(i) and 3.37",
+      "page": "bibliography.html#FKZ13-r1"
+    }
+  ]
 }

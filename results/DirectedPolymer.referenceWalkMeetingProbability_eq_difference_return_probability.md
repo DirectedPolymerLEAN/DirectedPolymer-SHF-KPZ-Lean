@@ -77,6 +77,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 1.45 in the bibliography](../bibliography.html?q=1.45)
+
+- [Francis Comets, Quansheng Liu · §1.2, (4)–(5), (8) and (10), pp. 314–315 (CL17)](../bibliography.html#CL17-sa)
+- [Gregory F. Lawler, Vlada Limic · §4.2, first visit distribution, p. 90 (LL10)](../bibliography.html#LL10-sa)
+
 The return event for the difference walk records a further meeting. A common first step has positive probability for every lattice step law.
 
 **Total return probability** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge chapter 4](https://doi.org/10.1017/CBO9780511750854.005) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

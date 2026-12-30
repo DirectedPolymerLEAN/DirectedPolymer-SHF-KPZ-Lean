@@ -199,5 +199,13 @@
     "authors": "Comets, Shiga and Yoshida (2003)",
     "comparison": "The cited lemma assumes finitely many identically distributed weights. For this lower bound their laws may vary. In addition to the common moment bounds, the expected positive part of the excess above one must be bounded away from zero uniformly over the weights.",
     "bibliography": "citations/theorem-4.32.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Lemma 3.1",
+      "page": "bibliography.html#CSY03-r6"
+    }
+  ]
 }

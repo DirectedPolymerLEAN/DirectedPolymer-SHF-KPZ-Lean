@@ -1,12 +1,24 @@
 # Works and results
 
-27 December 2026 · The publication is listed first when identified. Each passage is numbered in the edition indicated on the result page. Historical leads still need direct comparison. A link to an earlier paper implies no claim of priority.
+Reader’s guide for v0.1.0 · The publication is listed first when identified. Each passage is numbered in the edition indicated on the result page. Historical leads still need direct comparison. A link to an earlier paper implies no claim of priority.
+
+[Search by author, theorem or equation](bibliography.html) · [BibTeX for 74 works](bibliography.bib) · [Library BibTeX](citations/library.bib) · [Structured bibliography](bibliography.json)
+
+For each work the passage links lead to the detailed comparisons. The numbered entries below them lead to the Markdown guide. The submission copy is listed separately.
 
 ## A. Kolmogoroff · [Über die Summen durch den Zufall bestimmter unabhängiger Größen](https://doi.org/10.1007/BF01459098) · [Mathematische Annalen 99 (1928), 309–319](https://doi.org/10.1007/BF01459098) · [Article text](https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0099/LOG_0019.pdf)
+
+[Kol28 · Read the comparisons](bibliography.html#Kol28)
+
+[Satz I](bibliography.html#Kol28-r1)
 
 - [Theorem 2.22 · Kolmogorov’s maximal inequality for vectors](results/DirectedPolymer.kolmogorov_maximal_inequality.md)
 
 ## Antoine Ehrhard · [Symétrisation dans l’espace de Gauss](https://doi.org/10.7146/math.scand.a-12035) · [Mathematica Scandinavica 53 (1983), 281–301](https://doi.org/10.7146/math.scand.a-12035) · [Article text](https://www.mscand.dk/article/download/12035/10051#page=16)
+
+[Ehr83 · Read the comparisons](bibliography.html#Ehr83)
+
+[Theorems 3.2 and 4.1](bibliography.html#Ehr83-r1)
 
 - [Definition 15.7 · Real probability laws of Ehrhard type](results/Critical2DKPZ.IsEhrhardType.md)
 - [Theorem 15.8 · Laws of convex functions of Gaussian vectors](results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.md)
@@ -14,9 +26,17 @@
 
 ## C. J. Preston · [A generalization of the FKG inequalities](https://doi.org/10.1007/BF01645981) · [Communications in Mathematical Physics 36(3) (1974), 233–241](https://doi.org/10.1007/BF01645981)
 
+[Pre74 · Read the comparisons](bibliography.html#Pre74)
+
+[Theorem 3 as cited by Lacoin](bibliography.html#Pre74-r1)
+
 - [Theorem 17.8 · Harris inequality on a countable product](results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md)
 
 ## Christopher Janjigian, Firas Rassoul-Agha · [Busemann functions and Gibbs measures in directed polymer models on ℤ²](https://doi.org/10.1214/19-AOP1375) · [The Annals of Probability 48(2) (2020), 778–816](https://doi.org/10.1214/19-AOP1375) · [arXiv 1810.03580v3](https://arxiv.org/pdf/1810.03580v3) · [Article text](https://www.math.utah.edu/~firas/Papers/DLR.pdf)
+
+[JR20a · Read the comparisons](bibliography.html#JR20a)
+
+[Lemma 3.11 and Section 2.2](bibliography.html#JR20a-r1) · [§2.2, p. 782, and Lemma 3.11, p. 788](bibliography.html#JR20a-sa)
 
 - [Theorem 1.2 · Endpoint distribution of a finite polymer](results/DirectedPolymer.polymerMeasure_endpoint_probability.md)
 - [Theorem 1.18 · Point-to-point partition function at zero duration](results/DirectedPolymer.pointToPointPartitionFunction_zero_duration.md)
@@ -40,6 +60,10 @@
 
 ## Christopher Janjigian, Firas Rassoul-Agha · [Uniqueness and Ergodicity of Stationary Directed Polymers on ℤ²](https://doi.org/10.1007/s10955-020-02541-z) · [Journal of Statistical Physics 179(3) (2020), 672–689](https://doi.org/10.1007/s10955-020-02541-z) · [arXiv 1812.08864v2](https://arxiv.org/pdf/1812.08864v2) · [Article text](https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf)
 
+[JR20b · Read the comparisons](bibliography.html#JR20b)
+
+[Equations (2.1)–(2.3)](bibliography.html#JR20b-r1) · [§2, (2.1)–(2.3), p. 674](bibliography.html#JR20b-sa)
+
 - [Definition 1.32 · Backward polymer transition probabilities](results/DirectedPolymer.backwardPolymerTransitionProbability.md)
 - [Theorem 1.34 · Backward Markov property of the polymer](results/DirectedPolymer.polymerMeasure_past_given_future.md)
 - [Theorem 1.37 · One-step backward polymer transition](results/DirectedPolymer.backwardPolymerTransitionProbability_one_step.md)
@@ -57,9 +81,17 @@
 
 ## Clément Cosco, Inbar Seroussi, Ofer Zeitouni · [Directed Polymers on Infinite Graphs](https://doi.org/10.1007/s00220-021-04034-w) · [Communications in Mathematical Physics 386(1) (2021), 395–432](https://doi.org/10.1007/s00220-021-04034-w) · [arXiv 2010.09503v1](https://arxiv.org/pdf/2010.09503v1)
 
+[CSZ21 · Read the comparisons](bibliography.html#CSZ21)
+
+[Proof of Proposition 1.2, equations (25)–(27)](bibliography.html#CSZ21-r1)
+
 - [Theorem 16.8 · Decomposition of the limiting partition function at an intermediate time](results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimitFrom_restart.md)
 
 ## Clément Cosco, Shuta Nakajima · [Gaussian fluctuations for the directed polymer partition function in dimension d≥3 and in the whole L2-region](https://doi.org/10.1214/20-aihp1100) · [Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 57(2) (2021), 872–889](https://doi.org/10.1214/20-aihp1100) · [arXiv 1903.00997v2](https://arxiv.org/pdf/1903.00997v2)
+
+[CN21 · Read the comparisons](bibliography.html#CN21)
+
+[Condition (L²) and equation (3)](bibliography.html#CN21-r1) · [Theorem 2.2, equations (25)–(26), and Proposition 3.1, equation (35)](bibliography.html#CN21-r2) · [pp. 2–3 and 17 · (2), condition (L2), (39) and the line after (39)](bibliography.html#CN21-se)
 
 - [Theorem 4.1 · Sharp second-moment criterion](results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.md)
 - [Theorem 4.14 · Collision criterion for convergence in L²](results/DirectedPolymer.normalizedPointToPlane_tendsto_L2_iff_variance_mul_green_lt_one.md)
@@ -71,6 +103,10 @@
 
 ## Erik Bates · [Full-path localization of directed polymers](https://doi.org/10.1214/21-ejp641) · [Electronic Journal of Probability 26 (2021), paper 74, 1–24](https://doi.org/10.1214/21-ejp641) · [arXiv 1910.12012v4](https://arxiv.org/pdf/1910.12012v4) · [Article text](https://projecteuclid.org/journals/electronic-journal-of-probability/volume-26/issue-none/Full-path-localization-of-directed-polymers/10.1214/21-EJP641.pdf)
 
+[Bat21 · Read the comparisons](bibliography.html#Bat21)
+
+[Theorem 3.1 and the proof of Theorem 2.1](bibliography.html#Bat21-r1)
+
 - [Theorem 7.36 · Probability of no success in independent trials](results/DirectedPolymer.probability_no_success_eq_prod.md)
 - [Theorem 7.37 · Exponential bound for failure of all trials](results/DirectedPolymer.probability_no_success_le_exp_neg_sum.md)
 - [Theorem 7.38 · Failure bound under a common lower bound on success](results/DirectedPolymer.probability_no_success_le_pow_and_exp.md)
@@ -78,6 +114,10 @@
 - [Theorem 7.40 · Probability of missing at least one target with a common set of independent samples](results/DirectedPolymer.probability_some_target_missed_by_independent_samples.md)
 
 ## Erik Bates · [Localization of directed polymers with general reference walk](https://doi.org/10.1214/18-ejp158) · [Electronic Journal of Probability 23 (2018), paper 30, 1–45](https://doi.org/10.1214/18-ejp158) · [arXiv 1708.03713v4](https://arxiv.org/pdf/1708.03713v4)
+
+[Bat18 · Read the comparisons](bibliography.html#Bat18)
+
+[Proposition 2.1](bibliography.html#Bat18-r1) · [Lemma 2.2 and its proof](bibliography.html#Bat18-r2) · [Proposition 2.4 and Remark 2.5](bibliography.html#Bat18-r3) · [§1.1, (1.1), p. 2, and the partition function on p. 3](bibliography.html#Bat18-sa) · [§1.1, pp. 2–3, including (1.1) and the definitions before (1.2)](bibliography.html#Bat18-sb) · [§1.1, (1.1), p. 2, and the partition function on p. 3, with (2.3), p. 10](bibliography.html#Bat18-sc) · [Introduction, p. 1, and §1.1, (1.1), p. 2](bibliography.html#Bat18-sd) · [§1.1, p. 3, and §2.1, (2.1)–(2.2), p. 9](bibliography.html#Bat18-se) · [§2.1, Lemma 2.2, (2.2)–(2.3), pp. 9–10](bibliography.html#Bat18-sg) · [§2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10](bibliography.html#Bat18-sh) · [§1.1, p. 3, and proof of Proposition 2.4, p. 12](bibliography.html#Bat18-sj) · [§2.1, Proposition 2.1, p. 9, and proof of Proposition 2.4, p. 11](bibliography.html#Bat18-sl) · [§2.1, Proposition 2.1, p. 9, and §2.2, Proposition 2.4 and (2.6), pp. 11–12](bibliography.html#Bat18-sm) · [§1.1, p. 3, §2.1, Proposition 2.1, p. 9, and §2.2, Proposition 2.4, p. 11](bibliography.html#Bat18-sn)
 
 - [Definition 1.1 · Partition function with a free endpoint](results/DirectedPolymer.pointToPlanePartitionFunction.md)
 - [Definition 1.3 · Normalized partition function with a free endpoint](results/DirectedPolymer.normalizedPointToPlanePartitionFunction.md)
@@ -125,11 +165,19 @@
 
 ## Erik Bates, Sourav Chatterjee · [Localization in Gaussian disordered systems at low temperature](https://doi.org/10.1214/20-aop1436) · [The Annals of Probability 48(6) (2020), 2755–2806](https://doi.org/10.1214/20-aop1436) · [arXiv 1906.05502v4](https://arxiv.org/pdf/1906.05502v4) · [Article text](https://par.nsf.gov/servlets/purl/10223283)
 
+[BC20 · Read the comparisons](bibliography.html#BC20)
+
+[Corollary 3.10, equation (3.13)](bibliography.html#BC20-r1) · [Corollary 3.10, (3.13), p. 2772, proof pp. 2772–2773](bibliography.html#BC20-sa)
+
 - [Theorem 15.2 · Derivative of normalized finite-volume free energy in Gaussian disorder](results/DirectedPolymer.hasDerivAt_normalizedFiniteFreeEnergy_gaussian.md)
 - [Theorem 15.14 · Normalized finite-volume free energy as an overlap integral for Gaussian disorder](results/DirectedPolymer.neg_normalizedFiniteFreeEnergy_eq_integral_overlap_gaussian.md)
 - [Theorem 15.15 · Limiting mean overlap for Gaussian disorder when the normalized free energy is differentiable](results/DirectedPolymer.tendsto_expected_full_path_overlap_of_differentiable_gaussian.md)
 
 ## Erwin Bolthausen · [A note on the diffusion of directed polymers in a random environment](https://doi.org/10.1007/bf01218584) · [Communications in Mathematical Physics 123(4) (1989), 529–534](https://doi.org/10.1007/bf01218584)
+
+[Bol89 · Read the comparisons](bibliography.html#Bol89)
+
+[Zero-one law reported by Comets and Yoshida](bibliography.html#Bol89-r1) · [Two-walk calculation reported by Comets and Liu](bibliography.html#Bol89-r2) · [[CY06] · p. 1748, text before (1.3), and [5], p. 1769](bibliography.html#Bol89-sa) · [[CL17] · §1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335](bibliography.html#Bol89-sb) · [[CSY03] · Discussion after (1.8), p. 707, and bibliography, p. 722](bibliography.html#Bol89-sc) · [[CY06] · p. 1748, (1.3) and Theorem A, (1.4)–(1.5), and [5], p. 1769](bibliography.html#Bol89-sd)
 
 - [Theorem 3.2 · Uniform integrability criterion for weak disorder](results/DirectedPolymer.disorderPhases_iff_uniformIntegrable.md)
 - [Theorem 3.19 · Zero-one law for weak disorder](results/DirectedPolymer.disorder_zero_one_law.md)
@@ -144,14 +192,26 @@
 
 ## Fabio Lucio Toninelli · [Coarse graining, fractional moments and the critical slope of random copolymers](https://doi.org/10.1214/EJP.v14-612) · [Electronic Journal of Probability 14 (2009), paper 20, 531–547](https://doi.org/10.1214/EJP.v14-612)
 
+[Ton09 · Read the comparisons](bibliography.html#Ton09)
+
+[Section 3, equations (3.8)–(3.9)](bibliography.html#Ton09-r1)
+
 - [Theorem 7.5 · Fractional moment iteration over a partition into cells](results/DirectedPolymer.fractional_moment_bound_of_coarse_graining.md)
 - [Theorem 7.6 · Weighted block criterion for negative normalized free energy](results/DirectedPolymer.normalizedFreeEnergy_neg_of_small_weighted_pointToPlanePartitionFunction.md)
 
 ## Francesco Caravenna, Anna Donadini · [Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow](https://arxiv.org/pdf/2507.10379v2) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2507.10379v2](https://arxiv.org/pdf/2507.10379v2)
 
+[CD25 · Read the comparisons](bibliography.html#CD25)
+
+[Lemma 4.4, equations (4.13)–(4.14)](bibliography.html#CD25-r1)
+
 - [Theorem 18.14 · Covariance after independent resampling](results/DirectedPolymer.HasPolynomialChaos.resample.md)
 
 ## Francesco Caravenna, Francesca Cottini · [Gaussian limits for subcritical chaos](https://doi.org/10.1214/22-ejp798) · [Electronic Journal of Probability 27 (2022), paper 81, 1–35](https://doi.org/10.1214/22-ejp798) · [arXiv 2112.08242v2](https://arxiv.org/pdf/2112.08242v2)
+
+[CC22 · Read the comparisons](bibliography.html#CC22)
+
+[Section 2.1, equations (2.1)–(2.5)](bibliography.html#CC22-r1) · [Section 2.1, equations (2.3)–(2.6)](bibliography.html#CC22-r2)
 
 - [Definition 18.1 · Polynomial chaos in mean square](results/DirectedPolymer.HasPolynomialChaos.md)
 - [Definition 18.4 · Monomial indexed by a finite set](results/DirectedPolymer.chaosMonomial.md)
@@ -167,6 +227,10 @@
 
 ## Francesco Caravenna, Francesca Cottini, Maurizia Rossi · [Quasi-critical fluctuations for 2D directed polymers](https://doi.org/10.1214/25-aap2182) · [The Annals of Applied Probability 35(4) (2025), 2604–2643](https://doi.org/10.1214/25-aap2182) · [arXiv 2307.02453v3](https://arxiv.org/pdf/2307.02453v3)
 
+[CCR25 · Read the comparisons](bibliography.html#CCR25)
+
+[Equations (1.1)–(1.2), (1.7) and (3.1)–(3.2)](bibliography.html#CCR25-r1) · [Equations (3.1)–(3.4) and Remark 3.1](bibliography.html#CCR25-r2) · [(2.2), p. 2609, (3.1)–(3.4), p. 2612, and Remark 3.1, p. 2613](bibliography.html#CCR25-sc)
+
 - [Theorem 13.13 · Renewal representation of the second moment](results/DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums.md)
 - [Theorem 15.1 · Real moments of a normalized site weight](results/DirectedPolymer.normalizedDisorderWeight_real_moment.md)
 - [Theorem 15.4 · Mixed centered moments at different inverse temperatures](results/DirectedPolymer.normalizedDisorderWeight_mixed_centered_moment.md)
@@ -181,9 +245,17 @@
 
 ## Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [On the Moments of the (2+1)-Dimensional Directed Polymer and Stochastic Heat Equation in the Critical Window](https://doi.org/10.1007/s00220-019-03527-z) · [Communications in Mathematical Physics 372(2) (2019), 385–440](https://doi.org/10.1007/s00220-019-03527-z) · [arXiv 1808.03586v2](https://arxiv.org/pdf/1808.03586v2)
 
+[CSZ19a · Read the comparisons](bibliography.html#CSZ19a)
+
+[Equations (2.1), (2.6), (2.8), (2.12) and (3.2)–(3.3)](bibliography.html#CSZ19a-r1)
+
 - [Theorem 13.14 · Transition-averaged mixed second moments and covariance](results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.md)
 
 ## Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Polynomial chaos and scaling limits of disordered systems](https://doi.org/10.4171/jems/660) · [Journal of the European Mathematical Society 19(1) (2017), 1–65](https://doi.org/10.4171/jems/660) · [arXiv 1312.3357v3](https://arxiv.org/pdf/1312.3357v3) · [Article text](https://ems.press/content/serial-article-files/32169)
+
+[CSZ17a · Read the comparisons](bibliography.html#CSZ17a)
+
+[Remark 2.2 and the multilinear expansion](bibliography.html#CSZ17a-r1) · [Proof of Theorem 3.8, equations (7.4)–(7.5)](bibliography.html#CSZ17a-r2) · [(3.1), p. 19, and (6.7), p. 44](bibliography.html#CSZ17a-sa) · [§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)](bibliography.html#CSZ17a-sb) · [§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47](bibliography.html#CSZ17a-sc)
 
 - [Theorem 15.5 · Right derivative of the normalized weight at zero](results/DirectedPolymer.normalizedDisorderWeight_sub_one_tendsto_Lp.md)
 - [Definition 18.1 · Polynomial chaos in mean square](results/DirectedPolymer.HasPolynomialChaos.md)
@@ -211,10 +283,18 @@
 
 ## Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [The Dickman subordinator, renewal theorems, and disordered systems](https://doi.org/10.1214/19-EJP353) · [Electronic Journal of Probability 24 (2019), paper 101, 1–40](https://doi.org/10.1214/19-EJP353) · [arXiv 1805.01465v4](https://arxiv.org/pdf/1805.01465v4)
 
+[CSZ19b · Read the comparisons](bibliography.html#CSZ19b)
+
+[Equations (3.15), (A.9) and (A.11)](bibliography.html#CSZ19b-r1)
+
 - [Theorem 18.3 · Second moment at a fixed degree of the polymer expansion](results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.md)
 - [Theorem 18.17 · Expansion for a random set of bounded size](results/DirectedPolymer.randomSet_partitionFunction_chaos.md)
 
 ## Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [The critical 2d stochastic heat flow](https://doi.org/10.1007/s00222-023-01184-7) · [Inventiones Mathematicae 233 (2023), 325–460](https://doi.org/10.1007/s00222-023-01184-7) · [arXiv 2109.03766v3](https://arxiv.org/pdf/2109.03766v3) · [Article text](https://link.springer.com/content/pdf/10.1007/s00222-023-01184-7.pdf)
+
+[CSZ23 · Read the comparisons](bibliography.html#CSZ23)
+
+[Section 3.3, equations (3.15) and (3.19)](bibliography.html#CSZ23-r1)
 
 - [Theorem 18.2 · Polynomial chaos expansion of the normalized partition function](results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.md)
 - [Definition 18.18 · Arrival times and sites of a path](results/DirectedPolymer.pathArrivalSites.md)
@@ -224,6 +304,10 @@
 - [Theorem 18.22 · Independence and moments of centered site weights](results/DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments.md)
 
 ## Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [The two-dimensional KPZ equation in the entire subcritical regime](https://doi.org/10.1214/19-aop1383) · [The Annals of Probability 48(3) (2020), 1086–1127](https://doi.org/10.1214/19-aop1383) · [arXiv 1812.03911v3](https://arxiv.org/pdf/1812.03911v3)
+
+[CSZ20 · Read the comparisons](bibliography.html#CSZ20)
+
+[Proof of Lemma 3.3, after (3.22)](bibliography.html#CSZ20-r1) · [(1.21)–(1.22), p. 1091, and (2.1), p. 1092](bibliography.html#CSZ20-sa) · [(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098](bibliography.html#CSZ20-sb) · [(2.1), p. 1092, (3.5)–(3.6), p. 1096, and proof of Lemma 3.3, display after (3.22), p. 1098](bibliography.html#CSZ20-sd)
 
 - [Definition 1.22 · Partition function with a terminal condition](results/DirectedPolymer.partitionFunctionWithTerminalCondition.md)
 - [Definition 1.23 · Polymer law with a terminal condition](results/DirectedPolymer.polymerMeasureWithTerminalCondition.md)
@@ -246,6 +330,10 @@
 
 ## Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Universality in marginally relevant disordered systems](https://doi.org/10.1214/17-aap1276) · [The Annals of Applied Probability 27(5) (2017), 3050–3112](https://doi.org/10.1214/17-aap1276) · [arXiv 1510.06287v3](https://arxiv.org/pdf/1510.06287v3)
 
+[CSZ17b · Read the comparisons](bibliography.html#CSZ17b)
+
+[Definition 2.1 and equations (4.1)–(4.2)](bibliography.html#CSZ17b-r1) · [Equation (2.7) and the expansion in Section 4](bibliography.html#CSZ17b-r2)
+
 - [Theorem 13.13 · Renewal representation of the second moment](results/DirectedPolymer.normalizedPointToPlane_second_moments_eq_renewal_sums.md)
 - [Theorem 18.2 · Polynomial chaos expansion of the normalized partition function](results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.md)
 - [Theorem 18.3 · Second moment at a fixed degree of the polymer expansion](results/DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment.md)
@@ -257,6 +345,10 @@
 
 ## Francis Comets · [Weak disorder for low dimensional polymers: The model of stable laws](https://www.math-mprf.org/journal/articles/id1139/) · [Markov Processes and Related Fields 13(4) (2007), 681–696](https://www.math-mprf.org/journal/articles/id1139/) · [arXiv math/0603390v1](https://arxiv.org/pdf/math/0603390v1)
 
+[Com07 · Read the comparisons](bibliography.html#Com07)
+
+[Proposition 5.1](bibliography.html#Com07-r1) · [Theorem 6.2](bibliography.html#Com07-r2) · [Corollary 6.3](bibliography.html#Com07-r3) · [pp. 7 and 16 · (2.8)–(2.9) and the definition before (6.26)](bibliography.html#Com07-sa)
+
 - [Theorem 6.1 · Predictive and endpoint overlap at successive times](results/DirectedPolymer.predictiveEndpointOverlap_comparison_with_endpointOverlap.md)
 - [Theorem 6.4 · Almost sure summability of endpoint and predictive overlaps on the event W∞ > 0](results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.md)
 - [Theorem 6.5 · Strong disorder and almost sure divergence of the endpoint overlap series](results/DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap.md)
@@ -266,6 +358,10 @@
 - [Theorem 14.3 · Average endpoint overlap criterion for negative normalized free energy](results/DirectedPolymer.normalizedFreeEnergy_neg_iff_pos_liminf_average_endpointOverlap.md)
 
 ## Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [arXiv math/0411223v2](https://arxiv.org/pdf/math/0411223v2) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)
+
+[CY06 · Read the comparisons](bibliography.html#CY06)
+
+[Theorem 1.1](bibliography.html#thm-1-1) · [Theorem 1.2](bibliography.html#thm-1-2) · [Proposition 3.1](bibliography.html#prop-3-1) · [Theorem 3.2](bibliography.html#thm-3-2) · [Lemma 3.3(b)](bibliography.html#lem-3-3) · [Proposition 4.1](bibliography.html#prop-4-1) · [Proposition 4.3](bibliography.html#prop-4-3) · [Theorem 5.1](bibliography.html#thm-5-1) · [Theorem A](bibliography.html#thm-a) · [Theorem B](bibliography.html#thm-b) · [§ 2 · (1.3), (2.1)](bibliography.html#mart) · [§ 2 · (2.3)–(2.4)](bibliography.html#shift) · [Equation (3.1)](bibliography.html#fraction) · [Equation (3.8) and the discussion below it](bibliography.html#limits) · [§ 4 · before (4.1)](bibliography.html#trans) · [Equation (4.1)](bibliography.html#ratio) · [Equation (4.2)](bibliography.html#kernel) · [Equation (6.3), in the proof of Proposition 6.1](bibliography.html#collision) · [§§ 1–2](bibliography.html#r-model) · [Theorem A and (6.3)](bibliography.html#r-sec) · [Proposition 3.1 and Theorem 3.2](bibliography.html#r-phases) · [Theorem 3.2 and Lemma 3.3](bibliography.html#r-temp) · [Equation (3.8) and Theorem 3.2(b)](bibliography.html#r-energy) · [§ 4 · (4.1)–(4.3)](bibliography.html#r-prefix) · [§ 4 and § 5](bibliography.html#r-count) · [§ 4](bibliography.html#r-overlap) · [§ 5 · (5.1)–(5.3)](bibliography.html#r-scale) · [Theorem A and § 5](bibliography.html#r-as) · [§§ 1–2 · (1.1)–(1.3)](bibliography.html#d-model) · [§§ 2–3 · (2.1), (3.8), (3.11)](bibliography.html#d-disorder) · [Theorem A and (6.3)](bibliography.html#d-collision) · [§ 4 · (4.1)–(4.2)](bibliography.html#d-kernels) · [§ 5 · (5.1)](bibliography.html#d-walk)
 
 - [Definition 1.3 · Normalized partition function with a free endpoint](results/DirectedPolymer.normalizedPointToPlanePartitionFunction.md)
 - [Definition 1.14 · Gibbs weight at a single site](results/DirectedPolymer.gibbsFactor.md)
@@ -289,6 +385,7 @@
 - [Theorem 1.61 · Mean normalized point-to-point partition function](results/DirectedPolymer.normalizedPointToPointPartitionFunction_first_moment.md)
 - [Theorem 1.62 · Martingale property of the normalized partition function](results/DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property.md)
 - [Theorem 1.63 · Real-valued martingale version of the normalized partition function](results/DirectedPolymer.exists_real_martingale_version_normalizedPointToPlanePartitionFunction.md)
+- [Theorem 2.13 · Affine dimension for simple symmetric walk](results/DirectedPolymer.stepDistributionSupportAffineDimension_simpleSymmetric.md)
 - [Definition 3.1 · Weak disorder](results/DirectedPolymer.WeakDisorder.md)
 - [Theorem 3.2 · Uniform integrability criterion for weak disorder](results/DirectedPolymer.disorderPhases_iff_uniformIntegrable.md)
 - [Theorem 3.3 · Weak disorder below the critical point](results/DirectedPolymer.weakDisorder_of_lt_criticalInverseTemperature.md)
@@ -347,8 +444,11 @@
 - [Theorem 5.44 · The second-moment threshold is at most the weak-disorder threshold](results/DirectedPolymer.l2CriticalInverseTemperature_le_criticalInverseTemperature.md)
 - [Theorem 5.45 · Positivity criterion for the second-moment threshold](results/DirectedPolymer.l2CriticalInverseTemperature_pos_iff.md)
 - [Theorem 5.46 · Positive thresholds in affine dimension at least three](results/DirectedPolymer.criticalInverseTemperatures_pos_of_three_le_supportAffineDimension.md)
+- [Theorem 6.5 · Strong disorder and almost sure divergence of the endpoint overlap series](results/DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap.md)
 - [Theorem 7.3 · Negative normalized free energy implies strong disorder](results/DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg.md)
 - [Theorem 7.44 · Weak disorder implies zero normalized free energy](results/DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder.md)
+- [Theorem 10.7 · Collision criterion for vanishing critical inverse temperatures](results/DirectedPolymer.criticalInverseTemperatures_eq_zero_iff_collisionGreenFunction_eq_top.md)
+- [Theorem 10.8 · Affine dimension criterion for recurrent collisions with finite step variance](results/DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp.md)
 - [Theorem 10.12 · Weak disorder from a uniform moment bound of order greater than one](results/DirectedPolymer.weakDisorder_of_uniform_rpow_moment_bound.md)
 - [Theorem 11.2 · Convex order of normalized partition functions as inverse temperature varies](results/DirectedPolymer.convexOrder_of_inverseTemperature_le.md)
 - [Definition 11.10 · Law of the normalized partition function](results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw.md)
@@ -407,6 +507,10 @@
 - [Theorem 17.39 · Almost sure Brownian limit of infinite-volume polymer laws for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md)
 
 ## Francis Comets, Quansheng Liu · [Rate of convergence for polymers in a weak disorder](https://doi.org/10.1016/j.jmaa.2017.05.043) · [Journal of Mathematical Analysis and Applications 455(1) (2017), 312–335](https://doi.org/10.1016/j.jmaa.2017.05.043) · [arXiv 1605.05108v2](https://arxiv.org/pdf/1605.05108v2) · [Article text](https://www.sciencedirect.com/science/article/pii/S0022247X17305036)
+
+[CL17 · Read the comparisons](bibliography.html#CL17)
+
+[Equations (7)–(11) and Remark 1.2](bibliography.html#CL17-r1) · [Proposition 2.1, equations (17)–(19)](bibliography.html#CL17-r2) · [§1.2, (4)–(5), (8) and (10), pp. 314–315](bibliography.html#CL17-sa) · [§1.2, (4), (8), and the paragraph preceding (10), pp. 314–315](bibliography.html#CL17-sb) · [§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316](bibliography.html#CL17-sc) · [§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317](bibliography.html#CL17-se) · [§1.2, (4), (9)–(10), pp. 314–315, and Remark 1.2, p. 316](bibliography.html#CL17-sf) · [§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316](bibliography.html#CL17-sg) · [§2.1, Proposition 2.1, (17)–(19), p. 317](bibliography.html#CL17-sh)
 
 - [Theorem 1.44 · First meeting and first return of the difference walk](results/DirectedPolymer.referenceWalkFirstReturnProbability_differenceStepDistribution.md)
 - [Theorem 1.45 · Meeting probability via the difference walk](results/DirectedPolymer.referenceWalkMeetingProbability_eq_difference_return_probability.md)
@@ -474,6 +578,10 @@
 
 ## Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)
 
+[CSY03 · Read the comparisons](bibliography.html#CSY03)
+
+[Equation (1.8) and the following discussion](bibliography.html#CSY03-r1) · [Theorem 2.1, equations (2.2)–(2.3)](bibliography.html#CSY03-r2) · [Theorem 2.3(a)](bibliography.html#CSY03-r4) · [Proposition 2.5](bibliography.html#CSY03-r5) · [Lemma 3.1](bibliography.html#CSY03-r6) · [Corollary 2.2](bibliography.html#CSY03-r3) · [§1, p. 705](bibliography.html#CSY03-sa) · [(1.7)–(1.8) and the following discussion, p. 707](bibliography.html#CSY03-sb) · [§1, pp. 705–707, (1.1)–(1.6)](bibliography.html#CSY03-sc) · [(1.6)–(1.7) and the following paragraph, p. 707](bibliography.html#CSY03-sd) · [(1.6)–(1.7), p. 707](bibliography.html#CSY03-se) · [(2.1), p. 708, and (3.7)–(3.11), pp. 712–713](bibliography.html#CSY03-sf) · [Proposition 2.5, p. 710, and §6, pp. 720–721](bibliography.html#CSY03-sh) · [(2.1) and Theorem 2.1, (2.2)–(2.3), p. 708, Remark 2.1, p. 709, and (3.8)–(3.11), pp. 712–713](bibliography.html#CSY03-si) · [(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709](bibliography.html#CSY03-sk) · [Discussion after (1.8), p. 707, and references on p. 722](bibliography.html#CSY03-sm)
+
 - [Definition 1.15 · Simple symmetric increment law](results/DirectedPolymer.simpleSymmetricStepDistribution.md)
 - [Theorem 1.50 · Second-moment criterion via the meeting probability](results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.md)
 - [Theorem 1.51 · Second-moment criterion via exponential moments](results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_exp_mul_meeting_probability.md)
@@ -537,6 +645,10 @@
 
 ## Francis Comets, Vincent Vargas · [Majorizing multiplicative cascades for directed polymers in random media](https://alea.impa.br/articles/v2/02-11.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 2 (2006), 267–277](https://alea.impa.br/articles/v2/02-11.pdf) · [arXiv math/0510525v1](https://arxiv.org/pdf/math/0510525v1) · [Article text](https://alea.impa.br/articles/v2/02-11.pdf)
 
+[CV06 · Read the comparisons](bibliography.html#CV06)
+
+[Equations (2.1)–(2.3)](bibliography.html#CV06-r1) · [Proof of Theorem 3.3, equation (3.4)](bibliography.html#CV06-r2) · [(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273](bibliography.html#CV06-sa)
+
 - [Definition 1.1 · Partition function with a free endpoint](results/DirectedPolymer.pointToPlanePartitionFunction.md)
 - [Theorem 1.2 · Endpoint distribution of a finite polymer](results/DirectedPolymer.polymerMeasure_endpoint_probability.md)
 - [Abbreviation 1.4 · Site in the integer lattice](results/DirectedPolymer.LatticeSite.md)
@@ -594,6 +706,10 @@
 
 ## Frank Spitzer · [Principles of Random Walk, Chapter II, Harmonic Analysis](https://doi.org/10.1007/978-1-4757-4229-9_2) · [Springer, 2nd edition (1976), 54–104](https://doi.org/10.1007/978-1-4757-4229-9_2)
 
+[Spi76 · Read the comparisons](bibliography.html#Spi76)
+
+[Chapter II, §7, P5–P6](bibliography.html#Spi76-r1) · [Chapter II, §7, P5 and P6, pp. 70–73, especially P6 (3)–(4) and footnote 3 on p. 72](bibliography.html#Spi76-sa)
+
 - [Theorem 2.3 · Summability of weighted collision probabilities](results/DirectedPolymer.referenceWalkCollisionProbability_rpow_summable_iff_of_memLp.md)
 - [Theorem 2.8 · Transition bound in terms of affine dimension](results/DirectedPolymer.referenceWalkTransitionProbability_upper.md)
 - [Theorem 2.9 · Sufficient condition for summability of weighted collision probabilities](results/DirectedPolymer.referenceWalkCollisionProbability_rpow_summable.md)
@@ -605,6 +721,10 @@
 
 ## Frédérique Watbled · [Concentration inequalities for disordered models](https://alea.impa.br/articles/v9/09-06.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 9 (2012), 129–140](https://alea.impa.br/articles/v9/09-06.pdf) · [arXiv 1010.4914v3](https://arxiv.org/pdf/1010.4914v3)
 
+[Wat12 · Read the comparisons](bibliography.html#Wat12)
+
+[Theorem 1.2, equations (1.15)–(1.16)](bibliography.html#Wat12-r1) · [Theorem 1.2, p. 132, Theorem 2.1, p. 134 and Lemma 4.1, p. 136](bibliography.html#Wat12-sa)
+
 - [Theorem 4.23 · Centered log partition function under normalization](results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_eq_normalized.md)
 - [Theorem 4.24 · Exponential moment bound near zero for the centered log partition function](results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le.md)
 - [Theorem 4.25 · Two-sided deviations of the log partition function](results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_tail_le.md)
@@ -614,6 +734,10 @@
 - [Theorem 15.20 · Explicit bound on the expected maximum of absolute centered log partition functions](results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.md)
 
 ## Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf) · [Cambridge excerpt](https://assets.cambridge.org/97805215/19182/excerpt/9780521519182_excerpt.pdf)
+
+[LL10 · Read the comparisons](bibliography.html#LL10)
+
+[Propositions 2.4.4 and 2.4.6](bibliography.html#LL10-r4) · [Proposition 4.2.2, first identity](bibliography.html#LL10-r6) · [Proposition 1.3.1](bibliography.html#LL10-r1) · [Theorem 2.1.3, equation (2.8)](bibliography.html#LL10-r2) · [Theorem 2.3.9, equation (2.32)](bibliography.html#LL10-r3) · [Theorem 4.1.1, equation (4.1)](bibliography.html#LL10-r5) · [§4.2, first visit distribution, p. 90](bibliography.html#LL10-sa) · [§1.1, pp. 1–3](bibliography.html#LL10-sc) · [§1.1, p. 3, and remark at the end of §1.2, p. 7](bibliography.html#LL10-sg) · [§1.4, p. 11, and Proposition 2.4.4, (2.49), p. 54](bibliography.html#LL10-sh) · [§1.1, p. 3](bibliography.html#LL10-si) · [§1.4, p. 11, Proposition 2.4.4, (2.49), p. 54, and Theorem 4.1.1, (4.1), pp. 87–88](bibliography.html#LL10-sj) · [§1.1, p. 1](bibliography.html#LL10-sk)
 
 - [Definition 1.40 · First return probability at a fixed time](results/DirectedPolymer.referenceWalkFirstReturnProbability.md)
 - [Definition 1.41 · Probability of return to the origin](results/DirectedPolymer.referenceWalkReturnProbability.md)
@@ -645,9 +769,17 @@
 
 ## Günter Last, Ryszard Szekli, D. Yogeshwaran · [Some remarks on associated random fields, random measures and point processes](https://doi.org/10.30757/ALEA.v17-14) · [ALEA 17 (2020), 355–374](https://doi.org/10.30757/ALEA.v17-14) · [Article text](https://alea.impa.br/articles/v17/17-14.pdf)
 
+[LSY20 · Read the comparisons](bibliography.html#LSY20)
+
+[Theorem 3.3](bibliography.html#LSY20-r1)
+
 - [Theorem 17.8 · Harris inequality on a countable product](results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md)
 
 ## Hubert Lacoin · [A short proof of diffusivity for the directed polymers in the weak disorder phase](https://doi.org/10.1214/25-ecp693) · [Electronic Communications in Probability 30 (2025), paper 42, 1–6](https://doi.org/10.1214/25-ecp693) · [arXiv 2410.07068v2](https://arxiv.org/pdf/2410.07068v2)
+
+[Lac25 · Read the comparisons](bibliography.html#Lac25)
+
+[Theorem 1.1, equation (1.3)](bibliography.html#Lac25-r1) · [Proposition 1.2, equations (1.7)–(1.8)](bibliography.html#Lac25-r2) · [Lemma 2.1](bibliography.html#Lac25-r3) · [Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4](bibliography.html#Lac25-sa) · [Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4](bibliography.html#Lac25-sb) · [§§1.1–1.2, (1.1)–(1.3), pp. 1–2](bibliography.html#Lac25-sc) · [§1.1, (1.1)–(1.2), p. 1, and the proof of Lemma 2.1, p. 4](bibliography.html#Lac25-se) · [§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5](bibliography.html#Lac25-sg) · [Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4](bibliography.html#Lac25-sh)
 
 - [Theorem 17.1 · Finite-volume invariance principle in mean under weak disorder](results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.md)
 - [Theorem 17.2 · Infinite-volume invariance principle in mean under weak disorder](results/DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit.md)
@@ -681,10 +813,18 @@
 
 ## Hubert Lacoin · [Existence of an intermediate phase for oriented percolation](https://doi.org/10.1214/ejp.v17-1761) · [Electronic Journal of Probability 17 (2012), paper 41, 1–17](https://doi.org/10.1214/ejp.v17-1761) · [arXiv 1201.4552v3](https://arxiv.org/pdf/1201.4552v3) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf)
 
+[Lac12 · Read the comparisons](bibliography.html#Lac12)
+
+[Propositions 2.3 and 4.2(i)](bibliography.html#Lac12-r1) · [§4.1, (4.1)–(4.3) and Proposition 4.1, p. 11](bibliography.html#Lac12-sa)
+
 - [Theorem 10.2 · Entropy criterion for strong disorder](results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.md)
 - [Theorem 10.11 · Strong disorder and divergence in probability of Wₙ under size bias](results/DirectedPolymer.strongDisorder_iff_sizeBiased_tail_tendsto_one.md)
 
 ## Hubert Lacoin · [New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2](https://doi.org/10.1007/s00220-009-0957-3) · [Communications in Mathematical Physics 294(2) (2010), 471–503](https://doi.org/10.1007/s00220-009-0957-3) · [arXiv 0901.0699v3](https://arxiv.org/pdf/0901.0699v3)
+
+[Lac10 · Read the comparisons](bibliography.html#Lac10)
+
+[Proposition 1.3 and equations (2.1)–(2.7)](bibliography.html#Lac10-r1) · [Section 3, equations (3.1)–(3.3) and (3.7)–(3.15)](bibliography.html#Lac10-r2) · [Section 4, equations (4.36)–(4.49)](bibliography.html#Lac10-r3) · [§3 before (3.1), p. 478, and §4 before (4.1), p. 482](bibliography.html#Lac10-sa) · [(3.14), p. 480, and (4.23), p. 486](bibliography.html#Lac10-sb) · [(1.4), p. 472, (3.6)–(3.8), p. 479, and (3.19)–(3.21), p. 481](bibliography.html#Lac10-sc) · [(3.1)–(3.3), p. 478, and (4.1)–(4.3), p. 482](bibliography.html#Lac10-sd) · [(4.41), p. 488, and (4.42)–(4.45), p. 489](bibliography.html#Lac10-sj) · [(4.35)–(4.37), p. 488, and (4.43)–(4.45), p. 489](bibliography.html#Lac10-sk)
 
 - [Definition 2.21 · Half-open lattice cells](results/DirectedPolymer.coarseLatticeCell.md)
 - [Theorem 2.28 · Exponential bound for displacement between two times](results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.md)
@@ -718,6 +858,10 @@
 
 ## Hubert Lacoin · [The localization transition for the directed polymer in a random environment is smooth](https://doi.org/10.5802/pmihes.28) · [Publications Mathématiques de l’IHÉS, online first (2026), 1–27](https://doi.org/10.5802/pmihes.28) · [arXiv 2505.13382v2](https://arxiv.org/pdf/2505.13382v2) · [Article text](https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf)
 
+[Lac26 · Read the comparisons](bibliography.html#Lac26)
+
+[Section 5.2, equations (5.7)–(5.8)](bibliography.html#Lac26-r1) · [Lemmas 5.1–5.2](bibliography.html#Lac26-r2) · [§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16](bibliography.html#Lac26-sb)
+
 - [Theorem 11.1 · Convex order by excess above a threshold](results/DirectedPolymer.convexOrder_iff_integral_posPart_le.md)
 - [Theorem 11.2 · Convex order of normalized partition functions as inverse temperature varies](results/DirectedPolymer.convexOrder_of_inverseTemperature_le.md)
 - [Theorem 11.3 · Transfer of disorder phases by convex order](results/DirectedPolymer.disorderPhases_of_convexOrder.md)
@@ -737,9 +881,17 @@
 
 ## J. D. Esary, F. Proschan, D. W. Walkup · [Association of Random Variables, with Applications](https://doi.org/10.1214/aoms/1177698701) · [Annals of Mathematical Statistics 38(5) (1967), 1466–1474](https://doi.org/10.1214/aoms/1177698701) · [Article text](https://stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf)
 
+[EPW67 · Read the comparisons](bibliography.html#EPW67)
+
+[Definition 1.1 and Theorem 2.1](bibliography.html#EPW67-r1)
+
 - [Theorem 17.8 · Harris inequality on a countable product](results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md)
 
 ## J. Z. Imbrie, T. Spencer · [Diffusion of directed polymers in a random environment](https://doi.org/10.1007/bf01019720) · [Journal of Statistical Physics 52(3-4) (1988), 609–626](https://doi.org/10.1007/bf01019720) · [Article text](https://uva.theopenscholar.com/files/john-imbrie/files/diffusiondirected.pdf)
+
+[IS88 · Read the comparisons](bibliography.html#IS88)
+
+[Theorem 1, equation (1.6)](bibliography.html#IS88-r1) · [Theorem 1, (1.6), p. 610](bibliography.html#IS88-sa)
 
 - [Theorem 17.3 · Almost sure Brownian limit of finite-volume polymer laws in the L² regime](results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md)
 - [Theorem 17.37 · Almost sure Brownian limit of infinite-volume polymer laws in the L² regime](results/DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md)
@@ -748,19 +900,35 @@
 
 ## Jean Ville · [Étude critique de la notion de collectif](https://www.numdam.org/item/THESE_1939__218__1_0/) · [Thèse, Faculté des sciences de Paris, Gauthier-Villars (1939)](https://www.numdam.org/item/THESE_1939__218__1_0/) · [Thesis scan](https://www.numdam.org/issue/THESE_1939__218__1_0.pdf)
 
+[Vil39 · Read the comparisons](bibliography.html#Vil39)
+
+[Theorem 1, equation (15)](bibliography.html#Vil39-r1)
+
 - [Theorem 2.20 · Exponential bound for the maximum displacement](results/DirectedPolymer.referenceWalk_maximal_displacement_le_of_subgaussian.md)
 
 ## Joe Neeman, Grigoris Paouris · [An Interpolation Proof of Ehrhard’s Inequality](https://doi.org/10.1007/978-3-030-46762-3_12) · [Geometric Aspects of Functional Analysis, Lecture Notes in Mathematics 2266 (2020), 263–278](https://doi.org/10.1007/978-3-030-46762-3_12) · [arXiv 1605.07233v1](https://arxiv.org/pdf/1605.07233v1)
+
+[NP20 · Read the comparisons](bibliography.html#NP20)
+
+[Corollary 4.2 and Lemma 4.5](bibliography.html#NP20-r1)
 
 - [Theorem 15.8 · Laws of convex functions of Gaussian vectors](results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.md)
 - [Theorem 15.12 · Moments of exponentially normalized laws of Ehrhard type](results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.md)
 
 ## Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo · [On Convex Functions of Gaussian Variables](https://arxiv.org/pdf/2510.06676v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2510.06676v1](https://arxiv.org/pdf/2510.06676v1)
 
+[FMP25 · Read the comparisons](bibliography.html#FMP25)
+
+[Lemma 3.1](bibliography.html#FMP25-r1) · [Theorem 4.3](bibliography.html#FMP25-r2)
+
 - [Theorem 15.8 · Laws of convex functions of Gaussian vectors](results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.md)
 - [Theorem 15.9 · Gaussian representation of laws of Ehrhard type](results/DirectedPolymer.isEhrhardType_iff_exists_monotone_convex.md)
 
 ## Matthias Birkner · [A Condition for Weak Disorder for Directed Polymers in Random Environment](https://doi.org/10.1214/ecp.v9-1104) · [Electronic Communications in Probability 9 (2004), 22–25](https://doi.org/10.1214/ecp.v9-1104) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf)
+
+[Bir04 · Read the comparisons](bibliography.html#Bir04)
+
+[Discussion following Proposition 1](bibliography.html#Bir04-r1) · [Lemma 1](bibliography.html#Bir04-r2) · [Proposition 1 and following paragraph, p. 23, and (4)–(5)](bibliography.html#Bir04-sa) · [Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23](bibliography.html#Bir04-sb) · [p. 23, paragraph following Proposition 1](bibliography.html#Bir04-sc) · [Lemma 1, p. 24](bibliography.html#Bir04-sd)
 
 - [Theorem 1.47 · Limiting tail probabilities for the number of meetings](results/DirectedPolymer.tendsto_referenceWalk_collision_probabilities.md)
 - [Theorem 1.48 · Distribution of the total number of meetings](results/DirectedPolymer.referenceWalk_total_collisions_geometric.md)
@@ -798,6 +966,10 @@
 - [Theorem 10.14 · Necessary condition for strong disorder of simple symmetric walk](results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.md)
 
 ## Matthias Birkner, Rongfeng Sun · [Annealed vs quenched critical points for a random walk pinning model](https://doi.org/10.1214/09-aihp319) · [Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 46(2) (2010), 414–441](https://doi.org/10.1214/09-aihp319) · [arXiv 0807.2752v2](https://arxiv.org/pdf/0807.2752v2) · [Article text](https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf)
+
+[BS10 · Read the comparisons](bibliography.html#BS10)
+
+[Proposition A.1, equations (A.1)–(A.3)](bibliography.html#BS10-r3) · [Theorem 1.3](bibliography.html#BS10-r1) · [Equations (4.8)–(4.9)](bibliography.html#BS10-r2) · [(4.14), p. 430](bibliography.html#BS10-sa) · [(4.8)–(4.9), p. 429, and Proposition A.1, p. 440](bibliography.html#BS10-sc) · [Discussion before (4.16) and (4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441](bibliography.html#BS10-sd)
 
 - [Definition 5.4 · Density for a finite exponential tilt](results/DirectedPolymer.finiteEnvironmentTiltDensity.md)
 - [Theorem 5.5 · Mean of the product density for exponential tilting](results/DirectedPolymer.integrable_finiteEnvironmentTiltDensity_and_integral_eq_one.md)
@@ -845,6 +1017,10 @@
 
 ## Monroe D. Donsker · [An invariance principle for certain probability limit theorems](https://digitalcommons.rockefeller.edu/pamphlets-offprints-and-reprints/77/) · [Four Papers on Probability, Memoirs of the American Mathematical Society 6 (1951)](https://digitalcommons.rockefeller.edu/pamphlets-offprints-and-reprints/77/)
 
+[Don51 · Read the comparisons](bibliography.html#Don51)
+
+[Donsker’s theorem as stated by Einmahl](bibliography.html#Don51-r1) · [[Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6](bibliography.html#Don51-sa)
+
 - [Theorem 17.1 · Finite-volume invariance principle in mean under weak disorder](results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.md)
 - [Theorem 17.2 · Infinite-volume invariance principle in mean under weak disorder](results/DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit.md)
 - [Theorem 17.3 · Almost sure Brownian limit of finite-volume polymer laws in the L² regime](results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md)
@@ -866,10 +1042,18 @@
 
 ## Moshe Shaked, J. George Shanthikumar · [Stochastic Orders](https://doi.org/10.1007/978-0-387-34675-5) · [Springer Series in Statistics, Springer (2007)](https://doi.org/10.1007/978-0-387-34675-5)
 
+[SS07 · Read the comparisons](bibliography.html#SS07)
+
+[Section 3.A.1, equations (3.A.1)–(3.A.2)](bibliography.html#SS07-r1) · [Theorem 3.A.1(a)](bibliography.html#SS07-r2)
+
 - [Theorem 11.1 · Convex order by excess above a threshold](results/DirectedPolymer.convexOrder_iff_integral_posPart_le.md)
 - [Definition 11.4 · Convex order of probability measures](results/DirectedPolymer.ConvexOrder.md)
 
 ## Nobuo Yoshida · [Localization for Linear Stochastic Evolutions](https://doi.org/10.1007/s10955-009-9876-0) · [Journal of Statistical Physics 138 (2010), 598–618](https://doi.org/10.1007/s10955-009-9876-0) · [arXiv 0810.4218v3](https://arxiv.org/pdf/0810.4218v3) · [Corrected copy](https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9)
+
+[Yos10 · Read the comparisons](bibliography.html#Yos10)
+
+[Proposition 2.1.2(a)–(b)](bibliography.html#Yos10-r1)
 
 - [Theorem 6.4 · Almost sure summability of endpoint and predictive overlaps on the event W∞ > 0](results/DirectedPolymer.summable_endpointOverlap_of_positive_partitionFunction_limit_ae.md)
 - [Theorem 6.5 · Strong disorder and almost sure divergence of the endpoint overlap series](results/DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap.md)
@@ -877,9 +1061,17 @@
 
 ## Oliver Riordan, Lutz Warnke · [The Janson inequalities for general up-sets](https://doi.org/10.1002/rsa.20506) · [Random Structures & Algorithms 46(2) (2015), 391–395](https://doi.org/10.1002/rsa.20506) · [arXiv 1203.1024v2](https://arxiv.org/pdf/1203.1024v2)
 
+[RW15 · Read the comparisons](bibliography.html#RW15)
+
+[Equations (1)–(2)](bibliography.html#RW15-r1)
+
 - [Theorem 17.8 · Harris inequality on a countable product](results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md)
 
 ## Philippe Carmona, Yueyun Hu · [On the partition function of a directed polymer in a Gaussian random environment](https://doi.org/10.1007/s004400200213) · [Probability Theory and Related Fields 124(3) (2002), 431–457](https://doi.org/10.1007/s004400200213) · [Article text](https://link.springer.com/content/pdf/10.1007/s004400200213.pdf)
+
+[CH02 · Read the comparisons](bibliography.html#CH02)
+
+[Lemma 3.1 and the proof of Proposition 1.4](bibliography.html#CH02-r1) · [Proposition 5.1, equations (5.1)–(5.2) and (5.5)](bibliography.html#CH02-r2) · [Equations (5.7)–(5.9)](bibliography.html#CH02-r3) · [Lemma 7.1](bibliography.html#CH02-r4) · [Proof of Theorem 1.5, after (4.3), pp. 443–444](bibliography.html#CH02-sb) · [p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444](bibliography.html#CH02-sd) · [Lemma 7.1 and proof, pp. 454–455](bibliography.html#CH02-sf)
 
 - [Definition 1.10 · Partition function with a fixed endpoint](results/DirectedPolymer.pointToPointPartitionFunction.md)
 - [Theorem 1.29 · Squared derivatives of the log partition function and visit probabilities](results/DirectedPolymer.sum_sq_deriv_log_partitionFunction_eq_sum_sq_visit.md)
@@ -914,6 +1106,10 @@
 
 ## Q. Berger · [Random polymers in random environment: an introduction to disordered systems](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf) · [Lecture notes of 16 April 2026](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf)
 
+[Ber26 · Read the comparisons](bibliography.html#Ber26)
+
+[Proposition 3.2](bibliography.html#Ber26-r1) · [Theorem 2.24 and Lemma 2.25](bibliography.html#Ber26-r2)
+
 - [Theorem 4.10 · Second moment from the collision count](results/DirectedPolymer.normalizedPointToPlanePartitionFunction_second_moment_eq_collision_moment.md)
 - [Theorem 17.9 · Averaging a weighted path expectation over disorder](results/DirectedPolymer.integrable_weightedPathExpectation_and_integral.md)
 - [Theorem 17.10 · Monotonicity of the mean absolute change in weighted path expectations](results/DirectedPolymer.weightedPathExpectation_increment_mono.md)
@@ -923,6 +1119,10 @@
 - [Theorem 17.14 · Comparison of polymer and random walk expectations for functions insensitive to changes in the initial increments](results/DirectedPolymer.polymerExpectation_sub_referenceWalk_tendsto_uniform.md)
 
 ## Quansheng Liu, Frédérique Watbled · [Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment](https://doi.org/10.1016/j.spa.2009.05.001) · [Stochastic Processes and their Applications 119(10) (2009), 3101–3132](https://doi.org/10.1016/j.spa.2009.05.001) · [arXiv 0812.1719v1](https://arxiv.org/pdf/0812.1719v1)
+
+[LW09 · Read the comparisons](bibliography.html#LW09)
+
+[Theorems 1.4, 6.1 and 6.5](bibliography.html#LW09-r1) · [Theorem 6.1 and Lemma 6.4](bibliography.html#LW09-r2) · [Lemma 6.4, removal of a layer](bibliography.html#LW09-r3) · [§6, (6.1)–(6.3), pp. 3119–3120](bibliography.html#LW09-sa)
 
 - [Theorem 4.23 · Centered log partition function under normalization](results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_eq_normalized.md)
 - [Theorem 4.24 · Exponential moment bound near zero for the centered log partition function](results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le.md)
@@ -944,11 +1144,19 @@
 
 ## Quentin Berger, Fabio Toninelli · [On the Critical Point of the Random Walk Pinning Model in Dimension d=3](https://doi.org/10.1214/ejp.v15-761) · [Electronic Journal of Probability 15 (2010), paper 21, 654–683](https://doi.org/10.1214/ejp.v15-761) · [arXiv 0911.1661v2](https://arxiv.org/pdf/0911.1661v2) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf)
 
+[BT10 · Read the comparisons](bibliography.html#BT10)
+
+[Theorem 2.8 and Remark 2.11](bibliography.html#BT10-r1)
+
 - [Theorem 10.3 · Weak disorder up to the second-moment boundary for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one.md)
 - [Theorem 10.13 · A uniform moment bound of some order above one up to the L² boundary for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one.md)
 - [Theorem 10.14 · Necessary condition for strong disorder of simple symmetric walk](results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.md)
 
 ## Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras · [The Critical 2D KPZ Process](https://arxiv.org/pdf/2610.31614v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2610.31614v1](https://arxiv.org/pdf/2610.31614v1)
+
+[BCC+26 · Read the comparisons](bibliography.html#BCC+26)
+
+[Equation (3.1)](bibliography.html#BCC+26-r1) · [Lemma 3.2 and Remark 3.7](bibliography.html#BCC+26-r2) · [Definition 3.5 and Lemma 3.6](bibliography.html#BCC+26-r3) · [(1.3), p. 3, (2.5), p. 10, and the display before (4.2) and (4.2), p. 19](bibliography.html#BCC+26-sb) · [(2.4)–(2.5), Lemma 3.2 and §§3.3–3.4](bibliography.html#BCC+26-se)
 
 - [Definition 8.1 · Ratio of the log moment generating function to its argument](results/Critical2DKPZ.logMGFRatio.md)
 - [Theorem 13.14 · Transition-averaged mixed second moments and covariance](results/DirectedPolymer.normalizedPointToPlane_transition_averaged_mixed_second_moment_and_covariance.md)
@@ -961,6 +1169,10 @@
 - [Theorem 15.13 · Moment bounds for partition functions averaged over starting sites in Gaussian disorder](results/DirectedPolymer.normalizedPointToPlanePartitionFunction_averaged_gaussian.md)
 
 ## Renming Song, Xian Yin Zhou · [A remark on diffusion of directed polymers in random environments](https://doi.org/10.1007/bf02175566) · [Journal of Statistical Physics 85(1-2) (1996), 277–289](https://doi.org/10.1007/bf02175566)
+
+[SZ96 · Read the comparisons](bibliography.html#SZ96)
+
+[Lemma 1](bibliography.html#SZ96-r1) · [Theorem 1 and Remark 2](bibliography.html#SZ96-r2) · [Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.](bibliography.html#SZ96-sa) · [Theorem 1, pp. 279–280, and Remark 2, p. 288](bibliography.html#SZ96-sb)
 
 - [Theorem 4.1 · Sharp second-moment criterion](results/DirectedPolymer.normalizedPointToPlane_second_moment_limit_and_criterion.md)
 - [Theorem 4.2 · Bounded second moments and convergence in L²](results/DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2.md)
@@ -976,6 +1188,10 @@
 
 ## Rick Durrett · [Probability: Theory and Examples](https://doi.org/10.1017/9781108591034) · [Cambridge University Press, 5th edition (2019)](https://doi.org/10.1017/9781108591034) · [Author copy, version 5, 11 January 2019](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)
 
+[Dur19 · Read the comparisons](bibliography.html#Dur19)
+
+[Theorem 2.5.5](bibliography.html#Dur19-r1) · [§2.5, Theorem 2.5.5 and proof, p. 84, PDF p. 92](bibliography.html#Dur19-sa)
+
 - [Theorem 2.22 · Kolmogorov’s maximal inequality for vectors](results/DirectedPolymer.kolmogorov_maximal_inequality.md)
 - [Theorem 2.23 · Tail bound for the maximum displacement of a centered walk with finite step variance](results/DirectedPolymer.referenceWalk_maximal_displacement_le.md)
 - [Theorem 2.24 · Tail bound for displacement between two times for a centered walk with finite step variance](results/DirectedPolymer.referenceWalk_displacement_le.md)
@@ -985,6 +1201,10 @@
 
 ## Roberto Viveros · [Directed polymer for very heavy tailed random walks](https://doi.org/10.1214/22-aap1821) · [The Annals of Applied Probability 33(1) (2023), 490–506](https://doi.org/10.1214/22-aap1821) · [arXiv 2003.14280v1](https://arxiv.org/pdf/2003.14280v1)
 
+[Viv23 · Read the comparisons](bibliography.html#Viv23)
+
+[Theorem 1.2 and Proposition 3.2](bibliography.html#Viv23-r1) · [Lemma 3.1](bibliography.html#Viv23-r2) · [(15), p. 493, and Lemma A.1, (99)–(104), pp. 504–505](bibliography.html#Viv23-sb)
+
 - [Theorem 10.2 · Entropy criterion for strong disorder](results/DirectedPolymer.strongDisorder_of_incrementEntropy_lt_klDiv.md)
 - [Definition 10.9 · Disorder mass at its essential supremum](results/DirectedPolymer.disorderMassAtEssentialSupremum.md)
 - [Definition 10.10 · Entropy of the increment distribution](results/DirectedPolymer.referenceWalkIncrementEntropy.md)
@@ -992,9 +1212,18 @@
 
 ## Rodrigo Bazaes, Chiranjib Mukherjee · [Positive and negative moments for directed polymers in random environment in weak disorder](https://arxiv.org/pdf/2212.06029v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2212.06029v1](https://arxiv.org/pdf/2212.06029v1)
 
+[BM22 · Read the comparisons](bibliography.html#BM22)
+
+[Theorem 1.1](bibliography.html#BM22-r1)
+
+- [Theorem 12.1 · Weak disorder criterion via a uniform moment bound of order 1 < p < 2](results/DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound.md)
 - [Theorem 12.2 · Weak disorder criterion via a uniform negative moment bound](results/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.md)
 
 ## Ryoki Fukushima, Stefan Junk · [Moment characterization of the weak disorder phase for directed polymers in a class of unbounded environments](https://doi.org/10.1214/23-ecp545) · [Electronic Communications in Probability 28 (2023), paper 41, 1–9](https://doi.org/10.1214/23-ecp545) · [arXiv 2303.01918v1](https://arxiv.org/pdf/2303.01918v1)
+
+[FJ23 · Read the comparisons](bibliography.html#FJ23)
+
+[Theorem 2.1 and Remark 2.3](bibliography.html#FJ23-r1) · [(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2, and Lemma 3.1(i), p. 3](bibliography.html#FJ23-sa)
 
 - [Theorem 12.2 · Weak disorder criterion via a uniform negative moment bound](results/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.md)
 - [Theorem 12.3 · First downward crossing criterion for a fixed negative moment](results/DirectedPolymer.uniform_negative_moment_bound_iff_first_downcrossing_moment.md)
@@ -1006,6 +1235,10 @@
 - [Theorem 13.24 · Logarithmic bound on the conditional mean meeting count over all durations](results/DirectedPolymer.measure_exists_full_path_overlap_ge_log_add_le.md)
 
 ## S. P. Lalley · [Renewal Theory](https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf) · [University of Chicago course notes, copy cited in the guide](https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf)
+
+[Lal · Read the comparisons](bibliography.html#Lal)
+
+[Section 4.1, equation (13)](bibliography.html#Lal-r1) · [§1 and §4.1, equation (13), PDF pp. 1 and 6](bibliography.html#Lal-sa) · [§1, (2), p. 1, and §4.1, (13), p. 6](bibliography.html#Lal-sb)
 
 - [Theorem 7.10 · Uniform bound for a convolution inequality](results/DirectedPolymer.le_div_one_sub_tsum_of_renewal_convolution_inequality.md)
 - [Theorem 7.11 · Uniform bound for a delayed recursion](results/DirectedPolymer.le_div_one_sub_of_finite_block_recursion.md)
@@ -1043,11 +1276,19 @@
 
 ## Sergey Foss, Dmitry Korshunov, Stan Zachary · [An Introduction to Heavy-Tailed and Subexponential Distributions](https://doi.org/10.1007/978-1-4614-7101-1) · [Springer, 2nd edition (2013)](https://doi.org/10.1007/978-1-4614-7101-1)
 
+[FKZ13 · Read the comparisons](bibliography.html#FKZ13)
+
+[Theorems 3.29(i) and 3.37](bibliography.html#FKZ13-r1)
+
 - [Theorem 4.20 · Tail of a defective renewal measure](results/DirectedPolymer.tendsto_renewalMassFunction_tail_div_gap_tail.md)
 - [Theorem 4.21 · Asymptotic ratio of the mean squared error to the tail sum of collision probabilities](results/DirectedPolymer.normalizedPointToPlane_tendsto_mean_square_error_div_collision_tail.md)
 - [Theorem 4.22 · Two-sided power bounds for the mean squared error](results/DirectedPolymer.normalizedPointToPlane_mean_square_error_two_sided_of_memLp.md)
 
 ## Sergio Albeverio, Xian Yin Zhou · [A martingale approach to directed polymers in a random environment](https://doi.org/10.1007/bf02213739) · [Journal of Theoretical Probability 9(1) (1996), 171–189](https://doi.org/10.1007/bf02213739)
+
+[AZ96 · Read the comparisons](bibliography.html#AZ96)
+
+[Invariance principle reported by Comets, Shiga and Yoshida](bibliography.html#AZ96-r1) · [[CSY03] · Discussion after (1.8), p. 707, and bibliography, p. 722](bibliography.html#AZ96-sa)
 
 - [Theorem 17.3 · Almost sure Brownian limit of finite-volume polymer laws in the L² regime](results/DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md)
 - [Theorem 17.37 · Almost sure Brownian limit of infinite-volume polymer laws in the L² regime](results/DirectedPolymer.ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md)
@@ -1055,6 +1296,10 @@
 - [Theorem 17.39 · Almost sure Brownian limit of infinite-volume polymer laws for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_ae_infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment.md)
 
 ## Sourav Chatterjee · [Proof of the Path Localization Conjecture for Directed Polymers](https://doi.org/10.1007/s00220-019-03533-1) · [Communications in Mathematical Physics 370(2) (2019), 703–717](https://doi.org/10.1007/s00220-019-03533-1) · [arXiv 1806.04220v2](https://arxiv.org/pdf/1806.04220v2)
+
+[Cha19 · Read the comparisons](bibliography.html#Cha19)
+
+[Proposition 1.4](bibliography.html#Cha19-r1) · [Proofs of Lemmas 2.6 and 2.7](bibliography.html#Cha19-r2) · [§1.1, p. 703, and §1.2, p. 705](bibliography.html#Cha19-sa) · [§1.2, p. 705, and proof of Lemma 2.5, pp. 711–712](bibliography.html#Cha19-sb) · [§2, p. 711, before (2.2), and proof of Lemma 2.5, pp. 711–712](bibliography.html#Cha19-se) · [Definition 1.1 and (1.1), p. 704, proof of Proposition 1.4, pp. 707–708, and §2, p. 711](bibliography.html#Cha19-sf)
 
 - [Definition 1.22 · Partition function with a terminal condition](results/DirectedPolymer.partitionFunctionWithTerminalCondition.md)
 - [Definition 1.23 · Polymer law with a terminal condition](results/DirectedPolymer.polymerMeasureWithTerminalCondition.md)
@@ -1081,16 +1326,28 @@
 
 ## Stefan Junk · [Comparison of partition functions in a space–time random environment](https://doi.org/10.1007/s10955-020-02566-4) · [Journal of Statistical Physics 181(1) (2020), 95–115](https://doi.org/10.1007/s10955-020-02566-4) · [arXiv 1811.03684v1](https://arxiv.org/pdf/1811.03684v1)
 
+[Jun20 · Read the comparisons](bibliography.html#Jun20)
+
+[Theorem 1 and Corollaries 1–2](bibliography.html#Jun20-r1) · [Definitions 3–4, p. 98, Theorem 1 and Corollary 1, p. 99, §4.1 and Corollary 2, (4.3), pp. 100–101](bibliography.html#Jun20-sa)
+
 - [Theorem 11.12 · Convex order from normalized site weights to normalized partition functions](results/DirectedPolymer.convexOrder_of_normalizedDisorderWeight.md)
 - [Theorem 11.13 · Convex order of normalized partition functions under convolution of step laws](results/DirectedPolymer.convexOrder_of_convolution.md)
 
 ## Stefan Junk · [Fluctuations of partition functions of directed polymers in weak disorder beyond the L²-phase](https://doi.org/10.1214/24-AOP1716) · [The Annals of Probability 53(2) (2025), 557–596](https://doi.org/10.1214/24-AOP1716) · [arXiv 2202.02907v3](https://arxiv.org/pdf/2202.02907v3)
+
+[Jun25 · Read the comparisons](bibliography.html#Jun25)
+
+[Equation (4)](bibliography.html#Jun25-r1)
 
 - [Definition 11.17 · Integrability exponent of the normalized partition function](results/DirectedPolymer.partitionFunctionIntegrabilityExponent.md)
 - [Theorem 11.18 · Comparison of integrability exponents by convex order](results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_convexOrder.md)
 - [Theorem 11.19 · Integrability exponent as a function of inverse temperature](results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.md)
 
 ## Stefan Junk · [New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments](https://doi.org/10.1007/s00220-021-04259-9) · [Communications in Mathematical Physics 389(2) (2022), 1087–1097](https://doi.org/10.1007/s00220-021-04259-9) · [arXiv 2105.03107v1](https://arxiv.org/pdf/2105.03107v1)
+
+[Jun22 · Read the comparisons](bibliography.html#Jun22)
+
+[Theorem 1.1(i)](bibliography.html#Jun22-r1) · [Theorem 1.1(ii)](bibliography.html#Jun22-r2) · [Theorem 1.1(iii)](bibliography.html#Jun22-r3) · [Theorem 2.1, condition (8) and the stopping argument](bibliography.html#Jun22-r4) · [§1.3, p. 1089, and Theorem 2.1, (8), p. 1091](bibliography.html#Jun22-sa) · [Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095](bibliography.html#Jun22-se) · [(19), p. 1094, and proof of Theorem 2.1(iv), p. 1095](bibliography.html#Jun22-sg)
 
 - [Theorem 11.3 · Transfer of disorder phases by convex order](results/DirectedPolymer.disorderPhases_of_convexOrder.md)
 - [Theorem 11.14 · Conditional expectation of a convex function of the partition function ratio](results/DirectedPolymer.condExp_convex_ratio_le.md)
@@ -1115,6 +1372,10 @@
 - [Theorem 13.28 · Convergence in Lʳ of the conditional mean meeting count for every r > 0](results/DirectedPolymer.tendsto_expected_collision_count_Lp_of_variance_mul_green_lt_one.md)
 
 ## Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [arXiv 2502.04113v2](https://arxiv.org/pdf/2502.04113v2) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
+
+[JL26a · Read the comparisons](bibliography.html#JL26a)
+
+[Theorem 2.1 and Remark 2.2](bibliography.html#JL26a-r1) · [Theorem 2.9](bibliography.html#JL26a-r2) · [Lemma 3.2](bibliography.html#JL26a-r3) · [Lemma 3.3](bibliography.html#JL26a-r4) · [Proposition 4.2, equations (25)–(26)](bibliography.html#JL26a-r5) · [(2)–(4), pp. 89–91, and the discussion immediately after (4)](bibliography.html#JL26a-sa) · [(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3](bibliography.html#JL26a-sb) · [(2)–(3), p. 89 and (4) with the following paragraph, p. 91](bibliography.html#JL26a-sc) · [(2)–(4) and the paragraph following (4), pp. 89–91](bibliography.html#JL26a-sd) · [(2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94](bibliography.html#JL26a-se) · [§3.2, definition of the size-biased law and Lemma 3.2, p. 96](bibliography.html#JL26a-sf) · [§3.3, Lemma 3.3, p. 97](bibliography.html#JL26a-sg) · [§3.3, Lemma 3.3, p. 97, and §4.3](bibliography.html#JL26a-sh) · [Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109](bibliography.html#JL26a-si) · [Lemma 3.2, p. 96](bibliography.html#JL26a-sj) · [Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3](bibliography.html#JL26a-sk) · [§§3–4, especially Proposition 4.2, (25)–(26), p. 98](bibliography.html#JL26a-sl)
 
 - [Theorem 1.50 · Second-moment criterion via the meeting probability](results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.md)
 - [Theorem 1.51 · Second-moment criterion via exponential moments](results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_exp_mul_meeting_probability.md)
@@ -1226,6 +1487,10 @@
 
 ## Stefan Junk, Hubert Lacoin · [Strong disorder and very strong disorder are equivalent for directed polymers](https://doi.org/10.24033/asens.002649) · [Annales scientifiques de l’École normale supérieure 59(4) (2026), 827–865](https://doi.org/10.24033/asens.002649) · [arXiv 2402.02562v3](https://arxiv.org/pdf/2402.02562v3)
 
+[JL26b · Read the comparisons](bibliography.html#JL26b)
+
+[Theorem B](bibliography.html#JL26b-r1) · [Lemma 4.3 and its proof, equation (23)](bibliography.html#JL26b-r2)
+
 - [Theorem 10.3 · Weak disorder up to the second-moment boundary for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one.md)
 - [Theorem 10.13 · A uniform moment bound of some order above one up to the L² boundary for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one.md)
 - [Theorem 10.14 · Necessary condition for strong disorder of simple symmetric walk](results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.md)
@@ -1234,6 +1499,10 @@
 - [Theorem 12.10 · Disorder phases from the mean at the first crossing](results/DirectedPolymer.disorderPhases_iff_first_crossing_mean.md)
 
 ## Stefan Junk, Hubert Lacoin · [The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase](https://doi.org/10.1007/s00220-025-05246-0) · [Communications in Mathematical Physics 406(3) (2025), article 48](https://doi.org/10.1007/s00220-025-05246-0) · [arXiv 2405.04335v3](https://arxiv.org/pdf/2405.04335v3)
+
+[JL25 · Read the comparisons](bibliography.html#JL25)
+
+[Equation (2.6) and the following paragraph](bibliography.html#JL25-r1) · [Proposition 2.19 and Corollary 2.20(i)](bibliography.html#JL25-r2) · [Equations (3.12) and (3.24)](bibliography.html#JL25-r3) · [§2.3, definition before (2.11), p. 5](bibliography.html#JL25-sc)
 
 - [Definition 11.17 · Integrability exponent of the normalized partition function](results/DirectedPolymer.partitionFunctionIntegrabilityExponent.md)
 - [Theorem 11.19 · Integrability exponent as a function of inverse temperature](results/DirectedPolymer.partitionFunctionIntegrabilityExponent_le_of_inverseTemperature_le.md)
@@ -1249,9 +1518,17 @@
 
 ## Stefan Junk, Shuta Nakajima · [Equivalence of fluctuations of discretized SHE and KPZ equations in the subcritical weak disorder regime](https://doi.org/10.2140/pmp.2025.6.819) · [Probability and Mathematical Physics 6(3) (2025), 819–856](https://doi.org/10.2140/pmp.2025.6.819) · [arXiv 2410.06801v3](https://arxiv.org/pdf/2410.06801v3)
 
+[JN25 · Read the comparisons](bibliography.html#JN25)
+
+[Theorem 1.2](bibliography.html#JN25-r1)
+
 - [Theorem 12.2 · Weak disorder criterion via a uniform negative moment bound](results/DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound.md)
 
 ## Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon · [Time-uniform Chernoff bounds via nonnegative supermartingales](https://doi.org/10.1214/18-ps321) · [Probability Surveys 17 (2020), 257–317](https://doi.org/10.1214/18-ps321) · [arXiv 1808.03204v9](https://arxiv.org/pdf/1808.03204v9) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf)
+
+[HRMS20 · Read the comparisons](bibliography.html#HRMS20)
+
+[Lemma 1, equation (2.11)](bibliography.html#HRMS20-r1) · [Lemma 3(c)](bibliography.html#HRMS20-r2) · [Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281](bibliography.html#HRMS20-sb)
 
 - [Theorem 2.20 · Exponential bound for the maximum displacement](results/DirectedPolymer.referenceWalk_maximal_displacement_le_of_subgaussian.md)
 - [Theorem 2.28 · Exponential bound for displacement between two times](results/DirectedPolymer.referenceWalk_displacement_le_of_subgaussian.md)
@@ -1262,9 +1539,17 @@
 
 ## T. E. Harris · [A lower bound for the critical probability in a certain percolation process](https://doi.org/10.1017/S0305004100034241) · [Proceedings of the Cambridge Philosophical Society 56(1) (1960), 13–20](https://doi.org/10.1017/S0305004100034241)
 
+[Har60 · Read the comparisons](bibliography.html#Har60)
+
+[Harris’s inequality as cited by Riordan and Warnke](bibliography.html#Har60-r1)
+
 - [Theorem 17.8 · Harris inequality on a countable product](results/DirectedPolymer.integral_mul_ge_of_monotone_infinitePi.md)
 
 ## Tom Alberts, Konstantin Khanin, Jeremy Quastel · [The intermediate disorder regime for directed polymers in dimension 1+1](https://doi.org/10.1214/13-AOP858) · [The Annals of Probability 42(3) (2014), 1212–1256](https://doi.org/10.1214/13-AOP858) · [arXiv 1202.4398v3](https://arxiv.org/pdf/1202.4398v3)
+
+[AKQ14 · Read the comparisons](bibliography.html#AKQ14)
+
+[Equations (4)–(6) and the proof of Proposition 5.4](bibliography.html#AKQ14-r1)
 
 - [Theorem 18.2 · Polynomial chaos expansion of the normalized partition function](results/DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos.md)
 - [Definition 18.18 · Arrival times and sites of a path](results/DirectedPolymer.pathArrivalSites.md)
@@ -1273,7 +1558,11 @@
 - [Theorem 18.21 · Visit coefficients from transition probabilities and the expected value of an endpoint function](results/DirectedPolymer.referenceWalkVisitWeight_eq_prod_transition.md)
 - [Theorem 18.22 · Independence and moments of centered site weights](results/DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments.md)
 
-## U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4), 311–327](https://www.mathnet.ru/eng/znsl3149)
+## U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4) (2010), 311–327](https://www.mathnet.ru/eng/znsl3149)
+
+[Ein09 · Read the comparisons](bibliography.html#Ein09)
+
+[Theorem (Donsker), Section 1](bibliography.html#Ein09-r1) · [§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6](bibliography.html#Ein09-sa)
 
 - [Theorem 17.1 · Finite-volume invariance principle in mean under weak disorder](results/DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit.md)
 - [Theorem 17.2 · Infinite-volume invariance principle in mean under weak disorder](results/DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit.md)
@@ -1296,14 +1585,26 @@
 
 ## Wassily Hoeffding · [Probability Inequalities for Sums of Bounded Random Variables](https://doi.org/10.1080/01621459.1963.10500830) · [Journal of the American Statistical Association 58(301) (1963), 13–30](https://doi.org/10.1080/01621459.1963.10500830) · [Article text](https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf)
 
+[Hoe63 · Read the comparisons](bibliography.html#Hoe63)
+
+[Lemma 1 and the proof of Theorem 2](bibliography.html#Hoe63-r1)
+
 - [Theorem 2.29 · Subgaussian bound for a simple symmetric step](results/DirectedPolymer.simpleSymmetricStepDistribution_hasSubgaussianMGF.md)
 
 ## Wei-Kuo Chen · [A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses](https://doi.org/10.1214/24-aihp1527) · [Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 62(1) (2026), 195–206](https://doi.org/10.1214/24-aihp1527) · [arXiv 2311.08351v2](https://arxiv.org/pdf/2311.08351v2)
+
+[Che26 · Read the comparisons](bibliography.html#Che26)
+
+[Theorem 1](bibliography.html#Che26-r1) · [Theorem 2, part 1, equation (1)](bibliography.html#Che26-r2)
 
 - [Definition 8.1 · Ratio of the log moment generating function to its argument](results/Critical2DKPZ.logMGFRatio.md)
 - [Theorem 15.12 · Moments of exponentially normalized laws of Ehrhard type](results/DirectedPolymer.isEhrhardType_normalized_moment_bounds.md)
 
 ## Yakov G. Sinai · [A remark concerning random walks with random potentials](https://doi.org/10.4064/fm-147-2-173-180) · [Fundamenta Mathematicae 147(2) (1995), 173–180](https://doi.org/10.4064/fm-147-2-173-180) · [Article text](https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf)
+
+[Sin95 · Read the comparisons](bibliography.html#Sin95)
+
+[Theorems 1 and 3](bibliography.html#Sin95-r1) · [Theorem 4](bibliography.html#Sin95-r2) · [Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176](bibliography.html#Sin95-sa) · [Assumption (1), Theorems 1 and 3, pp. 175–176](bibliography.html#Sin95-sc) · [Theorem 4, p. 177, together with (1), p. 175](bibliography.html#Sin95-sd)
 
 - [Theorem 1.50 · Second-moment criterion via the meeting probability](results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_meeting_probability.md)
 - [Theorem 1.51 · Second-moment criterion via exponential moments](results/DirectedPolymer.normalizedPointToPlane_second_moment_iff_exp_mul_meeting_probability.md)
@@ -1327,6 +1628,10 @@
 
 ## Ziyang Liu, Zuodi Xie · [Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC](https://arxiv.org/pdf/2609.12820v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2609.12820v1](https://arxiv.org/pdf/2609.12820v1) · [Version 2](https://arxiv.org/pdf/2609.12820v2)
 
+[LX26 · Read the comparisons](bibliography.html#LX26)
+
+[Corollary 2.2](bibliography.html#LX26-r1) · [Definition 2.4 and Lemma 2.5](bibliography.html#LX26-r2) · [Lemma 2.6](bibliography.html#LX26-r3) · [Theorem 2.10](bibliography.html#LX26-r4) · [Lemma 3.1](bibliography.html#LX26-r5)
+
 - [Definition 15.7 · Real probability laws of Ehrhard type](results/Critical2DKPZ.IsEhrhardType.md)
 - [Theorem 15.8 · Laws of convex functions of Gaussian vectors](results/DirectedPolymer.isEhrhardType_map_of_convex_gaussian.md)
 - [Theorem 15.9 · Gaussian representation of laws of Ehrhard type](results/DirectedPolymer.isEhrhardType_iff_exists_monotone_convex.md)
@@ -1337,9 +1642,59 @@
 
 ## Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Full-path overlap for directed polymers in strong disorder · Submission copy of 29 December 2026
 
+[MS · Read the comparisons](bibliography.html#PathOverlap)
+
+[Theorem 1.2(2)](bibliography.html#PO-Theorem-1-2-2-) · [Theorem 1.3](bibliography.html#PO-Theorem-1-3) · [Lemma 3.3 and Remark 3.4](bibliography.html#PO-Lemma-3-3-and-Remark-3-4) · [Lemma 3.5](bibliography.html#PO-Lemma-3-5) · [Equations (1.2) and (1.5), p. 2](bibliography.html#ms-ref-1-1) · [Section 1.1, before (1.1), p. 2](bibliography.html#ms-ref-1-4) · [Equations (1.1) and (1.5), p. 2](bibliography.html#ms-ref-1-8) · [Equations (1.1) and (1.3), p. 2](bibliography.html#ms-ref-1-9) · [Equation (1.1), p. 2](bibliography.html#ms-ref-1-10) · [Equation (1.3), p. 2](bibliography.html#ms-ref-1-13) · [Equations (1.3), (2.5) and (3.2), pp. 2, 8 and 11](bibliography.html#ms-ref-1-14) · [Section 1.1, p. 2, and the proof of (3.15), p. 13](bibliography.html#ms-ref-1-15) · [Equations (1.5) and (1.8)–(1.9), pp. 2–3](bibliography.html#ms-ref-5-33) · [Equations (1.5) and (1.9) and the discussion before Proposition 1.1, pp. 2–3](bibliography.html#ms-ref-7-44) · [Equations (1.5) and (A.3), pp. 2 and 29](bibliography.html#ms-ref-19-18) · [Equation (1.7), p. 3](bibliography.html#ms-ref-3-4) · [Equations (1.8)–(1.9), p. 3](bibliography.html#ms-ref-5-1) · [Equations (1.7)–(1.9), p. 3, and Remark A.2, p. 30](bibliography.html#ms-ref-5-2) · [Equations (1.11) and (2.1), pp. 3 and 7](bibliography.html#ms-ref-5-11) · [Equations (1.10) and (2.2), pp. 3 and 7](bibliography.html#ms-ref-5-12) · [Equation (1.11), p. 3](bibliography.html#ms-ref-5-13) · [The display and identity in (1.11), p. 3](bibliography.html#ms-ref-5-19) · [Equations (1.11) and (2.2), pp. 3 and 7](bibliography.html#ms-ref-6-9) · [Equation (1.9), p. 3, and (3.13)–(3.16), pp. 13–14](bibliography.html#ms-ref-13-21) · [Equations (1.11) and (1.13), pp. 3 and 5](bibliography.html#ms-ref-13-22) · [Equations (1.7) and (1.13), pp. 3 and 5](bibliography.html#ms-ref-14-7) · [Proposition 1.1, p. 3, and Remark A.2, p. 30](bibliography.html#ms-ref-19-2) · [Proposition 1.1, p. 3, and Appendix A, pp. 28–30](bibliography.html#ms-ref-19-3) · [Proposition 1.1, p. 3, and its proof on pp. 29–30](bibliography.html#ms-ref-19-30) · [Discussion after (1.11), p. 4, and after Lemma 3.2, p. 11](bibliography.html#ms-ref-15-15) · [Equation (2.1), p. 7, and the calculation after (2.9), p. 9](bibliography.html#ms-ref-5-14) · [The identity immediately after (2.2), p. 7](bibliography.html#ms-ref-5-18) · [Equations (2.5)–(2.6), p. 8, and (2.9), p. 9](bibliography.html#ms-ref-1-26) · [Remark 3.4 and the proof of (3.15), p. 13](bibliography.html#ms-ref-14-10) · [Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19](bibliography.html#ms-ref-4-26) · [Proof of Lemma 4.1, (4.8)–(4.9), p. 19](bibliography.html#ms-ref-15-3) · [Equation (A.2) and the identity after it, p. 28](bibliography.html#ms-ref-13-4) · [Equation (A.2), p. 28](bibliography.html#ms-ref-19-22) · [Equations (A.2), (A.16) and (A.19), pp. 28, 31 and 32](bibliography.html#ms-ref-19-23) · [Proof of Proposition 1.1 before (A.5), p. 29](bibliography.html#ms-ref-3-25) · [Equation (A.6), p. 29](bibliography.html#ms-ref-7-14) · [Proof of Proposition 1.1, p. 29, paragraph before (A.5)](bibliography.html#ms-ref-9-30) · [Proof of Proposition 1.1, p. 29, just before (A.5)](bibliography.html#ms-ref-10-14) · [First maximum in (A.3), p. 29](bibliography.html#ms-ref-19-16) · [Second maximum in (A.3), p. 29](bibliography.html#ms-ref-19-17) · [Proof of Proposition 1.1, between (A.6) and (A.7), p. 29](bibliography.html#ms-ref-19-19) · [Equation (A.7), p. 29](bibliography.html#ms-ref-19-20) · [Proof of Proposition 1.1, (A.5)–(A.7) and the subsequent union bound, pp. 29–30](bibliography.html#ms-ref-19-21) · [Lemma A.1, (A.4), p. 29, and its proof on pp. 30–34](bibliography.html#ms-ref-19-24) · [Lemma A.1, (A.4), p. 29](bibliography.html#ms-ref-19-25) · [Proof of Proposition 1.1, paragraph before (A.5), p. 29](bibliography.html#ms-ref-19-26) · [Proof of Proposition 1.1, (A.5), p. 29](bibliography.html#ms-ref-19-27) · [Proof of Proposition 1.1, (A.5)–(A.7) and the following argument, pp. 29–30](bibliography.html#ms-ref-19-28) · [Proof of Proposition 1.1 after (A.7), p. 30](bibliography.html#ms-ref-2-21) · [Proof of Proposition 1.1, argument following (A.7), p. 30](bibliography.html#ms-ref-19-29) · [Remark A.2, p. 30](bibliography.html#ms-ref-19-31)
+
+- [Definition 1.1 · Partition function with a free endpoint](results/DirectedPolymer.pointToPlanePartitionFunction.md)
+- [Abbreviation 1.4 · Site in the integer lattice](results/DirectedPolymer.LatticeSite.md)
+- [Definition 1.6 · Walk position at a given time](results/DirectedPolymer.pathPosition.md)
+- [Definition 1.8 · Product of site weights along a path](results/DirectedPolymer.pathWeight.md)
+- [Definition 1.9 · Unnormalized mass of a path](results/DirectedPolymer.unnormalizedPolymerWeight.md)
+- [Definition 1.10 · Partition function with a fixed endpoint](results/DirectedPolymer.pointToPointPartitionFunction.md)
+- [Definition 1.13 · Polymer measure on paths](results/DirectedPolymer.polymerMeasure.md)
+- [Definition 1.14 · Gibbs weight at a single site](results/DirectedPolymer.gibbsFactor.md)
+- [Definition 1.15 · Simple symmetric increment law](results/DirectedPolymer.simpleSymmetricStepDistribution.md)
+- [Theorem 1.26 · Visit probability after changing the disorder at one site](results/DirectedPolymer.polymerVisitProbability_update_site_from_zero.md)
+- [Definition 2.21 · Half-open lattice cells](results/DirectedPolymer.coarseLatticeCell.md)
+- [Definition 3.4 · Critical inverse temperature for weak disorder](results/DirectedPolymer.criticalInverseTemperature.md)
+- [Theorem 3.25 · Maximal and fractional moments in strong disorder](results/DirectedPolymer.normalizedPointToPlanePartitionFunction_strong_disorder_consequences.md)
+- [Theorem 4.26 · Expected maximum of absolute centered log partition functions](results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le.md)
+- [Definition 5.1 · Normalized limiting free energy](results/DirectedPolymer.normalizedFreeEnergy.md)
+- [Theorem 5.2 · Zero normalized free energy up to the critical point](results/DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature.md)
+- [Definition 5.11 · Polymer visit probability](results/DirectedPolymer.polymerVisitProbability.md)
+- [Definition 5.12 · Overlap with a fixed path](results/DirectedPolymer.conditionalOverlap.md)
+- [Definition 5.13 · Expected overlap on a time interval](results/DirectedPolymer.expectedIntervalOverlap.md)
+- [Theorem 5.14 · Normalization of visit probabilities](results/DirectedPolymer.polymerVisitProbability_normalization_and_bounds.md)
+- [Theorem 5.17 · Conditional overlap as an expected fraction of meetings](results/DirectedPolymer.conditionalOverlap_eq_polymer_expectation_of_path_overlap.md)
+- [Theorem 5.18 · Averaging the conditional overlap](results/DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap.md)
+- [Theorem 5.19 · Interval overlap of two independent polymer paths](results/DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths.md)
+- [Theorem 5.28 · Limit, supremum and bounds for normalized free energy](results/DirectedPolymer.normalizedFreeEnergy_characterization.md)
+- [Theorem 5.33 · Limit of the unnormalized free energy](results/DirectedPolymer.original_expected_log_partition_function_tendsto.md)
+- [Theorem 6.2 · Existence of a path with at least average overlap](results/DirectedPolymer.exists_mem_support_expectedIntervalOverlap_le_conditionalOverlap.md)
+- [Theorem 6.9 · Maximal overlap for a countable path law](results/DirectedPolymer.expected_overlap_bounds_for_path_law.md)
+- [Theorem 6.10 · Conditional overlap bound for a fixed path](results/DirectedPolymer.conditionalOverlap_sq_le_expectedIntervalOverlap.md)
+- [Definition 6.19 · Removal of one time layer](results/DirectedPolymer.weightWithoutTimeLayer.md)
+- [Definition 7.14 · Logarithmic short-block tail condition](results/DirectedPolymer.HasLogarithmicShortBlockTail.md)
+- [Definition 7.25 · Sites visited by the distinguished path](results/DirectedPolymer.spineSites.md)
+- [Theorem 7.38 · Failure bound under a common lower bound on success](results/DirectedPolymer.probability_no_success_le_pow_and_exp.md)
+- [Theorem 7.40 · Probability of missing at least one target with a common set of independent samples](results/DirectedPolymer.probability_some_target_missed_by_independent_samples.md)
+- [Theorem 7.44 · Weak disorder implies zero normalized free energy](results/DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder.md)
+- [Theorem 9.30 · Bound on partial sums of a renewal inequality](results/DirectedPolymer.sum_range_le_of_renewal_convolution_inequality.md)
+- [Theorem 9.31 · Summability from a renewal inequality](results/DirectedPolymer.summable_and_tsum_le_of_renewal_convolution_inequality.md)
+- [Theorem 10.3 · Weak disorder up to the second-moment boundary for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one.md)
+- [Theorem 10.12 · Weak disorder from a uniform moment bound of order greater than one](results/DirectedPolymer.weakDisorder_of_uniform_rpow_moment_bound.md)
+- [Theorem 10.13 · A uniform moment bound of some order above one up to the L² boundary for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one.md)
+- [Theorem 10.14 · Necessary condition for strong disorder of simple symmetric walk](results/DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder.md)
 - [Theorem 13.3 · Expected full-path overlap of order 1/N for a polymer of length N](results/DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds.md)
+- [Definition 13.4 · Meeting probability at a fixed time from two starting sites](results/DirectedPolymer.referenceWalkCollisionProbabilityFromSites.md)
 - [Theorem 13.21 · Uniform bound on minus the expected logarithm of the normalized partition function](results/DirectedPolymer.neg_expected_log_normalizedPointToPlane_le_of_variance_mul_green_lt_one.md)
 - [Theorem 13.22 · Explicit two-sided bounds on mean full-path overlap](results/DirectedPolymer.expected_full_path_overlap_two_sided_of_variance_mul_green_lt_one.md)
+- [Theorem 13.25 · Almost sure convergence of the conditional mean meeting count](results/DirectedPolymer.ae_tendsto_expected_collision_count_of_variance_mul_green_lt_one.md)
+- [Theorem 13.26 · Almost sure boundedness of the conditional mean meeting counts](results/DirectedPolymer.ae_iSup_expected_collision_count_lt_top_of_variance_mul_green_lt_one.md)
+- [Theorem 14.6 · Vanishing expected full-path overlap in weak disorder](results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_weakDisorder.md)
+- [Theorem 14.7 · Vanishing mean overlap below the critical inverse temperature](results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature.md)
+- [Theorem 14.8 · Vanishing mean maximal overlap on macroscopic intervals for 0 < β < β_c](results/DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_lt_criticalInverseTemperature.md)
 - [Theorem 14.9 · Visit probabilities after restoring a time layer](results/DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer.md)
 - [Theorem 14.10 · Predictive endpoint law after removing the last layer](results/DirectedPolymer.polymerVisitProbability_without_terminal_layer_eq_predictiveEndpointProbability.md)
 - [Theorem 14.11 · Expected log of the normalized partition function after removing one layer](results/DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge.md)
@@ -1347,3 +1702,28 @@
 - [Theorem 14.13 · Logarithmic loss of a weighted mean](results/DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc.md)
 - [Theorem 14.14 · One-layer loss and the overlap at that time](results/DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc.md)
 - [Theorem 14.15 · Finite-volume free energy bound via overlaps at successive durations](results/DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc.md)
+- [Theorem 15.3 · Explicit exponential moment bound for the centered log partition function](results/DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit.md)
+- [Theorem 15.15 · Limiting mean overlap for Gaussian disorder when the normalized free energy is differentiable](results/DirectedPolymer.tendsto_expected_full_path_overlap_of_differentiable_gaussian.md)
+- [Theorem 15.16 · Quadratic lower bound on −F_N in terms of mean overlap for Gaussian disorder](results/DirectedPolymer.expected_full_path_overlap_sq_le_neg_normalizedFiniteFreeEnergy_gaussian.md)
+- [Theorem 15.17 · Vanishing mean overlap at zero normalized free energy for Gaussian disorder of positive variance and β ≠ 0](results/DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian.md)
+- [Theorem 15.18 · Vanishing mean maximal overlap on macroscopic intervals at zero normalized free energy for Gaussian disorder of positive variance and β ≠ 0](results/DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian.md)
+- [Theorem 15.20 · Explicit bound on the expected maximum of absolute centered log partition functions](results/DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit.md)
+- [Theorem 19.2 · For β ≥ 0, normalized free energy is negative exactly above the weak-disorder threshold](results/DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt.md)
+- [Theorem 19.3 · Strong and very strong disorder for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg.md)
+- [Definition 19.16 · Supremum of the normalized point-to-plane partition function up to a fixed time](results/DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum.md)
+- [Definition 19.17 · Supremum of the normalized point-to-point partition function over times and endpoints](results/DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum.md)
+- [Theorem 19.18 · Almost everywhere measurability and mean bounds for suprema of normalized partition functions](results/DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds.md)
+- [Theorem 19.19 · Restarting when a normalized point-to-point partition function exceeds a threshold](results/DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart.md)
+- [Theorem 19.20 · Iteration of the restart bound for normalized point-to-point partition functions](results/DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart_pow.md)
+- [Theorem 19.21 · Short-block tail bounds from large values of point-to-point partition functions](results/DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances.md)
+- [Definition 19.22 · Truncated collision Green function](results/DirectedPolymer.truncatedCollisionGreenFunction.md)
+- [Theorem 19.23 · Identities for the truncated collision Green function](results/DirectedPolymer.truncatedCollisionGreenFunction_identities.md)
+- [Theorem 19.24 · Uniform comparison of expected point-to-plane and point-to-point suprema](results/DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform.md)
+- [Theorem 19.25 · Comparison of expected partition function suprema for a fixed walk](results/DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison.md)
+- [Theorem 19.26 · Infinite expectation of the supremum of normalized point-to-point partition functions](results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.md)
+- [Theorem 19.27 · Lower bounds for the tail of the point-to-point supremum at arbitrarily high levels](results/DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder.md)
+- [Theorem 19.28 · Short-block tails in strong disorder](results/DirectedPolymer.logarithmic_short_block_tail_of_strongDisorder.md)
+- [Theorem 19.29 · Negative normalized free energy in strong disorder when σ(β)² G > 1](results/DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green.md)
+- [Theorem 19.30 · Equivalence of strong and very strong disorder above the second-moment threshold](results/DirectedPolymer.strongDisorder_iff_normalizedFreeEnergy_neg_of_l2CriticalInverseTemperature_lt.md)
+- [Theorem 19.31 · Weak disorder at criticality above the second-moment threshold](results/DirectedPolymer.weakDisorder_at_criticalInverseTemperature_of_l2CriticalInverseTemperature_lt.md)
+- [Theorem 19.32 · Weak disorder at the critical inverse temperature for simple symmetric walk](results/DirectedPolymer.simpleSymmetric_weakDisorder_at_criticalInverseTemperature.md)

@@ -205,5 +205,19 @@
     "relationship": "Junk proves a negative moment estimate for disorder bounded below. Fukushima and Junk discuss a condition on the negative tail. The limit, maximal inequality and logarithmic estimates here use separate martingale arguments.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "34",
+      "key": "FJ23",
+      "heading": "(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2, and Lemma 3.1(i), p. 3",
+      "page": "bibliography.html#FJ23-sa"
+    },
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095",
+      "page": "bibliography.html#Jun22-se"
+    }
+  ]
 }

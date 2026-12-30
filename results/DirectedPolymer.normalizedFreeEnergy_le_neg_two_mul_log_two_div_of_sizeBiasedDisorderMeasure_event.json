@@ -196,5 +196,19 @@
     "relationship": "The same event must work for every start in a cell. This is a conditional deduction from the weighted criterion. It supplies no construction of the event. The exponent one half is a specialization.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Lemma 3.2, p. 96",
+      "page": "bibliography.html#JL26a-sj"
+    },
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "Section 4, equations (4.36)–(4.49)",
+      "page": "bibliography.html#Lac10-r3"
+    }
+  ]
 }

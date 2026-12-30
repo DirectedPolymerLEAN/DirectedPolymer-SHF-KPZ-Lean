@@ -220,5 +220,19 @@
       "reading": "Cauchy–Schwarz bounds the square of the conditional overlap of each fixed path by the mean overlap for that interval.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "Proposition 1.4",
+      "page": "bibliography.html#Cha19-r1"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.11) and (2.2), pp. 3 and 7",
+      "page": "bibliography.html#ms-ref-6-9"
+    }
+  ]
 }

@@ -219,5 +219,19 @@
     "relationship": "The logarithmic derivative gives the visit probability times the inverse temperature. A derivative of the probability itself is a different quantity.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "6",
+      "key": "CSZ20",
+      "heading": "Proof of Lemma 3.3, after (3.22)",
+      "page": "bibliography.html#CSZ20-r1"
+    },
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "Proofs of Lemmas 2.6 and 2.7",
+      "page": "bibliography.html#Cha19-r2"
+    }
+  ]
 }

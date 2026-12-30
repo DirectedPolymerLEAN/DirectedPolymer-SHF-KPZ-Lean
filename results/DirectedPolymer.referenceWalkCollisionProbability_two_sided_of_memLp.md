@@ -83,6 +83,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.18 in the bibliography](../bibliography.html?q=2.18)
+
+- [Gregory F. Lawler, Vlada Limic · Theorem 2.3.9, equation (2.32) (LL10)](../bibliography.html#LL10-r3)
+
 The lower bound comes from counting likely endpoints near the mean and applying Cauchy–Schwarz. The difference walk gives a comparison with the finite second moment local central limit theorem.
 
 **Finite second moments of the difference walk** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge chapter 2](https://doi.org/10.1017/CBO9780511750854.003) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

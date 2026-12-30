@@ -221,5 +221,25 @@
     "relationship": "Subtracting one from each second moment gives the mean square deviation from the mean. The finite-time moments are nondecreasing.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sc"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem A and (6.3)",
+      "page": "bibliography.html#r-sec"
+    },
+    {
+      "work": "17",
+      "key": "CN21",
+      "heading": "pp. 2–3 and 17 · (2), condition (L2), (39) and the line after (39)",
+      "page": "bibliography.html#CN21-se"
+    }
+  ]
 }

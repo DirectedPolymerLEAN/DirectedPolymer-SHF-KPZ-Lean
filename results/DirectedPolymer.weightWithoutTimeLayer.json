@@ -159,5 +159,25 @@
     "citation": "[DP, Definition 6.19]",
     "citation_latex": "\\cite[Definition~6.19]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Proposition 2.5, p. 710, and §6, pp. 720–721",
+      "page": "bibliography.html#CSY03-sh"
+    },
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "Lemma 6.4, removal of a layer",
+      "page": "bibliography.html#LW09-r3"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma 3.3 and Remark 3.4",
+      "page": "bibliography.html#PO-Lemma-3-3-and-Remark-3-4"
+    }
+  ]
 }

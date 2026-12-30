@@ -88,6 +88,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 12.3 in the bibliography](../bibliography.html?q=12.3)
+
+- [Ryoki Fukushima, Stefan Junk · Theorem 2.1 and Remark 2.3 (FJ23)](../bibliography.html#FJ23-r1)
+- [Stefan Junk · Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095 (Jun22)](../bibliography.html#Jun22-se)
+
 Junk’s stopping argument motivates this criterion at a fixed order. The proof retains the actual reciprocal at the first hit and uses induction on the remaining duration. The criterion itself requires no separate negative moment of a site weight.
 
 **Negative moment comparison** · Stefan Junk · [New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments](https://doi.org/10.1007/s00220-021-04259-9) · [Communications in Mathematical Physics 389(2) (2022), 1087–1097](https://doi.org/10.1007/s00220-021-04259-9) · Published text · [arXiv 2105.03107v1](https://arxiv.org/pdf/2105.03107v1)

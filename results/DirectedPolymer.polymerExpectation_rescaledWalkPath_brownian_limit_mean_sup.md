@@ -116,6 +116,13 @@ Under weak disorder and finite coordinate second moments we use the Brownian app
 
 ## Mathematical sources
 
+[Find Theorem 17.32 in the bibliography](../bibliography.html?q=17.32)
+
+- [Francis Comets, Nobuo Yoshida · § 5 · (5.1)–(5.3) (CY06)](../bibliography.html#r-scale)
+- [Monroe D. Donsker · [Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6 (Don51)](../bibliography.html#Don51-sa)
+- [U. Einmahl · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6 (Ein09)](../bibliography.html#Ein09-sa)
+- [Hubert Lacoin · Proposition 1.2, equations (1.7)–(1.8) (Lac25)](../bibliography.html#Lac25-r2)
+
 Comets and Yoshida treat the diagonal limit. Lacoin gives a shorter transfer argument.
 
 First take the supremum of errors for each environment, then the mean. This controls the supremum of the means. No rate assumption or strict second-moment condition is required.
@@ -128,11 +135,11 @@ For the simple symmetric walk in dimension at least three, with positive β and 
 
 **Maximal estimate comparison** · Hubert Lacoin · [A short proof of diffusivity for the directed polymers in the weak disorder phase](https://doi.org/10.1214/25-ecp693) · [Electronic Communications in Probability 30 (2025), paper 42, 1–6](https://doi.org/10.1214/25-ecp693) · Published text · [arXiv 2410.07068v2](https://arxiv.org/pdf/2410.07068v2)
 
-Published version · Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4 · arXiv 2410.07068v2 · Proposition 1.2, (2), p. 2, and Lemma 2.1, (3), p. 3 · The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.
+Published version · Proposition A, p. 2, Proposition 1.2, (1.7)–(1.8), p. 3, and Lemma 2.1, (2.1), p. 4 · arXiv 2410.07068v2 · Proposition 1.2, (2), p. 2, and Lemma 2.1, (3), p. 3 · The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.
 
-For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.
+Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. Theorem 17.32 fixes a bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison.
 
-**Reference walk** · U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4), 311–327](https://www.mathnet.ru/eng/znsl3149) · Published text
+**Reference walk** · U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4) (2010), 311–327](https://www.mathnet.ru/eng/znsl3149) · Published text
 
 §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6
 

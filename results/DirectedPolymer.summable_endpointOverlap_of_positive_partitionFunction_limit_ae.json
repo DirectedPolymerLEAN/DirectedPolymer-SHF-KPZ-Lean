@@ -156,7 +156,7 @@
         "earlier_version": "arXiv 0810.4218v3",
         "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
         "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-        "read_medium": "Published PDF"
+        "read_medium": "Corrected author copy"
       }
     ],
     "review_status": "open",
@@ -251,11 +251,37 @@
         "earlier_version": "arXiv 0810.4218v3",
         "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
         "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-        "read_medium": "Published PDF"
+        "read_medium": "Corrected author copy"
       }
     ],
     "relationship": "The library derives summability from positivity without assuming a second moment of the normalized weight. Yoshida’s product criterion uses square integrability for an implication in the other direction.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+      "page": "bibliography.html#CH02-sd"
+    },
+    {
+      "work": "21",
+      "key": "Com07",
+      "heading": "Theorem 6.2",
+      "page": "bibliography.html#Com07-r2"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Theorem 2.1, equations (2.2)–(2.3)",
+      "page": "bibliography.html#CSY03-r2"
+    },
+    {
+      "work": "54",
+      "key": "Yos10",
+      "heading": "Proposition 2.1.2(a)–(b)",
+      "page": "bibliography.html#Yos10-r1"
+    }
+  ]
 }

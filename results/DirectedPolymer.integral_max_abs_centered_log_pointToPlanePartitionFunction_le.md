@@ -95,6 +95,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.26 in the bibliography](../bibliography.html?q=4.26)
+
+- [Quansheng Liu, Frédérique Watbled · Theorem 6.1 and Lemma 6.4 (LW09)](../bibliography.html#LW09-r2)
+- [Frédérique Watbled · Theorem 1.2, p. 132, Theorem 2.1, p. 134 and Lemma 4.1, p. 136 (Wat12)](../bibliography.html#Wat12-sa)
+- [Path Overlap submission · Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19 (MS)](../bibliography.html#ms-ref-4-26)
+
 Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19. The paper takes the maximum over a box of sites. The library allows an arbitrary finite collection of deterministic starting sites and intervals of bounded duration.
@@ -107,9 +113,9 @@ The bounds control one centered logarithm at a time. The library sums the expone
 
 **Comparison** · Frédérique Watbled · [Concentration inequalities for disordered models](https://alea.impa.br/articles/v9/09-06.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 9 (2012), 129–140](https://alea.impa.br/articles/v9/09-06.pdf) · Published text
 
-Theorem 2.1, p. 134
+Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136
 
-The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately.
+For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The estimate for the maximum over a finite family uses a further bound on the exponential moment of the maximum.
 
 **Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper.
 

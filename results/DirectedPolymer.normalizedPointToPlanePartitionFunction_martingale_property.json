@@ -211,5 +211,19 @@
     "relationship": "The classical normalized partition function is a martingale in the duration. The filtration here observes all sites through the current time. Passing to a real version requires the integrability stated in the library.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "§1, pp. 705–707, (1.1)–(1.6)",
+      "page": "bibliography.html#CSY03-sc"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 2 · (1.3), (2.1)",
+      "page": "bibliography.html#mart"
+    }
+  ]
 }

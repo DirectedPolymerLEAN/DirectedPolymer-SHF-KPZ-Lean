@@ -184,5 +184,19 @@
     "citation": "[DP, Definition 8.1]",
     "citation_latex": "\\cite[Definition~8.1]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "Equation (3.1)",
+      "page": "bibliography.html#BCC+26-r1"
+    },
+    {
+      "work": "25",
+      "key": "Che26",
+      "heading": "Theorem 1",
+      "page": "bibliography.html#Che26-r1"
+    }
+  ]
 }

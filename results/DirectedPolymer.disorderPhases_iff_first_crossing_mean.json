@@ -117,7 +117,7 @@
         "work": "33",
         "role": "Stopping at the first crossing",
         "version": "journal",
-        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15",
+        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24).",
         "scope": "The paper estimates a higher moment. For the phase criterion here the crossing mean is unconditional, with zero on a miss. A level above one leaves positive probability of no crossing. The limit contributes there in weak disorder and vanishes in strong disorder.",
         "version_note": "The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -191,7 +191,7 @@
         "work": "33",
         "role": "Stopping at the first crossing",
         "version": "journal",
-        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15",
+        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24).",
         "scope": "The paper estimates a higher moment. For the phase criterion here the crossing mean is unconditional, with zero on a miss. A level above one leaves positive probability of no crossing. The limit contributes there in weak disorder and vanishes in strong disorder.",
         "version_note": "The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -203,5 +203,19 @@
     "relationship": "In strong disorder the remaining term vanishes. In weak disorder the limit is positive almost surely and the probability of never hitting is positive, so the mean at the crossing is strictly less than one.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "33",
+      "key": "JL25",
+      "heading": "Equations (3.12) and (3.24)",
+      "page": "bibliography.html#JL25-r3"
+    },
+    {
+      "work": "29",
+      "key": "JL26b",
+      "heading": "Lemma 4.3 and its proof, equation (23)",
+      "page": "bibliography.html#JL26b-r2"
+    }
+  ]
 }

@@ -87,6 +87,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.17 in the bibliography](../bibliography.html?q=4.17)
+
+- [Francis Comets, Quansheng Liu · §1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316 (CL17)](../bibliography.html#CL17-sc)
+- [Francis Comets, Nobuo Yoshida · Theorem A and (6.3) (CY06)](../bibliography.html#r-sec)
+- [Clément Cosco, Shuta Nakajima · pp. 2–3 and 17 · (2), condition (L2), (39) and the line after (39) (CN21)](../bibliography.html#CN21-se)
+
 Subtracting one from each second moment gives the mean square deviation from the mean. The finite-time moments are nondecreasing.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

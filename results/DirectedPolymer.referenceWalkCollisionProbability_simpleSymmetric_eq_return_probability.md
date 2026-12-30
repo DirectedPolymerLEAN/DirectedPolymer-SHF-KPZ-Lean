@@ -77,6 +77,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.14 in the bibliography](../bibliography.html?q=2.14)
+
+- [Francis Comets, Quansheng Liu · §1.2, (4), (8), and the paragraph preceding (10), pp. 314–315 (CL17)](../bibliography.html#CL17-sb)
+- [Gregory F. Lawler, Vlada Limic · §1.1, pp. 1–3 (LL10)](../bibliography.html#LL10-sc)
+
 In the simple symmetric case one walk at twice the time has the same return probability as the difference walk at the original time.
 
 **Symmetry of simple random walk** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge excerpt](https://assets.cambridge.org/97805215/19182/excerpt/9780521519182_excerpt.pdf#page=1) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

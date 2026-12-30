@@ -85,6 +85,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 7.17 in the bibliography](../bibliography.html?q=7.17)
+
+- [Matthias Birkner · Lemma 1, p. 24 (Bir04)](../bibliography.html#Bir04-sd)
+- [Stefan Junk, Hubert Lacoin · §3.2, definition of the size-biased law and Lemma 3.2, p. 96 (JL26a)](../bibliography.html#JL26a-sf)
+
 Junk and Lacoin define the size-biased measure in Section 3.2. The calculation here uses integration against a density. The empty interval has density one. Probability normalization uses the mean-one property.
 
 **Proof method** · Matthias Birkner · [A Condition for Weak Disorder for Directed Polymers in Random Environment](https://doi.org/10.1214/ecp.v9-1104) · [Electronic Communications in Probability 9 (2004), 22–25](https://doi.org/10.1214/ecp.v9-1104) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3)

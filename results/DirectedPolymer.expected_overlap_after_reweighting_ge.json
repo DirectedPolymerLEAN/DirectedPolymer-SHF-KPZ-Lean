@@ -172,5 +172,13 @@
       "reading": "The paper uses Jensen’s inequality and logarithmic moments. The library uses Hölder’s inequality and a lower bound on moments of order two thirds. Its mean-one weights may be dependent.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma 3.5",
+      "page": "bibliography.html#PO-Lemma-3-5"
+    }
+  ]
 }

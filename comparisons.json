@@ -2338,6 +2338,13 @@
           "earlier_version": "arXiv 1605.05108v2",
           "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
           "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+        },
+        {
+          "work": "3",
+          "role": "Part of the low-dimensional argument",
+          "version": "journal",
+          "locator": "Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755",
+          "scope": "For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 2.13 identifies the affine dimension of the step support for this walk. Together with Theorems 10.8 and 10.7 this recovers the low-dimensional conclusion. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b)."
         }
       ],
       "relationship": "The differences of opposite steps span every coordinate direction.",
@@ -5015,8 +5022,8 @@
           "work": "17",
           "role": "Rate for simple symmetric walk",
           "version": "preprint",
-          "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 (25), (27), Proposition 3.1 (35) and (39)",
-          "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Take expectations in (25) and use (22). Divide by the scaled tail in (35), starting strictly after n. With (39) this gives the ratio for this walk. The site variance σ(β)² here is their κ₂(β). Their σ² in (39) is the fluctuation variance. The library uses a renewal argument for more general walks.",
+          "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 and (25)–(27) on p. 10, Proposition 3.1 (35) and (39)",
+          "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Take expectations in (25) and use (22). The exponent printed in (26) of arXiv 1903.00997v2 has the opposite sign. Divide by the scaled tail in (35), starting strictly after n. With (39) this gives the ratio for this walk. The site variance σ(β)² here is their κ₂(β). Their σ² in (39) is the fluctuation variance. The library uses a renewal argument for more general walks.",
           "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
         },
         {
@@ -5068,8 +5075,8 @@
           "work": "17",
           "role": "Rate for simple symmetric walk",
           "version": "preprint",
-          "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 (25), (27), Proposition 3.1 (35) and (39)",
-          "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.",
+          "locator": "pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 and (25)–(27) on p. 10, Proposition 3.1 (35) and (39)",
+          "scope": "Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) and using (22) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.",
           "version_note": "Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked."
         },
         {
@@ -5119,8 +5126,8 @@
           "work": "42",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 2.1, p. 134",
-          "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+          "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+          "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. Dividing by the annealed partition function adds a deterministic shift to the logarithm, which disappears on centering."
         }
       ],
       "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
@@ -5163,8 +5170,8 @@
           "work": "42",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 2.1, p. 134",
-          "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+          "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+          "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library takes terminal weight one and assumes a finite negative moment of the normalized site weight."
         }
       ],
       "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
@@ -5214,8 +5221,8 @@
           "work": "42",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 2.1, p. 134",
-          "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+          "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+          "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library deduces both tails from the exponential moment bound for the centered logarithm."
         }
       ],
       "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
@@ -5267,8 +5274,8 @@
           "work": "42",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 2.1, p. 134",
-          "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+          "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+          "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The estimate for the maximum over a finite family uses a further bound on the exponential moment of the maximum."
         }
       ],
       "relationship": "Liu and Watbled use conditional exponential bounds on logarithmic increments. The library allows the stated weaker opposite moment. A bound for the maximum follows by summing exponential moments and does not require independence between the variables being maximized.",
@@ -7679,7 +7686,7 @@
           "earlier_version": "arXiv 0810.4218v3",
           "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
           "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-          "read_medium": "Published PDF"
+          "read_medium": "Corrected author copy"
         }
       ],
       "relationship": "The library derives summability from positivity without assuming a second moment of the normalized weight. Yoshida’s product criterion uses square integrability for an implication in the other direction.",
@@ -7746,7 +7753,14 @@
           "earlier_version": "arXiv 0810.4218v3",
           "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
           "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-          "read_medium": "Published PDF"
+          "read_medium": "Corrected author copy"
+        },
+        {
+          "work": "3",
+          "role": "Predictive overlap and earlier sources",
+          "version": "journal",
+          "locator": "Theorem B, p. 1749",
+          "scope": "For simple symmetric walk, nonconstant disorder with all exponential moments finite and nonzero inverse temperature, the normalized limit vanishes exactly when the predictive overlaps have divergent sum. Comets and Yoshida cite Carmona and Hu for Gaussian disorder and Comets, Shiga and Yoshida for the general case. The latter assume nonconstant disorder on p. 705 and give the criterion in Theorem 2.1 on p. 708. Theorem 6.5 also compares predictive overlap with endpoint overlap after weighting the last step."
         }
       ],
       "relationship": "Predictive overlap concerns the next step before the new weights are used. Endpoint overlap includes those weights. The product criterion addresses one direction for predictive overlap. A separate comparison is needed for endpoint overlap.",
@@ -7806,14 +7820,15 @@
           "work": "54",
           "role": "One side of the logarithmic bound",
           "version": "journal",
-          "locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), p. 607, proof pp. 610–611",
+          "locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10. Original version on p. 607, proof on pp. 610–611",
           "scope": "Part (b) bounds the product from above when the predictable quadratic variation diverges. This gives a lower bound on its negative logarithm. The two-sided comparison here uses square integrability of the weight and of the negative part of its logarithm.",
-          "version_note": "Use the corrected author copy, pp. 9–10. Part (b) replaces the third moment condition by a bound involving truncated increments and changes the allowed decay rate. Part (a) is unchanged.",
+          "version_note": "Use the corrected author copy, pp. 9–10. Part (a) is unchanged. In part (b) the journal has a third moment hypothesis and 0 < c₃ < 1/4. In corrected (2.5) the conditional second moment of an increment is bounded by c₂ times the conditional expectation of the minimum of its square and its absolute value. The decay rate in (2.6) satisfies 0 < c₃ < 1/(4c₂).",
           "read_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9",
           "earlier_version": "arXiv 0810.4218v3",
           "earlier_locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10",
           "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-          "read_medium": "Published PDF"
+          "read_medium": "Corrected author copy",
+          "comparison_edition": "Corrected author copy, pp. 9–10"
         }
       ],
       "relationship": "The estimate compares the negative logarithm with cumulative predictive overlap in both directions. Yoshida’s corrected product estimate gives a related one-sided bound under its own hypotheses.",
@@ -9127,7 +9142,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "§3.2, definition of the size-biased law and Lemma 3.2, p. 96",
-          "scope": "The density is the normalized partition function. The authors trace the event estimate to earlier work in the proof of Lemma 3.2.",
+          "scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 7.20 treats a general mean-one density. Theorem 7.21 takes this density to be the normalized partition function.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -9172,7 +9187,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "§3.2, definition of the size-biased law and Lemma 3.2, p. 96",
-          "scope": "The density is the normalized partition function. The authors trace the event estimate to earlier work in the proof of Lemma 3.2.",
+          "scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 7.20 treats a general mean-one density. Theorem 7.21 takes this density to be the normalized partition function.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -11020,7 +11035,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
-          "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+          "scope": "For nonconstant disorder with a finite exponential moment at some positive parameter, Theorem 2.9 gives vanishing of the weak-disorder threshold when the second-moment threshold vanishes. The converse follows from the ordering of the two thresholds. The quantitative bound using a bounded statistic requires a separate argument.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -11200,7 +11215,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
-          "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+          "scope": "For nonconstant disorder with a finite exponential moment at some positive parameter, Theorem 2.9 gives vanishing of the weak-disorder threshold when the second-moment threshold vanishes. The converse follows from the ordering of the two thresholds. The quantitative bound using a bounded statistic requires a separate argument.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -11232,8 +11247,15 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
-          "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+          "scope": "For nonconstant disorder with a finite exponential moment at some positive parameter, Theorem 2.9 gives vanishing of the weak-disorder threshold when the second-moment threshold vanishes. The converse follows from the ordering of the two thresholds. The quantitative bound using a bounded statistic requires a separate argument.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+        },
+        {
+          "work": "3",
+          "role": "Part of the low-dimensional argument",
+          "version": "journal",
+          "locator": "Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755",
+          "scope": "For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 10.7 relates the vanishing of both thresholds to divergence of the collision sum. Apply Theorems 2.13 and 10.8 for simple symmetric walk. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b)."
         }
       ],
       "relationship": "Junk and Lacoin, Theorem 2.9, prove one implication under (9). The reverse follows from the order of the two thresholds. If no positive parameter is admissible, both thresholds are zero by definition. Equivalence with recurrence additionally needs nonconstant disorder and a positive admissible parameter.",
@@ -11278,6 +11300,13 @@
           "earlier_url": "https://www.math.uchicago.edu/~lawler/srwbook.pdf",
           "read_url": "https://doi.org/10.1017/CBO9780511750854.005",
           "read_medium": "Published PDF"
+        },
+        {
+          "work": "3",
+          "role": "Part of the low-dimensional argument",
+          "version": "journal",
+          "locator": "Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755",
+          "scope": "For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 10.8 gives the collision criterion in terms of affine dimension for steps of finite variance. Apply Theorems 2.13 and 10.7 to obtain the low-dimensional conclusion. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b)."
         }
       ],
       "relationship": "The relevant dimension is the dimension of the space spanned by differences of possible increments. Apply the return estimates to the difference of two walks. The moment hypothesis is needed for the stated equivalence.",
@@ -12200,7 +12229,7 @@
           "work": "33",
           "role": "Integrability exponent",
           "version": "journal",
-          "locator": "(2.3), p. 3, and (2.6) with the following paragraph, p. 4",
+          "locator": "Moment hypothesis (2.3), p. 3. Definition (2.6) and the following paragraph, p. 4",
           "scope": "For monotonicity the paper cites Comets and Yoshida, Lemma 3.3. It assumes finite exponential moments at all nonnegative parameters. For two fixed nonnegative inverse temperatures the library only requires finiteness at the larger one, with the walk and disorder laws fixed.",
           "version_note": "The relevant equation numbers agree. Page references differ.",
           "earlier_version": "arXiv 2405.04335v3",
@@ -12249,8 +12278,10 @@
         "weaker"
       ],
       "summary": "Junk and Lacoin assume all nonnegative exponential moments. At a fixed positive inverse temperature the implication from weak disorder uses only the moment at twice that parameter here.",
-      "status": "checked",
-      "questions": {},
+      "status": "open",
+      "questions": {
+        "publication search": "Publication of the Bazaes and Mukherjee preprint was unconfirmed in the search of 28 December 2026. Its numbering refers to arXiv 2212.06029v1."
+      },
       "citations": [
         {
           "work": "32",
@@ -12275,6 +12306,14 @@
           "earlier_locator": "(2.3), p. 3, §2.7, (2.29), Proposition 2.19 and Corollary 2.20(i), p. 9, and Remark 3.3, p. 14",
           "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
           "read_medium": "Published PDF"
+        },
+        {
+          "work": "58",
+          "role": "Comparison with the positive moment statement",
+          "version": "preprint",
+          "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.1, especially the step after (2.10), pp. 4–6",
+          "scope": "For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just above one. Theorem 12.1 allows arbitrary lattice increments and assumes a finite exponential moment at twice the inverse temperature.",
+          "version_note": "After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria."
         }
       ],
       "relationship": "Junk and Lacoin treat arbitrary independent identically distributed lattice increments in Corollary 2.20(i). Their argument uses an integrable maximum and a lower bound on the crossing probability. The library controls a stopped second moment directly.",
@@ -12339,9 +12378,9 @@
           "work": "58",
           "role": "Statement comparison",
           "version": "preprint",
-          "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, pp. 5–6",
-          "scope": "For simple random walk in dimension at least three, positive inverse temperature and all absolute exponential moments, the authors state that weak disorder gives uniform bounds on moments of the reciprocal for all sufficiently small positive orders. The library uses a separate proof with one finite negative moment of the normalized site weight.",
-          "version_note": "The location is in arXiv 2212.06029v1. The library proof does not use the limit of the series after (2.13)."
+          "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, especially the step after (2.13), pp. 5–6",
+          "scope": "For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just below zero. Theorem 12.2 uses a separate proof with one finite negative moment of the normalized site weight.",
+          "version_note": "After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria."
         },
         {
           "work": "59",
@@ -12540,7 +12579,7 @@
           "work": "33",
           "role": "Stopping at the first crossing",
           "version": "journal",
-          "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15",
+          "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24).",
           "scope": "The paper splits a higher moment according to the first crossing. For the exact mean identity here, stop the mean-one martingale at the earlier of the crossing and the fixed horizon. Retain the terminal value on paths that have yet to cross.",
           "version_note": "The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.",
           "earlier_version": "arXiv 2405.04335v3",
@@ -12586,7 +12625,7 @@
           "work": "33",
           "role": "Stopping at the first crossing",
           "version": "journal",
-          "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15",
+          "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24).",
           "scope": "For the library’s limit identity, the contribution on paths that hit increases to the full crossing contribution. Before the hit the terminal value is bounded by the fixed level. Its limit on paths that never hit must be retained. The crossing probability bound uses the size of the value at a hit.",
           "version_note": "The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.",
           "earlier_version": "arXiv 2405.04335v3",
@@ -12632,7 +12671,7 @@
           "work": "33",
           "role": "Stopping at the first crossing",
           "version": "journal",
-          "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15",
+          "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24).",
           "scope": "The paper estimates a higher moment. For the phase criterion here the crossing mean is unconditional, with zero on a miss. A level above one leaves positive probability of no crossing. The limit contributes there in weak disorder and vanishes in strong disorder.",
           "version_note": "The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.",
           "earlier_version": "arXiv 2405.04335v3",
@@ -12668,7 +12707,7 @@
           "work": "33",
           "role": "Conditional moment estimate",
           "version": "journal",
-          "locator": "(3.1), p. 12, and (3.12), p. 13",
+          "locator": "Ratio (3.1), p. 12, and conditional Jensen estimate (3.12), p. 13",
           "scope": "The paper applies conditional Jensen at order twice the chosen power before crossing. The library applies Jensen to the path average at any real order at least one and uses independence across times. The resulting upper bound can grow with the duration.",
           "version_note": "The factor involving the crossing level in (3.12) comes from the previous value of the partition function. It is absent from the library’s estimate over a fixed duration.",
           "earlier_version": "arXiv 2405.04335v3",
@@ -12970,7 +13009,7 @@
       "categories": [
         "manuscript"
       ],
-      "summary": "The paper proves that the mean overlap tends to zero. In the strict second-moment regime the library bounds the mean above and below by positive constants divided by the duration, assuming also integrability of the negative part of the logarithm of a normalized site weight.",
+      "summary": "The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. For Theorem 13.3 let G be the expected number of positive-time meetings of two independent reference walks started together. Let σ(β)² be the variance of a normalized site weight. Assume that G is finite, σ(β)² G < 1 and the negative part of the logarithm of a normalized site weight is integrable. For a fixed model and admissible inverse temperature, the expected full-path overlap lies between two positive constants times 1/N, uniformly over durations N ≥ 1.",
       "status": "open",
       "questions": {
         "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
@@ -12979,15 +13018,15 @@
       "relationship": "The comparison is with the accompanying Path Overlap manuscript. A stopping and restart estimate controls logarithmic loss without requiring a separate negative moment. The two-sided bounds use the stated assumptions on the walk and weights.",
       "featured": false,
       "search_filters": [],
-      "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Theorem 1.2(2), (1.13), p. 5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
+      "no_external_source": "Li, Sun, Wei and Zhang, submission copy, Assumption (1.6), p. 3, and Theorem 1.2(2), (1.13), pp. 4–5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.",
       "submission_comparison": {
         "title": "Full-path overlap for directed polymers in strong disorder",
         "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
         "edition": "Submission copy checked on 29 December 2026",
         "checked_on": "2026-12-29",
-        "locator": "Theorem 1.2(2), (1.13), p. 5",
+        "locator": "Assumption (1.6), p. 3, and Theorem 1.2(2), (1.13), pp. 4–5",
         "relationship": "Additional library estimate",
-        "reading": "The paper proves that the mean overlap tends to zero. In the strict second-moment regime the library bounds the mean above and below by positive constants divided by the duration, assuming also integrability of the negative part of the logarithm of a normalized site weight.",
+        "reading": "The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. For Theorem 13.3 let G be the expected number of positive-time meetings of two independent reference walks started together. Let σ(β)² be the variance of a normalized site weight. Assume that G is finite, σ(β)² G < 1 and the negative part of the logarithm of a normalized site weight is integrable. For a fixed model and admissible inverse temperature, the expected full-path overlap lies between two positive constants times 1/N, uniformly over durations N ≥ 1.",
         "posted_version": null
       }
     },
@@ -14279,9 +14318,9 @@
         "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
         "edition": "Submission copy checked on 29 December 2026",
         "checked_on": "2026-12-29",
-        "locator": "Theorem 1.2(2), p. 5, Section 4.1, p. 17, and (4.44), p. 26",
+        "locator": "Assumption (1.6), p. 3, and Theorem 1.2(2), pp. 4–5, Section 4.1, p. 17, and (4.44), p. 26",
         "relationship": "Related limit and different proof",
-        "reading": "Under weak disorder with nonconstant normalized weights, the library uses decay of maximal visit probabilities. The paper assumes zero free energy for its normalized model and uses derivatives, with a separate argument at the boundary of the moment domain.",
+        "reading": "The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. Theorem 14.6 assumes weak disorder and nonconstant normalized weights at an admissible inverse temperature. It uses decay of the largest visit probability. The submission uses derivatives and treats the boundary of the moment domain separately.",
         "posted_version": null
       }
     },
@@ -14575,7 +14614,7 @@
       "categories": [
         "manuscript"
       ],
-      "summary": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+      "summary": "Theorem 14.13 covers inverse temperatures from zero through a fixed upper endpoint b. For integrable disorder and positive error, a finite exponential moment at b suffices. For zero error the library theorem assumes a finite exponential moment at 2b.",
       "status": "open",
       "questions": {
         "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
@@ -14592,7 +14631,7 @@
         "checked_on": "2026-12-29",
         "locator": "Lemma 3.5, (3.18) and (3.23), pp. 14–15",
         "relationship": "Direct extension",
-        "reading": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+        "reading": "Theorem 14.13 covers inverse temperatures from zero through a fixed upper endpoint b. For integrable disorder and positive error, a finite exponential moment at b suffices. For zero error the library theorem assumes a finite exponential moment at 2b.",
         "posted_version": null
       }
     },
@@ -14727,8 +14766,8 @@
           "work": "37",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 7.1, p. 454",
-          "scope": "The disorder in this comparison is Gaussian.",
+          "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+          "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The proof of Theorem 15.2 uses Gaussian integration by parts. For variance v, the normalized derivative is −vβr for every real β, with r computed for that disorder law.",
           "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
         },
         {
@@ -14786,8 +14825,8 @@
           "work": "42",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 2.1, p. 134",
-          "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+          "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+          "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library obtains the explicit coefficient from a separate estimate using a negative moment of the normalized site weight."
         }
       ],
       "relationship": "Compare the martingale argument of Liu and Watbled and the later concentration result of Watbled. The coefficient here retains the excess of the negative moment above one. The maximum bound uses a finite collection without an independence requirement between its members.",
@@ -15254,8 +15293,8 @@
           "work": "37",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 7.1, p. 454",
-          "scope": "The disorder in this comparison is Gaussian.",
+          "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+          "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.",
           "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
         },
         {
@@ -15301,8 +15340,8 @@
           "work": "37",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 7.1, p. 454",
-          "scope": "The disorder in this comparison is Gaussian.",
+          "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+          "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.",
           "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
         },
         {
@@ -15355,8 +15394,8 @@
           "work": "37",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 7.1, p. 454",
-          "scope": "The disorder in this comparison is Gaussian.",
+          "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+          "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.",
           "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
         }
       ],
@@ -15397,8 +15436,8 @@
           "work": "37",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 7.1, p. 454",
-          "scope": "The disorder in this comparison is Gaussian.",
+          "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+          "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.",
           "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
         }
       ],
@@ -15439,8 +15478,8 @@
           "work": "37",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 7.1, p. 454",
-          "scope": "The disorder in this comparison is Gaussian.",
+          "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+          "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.",
           "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
         }
       ],
@@ -15493,8 +15532,8 @@
           "work": "42",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 2.1, p. 134",
-          "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+          "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+          "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library derives the two tails from the explicit bound in Theorem 15.3."
         }
       ],
       "relationship": "Compare the martingale argument of Liu and Watbled and the later concentration result of Watbled. The coefficient here retains the excess of the negative moment above one. The maximum bound uses a finite collection without an independence requirement between its members.",
@@ -15539,8 +15578,8 @@
           "work": "42",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 2.1, p. 134",
-          "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+          "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+          "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The estimate for a finite maximum uses Theorem 15.3 and a sum of exponential moment bounds. The random variables may be dependent."
         }
       ],
       "relationship": "Compare the martingale argument of Liu and Watbled and the later concentration result of Watbled. The coefficient here retains the excess of the negative moment above one. The maximum bound uses a finite collection without an independence requirement between its members.",
@@ -16183,8 +16222,8 @@
           "work": "43",
           "role": "Finite path limit",
           "version": "journal",
-          "locator": "Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
-          "scope": "For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 addresses a finite polymer horizon. Any assertion for all longer horizons requires a further argument.",
+          "locator": "Proposition A, p. 2, and Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
+          "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For simple symmetric walk with independent, identically distributed nonnegative weights of mean one, fix a bounded continuous function on the space of continuous paths on [0, 1] with the uniform norm. As the duration grows, its expectation under the diffusively rescaled polymer law converges in probability to its Brownian expectation. The covariance per unit time is the identity matrix divided by the dimension. Theorem 1.1 takes the observation time equal to the terminal time. Uniformity over all later terminal times takes a further argument. In the coupling after (2.8), twice the number of replaced steps bounds the displacement.",
           "version_note": "The journal numbers equations by section. The path topology is unchanged.",
           "read_medium": "Published PDF",
           "earlier_version": "arXiv 2410.07068v2",
@@ -16528,8 +16567,9 @@
           "work": "16",
           "role": "Comparison",
           "version": "other",
-          "locator": "Theorem 2.24 and Lemma 2.25",
-          "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+          "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+          "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+          "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
         }
       ],
       "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
@@ -16571,8 +16611,9 @@
           "work": "16",
           "role": "Comparison",
           "version": "other",
-          "locator": "Theorem 2.24 and Lemma 2.25",
-          "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+          "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+          "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+          "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
         }
       ],
       "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
@@ -16614,8 +16655,9 @@
           "work": "16",
           "role": "Comparison",
           "version": "other",
-          "locator": "Theorem 2.24 and Lemma 2.25",
-          "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+          "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+          "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+          "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
         }
       ],
       "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
@@ -16657,8 +16699,9 @@
           "work": "16",
           "role": "Comparison",
           "version": "other",
-          "locator": "Theorem 2.24 and Lemma 2.25",
-          "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+          "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+          "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+          "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
         }
       ],
       "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
@@ -16689,8 +16732,8 @@
           "work": "43",
           "role": "Transfer argument",
           "version": "journal",
-          "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
-          "scope": "For each future event and horizon Lacoin takes the conditional mean of the absolute discrepancy given survival. The supremum over events and horizons lies outside the expectation. Integrating level sets extends this to functions with values between zero and one. In (2.10) use the exceptional event that at least one denominator is at most the cutoff. The library bounds small denominators separately.",
+          "locator": "Proposition A, p. 2, and §1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+          "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. Integrating level sets extends this to functions with values between zero and one. In (2.10) use the exceptional event that at least one denominator is at most the cutoff. The library bounds small denominators separately.",
           "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
           "read_medium": "Published PDF",
           "earlier_version": "arXiv 2410.07068v2",
@@ -16701,8 +16744,9 @@
           "work": "16",
           "role": "Comparison",
           "version": "other",
-          "locator": "Theorem 2.24 and Lemma 2.25",
-          "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+          "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+          "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+          "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
         }
       ],
       "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
@@ -16735,8 +16779,8 @@
           "work": "43",
           "role": "Transfer argument",
           "version": "journal",
-          "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
-          "scope": "The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
+          "locator": "Proposition A, p. 2, and §1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+          "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
           "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
           "read_medium": "Published PDF",
           "earlier_version": "arXiv 2410.07068v2",
@@ -16747,8 +16791,9 @@
           "work": "16",
           "role": "Comparison",
           "version": "other",
-          "locator": "Theorem 2.24 and Lemma 2.25",
-          "scope": "This is an exposition of the argument. The walk and the convergence mode must be compared separately."
+          "locator": "Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23",
+          "scope": "Under Assumption 2.23 the rescaled reference walk converges without centering to a stable Lévy process, including Brownian motion at index two. Berger treats bounded continuous functions on the space of right-continuous paths with left limits in the Skorokhod topology. The polymer expectation converges in probability in weak disorder. The linked result is a step in the argument. The library’s Brownian limit uses centered, linearly interpolated paths and the uniform topology.",
+          "read_url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40"
         }
       ],
       "relationship": "Lacoin’s comparison and Berger’s exposition use the effect of replacing the initial increments. The weighted expectation and its normalized version require different estimates. The functions and the scale must satisfy the stated bounds.",
@@ -16781,8 +16826,8 @@
           "work": "43",
           "role": "Transfer argument",
           "version": "journal",
-          "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
-          "scope": "The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
+          "locator": "Proposition A, p. 2, and §1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+          "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
           "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
           "read_medium": "Published PDF",
           "earlier_version": "arXiv 2410.07068v2",
@@ -16827,8 +16872,8 @@
           "work": "43",
           "role": "Transfer argument",
           "version": "journal",
-          "locator": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
-          "scope": "The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
+          "locator": "Proposition A, p. 2, and §1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+          "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. The proof uses a weighted comparison and divides by the partition function on survival. In (2.10) the exceptional event must cover small denominators. The library controls them separately and estimates replacement of a fixed initial segment. Limits for other statistics, scales and infinite volume need the indicated extra steps.",
           "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
           "read_medium": "Published PDF",
           "earlier_version": "arXiv 2410.07068v2",
@@ -17260,8 +17305,8 @@
           "work": "43",
           "role": "Finite path limit",
           "version": "journal",
-          "locator": "Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
-          "scope": "For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 addresses a finite polymer horizon. Any assertion for all longer horizons requires a further argument.",
+          "locator": "Proposition A, p. 2, and Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
+          "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For simple symmetric walk with independent, identically distributed nonnegative weights of mean one, fix a bounded continuous function on the space of continuous paths on [0, 1] with the uniform norm. As the duration grows, its expectation under the diffusively rescaled polymer law converges in probability to its Brownian expectation. The covariance per unit time is the identity matrix divided by the dimension. Theorem 1.1 takes the observation time equal to the terminal time. Uniformity over all later terminal times takes a further argument. In the coupling after (2.8), twice the number of replaced steps bounds the displacement.",
           "version_note": "The journal numbers equations by section. The path topology is unchanged.",
           "read_medium": "Published PDF",
           "earlier_version": "arXiv 2410.07068v2",
@@ -17485,8 +17530,8 @@
           "work": "43",
           "role": "Maximal estimate comparison",
           "version": "journal",
-          "locator": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
-          "scope": "For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.",
+          "locator": "Proposition A, p. 2, Proposition 1.2, (1.7)–(1.8), p. 3, and Lemma 2.1, (2.1), p. 4",
+          "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. Theorem 17.32 fixes a bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison.",
           "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
           "read_medium": "Published PDF",
           "earlier_version": "arXiv 2410.07068v2",
@@ -19116,7 +19161,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Lemma 3.2, p. 96",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "scope": "Junk and Lacoin reformulate their earlier Lemma 3.2 for the square-root moment. Their proof adapts the argument of Berger, Caravenna and Turchi in Lemma 2.2. Theorem 19.1 also needs the same event for every starting site in the chosen cell.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -19151,7 +19196,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-          "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+          "scope": "Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -19196,7 +19241,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-          "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+          "scope": "Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -20264,7 +20309,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-          "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+          "scope": "Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -20309,7 +20354,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-          "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+          "scope": "Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -20354,7 +20399,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-          "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+          "scope": "Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],

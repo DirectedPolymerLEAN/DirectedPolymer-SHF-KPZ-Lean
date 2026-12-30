@@ -99,6 +99,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 13.14 in the bibliography](../bibliography.html?q=13.14)
+
+- [Quentin Berger and coauthors · (1.3), p. 3, (2.5), p. 10, and the display before (4.2) and (4.2), p. 19 (BCC+26)](../bibliography.html#BCC+26-sb)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Equations (2.1), (2.6), (2.8), (2.12) and (3.2)–(3.3) (CSZ19a)](../bibliography.html#CSZ19a-r1)
+
 Suppose the first cutoff is no later than the second, interchanging the walks if necessary. Condition on the disorder after the second cutoff through the common terminal time. The normalized weights between the cutoffs have conditional mean one along each path. Averaging them out lets the first walk run freely through the second cutoff. Only times strictly after that cutoff contribute to the covariance.
 
 **Covariance for two starting sites** · Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras · [The Critical 2D KPZ Process](https://arxiv.org/pdf/2610.31614v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2610.31614v1](https://arxiv.org/pdf/2610.31614v1)

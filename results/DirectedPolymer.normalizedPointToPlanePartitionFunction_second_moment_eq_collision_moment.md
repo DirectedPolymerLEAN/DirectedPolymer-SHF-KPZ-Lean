@@ -94,6 +94,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.10 in the bibliography](../bibliography.html?q=4.10)
+
+- [Q. Berger · Proposition 3.2 (Ber26)](../bibliography.html#Ber26-r1)
+- [Erwin Bolthausen · Two-walk calculation reported by Comets and Liu (Bol89)](../bibliography.html#Bol89-r2)
+- [Francis Comets, Quansheng Liu · Equations (7)–(11) and Remark 1.2 (CL17)](../bibliography.html#CL17-r1)
+- [Francis Comets, Nobuo Yoshida · Equation (6.3), in the proof of Proposition 6.1 (CY06)](../bibliography.html#collision)
+- [Renming Song, Xian Yin Zhou · Lemma 1 (SZ96)](../bibliography.html#SZ96-r1)
+
 Two independent walks use the same field. At each common arrival the environment average gives the second moment of one normalized weight. Comets and Liu credit the calculation to Bolthausen. Their convention counts the initial meeting. The library starts at the first arrival.
 
 Two independent walks use the same field. At each common arrival the environment average gives the second moment of one normalized weight. Comets and Liu credit the calculation to Bolthausen. Their convention counts the initial meeting. The library starts at the first arrival.

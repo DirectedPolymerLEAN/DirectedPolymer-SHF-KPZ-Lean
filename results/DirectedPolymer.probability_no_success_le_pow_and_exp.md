@@ -81,6 +81,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 7.38 in the bibliography](../bibliography.html?q=7.38)
+
+- [Erik Bates · Theorem 3.1 and the proof of Theorem 2.1 (Bat21)](../bibliography.html#Bat21-r1)
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
+- [Path Overlap submission · Theorem 1.3 (MS)](../bibliography.html#PO-Theorem-1-3)
+
 The bounds follow from independent trials and a union bound over the chosen targets. Bates provides context for several candidate paths. His localization theorem requires additional hypotheses.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Theorem 1.3 just before (5.2), p. 27. For a fixed path and time block, independent sampling gives an exponential bound on the chance that all candidates fail. The paper credits the sampling argument to Bates and Chatterjee.

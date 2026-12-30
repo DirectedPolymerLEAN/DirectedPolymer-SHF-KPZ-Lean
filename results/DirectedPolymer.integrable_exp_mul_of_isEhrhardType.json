@@ -204,5 +204,19 @@
     "relationship": "A supporting affine function bounds the convex function below. Integrating the exponential of this affine bound against the Gaussian law gives all negative exponential moments. At zero the moment equals one.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "Definition 3.5 and Lemma 3.6",
+      "page": "bibliography.html#BCC+26-r3"
+    },
+    {
+      "work": "39",
+      "key": "LX26",
+      "heading": "Definition 2.4 and Lemma 2.5",
+      "page": "bibliography.html#LX26-r2"
+    }
+  ]
 }

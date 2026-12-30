@@ -216,5 +216,19 @@
     "relationship": "Compare each power by convex order and take suprema over the orders with uniformly bounded moments. The larger law in convex order has the smaller or equal exponent.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "67",
+      "key": "Jun25",
+      "heading": "Equation (4)",
+      "page": "bibliography.html#Jun25-r1"
+    },
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+      "page": "bibliography.html#Lac26-sb"
+    }
+  ]
 }

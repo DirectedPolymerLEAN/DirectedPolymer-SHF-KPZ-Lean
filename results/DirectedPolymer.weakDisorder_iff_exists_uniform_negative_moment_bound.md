@@ -115,6 +115,13 @@ For the implication from weak disorder we use~\cite[Theorem~12.2]{DirectedPolyme
 
 ## Mathematical sources
 
+[Find Theorem 12.2 in the bibliography](../bibliography.html?q=12.2)
+
+- [Rodrigo Bazaes, Chiranjib Mukherjee · Theorem 1.1 (BM22)](../bibliography.html#BM22-r1)
+- [Ryoki Fukushima, Stefan Junk · Theorem 2.1 and Remark 2.3 (FJ23)](../bibliography.html#FJ23-r1)
+- [Stefan Junk · Theorem 1.1(iii) (Jun22)](../bibliography.html#Jun22-r3)
+- [Stefan Junk, Shuta Nakajima · Theorem 1.2 (JN25)](../bibliography.html#JN25-r1)
+
 Junk proves existence for disorder bounded below. Here one finite negative moment of the normalized weight suffices for arbitrary lattice increments. A separate stopping argument controls the value at the first downward crossing. The resulting negative order is closer to zero than the order assumed at a single site.
 
 **Negative moment comparison** · Stefan Junk · [New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments](https://doi.org/10.1007/s00220-021-04259-9) · [Communications in Mathematical Physics 389(2) (2022), 1087–1097](https://doi.org/10.1007/s00220-021-04259-9) · Published text · [arXiv 2105.03107v1](https://arxiv.org/pdf/2105.03107v1)
@@ -131,9 +138,9 @@ For simple random walk the theorem concerns positive powers under an upper tail 
 
 **Statement comparison** · Rodrigo Bazaes, Chiranjib Mukherjee · [Positive and negative moments for directed polymers in random environment in weak disorder](https://arxiv.org/pdf/2212.06029v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2212.06029v1](https://arxiv.org/pdf/2212.06029v1)
 
-(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, pp. 5–6 · The location is in arXiv 2212.06029v1. The library proof does not use the limit of the series after (2.13).
+(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.2, especially the step after (2.13), pp. 5–6 · After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria.
 
-For simple random walk in dimension at least three, positive inverse temperature and all absolute exponential moments, the authors state that weak disorder gives uniform bounds on moments of the reciprocal for all sufficiently small positive orders. The library uses a separate proof with one finite negative moment of the normalized site weight.
+For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just below zero. Theorem 12.2 uses a separate proof with one finite negative moment of the normalized site weight.
 
 **Stronger lower tail under additional assumptions** · Stefan Junk, Shuta Nakajima · [Equivalence of fluctuations of discretized SHE and KPZ equations in the subcritical weak disorder regime](https://doi.org/10.2140/pmp.2025.6.819) · [Probability and Mathematical Physics 6(3) (2025), 819–856](https://doi.org/10.2140/pmp.2025.6.819) · [Passage checked in arXiv 2410.06801v3](https://arxiv.org/pdf/2410.06801v3)
 

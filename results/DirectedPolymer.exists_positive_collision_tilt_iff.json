@@ -176,5 +176,13 @@
     "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sg"
+    }
+  ]
 }

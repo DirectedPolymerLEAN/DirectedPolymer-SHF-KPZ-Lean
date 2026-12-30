@@ -65,6 +65,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 1.14 in the bibliography](../bibliography.html?q=1.14)
+
+- [Erik Bates · §1.1, (1.1), p. 2, and the partition function on p. 3 (Bat18)](../bibliography.html#Bat18-sa)
+- [Francis Comets, Nobuo Yoshida · §§ 1–2 · (1.1)–(1.3) (CY06)](../bibliography.html#d-model)
+- [Path Overlap submission · Equations (1.3), (2.5) and (3.2), pp. 2, 8 and 11 (MS)](../bibliography.html#ms-ref-1-14)
+
 Comets and Yoshida give the familiar simple walk model. The exponential representation and its finite-duration bounds here should be read with the stated assumptions on the step law and the field.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (1.3), (2.5) and (3.2), pp. 2, 8 and 11. The Gibbs factor in the one-site calculation is unnormalized. The normalized weight in Section 3 includes the annealed correction and requires admissibility.

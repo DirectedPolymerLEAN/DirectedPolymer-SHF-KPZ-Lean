@@ -176,5 +176,25 @@
     "citation": "[DP, Definition 7.14]",
     "citation_latex": "\\cite[Definition~7.14]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equation (A.6), p. 29",
+      "page": "bibliography.html#ms-ref-7-14"
+    }
+  ]
 }

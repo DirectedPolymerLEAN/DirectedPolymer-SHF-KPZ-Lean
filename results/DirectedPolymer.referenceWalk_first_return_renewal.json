@@ -194,5 +194,13 @@
     "relationship": "At the first return, restart the walk at the origin. The remaining duration is allowed to be zero.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "7",
+      "key": "LL10",
+      "heading": "Proposition 4.2.2, first identity",
+      "page": "bibliography.html#LL10-r6"
+    }
+  ]
 }

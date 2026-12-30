@@ -42,7 +42,7 @@
     {
       "authors": "Lacoin · Berger · Comets and Yoshida",
       "work": "Transferring reference walk limits",
-      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
       "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
       "review": "Comparison from the recorded source review",
       "references": [
@@ -55,7 +55,7 @@
         {
           "authors": "Q. Berger",
           "title": "Random polymers in random environment: an introduction to disordered systems",
-          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40",
           "work_id": "16"
         },
         {
@@ -210,5 +210,19 @@
     "search_filters": [
       "later"
     ]
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 5 · (5.1)–(5.3)",
+      "page": "bibliography.html#r-scale"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+      "page": "bibliography.html#Lac25-sg"
+    }
+  ]
 }

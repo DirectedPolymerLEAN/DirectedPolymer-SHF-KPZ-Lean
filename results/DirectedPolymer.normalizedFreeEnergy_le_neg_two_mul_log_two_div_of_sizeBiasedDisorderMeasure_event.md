@@ -87,6 +87,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 19.8 in the bibliography](../bibliography.html?q=19.8)
+
+- [Stefan Junk, Hubert Lacoin · Lemma 3.2, p. 96 (JL26a)](../bibliography.html#JL26a-sj)
+- [Hubert Lacoin · Section 4, equations (4.36)–(4.49) (Lac10)](../bibliography.html#Lac10-r3)
+
 The same event must work for every start in a cell. This is a conditional deduction from the weighted criterion. It supplies no construction of the event. The exponent one half is a specialization.
 
 **Single starting cell** · Hubert Lacoin · [New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2](https://doi.org/10.1007/s00220-009-0957-3) · [Communications in Mathematical Physics 294(2) (2010), 471–503](https://doi.org/10.1007/s00220-009-0957-3) · Published text · [arXiv 0901.0699v3](https://arxiv.org/pdf/0901.0699v3)

@@ -289,5 +289,31 @@
     "authors": "Birkner (2004)",
     "comparison": "Birkner assumes all exponential moments and an irreducible walk. Here the variance of a normalized weight may be infinite. If it vanishes, even a recurrent difference walk gives bounded second moments. Otherwise the strict inequality is decisive.",
     "bibliography": "citations/theorem-1.50.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23",
+      "page": "bibliography.html#Bir04-sb"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "(1.7)–(1.8) and the following discussion, p. 707",
+      "page": "bibliography.html#CSY03-sb"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, and the discussion immediately after (4)",
+      "page": "bibliography.html#JL26a-sa"
+    },
+    {
+      "work": "51",
+      "key": "Sin95",
+      "heading": "Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176",
+      "page": "bibliography.html#Sin95-sa"
+    }
+  ]
 }

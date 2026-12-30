@@ -68,6 +68,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 10.4 in the bibliography](../bibliography.html?q=10.4)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109 (JL26a)](../bibliography.html#JL26a-si)
+
 Junk and Lacoin prove the qualitative implication for the critical inverse temperatures under their positive exponential moment assumption. The proof here uses the event that a weight exceeds one and a quantitative fractional moment estimate. The fixed-parameter conclusion and the two threshold statements have different hypotheses.
 
 **Convention** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)

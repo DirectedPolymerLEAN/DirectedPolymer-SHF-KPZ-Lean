@@ -83,6 +83,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 9.30 in the bibliography](../bibliography.html?q=9.30)
+
+- [Matthias Birkner, Rongfeng Sun · (4.8)–(4.9), p. 429, and Proposition A.1, p. 440 (BS10)](../bibliography.html#BS10-sc)
+- [S. P. Lalley · §1 and §4.1, equation (13), PDF pp. 1 and 6 (Lal)](../bibliography.html#Lal-sa)
+- [Path Overlap submission · Proof of Proposition 1.1, p. 29, paragraph before (A.5) (MS)](../bibliography.html#ms-ref-9-30)
+
 The first-gap and last-gap decompositions are the relevant renewal arguments. Dependence on the start and defective kernels require the explicit inequalities in the library. The transform comparison alone does not give them.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). The paper cites a pinning argument at the second-moment boundary. The finite partial-sum estimate for a renewal inequality is an auxiliary result of the formalization.

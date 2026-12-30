@@ -216,5 +216,19 @@
     "relationship": "Replace independent site weights while keeping the walk law fixed. The partition function is affine in each separate weight, so a convex function gives a convex function of that coordinate. The convolution comparison changes the walk law instead.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "31",
+      "key": "Jun20",
+      "heading": "Definitions 3–4, p. 98, Theorem 1 and Corollary 1, p. 99, §4.1 and Corollary 2, (4.3), pp. 100–101",
+      "page": "bibliography.html#Jun20-sa"
+    },
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "Lemmas 5.1–5.2",
+      "page": "bibliography.html#Lac26-r2"
+    }
+  ]
 }

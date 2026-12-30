@@ -133,6 +133,12 @@ For simple symmetric walk in standard Gaussian disorder at \(\beta > 0\), Carmon
 
 ## Mathematical sources
 
+[Find Theorem 14.1 in the bibliography](../bibliography.html?q=14.1)
+
+- [Philippe Carmona, Yueyun Hu · p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 (CH02)](../bibliography.html#CH02-sd)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 (CSY03)](../bibliography.html#CSY03-sk)
+- [Francis Comets, Nobuo Yoshida · § 4 (CY06)](../bibliography.html#r-overlap)
+
 Carmona and Hu’s endpoint result implies convergence in mean for the largest endpoint probability. Here the supremum also includes every later horizon. The proof uses a weighted visit bound, a submartingale maximal inequality and control of small denominators. The infinite-volume polymer provides a related comparison.
 
 **Earlier overlap criterion** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)

@@ -1,1 +1,196 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.chaosMonomial","kind":"definition","title":"Monomial indexed by a finite set","group":"Expansions and orthogonality","search_terms":["Expansions and orthogonality","polynomial chaos","ChaosMonomial","Definition 18.4","[DP, Definition 18.4]","The monomial associated with a finite set","Monomial indexed by a finite set"],"recommended_import":"DirectedPolymer.PolynomialChaos.ChaosMonomial","lookup":"import DirectedPolymer.PolynomialChaos.ChaosMonomial\n#check DirectedPolymer.chaosMonomial","statement":"Multiply the variables ξ_i over the finite set A, using one factor per site. For the empty set the product is one.","setting":["A monomial is a product over a finite set of coordinates. Degree is the cardinality of that set. The empty product is one."],"assumptions":"The definition uses a real field indexed by the stated coordinate set. The square-integrability and convergence requirements of an expansion are explicit in its definition.","qualifications":["The series converges in mean square. A coordinate with variance zero can prevent uniqueness of its coefficient."],"declaration":"@[expose] public noncomputable def chaosMonomial {ι : Type uι} {Ω : Type uΩ}\n    (ξ : ι → Ω → ℝ) (A : Finset ι) (η : Ω) : ℝ :=\n  ∏ i ∈ A, ξ i η","examples":[],"proof_idea":null,"construction":null,"comparison":"Definition and convention","literature":[{"authors":"Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini","work":"Polynomial chaos and orthogonal expansions","location":"Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4","scope":"Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.","review":"Comparison from the recorded source review","references":[{"authors":"Francesco Caravenna, Rongfeng Sun, Nikos Zygouras","title":"Polynomial chaos and scaling limits of disordered systems","url":"https://ems.press/content/serial-article-files/32169#page=12","work_id":"45"},{"authors":"Francesco Caravenna, Francesca Cottini","title":"Gaussian limits for subcritical chaos","url":"https://doi.org/10.1214/22-ejp798","work_id":"46"},{"authors":"Francesco Caravenna, Anna Donadini","title":"Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow","url":"https://arxiv.org/pdf/2507.10379v2#page=16","work_id":"47"}]}],"implementation_credit":"The general expansion, projections and resampling use the library’s countable product and mean-square arguments.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.","source_file_sha256":"716ffa481d8e13a5e41dae71b22d5442f4aa6d3874fb0a24319190baa29b235d","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Compiled and compared with the approved declaration in stage two.","previous_modes":[],"individual_import_modes":["module"],"registered_sha256":"c649cafeda400492da340b28e1ff8eeb274afe1aeb9828e17fe991f5cada3255"},"pages":{"md":"results/DirectedPolymer.chaosMonomial.md","html":"results/DirectedPolymer.chaosMonomial.html","json":"results/DirectedPolymer.chaosMonomial.json"},"topic":"Polynomial chaos and the polymer expansion","related":["DirectedPolymer.HasPolynomialChaos","DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos","DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"],"available_imports":["DirectedPolymer.PolynomialChaos.ChaosMonomial","DirectedPolymer.PolynomialChaos.HasPolynomialChaos","DirectedPolymer.Frozen.PolynomialChaos.PC1_1","DirectedPolymer.Frozen.PolynomialChaos.PC1_2","DirectedPolymer.Frozen.PolynomialChaos.PC1_3","DirectedPolymer.Frozen.PolynomialChaos.PC1_4","DirectedPolymer.Frozen.PolynomialChaos.PC1_5","DirectedPolymer.Frozen.PolynomialChaos.PC1_6","DirectedPolymer.Frozen.PolynomialChaos.PC2_1","DirectedPolymer.Frozen.PolynomialChaos.PC2_2","DirectedPolymer.Frozen.PolynomialChaos.PC2_3","DirectedPolymer.Frozen.PolynomialChaos.PC2_4","DirectedPolymer.Frozen.PolynomialChaos.PC3_1","DirectedPolymer.Frozen.PolynomialChaos.PC3_2","DirectedPolymer.Frozen.PolynomialChaos.PC3_3","DirectedPolymer.PolymerChaos.PathArrivalSites","DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight","DirectedPolymer.Frozen.PolymerChaos.PC4_3","DirectedPolymer.Frozen.PolymerChaos.PC4_1","DirectedPolymer.Frozen.PolymerChaos.PC4_2","DirectedPolymer.Frozen.PolymerChaos.PC4_4","DirectedPolymer.Frozen.PolymerChaos.PC6_3"],"defining_module":"DirectedPolymer.PolynomialChaos.ChaosMonomial","attribution":{"checked_on":"2026-12-26","source_file_sha256":"716ffa481d8e13a5e41dae71b22d5442f4aa6d3874fb0a24319190baa29b235d","relationship":"Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.","citations":[{"work":"45","role":"Convention","version":"journal","locator":"§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)","scope":"The comparison uses the multilinear expansion and orthogonality of distinct monomials.","read_url":"https://ems.press/content/serial-article-files/32169"},{"work":"46","role":"Multilinear expansion","version":"journal","locator":"§2.1, (2.1)–(2.2), p. 2, and (2.3)–(2.5), p. 3","scope":"The paper uses a product over distinct coordinates of a finite nonempty set. The library also includes the empty product, equal to one. Defining a monomial alone needs no distributional assumptions.","version_note":"Equations (2.3)–(2.5) move to p. 3. Equation (2.3) introduces the expansion and (2.4) groups it by degree.","earlier_version":"arXiv 2112.08242v2","earlier_locator":"§2.1, (2.1)–(2.5), p. 2","earlier_url":"https://arxiv.org/pdf/2112.08242v2","read_medium":"Published PDF"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"The definition uses a real field indexed by the stated coordinate set. The square-integrability and convergence requirements of an expansion are explicit in its definition. Multiply the variables ξ_i over the finite set A, using one factor per site. For the empty set the product is one.","dependency_map":{"html":"../maps/DirectedPolymer.chaosMonomial.html","json":"../maps/DirectedPolymer.chaosMonomial.json","md":"../maps/DirectedPolymer.chaosMonomial.md"},"number":"18.4","reference":"Definition 18.4","topic_number":18,"ordinal":4,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.chaosMonomial.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.chaosMonomial","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"18.4","title":"Monomial indexed by a finite set","reference":"Definition 18.4","citation":"[DP, Definition 18.4]","citation_latex":"\\cite[Definition~18.4]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.chaosMonomial",
+  "kind": "definition",
+  "title": "Monomial indexed by a finite set",
+  "group": "Expansions and orthogonality",
+  "search_terms": [
+    "Expansions and orthogonality",
+    "polynomial chaos",
+    "ChaosMonomial",
+    "Definition 18.4",
+    "[DP, Definition 18.4]",
+    "The monomial associated with a finite set",
+    "Monomial indexed by a finite set"
+  ],
+  "recommended_import": "DirectedPolymer.PolynomialChaos.ChaosMonomial",
+  "lookup": "import DirectedPolymer.PolynomialChaos.ChaosMonomial\n#check DirectedPolymer.chaosMonomial",
+  "statement": "Multiply the variables ξ_i over the finite set A, using one factor per site. For the empty set the product is one.",
+  "setting": [
+    "A monomial is a product over a finite set of coordinates. Degree is the cardinality of that set. The empty product is one."
+  ],
+  "assumptions": "The definition uses a real field indexed by the stated coordinate set. The square-integrability and convergence requirements of an expansion are explicit in its definition.",
+  "qualifications": [
+    "The series converges in mean square. A coordinate with variance zero can prevent uniqueness of its coefficient."
+  ],
+  "declaration": "@[expose] public noncomputable def chaosMonomial {ι : Type uι} {Ω : Type uΩ}\n    (ξ : ι → Ω → ℝ) (A : Finset ι) (η : Ω) : ℝ :=\n  ∏ i ∈ A, ξ i η",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Definition and convention",
+  "literature": [
+    {
+      "authors": "Caravenna, Sun and Zygouras · Caravenna and Cottini · Caravenna and Donadini",
+      "work": "Polynomial chaos and orthogonal expansions",
+      "location": "Caravenna, Sun and Zygouras, §2.2, (2.5)–(2.7) and Remark 2.2, pp. 12–13 · Caravenna and Cottini, §2.1, (2.1)–(2.6), pp. 2–3 · Caravenna and Donadini, arXiv 2507.10379v2, Proposition 4.2 and Lemma 4.4",
+      "scope": "Caravenna and Cottini use nonempty sets and unit variances. The library includes a constant term and retains the product of site variances. It requires convergence in mean square. The resampling identity concerns a coupling at each site.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
+          "title": "Polynomial chaos and scaling limits of disordered systems",
+          "url": "https://ems.press/content/serial-article-files/32169#page=12",
+          "work_id": "45"
+        },
+        {
+          "authors": "Francesco Caravenna, Francesca Cottini",
+          "title": "Gaussian limits for subcritical chaos",
+          "url": "https://doi.org/10.1214/22-ejp798",
+          "work_id": "46"
+        },
+        {
+          "authors": "Francesco Caravenna, Anna Donadini",
+          "title": "Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow",
+          "url": "https://arxiv.org/pdf/2507.10379v2#page=16",
+          "work_id": "47"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The general expansion, projections and resampling use the library’s countable product and mean-square arguments.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "716ffa481d8e13a5e41dae71b22d5442f4aa6d3874fb0a24319190baa29b235d",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c649cafeda400492da340b28e1ff8eeb274afe1aeb9828e17fe991f5cada3255"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.chaosMonomial.md",
+    "html": "results/DirectedPolymer.chaosMonomial.html",
+    "json": "results/DirectedPolymer.chaosMonomial.json"
+  },
+  "topic": "Polynomial chaos and the polymer expansion",
+  "related": [
+    "DirectedPolymer.HasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_hasPolynomialChaos",
+    "DirectedPolymer.normalizedPointToPlane_chaos_order_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.PolynomialChaos.ChaosMonomial",
+    "DirectedPolymer.PolynomialChaos.HasPolynomialChaos",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_1",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_2",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_3",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_4",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_5",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC1_6",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC2_1",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC2_2",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC2_3",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC2_4",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC3_1",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC3_2",
+    "DirectedPolymer.Frozen.PolynomialChaos.PC3_3",
+    "DirectedPolymer.PolymerChaos.PathArrivalSites",
+    "DirectedPolymer.PolymerChaos.ReferenceWalkVisitWeight",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_3",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_1",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_2",
+    "DirectedPolymer.Frozen.PolymerChaos.PC4_4",
+    "DirectedPolymer.Frozen.PolymerChaos.PC6_3"
+  ],
+  "defining_module": "DirectedPolymer.PolynomialChaos.ChaosMonomial",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "716ffa481d8e13a5e41dae71b22d5442f4aa6d3874fb0a24319190baa29b235d",
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "citations": [
+      {
+        "work": "45",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+        "scope": "The comparison uses the multilinear expansion and orthogonality of distinct monomials.",
+        "read_url": "https://ems.press/content/serial-article-files/32169"
+      },
+      {
+        "work": "46",
+        "role": "Multilinear expansion",
+        "version": "journal",
+        "locator": "§2.1, (2.1)–(2.2), p. 2, and (2.3)–(2.5), p. 3",
+        "scope": "The paper uses a product over distinct coordinates of a finite nonempty set. The library also includes the empty product, equal to one. Defining a monomial alone needs no distributional assumptions.",
+        "version_note": "Equations (2.3)–(2.5) move to p. 3. Equation (2.3) introduces the expansion and (2.4) groups it by degree.",
+        "earlier_version": "arXiv 2112.08242v2",
+        "earlier_locator": "§2.1, (2.1)–(2.5), p. 2",
+        "earlier_url": "https://arxiv.org/pdf/2112.08242v2",
+        "read_medium": "Published PDF"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "The definition uses a real field indexed by the stated coordinate set. The square-integrability and convergence requirements of an expansion are explicit in its definition. Multiply the variables ξ_i over the finite set A, using one factor per site. For the empty set the product is one.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.chaosMonomial.html",
+    "json": "../maps/DirectedPolymer.chaosMonomial.json",
+    "md": "../maps/DirectedPolymer.chaosMonomial.md"
+  },
+  "number": "18.4",
+  "reference": "Definition 18.4",
+  "topic_number": 18,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.chaosMonomial.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.chaosMonomial",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "18.4",
+    "title": "Monomial indexed by a finite set",
+    "reference": "Definition 18.4",
+    "citation": "[DP, Definition 18.4]",
+    "citation_latex": "\\cite[Definition~18.4]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "46",
+      "key": "CC22",
+      "heading": "Section 2.1, equations (2.1)–(2.5)",
+      "page": "bibliography.html#CC22-r1"
+    },
+    {
+      "work": "45",
+      "key": "CSZ17a",
+      "heading": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+      "page": "bibliography.html#CSZ17a-sb"
+    }
+  ]
+}

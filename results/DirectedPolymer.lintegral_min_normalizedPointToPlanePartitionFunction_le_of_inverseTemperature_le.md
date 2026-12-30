@@ -88,6 +88,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 3.5 in the bibliography](../bibliography.html?q=3.5)
+
+- [Francis Comets, Nobuo Yoshida · Lemma 3.3(b) (CY06)](../bibliography.html#lem-3-3)
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
+
 Comets and Yoshida use smooth functions of the normalized partition function in Lemma 3.3. A cutoff requires a separate truncation argument. By almost sure convergence and bounded convergence, the expectation of the minimum of the normalized partition function and one tends to zero exactly when the martingale limit is zero almost surely.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

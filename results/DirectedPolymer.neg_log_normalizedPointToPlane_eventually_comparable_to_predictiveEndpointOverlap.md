@@ -103,6 +103,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 6.6 in the bibliography](../bibliography.html?q=6.6)
+
+- [Philippe Carmona, Yueyun Hu · p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 (CH02)](../bibliography.html#CH02-sd)
+- [Francis Comets · Theorem 6.2 (Com07)](../bibliography.html#Com07-r2)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Theorem 2.1, equations (2.2)–(2.3) (CSY03)](../bibliography.html#CSY03-r2)
+- [Nobuo Yoshida · Proposition 2.1.2(a)–(b) (Yos10)](../bibliography.html#Yos10-r1)
+
 The estimate compares the negative logarithm with cumulative predictive overlap in both directions. Yoshida’s corrected product estimate gives a related one-sided bound under its own hypotheses.
 
 **Predictive overlap** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)
@@ -125,7 +132,7 @@ The disorder in this comparison is Gaussian.
 
 **One side of the logarithmic bound** · Nobuo Yoshida · [Localization for Linear Stochastic Evolutions](https://doi.org/10.1007/s10955-009-9876-0) · [Journal of Statistical Physics 138 (2010), 598–618](https://doi.org/10.1007/s10955-009-9876-0) · [Corrected text](https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9) · [arXiv 0810.4218v3](https://arxiv.org/pdf/0810.4218v3)
 
-Published version · Proposition 2.1.2(a)–(b), (2.2)–(2.6), p. 607, proof pp. 610–611 · arXiv 0810.4218v3 · Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10 · Use the corrected author copy, pp. 9–10. Part (b) replaces the third moment condition by a bound involving truncated increments and changes the allowed decay rate. Part (a) is unchanged.
+Corrected author copy · Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10. Original version on p. 607, proof on pp. 610–611 · arXiv 0810.4218v3 · Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10 · Use the corrected author copy, pp. 9–10. Part (a) is unchanged. In part (b) the journal has a third moment hypothesis and 0 < c₃ < 1/4. In corrected (2.5) the conditional second moment of an increment is bounded by c₂ times the conditional expectation of the minimum of its square and its absolute value. The decay rate in (2.6) satisfies 0 < c₃ < 1/(4c₂).
 
 Part (b) bounds the product from above when the predictable quadratic variation diverges. This gives a lower bound on its negative logarithm. The two-sided comparison here uses square integrability of the weight and of the negative part of its logarithm.
 

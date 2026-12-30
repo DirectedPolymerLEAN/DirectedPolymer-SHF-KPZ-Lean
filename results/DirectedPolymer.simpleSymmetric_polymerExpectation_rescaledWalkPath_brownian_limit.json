@@ -131,8 +131,8 @@
         "work": "43",
         "role": "Finite path limit",
         "version": "journal",
-        "locator": "Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
-        "scope": "For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 addresses a finite polymer horizon. Any assertion for all longer horizons requires a further argument.",
+        "locator": "Proposition A, p. 2, and Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
+        "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For simple symmetric walk with independent, identically distributed nonnegative weights of mean one, fix a bounded continuous function on the space of continuous paths on [0, 1] with the uniform norm. As the duration grows, its expectation under the diffusively rescaled polymer law converges in probability to its Brownian expectation. The covariance per unit time is the identity matrix divided by the dimension. Theorem 1.1 takes the observation time equal to the terminal time. Uniformity over all later terminal times takes a further argument. In the coupling after (2.8), twice the number of replaced steps bounds the displacement.",
         "version_note": "The journal numbers equations by section. The path topology is unchanged.",
         "read_medium": "Published PDF",
         "earlier_version": "arXiv 2410.07068v2",
@@ -223,8 +223,8 @@
         "work": "43",
         "role": "Finite path limit",
         "version": "journal",
-        "locator": "Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
-        "scope": "For simple symmetric walk and nonnegative weights Lacoin conditions on survival. For each bounded continuous function on continuous paths with the uniform topology, the polymer expectation converges in probability. Brownian covariance per unit time is the identity divided by dimension. In the coupling after (2.8), twice the number of replaced steps bounds the displacement and suffices. The library treats centering and general covariance separately. Theorem 1.1 addresses a finite polymer horizon. Any assertion for all longer horizons requires a further argument.",
+        "locator": "Proposition A, p. 2, and Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
+        "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For simple symmetric walk with independent, identically distributed nonnegative weights of mean one, fix a bounded continuous function on the space of continuous paths on [0, 1] with the uniform norm. As the duration grows, its expectation under the diffusively rescaled polymer law converges in probability to its Brownian expectation. The covariance per unit time is the identity matrix divided by the dimension. Theorem 1.1 takes the observation time equal to the terminal time. Uniformity over all later terminal times takes a further argument. In the coupling after (2.8), twice the number of replaced steps bounds the displacement.",
         "version_note": "The journal numbers equations by section. The path topology is unchanged.",
         "read_medium": "Published PDF",
         "earlier_version": "arXiv 2410.07068v2",
@@ -252,5 +252,37 @@
     "search_filters": [
       "later"
     ]
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 1.2",
+      "page": "bibliography.html#thm-1-2"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 5.1",
+      "page": "bibliography.html#thm-5-1"
+    },
+    {
+      "work": "53",
+      "key": "Don51",
+      "heading": "[Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Don51-sa"
+    },
+    {
+      "work": "44",
+      "key": "Ein09",
+      "heading": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Ein09-sa"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Theorem 1.1, equation (1.3)",
+      "page": "bibliography.html#Lac25-r1"
+    }
+  ]
 }

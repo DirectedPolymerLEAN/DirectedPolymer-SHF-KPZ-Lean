@@ -311,5 +311,37 @@
     "authors": "Alberts, Khanin and Quastel (2014)",
     "comparison": "Alberts, Khanin and Quastel expand a modified product for one-dimensional simple walk. The proof of their Proposition 5.4 also describes the centered exponential weight. For a free endpoint and finite site weight variance, the expansion here converges in mean square even with infinitely many possible spatial choices at a fixed degree.",
     "bibliography": "citations/theorem-18.2.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "57",
+      "key": "AKQ14",
+      "heading": "Equations (4)–(6) and the proof of Proposition 5.4",
+      "page": "bibliography.html#AKQ14-r1"
+    },
+    {
+      "work": "38",
+      "key": "CCR25",
+      "heading": "Equations (3.1)–(3.4) and Remark 3.1",
+      "page": "bibliography.html#CCR25-r2"
+    },
+    {
+      "work": "45",
+      "key": "CSZ17a",
+      "heading": "Proof of Theorem 3.8, equations (7.4)–(7.5)",
+      "page": "bibliography.html#CSZ17a-r2"
+    },
+    {
+      "work": "35",
+      "key": "CSZ17b",
+      "heading": "Definition 2.1 and equations (4.1)–(4.2)",
+      "page": "bibliography.html#CSZ17b-r1"
+    },
+    {
+      "work": "56",
+      "key": "CSZ23",
+      "heading": "Section 3.3, equations (3.15) and (3.19)",
+      "page": "bibliography.html#CSZ23-r1"
+    }
+  ]
 }

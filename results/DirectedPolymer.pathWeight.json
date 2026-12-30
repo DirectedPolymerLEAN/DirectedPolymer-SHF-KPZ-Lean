@@ -181,5 +181,25 @@
     "citation": "[DP, Definition 1.8]",
     "citation_latex": "\\cite[Definition~1.8]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§1.1, (1.1), p. 2, and the partition function on p. 3",
+      "page": "bibliography.html#Bat18-sa"
+    },
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.1) and (1.5), p. 2",
+      "page": "bibliography.html#ms-ref-1-8"
+    }
+  ]
 }

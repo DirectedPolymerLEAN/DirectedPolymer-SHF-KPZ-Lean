@@ -19,7 +19,7 @@ Assume G < ∞ and σ(β)² G < 1. Fix the law of the walk, the disorder law and
 
 **Manuscript comparison**
 
-The paper proves that the mean overlap tends to zero. In the strict second-moment regime the library bounds the mean above and below by positive constants divided by the duration, assuming also integrability of the negative part of the logarithm of a normalized site weight.
+The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. For Theorem 13.3 let G be the expected number of positive-time meetings of two independent reference walks started together. Let σ(β)² be the variance of a normalized site weight. Assume that G is finite, σ(β)² G < 1 and the negative part of the logarithm of a normalized site weight is integrable. For a fixed model and admissible inverse temperature, the expected full-path overlap lies between two positive constants times 1/N, uniformly over durations N ≥ 1.
 
 **Outstanding reference question**
 
@@ -101,9 +101,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 13.3 in the bibliography](../bibliography.html?q=13.3)
+
+- [Path Overlap submission · Theorem 1.2(2) (MS)](../bibliography.html#PO-Theorem-1-2-2-)
+
 The comparison is with the accompanying Path Overlap manuscript. A stopping and restart estimate controls logarithmic loss without requiring a separate negative moment. The two-sided bounds use the stated assumptions on the walk and weights.
 
-Li, Sun, Wei and Zhang, submission copy, Theorem 1.2(2), (1.13), p. 5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.
+Li, Sun, Wei and Zhang, submission copy, Assumption (1.6), p. 3, and Theorem 1.2(2), (1.13), pp. 4–5. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.
 
 **Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper.
 

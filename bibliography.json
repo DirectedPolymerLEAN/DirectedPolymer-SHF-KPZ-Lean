@@ -9,7 +9,330 @@
       "url": "https://arxiv.org/pdf/math/0411223v2",
       "version": "arXiv math/0411223v2",
       "published_text": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CY06",
+      "reference": "Francis Comets and Nobuo Yoshida, Directed polymers in random environment are diffusive at weak disorder, Ann. Probab. 34 (2006), no. 5, 1746–1770.",
+      "page": "bibliography.html#CY06",
+      "passages": {
+        "thm-1-1": {
+          "heading": "Theorem 1.1",
+          "results": [
+            "2.13",
+            "10.8",
+            "10.7",
+            "5.46",
+            "3.8",
+            "3.3",
+            "3.11"
+          ]
+        },
+        "thm-1-2": {
+          "heading": "Theorem 1.2",
+          "results": [
+            "17.28",
+            "17.1"
+          ]
+        },
+        "prop-3-1": {
+          "heading": "Proposition 3.1",
+          "results": [
+            "3.2",
+            "3.23"
+          ]
+        },
+        "thm-3-2": {
+          "heading": "Theorem 3.2",
+          "results": [
+            "2.13",
+            "10.8",
+            "10.7",
+            "5.46",
+            "3.8",
+            "3.3",
+            "3.11",
+            "5.32",
+            "5.2"
+          ]
+        },
+        "lem-3-3": {
+          "heading": "Lemma 3.3(b)",
+          "results": [
+            "11.2",
+            "3.5"
+          ]
+        },
+        "prop-4-1": {
+          "heading": "Proposition 4.1",
+          "results": [
+            "16.2"
+          ]
+        },
+        "prop-4-3": {
+          "heading": "Proposition 4.3",
+          "results": [
+            "16.3"
+          ]
+        },
+        "thm-5-1": {
+          "heading": "Theorem 5.1",
+          "results": [
+            "17.28",
+            "17.1",
+            "17.29",
+            "17.2"
+          ]
+        },
+        "thm-a": {
+          "heading": "Theorem A",
+          "results": [
+            "4.1",
+            "4.13",
+            "17.38",
+            "17.3"
+          ]
+        },
+        "thm-b": {
+          "heading": "Theorem B",
+          "results": [
+            "6.5"
+          ]
+        },
+        "mart": {
+          "heading": "§ 2 · (1.3), (2.1)",
+          "results": [
+            "1.59",
+            "1.60",
+            "1.62",
+            "1.63",
+            "3.22",
+            "3.18",
+            "3.19"
+          ]
+        },
+        "shift": {
+          "heading": "§ 2 · (2.3)–(2.4)",
+          "results": [
+            "3.16",
+            "16.8"
+          ]
+        },
+        "fraction": {
+          "heading": "Equation (3.1)",
+          "results": [
+            "3.24"
+          ]
+        },
+        "limits": {
+          "heading": "Equation (3.8) and the discussion below it",
+          "results": [
+            "5.28",
+            "5.33",
+            "5.36",
+            "5.39"
+          ]
+        },
+        "trans": {
+          "heading": "§ 4 · before (4.1)",
+          "results": [
+            "1.33",
+            "1.35",
+            "1.36"
+          ]
+        },
+        "ratio": {
+          "heading": "Equation (4.1)",
+          "results": [
+            "16.12"
+          ]
+        },
+        "kernel": {
+          "heading": "Equation (4.2)",
+          "results": [
+            "16.1",
+            "16.9"
+          ]
+        },
+        "collision": {
+          "heading": "Equation (6.3), in the proof of Proposition 6.1",
+          "results": [
+            "4.10"
+          ]
+        },
+        "r-model": {
+          "heading": "§§ 1–2",
+          "results": [
+            "1.16",
+            "1.17",
+            "1.58",
+            "1.61",
+            "3.7",
+            "3.14",
+            "3.15",
+            "3.17",
+            "3.20",
+            "11.11"
+          ]
+        },
+        "r-sec": {
+          "heading": "Theorem A and (6.3)",
+          "results": [
+            "4.8",
+            "4.9",
+            "4.15",
+            "4.16",
+            "4.17",
+            "5.3",
+            "5.40",
+            "5.41",
+            "5.42",
+            "5.43",
+            "5.44",
+            "5.45"
+          ]
+        },
+        "r-phases": {
+          "heading": "Proposition 3.1 and Theorem 3.2",
+          "results": [
+            "3.6",
+            "3.25",
+            "10.12"
+          ]
+        },
+        "r-temp": {
+          "heading": "Theorem 3.2 and Lemma 3.3",
+          "results": [
+            "3.9",
+            "3.10",
+            "11.19"
+          ]
+        },
+        "r-energy": {
+          "heading": "Equation (3.8) and Theorem 3.2(b)",
+          "results": [
+            "5.29",
+            "5.30",
+            "5.31",
+            "5.35",
+            "5.37",
+            "5.38",
+            "7.3",
+            "7.44"
+          ]
+        },
+        "r-prefix": {
+          "heading": "§ 4 · (4.1)–(4.3)",
+          "results": [
+            "1.38",
+            "16.10",
+            "16.11",
+            "16.13"
+          ]
+        },
+        "r-count": {
+          "heading": "§ 4 and § 5",
+          "results": [
+            "13.25",
+            "13.26",
+            "13.27",
+            "13.28",
+            "16.14",
+            "16.15",
+            "16.16",
+            "16.17",
+            "16.18",
+            "16.19"
+          ]
+        },
+        "r-overlap": {
+          "heading": "§ 4",
+          "results": [
+            "14.1",
+            "14.2",
+            "14.4",
+            "14.5",
+            "14.6",
+            "14.7",
+            "14.8"
+          ]
+        },
+        "r-scale": {
+          "heading": "§ 5 · (5.1)–(5.3)",
+          "results": [
+            "17.15",
+            "17.16",
+            "17.17",
+            "17.18",
+            "17.31",
+            "17.32"
+          ]
+        },
+        "r-as": {
+          "heading": "Theorem A and § 5",
+          "results": [
+            "17.33",
+            "17.34",
+            "17.35",
+            "17.37",
+            "17.39"
+          ]
+        },
+        "d-model": {
+          "heading": "§§ 1–2 · (1.1)–(1.3)",
+          "results": [
+            "1.3",
+            "1.14",
+            "1.15",
+            "1.52",
+            "1.53",
+            "1.54",
+            "1.55",
+            "1.56",
+            "1.57",
+            "11.10"
+          ]
+        },
+        "d-disorder": {
+          "heading": "§§ 2–3 · (2.1), (3.8), (3.11)",
+          "results": [
+            "3.1",
+            "3.4",
+            "3.12",
+            "3.13",
+            "3.21",
+            "5.1"
+          ]
+        },
+        "d-collision": {
+          "heading": "Theorem A and (6.3)",
+          "results": [
+            "4.4",
+            "4.5",
+            "4.6",
+            "4.7"
+          ]
+        },
+        "d-kernels": {
+          "heading": "§ 4 · (4.1)–(4.2)",
+          "results": [
+            "1.31",
+            "16.4",
+            "16.5",
+            "16.6",
+            "16.7"
+          ]
+        },
+        "d-walk": {
+          "heading": "§ 5 · (5.1)",
+          "results": [
+            "17.4",
+            "17.5",
+            "17.6",
+            "17.7"
+          ]
+        }
+      },
+      "bibtex": "@article{CometsYoshida2006,\n  author = {Francis Comets and Nobuo Yoshida},\n  title = {{Directed polymers in random environment are diffusive at weak disorder}},\n  journal = {Ann. Probab.},\n  volume = {34},\n  number = {5},\n  pages = {1746--1770},\n  doi = {10.1214/009117905000000828},\n  year = {2006}\n}",
+      "bibtex_key": "CometsYoshida2006"
     },
     "8": {
       "authors": "Francis Comets, Quansheng Liu",
@@ -20,7 +343,122 @@
       "url": "https://arxiv.org/pdf/1605.05108v2",
       "version": "arXiv 1605.05108v2",
       "checked_on": "2026-12-26",
-      "published_text": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036"
+      "published_text": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+      "key": "CL17",
+      "reference": "Francis Comets and Quansheng Liu, Rate of convergence for polymers in a weak disorder, J. Math. Anal. Appl. 455 (2017), no. 1, 312–335.",
+      "page": "bibliography.html#CL17",
+      "passages": {
+        "CL17-r1": {
+          "heading": "Equations (7)–(11) and Remark 1.2",
+          "results": [
+            "4.10",
+            "4.1",
+            "4.14",
+            "4.15"
+          ]
+        },
+        "CL17-r2": {
+          "heading": "Proposition 2.1, equations (17)–(19)",
+          "results": [
+            "13.11",
+            "13.2",
+            "4.21",
+            "4.22"
+          ]
+        },
+        "CL17-sa": {
+          "heading": "§1.2, (4)–(5), (8) and (10), pp. 314–315",
+          "results": [
+            "1.44",
+            "1.45",
+            "1.46",
+            "1.47",
+            "1.48",
+            "1.49"
+          ]
+        },
+        "CL17-sb": {
+          "heading": "§1.2, (4), (8), and the paragraph preceding (10), pp. 314–315",
+          "results": [
+            "2.2",
+            "2.13",
+            "2.14",
+            "2.15",
+            "2.16",
+            "2.17"
+          ]
+        },
+        "CL17-sc": {
+          "heading": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+          "results": [
+            "4.2",
+            "4.16",
+            "4.17",
+            "4.18",
+            "4.11",
+            "4.19"
+          ]
+        },
+        "CL17-se": {
+          "heading": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+          "results": [
+            "13.1",
+            "13.4",
+            "13.5",
+            "13.6",
+            "13.7",
+            "13.8",
+            "13.9",
+            "13.10",
+            "13.12"
+          ]
+        },
+        "CL17-sf": {
+          "heading": "§1.2, (4), (9)–(10), pp. 314–315, and Remark 1.2, p. 316",
+          "results": [
+            "13.13"
+          ]
+        },
+        "CL17-sg": {
+          "heading": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+          "results": [
+            "13.15",
+            "13.16",
+            "13.17",
+            "13.18",
+            "13.19",
+            "13.20",
+            "13.23",
+            "13.24",
+            "13.25",
+            "13.26",
+            "13.27",
+            "13.28",
+            "16.14",
+            "16.15",
+            "16.16",
+            "16.17",
+            "16.18",
+            "16.19"
+          ]
+        },
+        "CL17-sh": {
+          "heading": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+          "results": [
+            "17.3",
+            "17.31",
+            "17.33",
+            "17.34",
+            "17.35",
+            "17.37",
+            "17.38",
+            "17.39",
+            "17.36"
+          ]
+        }
+      },
+      "bibtex": "@article{CometsLiu2017,\n  author = {Francis Comets and Quansheng Liu},\n  title = {{Rate of convergence for polymers in a weak disorder}},\n  journal = {J. Math. Anal. Appl.},\n  volume = {455},\n  number = {1},\n  pages = {312--335},\n  doi = {10.1016/j.jmaa.2017.05.043},\n  year = {2017}\n}",
+      "bibtex_key": "CometsLiu2017"
     },
     "9": {
       "authors": "Matthias Birkner",
@@ -29,7 +467,78 @@
       "citation": "Electronic Communications in Probability 9 (2004), 22–25",
       "publication_url": "https://doi.org/10.1214/ecp.v9-1104",
       "checked_on": "2026-12-26",
-      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf"
+      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf",
+      "key": "Bir04",
+      "reference": "Matthias Birkner, A Condition for Weak Disorder for Directed Polymers in Random Environment, Electron. Commun. Probab. 9 (2004), 22–25.",
+      "page": "bibliography.html#Bir04",
+      "passages": {
+        "Bir04-r1": {
+          "heading": "Discussion following Proposition 1",
+          "results": [
+            "4.1",
+            "4.13",
+            "4.14"
+          ]
+        },
+        "Bir04-r2": {
+          "heading": "Lemma 1",
+          "results": [
+            "7.22",
+            "7.23",
+            "7.24",
+            "7.30",
+            "7.31",
+            "7.32"
+          ]
+        },
+        "Bir04-sa": {
+          "heading": "Proposition 1 and following paragraph, p. 23, and (4)–(5)",
+          "results": [
+            "1.47",
+            "1.48",
+            "1.49",
+            "4.3",
+            "4.11"
+          ]
+        },
+        "Bir04-sb": {
+          "heading": "Model and (1)–(2), p. 22, and the paragraph following Proposition 1, p. 23",
+          "results": [
+            "1.50",
+            "1.51"
+          ]
+        },
+        "Bir04-sc": {
+          "heading": "p. 23, paragraph following Proposition 1",
+          "results": [
+            "4.19"
+          ]
+        },
+        "Bir04-sd": {
+          "heading": "Lemma 1, p. 24",
+          "results": [
+            "7.2",
+            "7.15",
+            "7.16",
+            "7.17",
+            "7.18",
+            "7.19",
+            "7.20",
+            "7.21",
+            "7.25",
+            "7.26",
+            "7.27",
+            "7.28",
+            "7.29",
+            "10.3",
+            "10.13",
+            "10.14",
+            "10.2"
+          ]
+        }
+      },
+      "bibtex": "@article{Birkner2004,\n  author = {Matthias Birkner},\n  title = {{A Condition for Weak Disorder for Directed Polymers in Random Environment}},\n  journal = {Electron. Commun. Probab.},\n  volume = {9},\n  pages = {22--25},\n  doi = {10.1214/ecp.v9-1104},\n  year = {2004}\n}",
+      "bibtex_key": "Birkner2004"
     },
     "10": {
       "authors": "Stefan Junk, Hubert Lacoin",
@@ -40,7 +549,206 @@
       "url": "https://arxiv.org/pdf/2502.04113v2",
       "version": "arXiv 2502.04113v2",
       "published_text": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "JL26a",
+      "reference": "Stefan Junk and Hubert Lacoin, Coincidence of critical points for directed polymers for general environments and random walks, Orbita Mathematicae 3 (2026), no. 1, 89–125.",
+      "page": "bibliography.html#JL26a",
+      "passages": {
+        "JL26a-r1": {
+          "heading": "Theorem 2.1 and Remark 2.2",
+          "results": [
+            "19.2",
+            "19.30",
+            "19.3",
+            "19.31",
+            "19.32"
+          ]
+        },
+        "JL26a-r2": {
+          "heading": "Theorem 2.9",
+          "results": [
+            "10.6",
+            "10.7",
+            "10.1"
+          ]
+        },
+        "JL26a-r3": {
+          "heading": "Lemma 3.2",
+          "results": [
+            "7.20",
+            "7.21",
+            "19.1"
+          ]
+        },
+        "JL26a-r4": {
+          "heading": "Lemma 3.3",
+          "results": [
+            "7.26",
+            "7.27",
+            "7.31",
+            "7.32"
+          ]
+        },
+        "JL26a-r5": {
+          "heading": "Proposition 4.2, equations (25)–(26)",
+          "results": [
+            "19.11",
+            "19.12",
+            "19.13",
+            "19.14",
+            "19.15"
+          ]
+        },
+        "JL26a-sa": {
+          "heading": "(2)–(4), pp. 89–91, and the discussion immediately after (4)",
+          "results": [
+            "1.50",
+            "1.51",
+            "4.12"
+          ]
+        },
+        "JL26a-sb": {
+          "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+          "results": [
+            "2.1",
+            "2.4",
+            "2.5",
+            "2.6",
+            "2.7",
+            "3.3",
+            "3.4",
+            "3.5",
+            "3.6",
+            "3.7",
+            "3.8",
+            "3.9",
+            "3.10",
+            "3.11",
+            "4.3",
+            "4.4",
+            "4.5",
+            "4.6",
+            "4.7",
+            "4.8",
+            "4.9",
+            "5.34",
+            "7.12",
+            "7.13",
+            "7.14",
+            "7.36",
+            "7.37",
+            "7.38",
+            "7.39",
+            "7.40",
+            "7.41",
+            "7.42",
+            "7.43"
+          ]
+        },
+        "JL26a-sc": {
+          "heading": "(2)–(3), p. 89 and (4) with the following paragraph, p. 91",
+          "results": [
+            "4.1",
+            "4.13"
+          ]
+        },
+        "JL26a-sd": {
+          "heading": "(2)–(4) and the paragraph following (4), pp. 89–91",
+          "results": [
+            "4.14"
+          ]
+        },
+        "JL26a-se": {
+          "heading": "(2)–(5), pp. 89–91, and (9) with Theorem 2.9, pp. 93–94",
+          "results": [
+            "5.3",
+            "5.40",
+            "5.41",
+            "5.42",
+            "5.43",
+            "5.44",
+            "5.45",
+            "5.46"
+          ]
+        },
+        "JL26a-sf": {
+          "heading": "§3.2, definition of the size-biased law and Lemma 3.2, p. 96",
+          "results": [
+            "7.2",
+            "7.15",
+            "7.16",
+            "7.17",
+            "7.18",
+            "7.19"
+          ]
+        },
+        "JL26a-sg": {
+          "heading": "§3.3, Lemma 3.3, p. 97",
+          "results": [
+            "7.22",
+            "7.23",
+            "7.24",
+            "7.25",
+            "7.28",
+            "7.29",
+            "7.30",
+            "10.11"
+          ]
+        },
+        "JL26a-sh": {
+          "heading": "§3.3, Lemma 3.3, p. 97, and §4.3",
+          "results": [
+            "7.33",
+            "7.34",
+            "7.35"
+          ]
+        },
+        "JL26a-si": {
+          "heading": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
+          "results": [
+            "10.4",
+            "10.5"
+          ]
+        },
+        "JL26a-sj": {
+          "heading": "Lemma 3.2, p. 96",
+          "results": [
+            "19.4",
+            "19.5",
+            "19.6",
+            "19.7",
+            "19.8"
+          ]
+        },
+        "JL26a-sk": {
+          "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+          "results": [
+            "19.16",
+            "19.17",
+            "19.18",
+            "19.19",
+            "19.20",
+            "19.21",
+            "19.22",
+            "19.23",
+            "19.24",
+            "19.25",
+            "19.26",
+            "19.27",
+            "19.28",
+            "19.29"
+          ]
+        },
+        "JL26a-sl": {
+          "heading": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
+          "results": [
+            "19.9",
+            "19.10"
+          ]
+        }
+      },
+      "bibtex": "@article{JunkLacoin2026,\n  author = {Stefan Junk and Hubert Lacoin},\n  title = {{Coincidence of critical points for directed polymers for general environments and random walks}},\n  journal = {Orbita Mathematicae},\n  volume = {3},\n  number = {1},\n  pages = {89--125},\n  doi = {10.2140/om.2026.3.89},\n  year = {2026}\n}",
+      "bibtex_key": "JunkLacoin2026"
     },
     "11": {
       "authors": "Francis Comets, Tokuzo Shiga, Nobuo Yoshida",
@@ -50,7 +758,154 @@
       "publication_url": "https://doi.org/10.3150/bj/1066223275",
       "url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
       "version": "author manuscript dated 24 July 2002",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CSY03",
+      "reference": "Francis Comets, Tokuzo Shiga, and Nobuo Yoshida, Directed polymers in a random environment: path localization and strong disorder, Bernoulli 9 (2003), no. 4, 705–723.",
+      "page": "bibliography.html#CSY03",
+      "passages": {
+        "CSY03-r1": {
+          "heading": "Equation (1.8) and the following discussion",
+          "results": [
+            "4.1",
+            "4.13",
+            "4.14"
+          ]
+        },
+        "CSY03-r2": {
+          "heading": "Theorem 2.1, equations (2.2)–(2.3)",
+          "results": [
+            "6.4",
+            "6.5",
+            "6.6"
+          ]
+        },
+        "CSY03-r4": {
+          "heading": "Theorem 2.3(a)",
+          "results": [
+            "10.2"
+          ]
+        },
+        "CSY03-r5": {
+          "heading": "Proposition 2.5",
+          "results": [
+            "5.24",
+            "5.25",
+            "5.26",
+            "5.30"
+          ]
+        },
+        "CSY03-r6": {
+          "heading": "Lemma 3.1",
+          "results": [
+            "4.31",
+            "4.32",
+            "4.33",
+            "4.34"
+          ]
+        },
+        "CSY03-r3": {
+          "heading": "Corollary 2.2",
+          "results": [
+            "14.3"
+          ]
+        },
+        "CSY03-sa": {
+          "heading": "§1, p. 705",
+          "results": [
+            "1.15"
+          ]
+        },
+        "CSY03-sb": {
+          "heading": "(1.7)–(1.8) and the following discussion, p. 707",
+          "results": [
+            "1.50",
+            "1.51"
+          ]
+        },
+        "CSY03-sc": {
+          "heading": "§1, pp. 705–707, (1.1)–(1.6)",
+          "results": [
+            "1.56",
+            "1.57",
+            "1.58",
+            "1.59",
+            "1.60",
+            "1.61",
+            "1.62",
+            "1.63"
+          ]
+        },
+        "CSY03-sd": {
+          "heading": "(1.6)–(1.7) and the following paragraph, p. 707",
+          "results": [
+            "3.1",
+            "3.12",
+            "3.13",
+            "3.14",
+            "3.15",
+            "3.16",
+            "3.17",
+            "3.18",
+            "3.19",
+            "3.20",
+            "3.21",
+            "3.22",
+            "3.23",
+            "3.24",
+            "3.25"
+          ]
+        },
+        "CSY03-se": {
+          "heading": "(1.6)–(1.7), p. 707",
+          "results": [
+            "3.2"
+          ]
+        },
+        "CSY03-sf": {
+          "heading": "(2.1), p. 708, and (3.7)–(3.11), pp. 712–713",
+          "results": [
+            "4.27",
+            "4.28",
+            "4.29",
+            "4.30"
+          ]
+        },
+        "CSY03-sh": {
+          "heading": "Proposition 2.5, p. 710, and §6, pp. 720–721",
+          "results": [
+            "6.19"
+          ]
+        },
+        "CSY03-si": {
+          "heading": "(2.1) and Theorem 2.1, (2.2)–(2.3), p. 708, Remark 2.1, p. 709, and (3.8)–(3.11), pp. 712–713",
+          "results": [
+            "6.1"
+          ]
+        },
+        "CSY03-sk": {
+          "heading": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+          "results": [
+            "14.1",
+            "14.2",
+            "14.4",
+            "14.5",
+            "14.6",
+            "14.7",
+            "14.8"
+          ]
+        },
+        "CSY03-sm": {
+          "heading": "Discussion after (1.8), p. 707, and references on p. 722",
+          "results": [
+            "17.3",
+            "17.37",
+            "17.38",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@article{CometsShigaYoshida2003,\n  author = {Francis Comets and Tokuzo Shiga and Nobuo Yoshida},\n  title = {{Directed polymers in a random environment: path localization and strong disorder}},\n  journal = {Bernoulli},\n  volume = {9},\n  number = {4},\n  pages = {705--723},\n  doi = {10.3150/bj/1066223275},\n  year = {2003}\n}",
+      "bibtex_key": "CometsShigaYoshida2003"
     },
     "16": {
       "authors": "Q. Berger",
@@ -60,7 +915,31 @@
       "version": "Lecture notes of 16 April 2026",
       "checked_on": "2026-12-26",
       "citation": "",
-      "publication_url": ""
+      "publication_url": "",
+      "key": "Ber26",
+      "reference": "Q. Berger, Random polymers in random environment: an introduction to disordered systems, Lecture notes of 16 April 2026.",
+      "page": "bibliography.html#Ber26",
+      "passages": {
+        "Ber26-r1": {
+          "heading": "Proposition 3.2",
+          "results": [
+            "4.10"
+          ]
+        },
+        "Ber26-r2": {
+          "heading": "Theorem 2.24 and Lemma 2.25",
+          "results": [
+            "17.9",
+            "17.10",
+            "17.11",
+            "17.12",
+            "17.13",
+            "17.14"
+          ]
+        }
+      },
+      "bibtex": "@misc{Ber26,\n  author = {Q. Berger},\n  title = {{Random polymers in random environment: an introduction to disordered systems}},\n  howpublished = {Lecture notes of 16 April 2026},\n  url = {https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf},\n  year = {2026}\n}",
+      "bibtex_key": "Ber26"
     },
     "17": {
       "authors": "Clément Cosco, Shuta Nakajima",
@@ -70,7 +949,36 @@
       "publication_url": "https://doi.org/10.1214/20-aihp1100",
       "url": "https://arxiv.org/pdf/1903.00997v2",
       "version": "arXiv 1903.00997v2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CN21",
+      "reference": "Clément Cosco and Shuta Nakajima, Gaussian fluctuations for the directed polymer partition function in dimension d≥3 and in the whole L2-region, Ann. Inst. Henri Poincaré Probab. Stat. 57 (2021), no. 2, 872–889.",
+      "page": "bibliography.html#CN21",
+      "passages": {
+        "CN21-r1": {
+          "heading": "Condition (L²) and equation (3)",
+          "results": [
+            "4.1",
+            "4.14",
+            "4.15",
+            "4.16"
+          ]
+        },
+        "CN21-r2": {
+          "heading": "Theorem 2.2, equations (25)–(26), and Proposition 3.1, equation (35)",
+          "results": [
+            "4.21",
+            "4.22"
+          ]
+        },
+        "CN21-se": {
+          "heading": "pp. 2–3 and 17 · (2), condition (L2), (39) and the line after (39)",
+          "results": [
+            "4.17"
+          ]
+        }
+      },
+      "bibtex": "@article{CN21,\n  author = {Cl{\\'e}ment Cosco and Shuta Nakajima},\n  title = {{Gaussian fluctuations for the directed polymer partition function in dimension $d\\geq 3$ and in the whole $L^2$-region}},\n  journal = {Ann. Inst. Henri Poincar{\\'e} Probab. Stat.},\n  volume = {57},\n  number = {2},\n  pages = {872--889},\n  doi = {10.1214/20-aihp1100},\n  year = {2021}\n}",
+      "bibtex_key": "CN21"
     },
     "37": {
       "authors": "Philippe Carmona, Yueyun Hu",
@@ -79,7 +987,79 @@
       "citation": "Probability Theory and Related Fields 124(3) (2002), 431–457",
       "publication_url": "https://doi.org/10.1007/s004400200213",
       "published_text": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CH02",
+      "reference": "Philippe Carmona and Yueyun Hu, On the partition function of a directed polymer in a Gaussian random environment, Probab. Theory Related Fields 124 (2002), no. 3, 431–457.",
+      "page": "bibliography.html#CH02",
+      "passages": {
+        "CH02-r1": {
+          "heading": "Lemma 3.1 and the proof of Proposition 1.4",
+          "results": [
+            "1.10",
+            "5.24",
+            "5.25"
+          ]
+        },
+        "CH02-r2": {
+          "heading": "Proposition 5.1, equations (5.1)–(5.2) and (5.5)",
+          "results": [
+            "3.2",
+            "16.8"
+          ]
+        },
+        "CH02-r3": {
+          "heading": "Equations (5.7)–(5.9)",
+          "results": [
+            "6.1"
+          ]
+        },
+        "CH02-r4": {
+          "heading": "Lemma 7.1",
+          "results": [
+            "15.2"
+          ]
+        },
+        "CH02-sb": {
+          "heading": "Proof of Theorem 1.5, after (4.3), pp. 443–444",
+          "results": [
+            "1.29",
+            "1.30",
+            "5.19"
+          ]
+        },
+        "CH02-sd": {
+          "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+          "results": [
+            "3.18",
+            "3.19",
+            "3.20",
+            "6.4",
+            "6.5",
+            "6.6",
+            "13.20",
+            "14.2",
+            "14.3",
+            "14.4",
+            "14.5",
+            "14.6",
+            "14.7",
+            "14.8",
+            "14.1"
+          ]
+        },
+        "CH02-sf": {
+          "heading": "Lemma 7.1 and proof, pp. 454–455",
+          "results": [
+            "15.14",
+            "15.15",
+            "15.16",
+            "15.17",
+            "15.18"
+          ]
+        }
+      },
+      "bibtex": "@article{CarmonaHu2002,\n  author = {Philippe Carmona and Yueyun Hu},\n  title = {{On the partition function of a directed polymer in a Gaussian random environment}},\n  journal = {Probab. Theory Related Fields},\n  volume = {124},\n  number = {3},\n  pages = {431--457},\n  doi = {10.1007/s004400200213},\n  year = {2002}\n}",
+      "bibtex_key": "CarmonaHu2002"
     },
     "43": {
       "authors": "Hubert Lacoin",
@@ -89,15 +1069,131 @@
       "publication_url": "https://doi.org/10.1214/25-ecp693",
       "url": "https://arxiv.org/pdf/2410.07068v2",
       "version": "arXiv 2410.07068v2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Lac25",
+      "reference": "Hubert Lacoin, A short proof of diffusivity for the directed polymers in the weak disorder phase, Electron. Commun. Probab. 30 (2025), paper 42, 1–6.",
+      "page": "bibliography.html#Lac25",
+      "passages": {
+        "Lac25-r1": {
+          "heading": "Theorem 1.1, equation (1.3)",
+          "results": [
+            "17.28",
+            "17.1"
+          ]
+        },
+        "Lac25-r2": {
+          "heading": "Proposition 1.2, equations (1.7)–(1.8)",
+          "results": [
+            "17.13",
+            "17.14",
+            "17.15",
+            "17.16",
+            "17.32"
+          ]
+        },
+        "Lac25-r3": {
+          "heading": "Lemma 2.1",
+          "results": [
+            "17.8",
+            "17.10",
+            "17.12"
+          ]
+        },
+        "Lac25-sa": {
+          "heading": "Theorem 1.1, (1.3), p. 2, and Lemma 2.1, (2.1), with §2.2, p. 4",
+          "results": [
+            "17.2",
+            "17.29"
+          ]
+        },
+        "Lac25-sb": {
+          "heading": "Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4",
+          "results": [
+            "17.3",
+            "17.33",
+            "17.34",
+            "17.35",
+            "17.37",
+            "17.38",
+            "17.39"
+          ]
+        },
+        "Lac25-sc": {
+          "heading": "§§1.1–1.2, (1.1)–(1.3), pp. 1–2",
+          "results": [
+            "17.4",
+            "17.5",
+            "17.6",
+            "17.7",
+            "17.11"
+          ]
+        },
+        "Lac25-se": {
+          "heading": "§1.1, (1.1)–(1.2), p. 1, and the proof of Lemma 2.1, p. 4",
+          "results": [
+            "17.9"
+          ]
+        },
+        "Lac25-sg": {
+          "heading": "§1.4, Proposition 1.2, (1.7)–(1.8), p. 3, and §§2.1–2.3, pp. 4–5",
+          "results": [
+            "17.17",
+            "17.18"
+          ]
+        },
+        "Lac25-sh": {
+          "heading": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
+          "results": [
+            "17.30",
+            "17.31"
+          ]
+        }
+      },
+      "bibtex": "@article{Lacoin2025,\n  author = {Hubert Lacoin},\n  title = {{A short proof of diffusivity for the directed polymers in the weak disorder phase}},\n  journal = {Electron. Commun. Probab.},\n  volume = {30},\n  pages = {1--6},\n  note = {paper 42},\n  doi = {10.1214/25-ecp693},\n  year = {2025}\n}",
+      "bibtex_key": "Lacoin2025"
     },
     "44": {
       "authors": "U. Einmahl",
       "title": "A new strong invariance principle for sums of independent random vectors",
       "status": "published",
-      "citation": "Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4), 311–327",
+      "citation": "Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4) (2010), 311–327",
       "publication_url": "https://www.mathnet.ru/eng/znsl3149",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Ein09",
+      "reference": "U. Einmahl, A new strong invariance principle for sums of independent random vectors, Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in J. Math. Sci. 163 (2010), no. 4, 311–327.",
+      "page": "bibliography.html#Ein09",
+      "passages": {
+        "Ein09-r1": {
+          "heading": "Theorem (Donsker), Section 1",
+          "results": [
+            "17.25",
+            "17.27"
+          ]
+        },
+        "Ein09-sa": {
+          "heading": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+          "results": [
+            "17.1",
+            "17.2",
+            "17.3",
+            "17.19",
+            "17.20",
+            "17.21",
+            "17.22",
+            "17.23",
+            "17.24",
+            "17.26",
+            "17.28",
+            "17.29",
+            "17.32",
+            "17.37",
+            "17.38",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@article{Ein09,\n  author = {U. Einmahl},\n  title = {{A new strong invariance principle for sums of independent random vectors}},\n  journal = {Zap. Nauchn. Sem. POMI},\n  volume = {364},\n  pages = {5--31},\n  note = {Translation in J. Math. Sci. 163 (2010), no. 4, 311--327},\n  url = {https://www.mathnet.ru/eng/znsl3149},\n  year = {2009}\n}",
+      "bibtex_key": "Ein09"
     },
     "48": {
       "authors": "Renming Song, Xian Yin Zhou",
@@ -105,7 +1201,45 @@
       "status": "published",
       "citation": "Journal of Statistical Physics 85(1-2) (1996), 277–289",
       "publication_url": "https://doi.org/10.1007/bf02175566",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "SZ96",
+      "reference": "Renming Song and Xian Yin Zhou, A remark on diffusion of directed polymers in random environments, J. Stat. Phys. 85 (1996), no. 1–2, 277–289.",
+      "page": "bibliography.html#SZ96",
+      "passages": {
+        "SZ96-r1": {
+          "heading": "Lemma 1",
+          "results": [
+            "4.1",
+            "4.10",
+            "4.13",
+            "4.19"
+          ]
+        },
+        "SZ96-r2": {
+          "heading": "Theorem 1 and Remark 2",
+          "results": [
+            "17.3",
+            "17.38"
+          ]
+        },
+        "SZ96-sa": {
+          "heading": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+          "results": [
+            "4.2",
+            "4.12",
+            "4.18"
+          ]
+        },
+        "SZ96-sb": {
+          "heading": "Theorem 1, pp. 279–280, and Remark 2, p. 288",
+          "results": [
+            "17.37",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@article{SZ96,\n  author = {Renming Song and Xian Yin Zhou},\n  title = {{A remark on diffusion of directed polymers in random environments}},\n  journal = {J. Stat. Phys.},\n  volume = {85},\n  number = {1-2},\n  pages = {277--289},\n  doi = {10.1007/bf02175566},\n  year = {1996}\n}",
+      "bibtex_key": "SZ96"
     },
     "49": {
       "authors": "Erwin Bolthausen",
@@ -113,7 +1247,54 @@
       "status": "published",
       "citation": "Communications in Mathematical Physics 123(4) (1989), 529–534",
       "publication_url": "https://doi.org/10.1007/bf01218584",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Bol89",
+      "reference": "Erwin Bolthausen, A note on the diffusion of directed polymers in a random environment, Comm. Math. Phys. 123 (1989), no. 4, 529–534.",
+      "page": "bibliography.html#Bol89",
+      "passages": {
+        "Bol89-r1": {
+          "heading": "Zero-one law reported by Comets and Yoshida",
+          "results": [
+            "3.19"
+          ]
+        },
+        "Bol89-r2": {
+          "heading": "Two-walk calculation reported by Comets and Liu",
+          "results": [
+            "4.10"
+          ]
+        },
+        "Bol89-sa": {
+          "heading": "[CY06] · p. 1748, text before (1.3), and [5], p. 1769",
+          "results": [
+            "3.2"
+          ]
+        },
+        "Bol89-sb": {
+          "heading": "[CL17] · §1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335",
+          "results": [
+            "4.1",
+            "4.19"
+          ]
+        },
+        "Bol89-sc": {
+          "heading": "[CSY03] · Discussion after (1.8), p. 707, and bibliography, p. 722",
+          "results": [
+            "4.13"
+          ]
+        },
+        "Bol89-sd": {
+          "heading": "[CY06] · p. 1748, (1.3) and Theorem A, (1.4)–(1.5), and [5], p. 1769",
+          "results": [
+            "17.3",
+            "17.37",
+            "17.38",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@article{Bol89,\n  author = {Erwin Bolthausen},\n  title = {{A note on the diffusion of directed polymers in a random environment}},\n  journal = {Comm. Math. Phys.},\n  volume = {123},\n  number = {4},\n  pages = {529--534},\n  doi = {10.1007/bf01218584},\n  year = {1989}\n}",
+      "bibtex_key": "Bol89"
     },
     "50": {
       "authors": "Sergio Albeverio, Xian Yin Zhou",
@@ -121,7 +1302,28 @@
       "status": "published",
       "citation": "Journal of Theoretical Probability 9(1) (1996), 171–189",
       "publication_url": "https://doi.org/10.1007/bf02213739",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "AZ96",
+      "reference": "Sergio Albeverio and Xian Yin Zhou, A martingale approach to directed polymers in a random environment, J. Theoret. Probab. 9 (1996), no. 1, 171–189.",
+      "page": "bibliography.html#AZ96",
+      "passages": {
+        "AZ96-r1": {
+          "heading": "Invariance principle reported by Comets, Shiga and Yoshida",
+          "results": [
+            "17.38"
+          ]
+        },
+        "AZ96-sa": {
+          "heading": "[CSY03] · Discussion after (1.8), p. 707, and bibliography, p. 722",
+          "results": [
+            "17.3",
+            "17.37",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@article{AZ96,\n  author = {Sergio Albeverio and Xian Yin Zhou},\n  title = {{A martingale approach to directed polymers in a random environment}},\n  journal = {J. Theoret. Probab.},\n  volume = {9},\n  number = {1},\n  pages = {171--189},\n  doi = {10.1007/bf02213739},\n  year = {1996}\n}",
+      "bibtex_key": "AZ96"
     },
     "51": {
       "authors": "Yakov G. Sinai",
@@ -130,7 +1332,58 @@
       "citation": "Fundamenta Mathematicae 147(2) (1995), 173–180",
       "publication_url": "https://doi.org/10.4064/fm-147-2-173-180",
       "published_text": "https://matwbn.icm.edu.pl/ksiazki/fm/fm147/fm14725.pdf",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Sin95",
+      "reference": "Yakov G. Sinai, A remark concerning random walks with random potentials, Fund. Math. 147 (1995), no. 2, 173–180.",
+      "page": "bibliography.html#Sin95",
+      "passages": {
+        "Sin95-r1": {
+          "heading": "Theorems 1 and 3",
+          "results": [
+            "4.1",
+            "4.12",
+            "4.13",
+            "4.19"
+          ]
+        },
+        "Sin95-r2": {
+          "heading": "Theorem 4",
+          "results": [
+            "17.3",
+            "17.38"
+          ]
+        },
+        "Sin95-sa": {
+          "heading": "Definition of the meeting sum, p. 174, (1) and Theorem 1, p. 175, and proof, p. 176",
+          "results": [
+            "1.50",
+            "1.51"
+          ]
+        },
+        "Sin95-sc": {
+          "heading": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+          "results": [
+            "4.2",
+            "4.4",
+            "4.5",
+            "4.6",
+            "4.7",
+            "4.8",
+            "4.9",
+            "4.11",
+            "4.18"
+          ]
+        },
+        "Sin95-sd": {
+          "heading": "Theorem 4, p. 177, together with (1), p. 175",
+          "results": [
+            "17.37",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@article{Sin95,\n  author = {Yakov G. Sinai},\n  title = {{A remark concerning random walks with random potentials}},\n  journal = {Fund. Math.},\n  volume = {147},\n  number = {2},\n  pages = {173--180},\n  doi = {10.4064/fm-147-2-173-180},\n  year = {1995}\n}",
+      "bibtex_key": "Sin95"
     },
     "52": {
       "authors": "J. Z. Imbrie, T. Spencer",
@@ -139,7 +1392,28 @@
       "citation": "Journal of Statistical Physics 52(3-4) (1988), 609–626",
       "publication_url": "https://doi.org/10.1007/bf01019720",
       "published_text": "https://uva.theopenscholar.com/files/john-imbrie/files/diffusiondirected.pdf",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "IS88",
+      "reference": "J. Z. Imbrie and T. Spencer, Diffusion of directed polymers in a random environment, J. Stat. Phys. 52 (1988), no. 3–4, 609–626.",
+      "page": "bibliography.html#IS88",
+      "passages": {
+        "IS88-r1": {
+          "heading": "Theorem 1, equation (1.6)",
+          "results": [
+            "17.38"
+          ]
+        },
+        "IS88-sa": {
+          "heading": "Theorem 1, (1.6), p. 610",
+          "results": [
+            "17.3",
+            "17.37",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@article{IS88,\n  author = {J. Z. Imbrie and T. Spencer},\n  title = {{Diffusion of directed polymers in a random environment}},\n  journal = {J. Stat. Phys.},\n  volume = {52},\n  number = {3-4},\n  pages = {609--626},\n  doi = {10.1007/bf01019720},\n  year = {1988}\n}",
+      "bibtex_key": "IS88"
     },
     "53": {
       "authors": "Monroe D. Donsker",
@@ -147,7 +1421,42 @@
       "status": "published",
       "citation": "Four Papers on Probability, Memoirs of the American Mathematical Society 6 (1951)",
       "publication_url": "https://digitalcommons.rockefeller.edu/pamphlets-offprints-and-reprints/77/",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Don51",
+      "reference": "Monroe D. Donsker, An invariance principle for certain probability limit theorems, Four Papers on Probability, Memoirs of the American Mathematical Society 6 (1951).",
+      "page": "bibliography.html#Don51",
+      "passages": {
+        "Don51-r1": {
+          "heading": "Donsker’s theorem as stated by Einmahl",
+          "results": [
+            "17.25",
+            "17.27"
+          ]
+        },
+        "Don51-sa": {
+          "heading": "[Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+          "results": [
+            "17.1",
+            "17.2",
+            "17.3",
+            "17.19",
+            "17.20",
+            "17.21",
+            "17.22",
+            "17.23",
+            "17.24",
+            "17.26",
+            "17.28",
+            "17.29",
+            "17.32",
+            "17.37",
+            "17.38",
+            "17.39"
+          ]
+        }
+      },
+      "bibtex": "@incollection{Don51,\n  author = {Monroe D. Donsker},\n  title = {{An invariance principle for certain probability limit theorems}},\n  booktitle = {Four Papers on Probability},\n  series = {Memoirs of the American Mathematical Society},\n  volume = {6},\n  publisher = {American Mathematical Society},\n  url = {https://digitalcommons.rockefeller.edu/pamphlets-offprints-and-reprints/77/},\n  year = {1951}\n}",
+      "bibtex_key": "Don51"
     },
     "1": {
       "authors": "Erik Bates",
@@ -157,7 +1466,127 @@
       "publication_url": "https://doi.org/10.1214/18-ejp158",
       "url": "https://arxiv.org/pdf/1708.03713v4",
       "version": "arXiv 1708.03713v4",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Bat18",
+      "reference": "Erik Bates, Localization of directed polymers with general reference walk, Electron. J. Probab. 23 (2018), paper 30, 1–45.",
+      "page": "bibliography.html#Bat18",
+      "passages": {
+        "Bat18-r1": {
+          "heading": "Proposition 2.1",
+          "results": [
+            "5.26",
+            "5.30"
+          ]
+        },
+        "Bat18-r2": {
+          "heading": "Lemma 2.2 and its proof",
+          "results": [
+            "5.22",
+            "5.24",
+            "5.25",
+            "5.28"
+          ]
+        },
+        "Bat18-r3": {
+          "heading": "Proposition 2.4 and Remark 2.5",
+          "results": [
+            "5.32",
+            "5.2"
+          ]
+        },
+        "Bat18-sa": {
+          "heading": "§1.1, (1.1), p. 2, and the partition function on p. 3",
+          "results": [
+            "1.1",
+            "1.8",
+            "1.9",
+            "1.11",
+            "1.13",
+            "1.14",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.12",
+            "1.16",
+            "1.17"
+          ]
+        },
+        "Bat18-sb": {
+          "heading": "§1.1, pp. 2–3, including (1.1) and the definitions before (1.2)",
+          "results": [
+            "1.3",
+            "1.52",
+            "1.53",
+            "1.54",
+            "1.55"
+          ]
+        },
+        "Bat18-sc": {
+          "heading": "§1.1, (1.1), p. 2, and the partition function on p. 3, with (2.3), p. 10",
+          "results": [
+            "1.10"
+          ]
+        },
+        "Bat18-sd": {
+          "heading": "Introduction, p. 1, and §1.1, (1.1), p. 2",
+          "results": [
+            "1.15"
+          ]
+        },
+        "Bat18-se": {
+          "heading": "§1.1, p. 3, and §2.1, (2.1)–(2.2), p. 9",
+          "results": [
+            "5.1",
+            "5.20"
+          ]
+        },
+        "Bat18-sg": {
+          "heading": "§2.1, Lemma 2.2, (2.2)–(2.3), pp. 9–10",
+          "results": [
+            "5.21",
+            "5.27"
+          ]
+        },
+        "Bat18-sh": {
+          "heading": "§2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10",
+          "results": [
+            "5.23",
+            "5.29",
+            "5.33"
+          ]
+        },
+        "Bat18-sj": {
+          "heading": "§1.1, p. 3, and proof of Proposition 2.4, p. 12",
+          "results": [
+            "5.31"
+          ]
+        },
+        "Bat18-sl": {
+          "heading": "§2.1, Proposition 2.1, p. 9, and proof of Proposition 2.4, p. 11",
+          "results": [
+            "5.35",
+            "5.36"
+          ]
+        },
+        "Bat18-sm": {
+          "heading": "§2.1, Proposition 2.1, p. 9, and §2.2, Proposition 2.4 and (2.6), pp. 11–12",
+          "results": [
+            "5.37",
+            "5.38",
+            "5.39"
+          ]
+        },
+        "Bat18-sn": {
+          "heading": "§1.1, p. 3, §2.1, Proposition 2.1, p. 9, and §2.2, Proposition 2.4, p. 11",
+          "results": [
+            "7.3",
+            "7.44"
+          ]
+        }
+      },
+      "bibtex": "@article{Bates2018,\n  author = {Erik Bates},\n  title = {{Localization of directed polymers with general reference walk}},\n  journal = {Electron. J. Probab.},\n  volume = {23},\n  pages = {1--45},\n  note = {paper 30},\n  doi = {10.1214/18-ejp158},\n  year = {2018}\n}",
+      "bibtex_key": "Bates2018"
     },
     "2": {
       "authors": "Francis Comets, Vincent Vargas",
@@ -168,7 +1597,83 @@
       "url": "https://arxiv.org/pdf/math/0510525v1",
       "version": "arXiv math/0510525v1",
       "checked_on": "2026-12-26",
-      "published_text": "https://alea.impa.br/articles/v2/02-11.pdf"
+      "published_text": "https://alea.impa.br/articles/v2/02-11.pdf",
+      "key": "CV06",
+      "reference": "Francis Comets and Vincent Vargas, Majorizing multiplicative cascades for directed polymers in random media, ALEA Lat. Am. J. Probab. Math. Stat. 2 (2006), 267–277.",
+      "page": "bibliography.html#CV06",
+      "passages": {
+        "CV06-r1": {
+          "heading": "Equations (2.1)–(2.3)",
+          "results": [
+            "1.10",
+            "1.20",
+            "1.21"
+          ]
+        },
+        "CV06-r2": {
+          "heading": "Proof of Theorem 3.3, equation (3.4)",
+          "results": [
+            "5.27",
+            "7.1",
+            "7.7"
+          ]
+        },
+        "CV06-sa": {
+          "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+          "results": [
+            "1.1",
+            "1.2",
+            "1.4",
+            "1.5",
+            "1.6",
+            "1.7",
+            "1.8",
+            "1.9",
+            "1.11",
+            "1.12",
+            "1.13",
+            "1.18",
+            "1.19",
+            "1.31",
+            "1.33",
+            "1.35",
+            "1.36",
+            "1.38",
+            "5.20",
+            "5.21",
+            "5.22",
+            "5.23",
+            "5.24",
+            "5.25",
+            "5.26",
+            "6.3",
+            "6.12",
+            "6.13",
+            "6.14",
+            "6.15",
+            "6.16",
+            "6.17",
+            "6.18",
+            "7.4",
+            "7.5",
+            "7.6",
+            "7.8",
+            "7.9",
+            "7.12",
+            "7.13",
+            "7.14",
+            "19.9",
+            "19.10",
+            "19.11",
+            "19.12",
+            "19.13",
+            "19.14",
+            "19.15"
+          ]
+        }
+      },
+      "bibtex": "@article{CV06,\n  author = {Francis Comets and Vincent Vargas},\n  title = {{Majorizing multiplicative cascades for directed polymers in random media}},\n  journal = {ALEA Lat. Am. J. Probab. Math. Stat.},\n  volume = {2},\n  pages = {267--277},\n  url = {https://alea.impa.br/articles/v2/02-11.pdf},\n  year = {2006}\n}",
+      "bibtex_key": "CV06"
     },
     "4": {
       "authors": "Christopher Janjigian, Firas Rassoul-Agha",
@@ -179,7 +1684,38 @@
       "url": "https://arxiv.org/pdf/1812.08864v2",
       "version": "arXiv 1812.08864v2",
       "checked_on": "2026-12-26",
-      "published_text": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf"
+      "published_text": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf",
+      "key": "JR20b",
+      "reference": "Christopher Janjigian and Firas Rassoul-Agha, Uniqueness and Ergodicity of Stationary Directed Polymers on ℤ², J. Stat. Phys. 179 (2020), no. 3, 672–689.",
+      "page": "bibliography.html#JR20b",
+      "passages": {
+        "JR20b-r1": {
+          "heading": "Equations (2.1)–(2.3)",
+          "results": [
+            "1.32",
+            "1.34",
+            "1.37",
+            "6.3"
+          ]
+        },
+        "JR20b-sa": {
+          "heading": "§2, (2.1)–(2.3), p. 674",
+          "results": [
+            "1.39",
+            "6.7",
+            "6.8",
+            "6.12",
+            "6.13",
+            "6.14",
+            "6.15",
+            "6.16",
+            "6.17",
+            "6.18"
+          ]
+        }
+      },
+      "bibtex": "@article{JR20b,\n  author = {Christopher Janjigian and Firas Rassoul-Agha},\n  title = {{Uniqueness and Ergodicity of Stationary Directed Polymers on $\\mathbb{Z}^2$}},\n  journal = {J. Stat. Phys.},\n  volume = {179},\n  number = {3},\n  pages = {672--689},\n  doi = {10.1007/s10955-020-02541-z},\n  year = {2020}\n}",
+      "bibtex_key": "JR20b"
     },
     "5": {
       "authors": "Sourav Chatterjee",
@@ -189,7 +1725,66 @@
       "publication_url": "https://doi.org/10.1007/s00220-019-03533-1",
       "url": "https://arxiv.org/pdf/1806.04220v2",
       "version": "arXiv 1806.04220v2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Cha19",
+      "reference": "Sourav Chatterjee, Proof of the Path Localization Conjecture for Directed Polymers, Comm. Math. Phys. 370 (2019), no. 2, 703–717.",
+      "page": "bibliography.html#Cha19",
+      "passages": {
+        "Cha19-r1": {
+          "heading": "Proposition 1.4",
+          "results": [
+            "6.11",
+            "6.10",
+            "6.2",
+            "6.9"
+          ]
+        },
+        "Cha19-r2": {
+          "heading": "Proofs of Lemmas 2.6 and 2.7",
+          "results": [
+            "1.27",
+            "1.28",
+            "1.29",
+            "1.30"
+          ]
+        },
+        "Cha19-sa": {
+          "heading": "§1.1, p. 703, and §1.2, p. 705",
+          "results": [
+            "1.22",
+            "1.23"
+          ]
+        },
+        "Cha19-sb": {
+          "heading": "§1.2, p. 705, and proof of Lemma 2.5, pp. 711–712",
+          "results": [
+            "1.24",
+            "1.25",
+            "1.26"
+          ]
+        },
+        "Cha19-se": {
+          "heading": "§2, p. 711, before (2.2), and proof of Lemma 2.5, pp. 711–712",
+          "results": [
+            "5.11",
+            "5.14",
+            "5.15"
+          ]
+        },
+        "Cha19-sf": {
+          "heading": "Definition 1.1 and (1.1), p. 704, proof of Proposition 1.4, pp. 707–708, and §2, p. 711",
+          "results": [
+            "5.12",
+            "5.13",
+            "5.16",
+            "5.17",
+            "5.18",
+            "5.19"
+          ]
+        }
+      },
+      "bibtex": "@article{Chatterjee2019,\n  author = {Sourav Chatterjee},\n  title = {{Proof of the Path Localization Conjecture for Directed Polymers}},\n  journal = {Comm. Math. Phys.},\n  volume = {370},\n  number = {2},\n  pages = {703--717},\n  doi = {10.1007/s00220-019-03533-1},\n  year = {2019}\n}",
+      "bibtex_key": "Chatterjee2019"
     },
     "6": {
       "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
@@ -199,7 +1794,52 @@
       "publication_url": "https://doi.org/10.1214/19-aop1383",
       "url": "https://arxiv.org/pdf/1812.03911v3",
       "version": "arXiv 1812.03911v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CSZ20",
+      "reference": "Francesco Caravenna, Rongfeng Sun, and Nikos Zygouras, The two-dimensional KPZ equation in the entire subcritical regime, Ann. Probab. 48 (2020), no. 3, 1086–1127.",
+      "page": "bibliography.html#CSZ20",
+      "passages": {
+        "CSZ20-r1": {
+          "heading": "Proof of Lemma 3.3, after (3.22)",
+          "results": [
+            "1.27",
+            "1.28",
+            "1.29",
+            "1.30"
+          ]
+        },
+        "CSZ20-sa": {
+          "heading": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092",
+          "results": [
+            "1.22",
+            "1.23"
+          ]
+        },
+        "CSZ20-sb": {
+          "heading": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+          "results": [
+            "1.24",
+            "1.25",
+            "1.26",
+            "5.11",
+            "5.12",
+            "5.14",
+            "5.15",
+            "5.16",
+            "5.17",
+            "5.18"
+          ]
+        },
+        "CSZ20-sd": {
+          "heading": "(2.1), p. 1092, (3.5)–(3.6), p. 1096, and proof of Lemma 3.3, display after (3.22), p. 1098",
+          "results": [
+            "5.13",
+            "5.19"
+          ]
+        }
+      },
+      "bibtex": "@article{CSZ20,\n  author = {Francesco Caravenna and Rongfeng Sun and Nikos Zygouras},\n  title = {{The two-dimensional KPZ equation in the entire subcritical regime}},\n  journal = {Ann. Probab.},\n  volume = {48},\n  number = {3},\n  pages = {1086--1127},\n  doi = {10.1214/19-aop1383},\n  year = {2020}\n}",
+      "bibtex_key": "CSZ20"
     },
     "7": {
       "authors": "Gregory F. Lawler, Vlada Limic",
@@ -210,7 +1850,106 @@
       "url": "https://www.math.uchicago.edu/~lawler/srwbook.pdf",
       "version": "Authors’ copy",
       "checked_on": "2026-12-26",
-      "published_text": "https://assets.cambridge.org/97805215/19182/excerpt/9780521519182_excerpt.pdf"
+      "published_text": "https://assets.cambridge.org/97805215/19182/excerpt/9780521519182_excerpt.pdf",
+      "key": "LL10",
+      "reference": "Gregory F. Lawler and Vlada Limic, Random Walk: A Modern Introduction, Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010).",
+      "page": "bibliography.html#LL10",
+      "passages": {
+        "LL10-r4": {
+          "heading": "Propositions 2.4.4 and 2.4.6",
+          "results": [
+            "2.8",
+            "2.19"
+          ]
+        },
+        "LL10-r6": {
+          "heading": "Proposition 4.2.2, first identity",
+          "results": [
+            "1.43"
+          ]
+        },
+        "LL10-r1": {
+          "heading": "Proposition 1.3.1",
+          "results": [
+            "2.1"
+          ]
+        },
+        "LL10-r2": {
+          "heading": "Theorem 2.1.3, equation (2.8)",
+          "results": [
+            "2.15",
+            "2.2",
+            "2.16",
+            "2.17"
+          ]
+        },
+        "LL10-r3": {
+          "heading": "Theorem 2.3.9, equation (2.32)",
+          "results": [
+            "2.18",
+            "2.3"
+          ]
+        },
+        "LL10-r5": {
+          "heading": "Theorem 4.1.1, equation (4.1)",
+          "results": [
+            "10.8"
+          ]
+        },
+        "LL10-sa": {
+          "heading": "§4.2, first visit distribution, p. 90",
+          "results": [
+            "1.40",
+            "1.41",
+            "1.42",
+            "1.44",
+            "1.45"
+          ]
+        },
+        "LL10-sc": {
+          "heading": "§1.1, pp. 1–3",
+          "results": [
+            "1.46",
+            "2.4",
+            "2.6",
+            "2.7",
+            "2.14"
+          ]
+        },
+        "LL10-sg": {
+          "heading": "§1.1, p. 3, and remark at the end of §1.2, p. 7",
+          "results": [
+            "2.5"
+          ]
+        },
+        "LL10-sh": {
+          "heading": "§1.4, p. 11, and Proposition 2.4.4, (2.49), p. 54",
+          "results": [
+            "2.9",
+            "2.12"
+          ]
+        },
+        "LL10-si": {
+          "heading": "§1.1, p. 3",
+          "results": [
+            "2.10"
+          ]
+        },
+        "LL10-sj": {
+          "heading": "§1.4, p. 11, Proposition 2.4.4, (2.49), p. 54, and Theorem 4.1.1, (4.1), pp. 87–88",
+          "results": [
+            "2.11"
+          ]
+        },
+        "LL10-sk": {
+          "heading": "§1.1, p. 1",
+          "results": [
+            "2.13"
+          ]
+        }
+      },
+      "bibtex": "@book{LL10,\n  author = {Gregory F. Lawler and Vlada Limic},\n  title = {{Random Walk: A Modern Introduction}},\n  publisher = {Cambridge University Press},\n  series = {Cambridge Studies in Advanced Mathematics},\n  volume = {123},\n  doi = {10.1017/cbo9780511750854},\n  year = {2010}\n}",
+      "bibtex_key": "LL10"
     },
     "12": {
       "authors": "Frank Spitzer",
@@ -218,7 +1957,32 @@
       "status": "published",
       "citation": "Springer, 2nd edition (1976), 54–104",
       "publication_url": "https://doi.org/10.1007/978-1-4757-4229-9_2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Spi76",
+      "reference": "Frank Spitzer, Principles of Random Walk, Chapter II, Harmonic Analysis, Springer, 2nd edition (1976), 54–104.",
+      "page": "bibliography.html#Spi76",
+      "passages": {
+        "Spi76-r1": {
+          "heading": "Chapter II, §7, P5–P6",
+          "results": [
+            "2.3",
+            "2.8",
+            "2.11",
+            "10.8"
+          ]
+        },
+        "Spi76-sa": {
+          "heading": "Chapter II, §7, P5 and P6, pp. 70–73, especially P6 (3)–(4) and footnote 3 on p. 72",
+          "results": [
+            "2.9",
+            "2.10",
+            "2.12",
+            "17.36"
+          ]
+        }
+      },
+      "bibtex": "@book{Spi76,\n  author = {Frank Spitzer},\n  title = {{Principles of Random Walk}},\n  publisher = {Springer},\n  edition = {2},\n  note = {Chapter II, Harmonic Analysis, pp. 54--104},\n  doi = {10.1007/978-1-4757-4229-9_2},\n  year = {1976}\n}",
+      "bibtex_key": "Spi76"
     },
     "13": {
       "authors": "Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, Jasjeet Sekhon",
@@ -229,7 +1993,35 @@
       "url": "https://arxiv.org/pdf/1808.03204v9",
       "version": "arXiv 1808.03204v9",
       "checked_on": "2026-12-26",
-      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf"
+      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/PS/ps/include/PS-2018-321+id1445.pdf",
+      "key": "HRMS20",
+      "reference": "Steven R. Howard, Aaditya Ramdas, Jon McAuliffe, and Jasjeet Sekhon, Time-uniform Chernoff bounds via nonnegative supermartingales, Probab. Surv. 17 (2020), 257–317.",
+      "page": "bibliography.html#HRMS20",
+      "passages": {
+        "HRMS20-r1": {
+          "heading": "Lemma 1, equation (2.11)",
+          "results": [
+            "2.20"
+          ]
+        },
+        "HRMS20-r2": {
+          "heading": "Lemma 3(c)",
+          "results": [
+            "2.29",
+            "2.30"
+          ]
+        },
+        "HRMS20-sb": {
+          "heading": "Definition 1 (2.1), p. 265, (2.12), p. 270, and Fact 1(a), p. 281",
+          "results": [
+            "2.28",
+            "2.31",
+            "2.32"
+          ]
+        }
+      },
+      "bibtex": "@article{HRMS20,\n  author = {Steven R. Howard and Aaditya Ramdas and Jon McAuliffe and Jasjeet Sekhon},\n  title = {{Time-uniform Chernoff bounds via nonnegative supermartingales}},\n  journal = {Probab. Surv.},\n  volume = {17},\n  pages = {257--317},\n  doi = {10.1214/18-ps321},\n  year = {2020}\n}",
+      "bibtex_key": "HRMS20"
     },
     "14": {
       "authors": "Rick Durrett",
@@ -239,7 +2031,30 @@
       "publication_url": "https://doi.org/10.1017/9781108591034",
       "url": "https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf",
       "version": "Author copy, version 5, 11 January 2019",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Dur19",
+      "reference": "Rick Durrett, Probability: Theory and Examples, Cambridge University Press, 5th edition (2019).",
+      "page": "bibliography.html#Dur19",
+      "passages": {
+        "Dur19-r1": {
+          "heading": "Theorem 2.5.5",
+          "results": [
+            "2.22",
+            "2.23",
+            "2.24",
+            "2.26",
+            "2.27"
+          ]
+        },
+        "Dur19-sa": {
+          "heading": "§2.5, Theorem 2.5.5 and proof, p. 84, PDF p. 92",
+          "results": [
+            "2.25"
+          ]
+        }
+      },
+      "bibtex": "@book{Dur19,\n  author = {Rick Durrett},\n  title = {{Probability: Theory and Examples}},\n  publisher = {Cambridge University Press},\n  edition = {5},\n  doi = {10.1017/9781108591034},\n  year = {2019}\n}",
+      "bibtex_key": "Dur19"
     },
     "15": {
       "authors": "Hubert Lacoin",
@@ -249,7 +2064,88 @@
       "publication_url": "https://doi.org/10.1007/s00220-009-0957-3",
       "url": "https://arxiv.org/pdf/0901.0699v3",
       "version": "arXiv 0901.0699v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Lac10",
+      "reference": "Hubert Lacoin, New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2, Comm. Math. Phys. 294 (2010), no. 2, 471–503.",
+      "page": "bibliography.html#Lac10",
+      "passages": {
+        "Lac10-r1": {
+          "heading": "Proposition 1.3 and equations (2.1)–(2.7)",
+          "results": [
+            "7.4",
+            "7.9"
+          ]
+        },
+        "Lac10-r2": {
+          "heading": "Section 3, equations (3.1)–(3.3) and (3.7)–(3.15)",
+          "results": [
+            "7.5",
+            "7.6",
+            "7.8"
+          ]
+        },
+        "Lac10-r3": {
+          "heading": "Section 4, equations (4.36)–(4.49)",
+          "results": [
+            "19.1",
+            "19.6",
+            "19.7",
+            "19.8"
+          ]
+        },
+        "Lac10-sa": {
+          "heading": "§3 before (3.1), p. 478, and §4 before (4.1), p. 482",
+          "results": [
+            "2.21"
+          ]
+        },
+        "Lac10-sb": {
+          "heading": "(3.14), p. 480, and (4.23), p. 486",
+          "results": [
+            "2.28",
+            "2.29",
+            "2.30",
+            "2.31",
+            "2.32"
+          ]
+        },
+        "Lac10-sc": {
+          "heading": "(1.4), p. 472, (3.6)–(3.8), p. 479, and (3.19)–(3.21), p. 481",
+          "results": [
+            "5.4",
+            "5.5",
+            "5.6",
+            "5.7",
+            "5.8",
+            "5.9",
+            "5.10"
+          ]
+        },
+        "Lac10-sd": {
+          "heading": "(3.1)–(3.3), p. 478, and (4.1)–(4.3), p. 482",
+          "results": [
+            "7.1",
+            "7.7"
+          ]
+        },
+        "Lac10-sj": {
+          "heading": "(4.41), p. 488, and (4.42)–(4.45), p. 489",
+          "results": [
+            "7.41",
+            "7.42",
+            "19.4",
+            "19.5"
+          ]
+        },
+        "Lac10-sk": {
+          "heading": "(4.35)–(4.37), p. 488, and (4.43)–(4.45), p. 489",
+          "results": [
+            "7.43"
+          ]
+        }
+      },
+      "bibtex": "@article{Lacoin2010,\n  author = {Hubert Lacoin},\n  title = {{New Bounds for the Free Energy of Directed Polymers in Dimension 1~+~1 and 1~+~2}},\n  journal = {Comm. Math. Phys.},\n  volume = {294},\n  number = {2},\n  pages = {471--503},\n  doi = {10.1007/s00220-009-0957-3},\n  year = {2010}\n}",
+      "bibtex_key": "Lacoin2010"
     },
     "18": {
       "authors": "Quansheng Liu, Frédérique Watbled",
@@ -259,7 +2155,51 @@
       "publication_url": "https://doi.org/10.1016/j.spa.2009.05.001",
       "url": "https://arxiv.org/pdf/0812.1719v1",
       "version": "arXiv 0812.1719v1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "LW09",
+      "reference": "Quansheng Liu and Frédérique Watbled, Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment, Stochastic Process. Appl. 119 (2009), no. 10, 3101–3132.",
+      "page": "bibliography.html#LW09",
+      "passages": {
+        "LW09-r1": {
+          "heading": "Theorems 1.4, 6.1 and 6.5",
+          "results": [
+            "5.26",
+            "5.30"
+          ]
+        },
+        "LW09-r2": {
+          "heading": "Theorem 6.1 and Lemma 6.4",
+          "results": [
+            "4.24",
+            "4.25",
+            "4.26",
+            "15.3",
+            "15.19",
+            "15.20"
+          ]
+        },
+        "LW09-r3": {
+          "heading": "Lemma 6.4, removal of a layer",
+          "results": [
+            "6.19"
+          ]
+        },
+        "LW09-sa": {
+          "heading": "§6, (6.1)–(6.3), pp. 3119–3120",
+          "results": [
+            "4.23",
+            "5.20",
+            "5.21",
+            "5.22",
+            "5.23",
+            "5.24",
+            "5.25",
+            "5.27"
+          ]
+        }
+      },
+      "bibtex": "@article{LiuWatbled2009,\n  author = {Quansheng Liu and Fr{\\'e}d{\\'e}rique Watbled},\n  title = {{Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment}},\n  journal = {Stochastic Process. Appl.},\n  volume = {119},\n  number = {10},\n  pages = {3101--3132},\n  doi = {10.1016/j.spa.2009.05.001},\n  year = {2009}\n}",
+      "bibtex_key": "LiuWatbled2009"
     },
     "19": {
       "authors": "Sergey Foss, Dmitry Korshunov, Stan Zachary",
@@ -267,7 +2207,22 @@
       "status": "published",
       "citation": "Springer, 2nd edition (2013)",
       "publication_url": "https://doi.org/10.1007/978-1-4614-7101-1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "FKZ13",
+      "reference": "Sergey Foss, Dmitry Korshunov, and Stan Zachary, An Introduction to Heavy-Tailed and Subexponential Distributions, Springer, 2nd edition (2013).",
+      "page": "bibliography.html#FKZ13",
+      "passages": {
+        "FKZ13-r1": {
+          "heading": "Theorems 3.29(i) and 3.37",
+          "results": [
+            "4.20",
+            "4.21",
+            "4.22"
+          ]
+        }
+      },
+      "bibtex": "@book{FKZ13,\n  author = {Sergey Foss and Dmitry Korshunov and Stan Zachary},\n  title = {{An Introduction to Heavy-Tailed and Subexponential Distributions}},\n  publisher = {Springer},\n  edition = {2},\n  doi = {10.1007/978-1-4614-7101-1},\n  year = {2013}\n}",
+      "bibtex_key": "FKZ13"
     },
     "20": {
       "authors": "Matthias Birkner, Rongfeng Sun",
@@ -278,7 +2233,87 @@
       "url": "https://arxiv.org/pdf/0807.2752v2",
       "version": "arXiv 0807.2752v2",
       "published_text": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "BS10",
+      "reference": "Matthias Birkner and Rongfeng Sun, Annealed vs quenched critical points for a random walk pinning model, Ann. Inst. Henri Poincaré Probab. Stat. 46 (2010), no. 2, 414–441.",
+      "page": "bibliography.html#BS10",
+      "passages": {
+        "BS10-r3": {
+          "heading": "Proposition A.1, equations (A.1)–(A.3)",
+          "results": [
+            "9.3",
+            "9.13",
+            "9.19",
+            "9.23",
+            "9.24"
+          ]
+        },
+        "BS10-r1": {
+          "heading": "Theorem 1.3",
+          "results": [
+            "10.3",
+            "10.13",
+            "10.14"
+          ]
+        },
+        "BS10-r2": {
+          "heading": "Equations (4.8)–(4.9)",
+          "results": [
+            "7.10",
+            "7.11"
+          ]
+        },
+        "BS10-sa": {
+          "heading": "(4.14), p. 430",
+          "results": [
+            "5.4",
+            "5.5",
+            "5.6",
+            "5.7",
+            "5.8",
+            "5.9",
+            "5.10"
+          ]
+        },
+        "BS10-sc": {
+          "heading": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+          "results": [
+            "9.1",
+            "9.2",
+            "9.4",
+            "9.5",
+            "9.6",
+            "9.7",
+            "9.8",
+            "9.9",
+            "9.10",
+            "9.11",
+            "9.12",
+            "9.25",
+            "9.26",
+            "9.27",
+            "9.28",
+            "9.29",
+            "9.30",
+            "9.31"
+          ]
+        },
+        "BS10-sd": {
+          "heading": "Discussion before (4.16) and (4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+          "results": [
+            "9.14",
+            "9.15",
+            "9.16",
+            "9.17",
+            "9.18",
+            "9.20",
+            "9.21",
+            "9.22"
+          ]
+        }
+      },
+      "bibtex": "@article{BirknerSun2010,\n  author = {Matthias Birkner and Rongfeng Sun},\n  title = {{Annealed vs quenched critical points for a random walk pinning model}},\n  journal = {Ann. Inst. Henri Poincar{\\'e} Probab. Stat.},\n  volume = {46},\n  number = {2},\n  pages = {414--441},\n  doi = {10.1214/09-aihp319},\n  year = {2010}\n}",
+      "bibtex_key": "BirknerSun2010"
     },
     "21": {
       "authors": "Francis Comets",
@@ -288,7 +2323,41 @@
       "publication_url": "https://www.math-mprf.org/journal/articles/id1139/",
       "url": "https://arxiv.org/pdf/math/0603390v1",
       "version": "arXiv math/0603390v1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Com07",
+      "reference": "Francis Comets, Weak disorder for low dimensional polymers: The model of stable laws, Markov Process. Related Fields 13 (2007), no. 4, 681–696.",
+      "page": "bibliography.html#Com07",
+      "passages": {
+        "Com07-r1": {
+          "heading": "Proposition 5.1",
+          "results": [
+            "10.2",
+            "10.10"
+          ]
+        },
+        "Com07-r2": {
+          "heading": "Theorem 6.2",
+          "results": [
+            "6.4",
+            "6.5",
+            "6.6"
+          ]
+        },
+        "Com07-r3": {
+          "heading": "Corollary 6.3",
+          "results": [
+            "14.3"
+          ]
+        },
+        "Com07-sa": {
+          "heading": "pp. 7 and 16 · (2.8)–(2.9) and the definition before (6.26)",
+          "results": [
+            "6.1"
+          ]
+        }
+      },
+      "bibtex": "@article{Com07,\n  author = {Francis Comets},\n  title = {{Weak disorder for low dimensional polymers: The model of stable laws}},\n  journal = {Markov Process. Related Fields},\n  volume = {13},\n  number = {4},\n  pages = {681--696},\n  url = {https://www.math-mprf.org/journal/articles/id1139/},\n  year = {2007}\n}",
+      "bibtex_key": "Com07"
     },
     "22": {
       "authors": "S. P. Lalley",
@@ -298,7 +2367,62 @@
       "version": "University of Chicago course notes, copy cited in the guide",
       "checked_on": "2026-12-26",
       "citation": "",
-      "publication_url": ""
+      "publication_url": "",
+      "key": "Lal",
+      "reference": "S. P. Lalley, Renewal Theory, University of Chicago course notes.",
+      "page": "bibliography.html#Lal",
+      "passages": {
+        "Lal-r1": {
+          "heading": "Section 4.1, equation (13)",
+          "results": [
+            "9.3",
+            "9.19",
+            "7.10",
+            "7.11"
+          ]
+        },
+        "Lal-sa": {
+          "heading": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+          "results": [
+            "9.1",
+            "9.2",
+            "9.4",
+            "9.5",
+            "9.6",
+            "9.7",
+            "9.8",
+            "9.9",
+            "9.10",
+            "9.11",
+            "9.12",
+            "9.25",
+            "9.26",
+            "9.27",
+            "9.28",
+            "9.29",
+            "9.30",
+            "9.31"
+          ]
+        },
+        "Lal-sb": {
+          "heading": "§1, (2), p. 1, and §4.1, (13), p. 6",
+          "results": [
+            "9.13",
+            "9.14",
+            "9.15",
+            "9.16",
+            "9.17",
+            "9.18",
+            "9.20",
+            "9.21",
+            "9.22",
+            "9.23",
+            "9.24"
+          ]
+        }
+      },
+      "bibtex": "@misc{Lal,\n  author = {S. P. Lalley},\n  title = {{Renewal Theory}},\n  howpublished = {University of Chicago course notes},\n  url = {https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf}\n}",
+      "bibtex_key": "Lal"
     },
     "23": {
       "authors": "Erik Bates",
@@ -309,7 +2433,24 @@
       "url": "https://arxiv.org/pdf/1910.12012v4",
       "version": "arXiv 1910.12012v4",
       "checked_on": "2026-12-26",
-      "published_text": "https://projecteuclid.org/journals/electronic-journal-of-probability/volume-26/issue-none/Full-path-localization-of-directed-polymers/10.1214/21-EJP641.pdf"
+      "published_text": "https://projecteuclid.org/journals/electronic-journal-of-probability/volume-26/issue-none/Full-path-localization-of-directed-polymers/10.1214/21-EJP641.pdf",
+      "key": "Bat21",
+      "reference": "Erik Bates, Full-path localization of directed polymers, Electron. J. Probab. 26 (2021), paper 74, 1–24.",
+      "page": "bibliography.html#Bat21",
+      "passages": {
+        "Bat21-r1": {
+          "heading": "Theorem 3.1 and the proof of Theorem 2.1",
+          "results": [
+            "7.36",
+            "7.37",
+            "7.38",
+            "7.39",
+            "7.40"
+          ]
+        }
+      },
+      "bibtex": "@article{Bat21,\n  author = {Erik Bates},\n  title = {{Full-path localization of directed polymers}},\n  journal = {Electron. J. Probab.},\n  volume = {26},\n  pages = {1--24},\n  note = {paper 74},\n  doi = {10.1214/21-ejp641},\n  year = {2021}\n}",
+      "bibtex_key": "Bat21"
     },
     "24": {
       "authors": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras",
@@ -319,7 +2460,48 @@
       "version": "arXiv 2610.31614v1",
       "checked_on": "2026-12-27",
       "citation": "",
-      "publication_url": ""
+      "publication_url": "",
+      "key": "BCC+26",
+      "reference": "Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, and Nikos Zygouras, The Critical 2D KPZ Process, Preprint, arXiv 2610.31614v1 (2026).",
+      "page": "bibliography.html#BCC+26",
+      "passages": {
+        "BCC+26-r1": {
+          "heading": "Equation (3.1)",
+          "results": [
+            "8.1"
+          ]
+        },
+        "BCC+26-r2": {
+          "heading": "Lemma 3.2 and Remark 3.7",
+          "results": [
+            "15.12",
+            "15.7"
+          ]
+        },
+        "BCC+26-r3": {
+          "heading": "Definition 3.5 and Lemma 3.6",
+          "results": [
+            "15.8",
+            "15.9",
+            "15.10",
+            "15.11"
+          ]
+        },
+        "BCC+26-sb": {
+          "heading": "(1.3), p. 3, (2.5), p. 10, and the display before (4.2) and (4.2), p. 19",
+          "results": [
+            "13.14"
+          ]
+        },
+        "BCC+26-se": {
+          "heading": "(2.4)–(2.5), Lemma 3.2 and §§3.3–3.4",
+          "results": [
+            "15.13"
+          ]
+        }
+      },
+      "bibtex": "@misc{BCC+26,\n  author = {Quentin Berger and Francesco Caravenna and Jeremy Clark and Alexander Dunlap and Yu Gu and Ziyang Liu and Shuta Nakajima and Rongfeng Sun and Li-Cheng Tsai and Zuodi Xie and Nikos Zygouras},\n  title = {{The Critical 2D KPZ Process}},\n  eprint = {2610.31614v1},\n  archivePrefix = {arXiv},\n  note = {Preprint},\n  url = {https://arxiv.org/pdf/2610.31614v1},\n  year = {2026}\n}",
+      "bibtex_key": "BCC+26"
     },
     "25": {
       "authors": "Wei-Kuo Chen",
@@ -329,7 +2511,26 @@
       "publication_url": "https://doi.org/10.1214/24-aihp1527",
       "url": "https://arxiv.org/pdf/2311.08351v2",
       "version": "arXiv 2311.08351v2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Che26",
+      "reference": "Wei-Kuo Chen, A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026), no. 1, 195–206.",
+      "page": "bibliography.html#Che26",
+      "passages": {
+        "Che26-r1": {
+          "heading": "Theorem 1",
+          "results": [
+            "8.1"
+          ]
+        },
+        "Che26-r2": {
+          "heading": "Theorem 2, part 1, equation (1)",
+          "results": [
+            "15.12"
+          ]
+        }
+      },
+      "bibtex": "@article{Che26,\n  author = {Wei-Kuo Chen},\n  title = {{A Gaussian convexity for logarithmic moment generating functions with applications in spin glasses}},\n  journal = {Ann. Inst. Henri Poincar{\\'e} Probab. Stat.},\n  volume = {62},\n  number = {1},\n  pages = {195--206},\n  doi = {10.1214/24-aihp1527},\n  year = {2026}\n}",
+      "bibtex_key": "Che26"
     },
     "26": {
       "authors": "Roberto Viveros",
@@ -339,7 +2540,33 @@
       "publication_url": "https://doi.org/10.1214/22-aap1821",
       "url": "https://arxiv.org/pdf/2003.14280v1",
       "version": "arXiv 2003.14280v1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Viv23",
+      "reference": "Roberto Viveros, Directed polymer for very heavy tailed random walks, Ann. Appl. Probab. 33 (2023), no. 1, 490–506.",
+      "page": "bibliography.html#Viv23",
+      "passages": {
+        "Viv23-r1": {
+          "heading": "Theorem 1.2 and Proposition 3.2",
+          "results": [
+            "10.2",
+            "10.10"
+          ]
+        },
+        "Viv23-r2": {
+          "heading": "Lemma 3.1",
+          "results": [
+            "10.11"
+          ]
+        },
+        "Viv23-sb": {
+          "heading": "(15), p. 493, and Lemma A.1, (99)–(104), pp. 504–505",
+          "results": [
+            "10.9"
+          ]
+        }
+      },
+      "bibtex": "@article{Viv23,\n  author = {Roberto Viveros},\n  title = {{Directed polymer for very heavy tailed random walks}},\n  journal = {Ann. Appl. Probab.},\n  volume = {33},\n  number = {1},\n  pages = {490--506},\n  doi = {10.1214/22-aap1821},\n  year = {2023}\n}",
+      "bibtex_key": "Viv23"
     },
     "27": {
       "authors": "Hubert Lacoin",
@@ -350,7 +2577,26 @@
       "url": "https://arxiv.org/pdf/1201.4552v3",
       "version": "arXiv 1201.4552v3",
       "checked_on": "2026-12-26",
-      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf"
+      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1761/1761-10188-1-PB.pdf",
+      "key": "Lac12",
+      "reference": "Hubert Lacoin, Existence of an intermediate phase for oriented percolation, Electron. J. Probab. 17 (2012), paper 41, 1–17.",
+      "page": "bibliography.html#Lac12",
+      "passages": {
+        "Lac12-r1": {
+          "heading": "Propositions 2.3 and 4.2(i)",
+          "results": [
+            "10.11"
+          ]
+        },
+        "Lac12-sa": {
+          "heading": "§4.1, (4.1)–(4.3) and Proposition 4.1, p. 11",
+          "results": [
+            "10.2"
+          ]
+        }
+      },
+      "bibtex": "@article{Lac12,\n  author = {Hubert Lacoin},\n  title = {{Existence of an intermediate phase for oriented percolation}},\n  journal = {Electron. J. Probab.},\n  volume = {17},\n  pages = {1--17},\n  note = {paper 41},\n  doi = {10.1214/ejp.v17-1761},\n  year = {2012}\n}",
+      "bibtex_key": "Lac12"
     },
     "28": {
       "authors": "Quentin Berger, Fabio Toninelli",
@@ -361,7 +2607,22 @@
       "url": "https://arxiv.org/pdf/0911.1661v2",
       "version": "arXiv 0911.1661v2",
       "checked_on": "2026-12-26",
-      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf"
+      "published_text": "https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf",
+      "key": "BT10",
+      "reference": "Quentin Berger and Fabio Toninelli, On the Critical Point of the Random Walk Pinning Model in Dimension d=3, Electron. J. Probab. 15 (2010), paper 21, 654–683.",
+      "page": "bibliography.html#BT10",
+      "passages": {
+        "BT10-r1": {
+          "heading": "Theorem 2.8 and Remark 2.11",
+          "results": [
+            "10.3",
+            "10.13",
+            "10.14"
+          ]
+        }
+      },
+      "bibtex": "@article{BT10,\n  author = {Quentin Berger and Fabio Toninelli},\n  title = {{On the Critical Point of the Random Walk Pinning Model in Dimension d=3}},\n  journal = {Electron. J. Probab.},\n  volume = {15},\n  pages = {654--683},\n  note = {paper 21},\n  doi = {10.1214/ejp.v15-761},\n  year = {2010}\n}",
+      "bibtex_key": "BT10"
     },
     "29": {
       "authors": "Stefan Junk, Hubert Lacoin",
@@ -371,7 +2632,30 @@
       "publication_url": "https://doi.org/10.24033/asens.002649",
       "url": "https://arxiv.org/pdf/2402.02562v3",
       "version": "arXiv 2402.02562v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "JL26b",
+      "reference": "Stefan Junk and Hubert Lacoin, Strong disorder and very strong disorder are equivalent for directed polymers, Ann. Sci. Éc. Norm. Supér. (4) 59 (2026), no. 4, 827–865.",
+      "page": "bibliography.html#JL26b",
+      "passages": {
+        "JL26b-r1": {
+          "heading": "Theorem B",
+          "results": [
+            "10.3",
+            "10.13",
+            "10.14"
+          ]
+        },
+        "JL26b-r2": {
+          "heading": "Lemma 4.3 and its proof, equation (23)",
+          "results": [
+            "12.8",
+            "12.9",
+            "12.10"
+          ]
+        }
+      },
+      "bibtex": "@article{JL26b,\n  author = {Stefan Junk and Hubert Lacoin},\n  title = {{Strong disorder and very strong disorder are equivalent for directed polymers}},\n  journal = {Ann. Sci. {\\'E}c. Norm. Sup{\\'e}r. (4)},\n  volume = {59},\n  number = {4},\n  pages = {827--865},\n  doi = {10.24033/asens.002649},\n  year = {2026}\n}",
+      "bibtex_key": "JL26b"
     },
     "30": {
       "authors": "Hubert Lacoin",
@@ -382,7 +2666,45 @@
       "url": "https://arxiv.org/pdf/2505.13382v2",
       "version": "arXiv 2505.13382v2",
       "checked_on": "2026-12-26",
-      "published_text": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf"
+      "published_text": "https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf",
+      "key": "Lac26",
+      "reference": "Hubert Lacoin, The localization transition for the directed polymer in a random environment is smooth, Publ. Math. Inst. Hautes Études Sci. (2026), online first, 1–27.",
+      "page": "bibliography.html#Lac26",
+      "passages": {
+        "Lac26-r1": {
+          "heading": "Section 5.2, equations (5.7)–(5.8)",
+          "results": [
+            "11.4",
+            "11.1"
+          ]
+        },
+        "Lac26-r2": {
+          "heading": "Lemmas 5.1–5.2",
+          "results": [
+            "11.12",
+            "11.2",
+            "11.3"
+          ]
+        },
+        "Lac26-sb": {
+          "heading": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+          "results": [
+            "11.5",
+            "11.6",
+            "11.7",
+            "11.8",
+            "11.9",
+            "11.10",
+            "11.11",
+            "11.14",
+            "11.15",
+            "11.16",
+            "11.18"
+          ]
+        }
+      },
+      "bibtex": "@article{Lac26,\n  author = {Hubert Lacoin},\n  title = {{The localization transition for the directed polymer in a random environment is smooth}},\n  journal = {Publ. Math. Inst. Hautes {\\'E}tudes Sci.},\n  pages = {1--27},\n  note = {Online first},\n  doi = {10.5802/pmihes.28},\n  year = {2026}\n}",
+      "bibtex_key": "Lac26"
     },
     "31": {
       "authors": "Stefan Junk",
@@ -392,7 +2714,26 @@
       "publication_url": "https://doi.org/10.1007/s10955-020-02566-4",
       "url": "https://arxiv.org/pdf/1811.03684v1",
       "version": "arXiv 1811.03684v1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Jun20",
+      "reference": "Stefan Junk, Comparison of partition functions in a space–time random environment, J. Stat. Phys. 181 (2020), no. 1, 95–115.",
+      "page": "bibliography.html#Jun20",
+      "passages": {
+        "Jun20-r1": {
+          "heading": "Theorem 1 and Corollaries 1–2",
+          "results": [
+            "11.13"
+          ]
+        },
+        "Jun20-sa": {
+          "heading": "Definitions 3–4, p. 98, Theorem 1 and Corollary 1, p. 99, §4.1 and Corollary 2, (4.3), pp. 100–101",
+          "results": [
+            "11.12"
+          ]
+        }
+      },
+      "bibtex": "@article{Jun20,\n  author = {Stefan Junk},\n  title = {{Comparison of partition functions in a space--time random environment}},\n  journal = {J. Stat. Phys.},\n  volume = {181},\n  number = {1},\n  pages = {95--115},\n  doi = {10.1007/s10955-020-02566-4},\n  year = {2020}\n}",
+      "bibtex_key": "Jun20"
     },
     "32": {
       "authors": "Stefan Junk",
@@ -402,7 +2743,70 @@
       "publication_url": "https://doi.org/10.1007/s00220-021-04259-9",
       "url": "https://arxiv.org/pdf/2105.03107v1",
       "version": "arXiv 2105.03107v1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Jun22",
+      "reference": "Stefan Junk, New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments, Comm. Math. Phys. 389 (2022), no. 2, 1087–1097.",
+      "page": "bibliography.html#Jun22",
+      "passages": {
+        "Jun22-r1": {
+          "heading": "Theorem 1.1(i)",
+          "results": [
+            "11.16"
+          ]
+        },
+        "Jun22-r2": {
+          "heading": "Theorem 1.1(ii)",
+          "results": [
+            "12.1"
+          ]
+        },
+        "Jun22-r3": {
+          "heading": "Theorem 1.1(iii)",
+          "results": [
+            "12.2"
+          ]
+        },
+        "Jun22-r4": {
+          "heading": "Theorem 2.1, condition (8) and the stopping argument",
+          "results": [
+            "11.14",
+            "12.4",
+            "12.5",
+            "12.6",
+            "12.7"
+          ]
+        },
+        "Jun22-sa": {
+          "heading": "§1.3, p. 1089, and Theorem 2.1, (8), p. 1091",
+          "results": [
+            "11.3",
+            "11.15"
+          ]
+        },
+        "Jun22-se": {
+          "heading": "Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095",
+          "results": [
+            "12.3",
+            "12.12",
+            "12.13",
+            "12.14",
+            "12.15",
+            "13.23",
+            "13.24",
+            "13.27",
+            "13.28"
+          ]
+        },
+        "Jun22-sg": {
+          "heading": "(19), p. 1094, and proof of Theorem 2.1(iv), p. 1095",
+          "results": [
+            "13.25",
+            "13.26"
+          ]
+        }
+      },
+      "bibtex": "@article{Junk2022,\n  author = {Stefan Junk},\n  title = {{New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments}},\n  journal = {Comm. Math. Phys.},\n  volume = {389},\n  number = {2},\n  pages = {1087--1097},\n  doi = {10.1007/s00220-021-04259-9},\n  year = {2022}\n}",
+      "bibtex_key": "Junk2022"
     },
     "33": {
       "authors": "Stefan Junk, Hubert Lacoin",
@@ -412,7 +2816,45 @@
       "publication_url": "https://doi.org/10.1007/s00220-025-05246-0",
       "url": "https://arxiv.org/pdf/2405.04335v3",
       "version": "arXiv 2405.04335v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "JL25",
+      "reference": "Stefan Junk and Hubert Lacoin, The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase, Comm. Math. Phys. 406 (2025), no. 3, article 48.",
+      "page": "bibliography.html#JL25",
+      "passages": {
+        "JL25-r1": {
+          "heading": "Equation (2.6) and the following paragraph",
+          "results": [
+            "11.17",
+            "11.19"
+          ]
+        },
+        "JL25-r2": {
+          "heading": "Proposition 2.19 and Corollary 2.20(i)",
+          "results": [
+            "12.1"
+          ]
+        },
+        "JL25-r3": {
+          "heading": "Equations (3.12) and (3.24)",
+          "results": [
+            "12.8",
+            "12.9",
+            "12.10",
+            "12.11"
+          ]
+        },
+        "JL25-sc": {
+          "heading": "§2.3, definition before (2.11), p. 5",
+          "results": [
+            "12.4",
+            "12.5",
+            "12.6",
+            "12.7"
+          ]
+        }
+      },
+      "bibtex": "@article{JunkLacoin2025,\n  author = {Stefan Junk and Hubert Lacoin},\n  title = {{The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase}},\n  journal = {Comm. Math. Phys.},\n  volume = {406},\n  number = {3},\n  note = {article 48},\n  doi = {10.1007/s00220-025-05246-0},\n  year = {2025}\n}",
+      "bibtex_key": "JunkLacoin2025"
     },
     "34": {
       "authors": "Ryoki Fukushima, Stefan Junk",
@@ -422,7 +2864,32 @@
       "publication_url": "https://doi.org/10.1214/23-ecp545",
       "url": "https://arxiv.org/pdf/2303.01918v1",
       "version": "arXiv 2303.01918v1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "FJ23",
+      "reference": "Ryoki Fukushima and Stefan Junk, Moment characterization of the weak disorder phase for directed polymers in a class of unbounded environments, Electron. Commun. Probab. 28 (2023), paper 41, 1–9.",
+      "page": "bibliography.html#FJ23",
+      "passages": {
+        "FJ23-r1": {
+          "heading": "Theorem 2.1 and Remark 2.3",
+          "results": [
+            "12.2",
+            "12.3"
+          ]
+        },
+        "FJ23-sa": {
+          "heading": "(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2, and Lemma 3.1(i), p. 3",
+          "results": [
+            "12.12",
+            "12.13",
+            "12.14",
+            "12.15",
+            "13.23",
+            "13.24"
+          ]
+        }
+      },
+      "bibtex": "@article{FJ23,\n  author = {Ryoki Fukushima and Stefan Junk},\n  title = {{Moment characterization of the weak disorder phase for directed polymers in a class of unbounded environments}},\n  journal = {Electron. Commun. Probab.},\n  volume = {28},\n  pages = {1--9},\n  note = {paper 41},\n  doi = {10.1214/23-ecp545},\n  year = {2023}\n}",
+      "bibtex_key": "FJ23"
     },
     "35": {
       "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
@@ -432,7 +2899,32 @@
       "publication_url": "https://doi.org/10.1214/17-aap1276",
       "url": "https://arxiv.org/pdf/1510.06287v3",
       "version": "arXiv 1510.06287v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CSZ17b",
+      "reference": "Francesco Caravenna, Rongfeng Sun, and Nikos Zygouras, Universality in marginally relevant disordered systems, Ann. Appl. Probab. 27 (2017), no. 5, 3050–3112.",
+      "page": "bibliography.html#CSZ17b",
+      "passages": {
+        "CSZ17b-r1": {
+          "heading": "Definition 2.1 and equations (4.1)–(4.2)",
+          "results": [
+            "18.2",
+            "18.18",
+            "18.19",
+            "18.20",
+            "18.21",
+            "18.22"
+          ]
+        },
+        "CSZ17b-r2": {
+          "heading": "Equation (2.7) and the expansion in Section 4",
+          "results": [
+            "18.3",
+            "13.13"
+          ]
+        }
+      },
+      "bibtex": "@article{CSZ17b,\n  author = {Francesco Caravenna and Rongfeng Sun and Nikos Zygouras},\n  title = {{Universality in marginally relevant disordered systems}},\n  journal = {Ann. Appl. Probab.},\n  volume = {27},\n  number = {5},\n  pages = {3050--3112},\n  doi = {10.1214/17-aap1276},\n  year = {2017}\n}",
+      "bibtex_key": "CSZ17b"
     },
     "36": {
       "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
@@ -442,7 +2934,20 @@
       "publication_url": "https://doi.org/10.1007/s00220-019-03527-z",
       "url": "https://arxiv.org/pdf/1808.03586v2",
       "version": "arXiv 1808.03586v2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CSZ19a",
+      "reference": "Francesco Caravenna, Rongfeng Sun, and Nikos Zygouras, On the Moments of the (2+1)-Dimensional Directed Polymer and Stochastic Heat Equation in the Critical Window, Comm. Math. Phys. 372 (2019), no. 2, 385–440.",
+      "page": "bibliography.html#CSZ19a",
+      "passages": {
+        "CSZ19a-r1": {
+          "heading": "Equations (2.1), (2.6), (2.8), (2.12) and (3.2)–(3.3)",
+          "results": [
+            "13.14"
+          ]
+        }
+      },
+      "bibtex": "@article{CSZ19a,\n  author = {Francesco Caravenna and Rongfeng Sun and Nikos Zygouras},\n  title = {{On the Moments of the (2+1)-Dimensional Directed Polymer and Stochastic Heat Equation in the Critical Window}},\n  journal = {Comm. Math. Phys.},\n  volume = {372},\n  number = {2},\n  pages = {385--440},\n  doi = {10.1007/s00220-019-03527-z},\n  year = {2019}\n}",
+      "bibtex_key": "CSZ19a"
     },
     "38": {
       "authors": "Francesco Caravenna, Francesca Cottini, Maurizia Rossi",
@@ -452,7 +2957,40 @@
       "publication_url": "https://doi.org/10.1214/25-aap2182",
       "url": "https://arxiv.org/pdf/2307.02453v3",
       "version": "arXiv 2307.02453v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CCR25",
+      "reference": "Francesco Caravenna, Francesca Cottini, and Maurizia Rossi, Quasi-critical fluctuations for 2D directed polymers, Ann. Appl. Probab. 35 (2025), no. 4, 2604–2643.",
+      "page": "bibliography.html#CCR25",
+      "passages": {
+        "CCR25-r1": {
+          "heading": "Equations (1.1)–(1.2), (1.7) and (3.1)–(3.2)",
+          "results": [
+            "15.1",
+            "15.4",
+            "15.5",
+            "15.6"
+          ]
+        },
+        "CCR25-r2": {
+          "heading": "Equations (3.1)–(3.4) and Remark 3.1",
+          "results": [
+            "18.2",
+            "18.22",
+            "13.13"
+          ]
+        },
+        "CCR25-sc": {
+          "heading": "(2.2), p. 2609, (3.1)–(3.4), p. 2612, and Remark 3.1, p. 2613",
+          "results": [
+            "18.18",
+            "18.19",
+            "18.20",
+            "18.21"
+          ]
+        }
+      },
+      "bibtex": "@article{CaravennaCottiniRossi2025,\n  author = {Francesco Caravenna and Francesca Cottini and Maurizia Rossi},\n  title = {{Quasi-critical fluctuations for 2D directed polymers}},\n  journal = {Ann. Appl. Probab.},\n  volume = {35},\n  number = {4},\n  pages = {2604--2643},\n  doi = {10.1214/25-aap2182},\n  year = {2025}\n}",
+      "bibtex_key": "CaravennaCottiniRossi2025"
     },
     "39": {
       "authors": "Ziyang Liu, Zuodi Xie",
@@ -463,7 +3001,46 @@
       "other_version": "https://arxiv.org/pdf/2609.12820v2",
       "checked_on": "2026-12-27",
       "citation": "",
-      "publication_url": ""
+      "publication_url": "",
+      "key": "LX26",
+      "reference": "Ziyang Liu and Zuodi Xie, Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC, Preprint, arXiv 2609.12820v1 (2026).",
+      "page": "bibliography.html#LX26",
+      "passages": {
+        "LX26-r1": {
+          "heading": "Corollary 2.2",
+          "results": [
+            "15.8"
+          ]
+        },
+        "LX26-r2": {
+          "heading": "Definition 2.4 and Lemma 2.5",
+          "results": [
+            "15.7",
+            "15.9",
+            "15.11"
+          ]
+        },
+        "LX26-r3": {
+          "heading": "Lemma 2.6",
+          "results": [
+            "15.10"
+          ]
+        },
+        "LX26-r4": {
+          "heading": "Theorem 2.10",
+          "results": [
+            "15.12"
+          ]
+        },
+        "LX26-r5": {
+          "heading": "Lemma 3.1",
+          "results": [
+            "15.13"
+          ]
+        }
+      },
+      "bibtex": "@misc{LX26,\n  author = {Ziyang Liu and Zuodi Xie},\n  title = {{Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC}},\n  eprint = {2609.12820v1},\n  archivePrefix = {arXiv},\n  note = {Preprint},\n  url = {https://arxiv.org/pdf/2609.12820v1},\n  year = {2026}\n}",
+      "bibtex_key": "LX26"
     },
     "40": {
       "authors": "Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo",
@@ -473,7 +3050,26 @@
       "version": "arXiv 2510.06676v1",
       "checked_on": "2026-12-27",
       "citation": "",
-      "publication_url": ""
+      "publication_url": "",
+      "key": "FMP25",
+      "reference": "Maite Fernández-Unzueta, James Melbourne, and Gerardo Palafox-Castillo, On Convex Functions of Gaussian Variables, Preprint, arXiv 2510.06676v1 (2025).",
+      "page": "bibliography.html#FMP25",
+      "passages": {
+        "FMP25-r1": {
+          "heading": "Lemma 3.1",
+          "results": [
+            "15.8"
+          ]
+        },
+        "FMP25-r2": {
+          "heading": "Theorem 4.3",
+          "results": [
+            "15.9"
+          ]
+        }
+      },
+      "bibtex": "@misc{FMP25,\n  author = {Maite Fern{\\'a}ndez-Unzueta and James Melbourne and Gerardo Palafox-Castillo},\n  title = {{On Convex Functions of Gaussian Variables}},\n  eprint = {2510.06676v1},\n  archivePrefix = {arXiv},\n  note = {Preprint},\n  url = {https://arxiv.org/pdf/2510.06676v1},\n  year = {2025}\n}",
+      "bibtex_key": "FMP25"
     },
     "41": {
       "authors": "Erik Bates, Sourav Chatterjee",
@@ -484,7 +3080,27 @@
       "url": "https://arxiv.org/pdf/1906.05502v4",
       "version": "arXiv 1906.05502v4",
       "checked_on": "2026-12-26",
-      "published_text": "https://par.nsf.gov/servlets/purl/10223283"
+      "published_text": "https://par.nsf.gov/servlets/purl/10223283",
+      "key": "BC20",
+      "reference": "Erik Bates and Sourav Chatterjee, Localization in Gaussian disordered systems at low temperature, Ann. Probab. 48 (2020), no. 6, 2755–2806.",
+      "page": "bibliography.html#BC20",
+      "passages": {
+        "BC20-r1": {
+          "heading": "Corollary 3.10, equation (3.13)",
+          "results": [
+            "15.15"
+          ]
+        },
+        "BC20-sa": {
+          "heading": "Corollary 3.10, (3.13), p. 2772, proof pp. 2772–2773",
+          "results": [
+            "15.2",
+            "15.14"
+          ]
+        }
+      },
+      "bibtex": "@article{BC20,\n  author = {Erik Bates and Sourav Chatterjee},\n  title = {{Localization in Gaussian disordered systems at low temperature}},\n  journal = {Ann. Probab.},\n  volume = {48},\n  number = {6},\n  pages = {2755--2806},\n  doi = {10.1214/20-aop1436},\n  year = {2020}\n}",
+      "bibtex_key": "BC20"
     },
     "42": {
       "authors": "Frédérique Watbled",
@@ -494,7 +3110,31 @@
       "publication_url": "https://alea.impa.br/articles/v9/09-06.pdf",
       "url": "https://arxiv.org/pdf/1010.4914v3",
       "version": "arXiv 1010.4914v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Wat12",
+      "reference": "Frédérique Watbled, Concentration inequalities for disordered models, ALEA Lat. Am. J. Probab. Math. Stat. 9 (2012), 129–140.",
+      "page": "bibliography.html#Wat12",
+      "passages": {
+        "Wat12-r1": {
+          "heading": "Theorem 1.2, equations (1.15)–(1.16)",
+          "results": [
+            "4.24",
+            "4.25",
+            "15.3",
+            "15.19"
+          ]
+        },
+        "Wat12-sa": {
+          "heading": "Theorem 1.2, p. 132, Theorem 2.1, p. 134 and Lemma 4.1, p. 136",
+          "results": [
+            "4.23",
+            "4.26",
+            "15.20"
+          ]
+        }
+      },
+      "bibtex": "@article{Wat12,\n  author = {Fr{\\'e}d{\\'e}rique Watbled},\n  title = {{Concentration inequalities for disordered models}},\n  journal = {ALEA Lat. Am. J. Probab. Math. Stat.},\n  volume = {9},\n  pages = {129--140},\n  url = {https://alea.impa.br/articles/v9/09-06.pdf},\n  year = {2012}\n}",
+      "bibtex_key": "Wat12"
     },
     "45": {
       "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
@@ -505,7 +3145,62 @@
       "url": "https://arxiv.org/pdf/1312.3357v3",
       "version": "arXiv 1312.3357v3",
       "published_text": "https://ems.press/content/serial-article-files/32169",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CSZ17a",
+      "reference": "Francesco Caravenna, Rongfeng Sun, and Nikos Zygouras, Polynomial chaos and scaling limits of disordered systems, J. Eur. Math. Soc. (JEMS) 19 (2017), no. 1, 1–65.",
+      "page": "bibliography.html#CSZ17a",
+      "passages": {
+        "CSZ17a-r1": {
+          "heading": "Remark 2.2 and the multilinear expansion",
+          "results": [
+            "18.1",
+            "18.5",
+            "18.6",
+            "18.7"
+          ]
+        },
+        "CSZ17a-r2": {
+          "heading": "Proof of Theorem 3.8, equations (7.4)–(7.5)",
+          "results": [
+            "18.2",
+            "18.3"
+          ]
+        },
+        "CSZ17a-sa": {
+          "heading": "(3.1), p. 19, and (6.7), p. 44",
+          "results": [
+            "15.5"
+          ]
+        },
+        "CSZ17a-sb": {
+          "heading": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+          "results": [
+            "18.4",
+            "18.8",
+            "18.9",
+            "18.10",
+            "18.11",
+            "18.12",
+            "18.13",
+            "18.14",
+            "18.15",
+            "18.16",
+            "18.17"
+          ]
+        },
+        "CSZ17a-sc": {
+          "heading": "§7, proof of Theorem 3.8, Step 2, (7.4)–(7.5), pp. 46–47",
+          "results": [
+            "18.18",
+            "18.19",
+            "18.20",
+            "18.21",
+            "18.22"
+          ]
+        }
+      },
+      "bibtex": "@article{CSZ17a,\n  author = {Francesco Caravenna and Rongfeng Sun and Nikos Zygouras},\n  title = {{Polynomial chaos and scaling limits of disordered systems}},\n  journal = {J. Eur. Math. Soc. (JEMS)},\n  volume = {19},\n  number = {1},\n  pages = {1--65},\n  doi = {10.4171/jems/660},\n  year = {2017}\n}",
+      "bibtex_key": "CSZ17a"
     },
     "46": {
       "authors": "Francesco Caravenna, Francesca Cottini",
@@ -515,7 +3210,35 @@
       "publication_url": "https://doi.org/10.1214/22-ejp798",
       "url": "https://arxiv.org/pdf/2112.08242v2",
       "version": "arXiv 2112.08242v2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CC22",
+      "reference": "Francesco Caravenna and Francesca Cottini, Gaussian limits for subcritical chaos, Electron. J. Probab. 27 (2022), paper 81, 1–35.",
+      "page": "bibliography.html#CC22",
+      "passages": {
+        "CC22-r1": {
+          "heading": "Section 2.1, equations (2.1)–(2.5)",
+          "results": [
+            "18.1",
+            "18.4",
+            "18.5",
+            "18.6",
+            "18.7",
+            "18.8",
+            "18.9"
+          ]
+        },
+        "CC22-r2": {
+          "heading": "Section 2.1, equations (2.3)–(2.6)",
+          "results": [
+            "18.10",
+            "18.11",
+            "18.12",
+            "18.13"
+          ]
+        }
+      },
+      "bibtex": "@article{CC22,\n  author = {Francesco Caravenna and Francesca Cottini},\n  title = {{Gaussian limits for subcritical chaos}},\n  journal = {Electron. J. Probab.},\n  volume = {27},\n  pages = {1--35},\n  note = {paper 81},\n  doi = {10.1214/22-ejp798},\n  year = {2022}\n}",
+      "bibtex_key": "CC22"
     },
     "47": {
       "authors": "Francesco Caravenna, Anna Donadini",
@@ -525,7 +3248,20 @@
       "version": "arXiv 2507.10379v2",
       "checked_on": "2026-12-27",
       "citation": "",
-      "publication_url": ""
+      "publication_url": "",
+      "key": "CD25",
+      "reference": "Francesco Caravenna and Anna Donadini, Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow, Preprint, arXiv 2507.10379v2 (2025).",
+      "page": "bibliography.html#CD25",
+      "passages": {
+        "CD25-r1": {
+          "heading": "Lemma 4.4, equations (4.13)–(4.14)",
+          "results": [
+            "18.14"
+          ]
+        }
+      },
+      "bibtex": "@misc{CD25,\n  author = {Francesco Caravenna and Anna Donadini},\n  title = {{Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow}},\n  eprint = {2507.10379v2},\n  archivePrefix = {arXiv},\n  note = {Preprint},\n  url = {https://arxiv.org/pdf/2507.10379v2},\n  year = {2025}\n}",
+      "bibtex_key": "CD25"
     },
     "54": {
       "authors": "Nobuo Yoshida",
@@ -536,7 +3272,22 @@
       "url": "https://arxiv.org/pdf/0810.4218v3",
       "version": "arXiv 0810.4218v3",
       "corrected": "https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Yos10",
+      "reference": "Nobuo Yoshida, Localization for Linear Stochastic Evolutions, J. Stat. Phys. 138 (2010), 598–618.",
+      "page": "bibliography.html#Yos10",
+      "passages": {
+        "Yos10-r1": {
+          "heading": "Proposition 2.1.2(a)–(b)",
+          "results": [
+            "6.4",
+            "6.5",
+            "6.6"
+          ]
+        }
+      },
+      "bibtex": "@article{Yos10,\n  author = {Nobuo Yoshida},\n  title = {{Localization for Linear Stochastic Evolutions}},\n  journal = {J. Stat. Phys.},\n  volume = {138},\n  pages = {598--618},\n  doi = {10.1007/s10955-009-9876-0},\n  year = {2010}\n}",
+      "bibtex_key": "Yos10"
     },
     "55": {
       "authors": "Christopher Janjigian, Firas Rassoul-Agha",
@@ -547,7 +3298,43 @@
       "url": "https://arxiv.org/pdf/1810.03580v3",
       "version": "arXiv 1810.03580v3",
       "checked_on": "2026-12-26",
-      "published_text": "https://www.math.utah.edu/~firas/Papers/DLR.pdf"
+      "published_text": "https://www.math.utah.edu/~firas/Papers/DLR.pdf",
+      "key": "JR20a",
+      "reference": "Christopher Janjigian and Firas Rassoul-Agha, Busemann functions and Gibbs measures in directed polymer models on ℤ², Ann. Probab. 48 (2020), no. 2, 778–816.",
+      "page": "bibliography.html#JR20a",
+      "passages": {
+        "JR20a-r1": {
+          "heading": "Lemma 3.11 and Section 2.2",
+          "results": [
+            "6.3",
+            "6.13",
+            "6.18"
+          ]
+        },
+        "JR20a-sa": {
+          "heading": "§2.2, p. 782, and Lemma 3.11, p. 788",
+          "results": [
+            "1.2",
+            "1.18",
+            "1.19",
+            "1.20",
+            "1.21",
+            "1.32",
+            "1.34",
+            "1.37",
+            "1.39",
+            "6.7",
+            "6.8",
+            "6.12",
+            "6.14",
+            "6.15",
+            "6.16",
+            "6.17"
+          ]
+        }
+      },
+      "bibtex": "@article{JR20a,\n  author = {Christopher Janjigian and Firas Rassoul-Agha},\n  title = {{Busemann functions and Gibbs measures in directed polymer models on $\\mathbb{Z}^2$}},\n  journal = {Ann. Probab.},\n  volume = {48},\n  number = {2},\n  pages = {778--816},\n  doi = {10.1214/19-AOP1375},\n  year = {2020}\n}",
+      "bibtex_key": "JR20a"
     },
     "56": {
       "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
@@ -558,7 +3345,25 @@
       "url": "https://arxiv.org/pdf/2109.03766v3",
       "version": "arXiv 2109.03766v3",
       "checked_on": "2026-12-26",
-      "published_text": "https://link.springer.com/content/pdf/10.1007/s00222-023-01184-7.pdf"
+      "published_text": "https://link.springer.com/content/pdf/10.1007/s00222-023-01184-7.pdf",
+      "key": "CSZ23",
+      "reference": "Francesco Caravenna, Rongfeng Sun, and Nikos Zygouras, The critical 2d stochastic heat flow, Invent. Math. 233 (2023), 325–460.",
+      "page": "bibliography.html#CSZ23",
+      "passages": {
+        "CSZ23-r1": {
+          "heading": "Section 3.3, equations (3.15) and (3.19)",
+          "results": [
+            "18.2",
+            "18.18",
+            "18.19",
+            "18.20",
+            "18.21",
+            "18.22"
+          ]
+        }
+      },
+      "bibtex": "@article{CSZ23,\n  author = {Francesco Caravenna and Rongfeng Sun and Nikos Zygouras},\n  title = {{The critical 2d stochastic heat flow}},\n  journal = {Invent. Math.},\n  volume = {233},\n  pages = {325--460},\n  doi = {10.1007/s00222-023-01184-7},\n  year = {2023}\n}",
+      "bibtex_key": "CSZ23"
     },
     "57": {
       "authors": "Tom Alberts, Konstantin Khanin, Jeremy Quastel",
@@ -568,7 +3373,25 @@
       "publication_url": "https://doi.org/10.1214/13-AOP858",
       "url": "https://arxiv.org/pdf/1202.4398v3",
       "version": "arXiv 1202.4398v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "AKQ14",
+      "reference": "Tom Alberts, Konstantin Khanin, and Jeremy Quastel, The intermediate disorder regime for directed polymers in dimension 1+1, Ann. Probab. 42 (2014), no. 3, 1212–1256.",
+      "page": "bibliography.html#AKQ14",
+      "passages": {
+        "AKQ14-r1": {
+          "heading": "Equations (4)–(6) and the proof of Proposition 5.4",
+          "results": [
+            "18.2",
+            "18.18",
+            "18.19",
+            "18.20",
+            "18.21",
+            "18.22"
+          ]
+        }
+      },
+      "bibtex": "@article{AlbertsKhaninQuastel2014,\n  author = {Tom Alberts and Konstantin Khanin and Jeremy Quastel},\n  title = {{The intermediate disorder regime for directed polymers in dimension 1+1}},\n  journal = {Ann. Probab.},\n  volume = {42},\n  number = {3},\n  pages = {1212--1256},\n  doi = {10.1214/13-AOP858},\n  year = {2014}\n}",
+      "bibtex_key": "AlbertsKhaninQuastel2014"
     },
     "58": {
       "authors": "Rodrigo Bazaes, Chiranjib Mukherjee",
@@ -578,7 +3401,21 @@
       "version": "arXiv 2212.06029v1",
       "checked_on": "2026-12-27",
       "citation": "",
-      "publication_url": ""
+      "publication_url": "",
+      "key": "BM22",
+      "reference": "Rodrigo Bazaes and Chiranjib Mukherjee, Positive and negative moments for directed polymers in random environment in weak disorder, Preprint, arXiv 2212.06029v1 (2022).",
+      "page": "bibliography.html#BM22",
+      "passages": {
+        "BM22-r1": {
+          "heading": "Theorem 1.1",
+          "results": [
+            "12.1",
+            "12.2"
+          ]
+        }
+      },
+      "bibtex": "@misc{BM22,\n  author = {Rodrigo Bazaes and Chiranjib Mukherjee},\n  title = {{Positive and negative moments for directed polymers in random environment in weak disorder}},\n  eprint = {2212.06029v1},\n  archivePrefix = {arXiv},\n  note = {Preprint},\n  url = {https://arxiv.org/pdf/2212.06029v1},\n  year = {2022}\n}",
+      "bibtex_key": "BM22"
     },
     "59": {
       "authors": "Stefan Junk, Shuta Nakajima",
@@ -588,7 +3425,20 @@
       "publication_url": "https://doi.org/10.2140/pmp.2025.6.819",
       "url": "https://arxiv.org/pdf/2410.06801v3",
       "version": "arXiv 2410.06801v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "JN25",
+      "reference": "Stefan Junk and Shuta Nakajima, Equivalence of fluctuations of discretized SHE and KPZ equations in the subcritical weak disorder regime, Probab. Math. Phys. 6 (2025), no. 3, 819–856.",
+      "page": "bibliography.html#JN25",
+      "passages": {
+        "JN25-r1": {
+          "heading": "Theorem 1.2",
+          "results": [
+            "12.2"
+          ]
+        }
+      },
+      "bibtex": "@article{JN25,\n  author = {Stefan Junk and Shuta Nakajima},\n  title = {{Equivalence of fluctuations of discretized SHE and KPZ equations in the subcritical weak disorder regime}},\n  journal = {Probab. Math. Phys.},\n  volume = {6},\n  number = {3},\n  pages = {819--856},\n  doi = {10.2140/pmp.2025.6.819},\n  year = {2025}\n}",
+      "bibtex_key": "JN25"
     },
     "67": {
       "authors": "Stefan Junk",
@@ -598,7 +3448,22 @@
       "publication_url": "https://doi.org/10.1214/24-AOP1716",
       "url": "https://arxiv.org/pdf/2202.02907v3",
       "version": "arXiv 2202.02907v3",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Jun25",
+      "reference": "Stefan Junk, Fluctuations of partition functions of directed polymers in weak disorder beyond the L²-phase, Ann. Probab. 53 (2025), no. 2, 557–596.",
+      "page": "bibliography.html#Jun25",
+      "passages": {
+        "Jun25-r1": {
+          "heading": "Equation (4)",
+          "results": [
+            "11.17",
+            "11.18",
+            "11.19"
+          ]
+        }
+      },
+      "bibtex": "@article{Jun25,\n  author = {Stefan Junk},\n  title = {{Fluctuations of partition functions of directed polymers in weak disorder beyond the $L^2$-phase}},\n  journal = {Ann. Probab.},\n  volume = {53},\n  number = {2},\n  pages = {557--596},\n  doi = {10.1214/24-AOP1716},\n  year = {2025}\n}",
+      "bibtex_key": "Jun25"
     },
     "68": {
       "authors": "Antoine Ehrhard",
@@ -607,7 +3472,22 @@
       "citation": "Mathematica Scandinavica 53 (1983), 281–301",
       "publication_url": "https://doi.org/10.7146/math.scand.a-12035",
       "published_text": "https://www.mscand.dk/article/download/12035/10051#page=16",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Ehr83",
+      "reference": "Antoine Ehrhard, Symétrisation dans l’espace de Gauss, Math. Scand. 53 (1983), 281–301.",
+      "page": "bibliography.html#Ehr83",
+      "passages": {
+        "Ehr83-r1": {
+          "heading": "Theorems 3.2 and 4.1",
+          "results": [
+            "15.7",
+            "15.8",
+            "15.9"
+          ]
+        }
+      },
+      "bibtex": "@article{Ehr83,\n  author = {Antoine Ehrhard},\n  title = {{Sym{\\'e}trisation dans l'espace de Gauss}},\n  journal = {Math. Scand.},\n  volume = {53},\n  pages = {281--301},\n  doi = {10.7146/math.scand.a-12035},\n  year = {1983}\n}",
+      "bibtex_key": "Ehr83"
     },
     "69": {
       "authors": "T. E. Harris",
@@ -615,7 +3495,20 @@
       "status": "published",
       "citation": "Proceedings of the Cambridge Philosophical Society 56(1) (1960), 13–20",
       "publication_url": "https://doi.org/10.1017/S0305004100034241",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Har60",
+      "reference": "T. E. Harris, A lower bound for the critical probability in a certain percolation process, Proc. Cambridge Philos. Soc. 56 (1960), no. 1, 13–20.",
+      "page": "bibliography.html#Har60",
+      "passages": {
+        "Har60-r1": {
+          "heading": "Harris’s inequality as cited by Riordan and Warnke",
+          "results": [
+            "17.8"
+          ]
+        }
+      },
+      "bibtex": "@article{Har60,\n  author = {T. E. Harris},\n  title = {{A lower bound for the critical probability in a certain percolation process}},\n  journal = {Proc. Cambridge Philos. Soc.},\n  volume = {56},\n  number = {1},\n  pages = {13--20},\n  doi = {10.1017/S0305004100034241},\n  year = {1960}\n}",
+      "bibtex_key": "Har60"
     },
     "60": {
       "authors": "Joe Neeman, Grigoris Paouris",
@@ -625,7 +3518,21 @@
       "publication_url": "https://doi.org/10.1007/978-3-030-46762-3_12",
       "url": "https://arxiv.org/pdf/1605.07233v1",
       "version": "arXiv 1605.07233v1",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "NP20",
+      "reference": "Joe Neeman and Grigoris Paouris, An Interpolation Proof of Ehrhard’s Inequality, Geometric Aspects of Functional Analysis, Lecture Notes in Mathematics 2266 (2020), 263–278.",
+      "page": "bibliography.html#NP20",
+      "passages": {
+        "NP20-r1": {
+          "heading": "Corollary 4.2 and Lemma 4.5",
+          "results": [
+            "15.8",
+            "15.12"
+          ]
+        }
+      },
+      "bibtex": "@incollection{NP20,\n  author = {Joe Neeman and Grigoris Paouris},\n  title = {{An Interpolation Proof of Ehrhard's Inequality}},\n  booktitle = {Geometric Aspects of Functional Analysis},\n  series = {Lecture Notes in Mathematics},\n  volume = {2266},\n  pages = {263--278},\n  publisher = {Springer},\n  doi = {10.1007/978-3-030-46762-3_12},\n  year = {2020}\n}",
+      "bibtex_key": "NP20"
     },
     "61": {
       "authors": "Francesco Caravenna, Rongfeng Sun, Nikos Zygouras",
@@ -635,7 +3542,21 @@
       "publication_url": "https://doi.org/10.1214/19-EJP353",
       "url": "https://arxiv.org/pdf/1805.01465v4",
       "version": "arXiv 1805.01465v4",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "CSZ19b",
+      "reference": "Francesco Caravenna, Rongfeng Sun, and Nikos Zygouras, The Dickman subordinator, renewal theorems, and disordered systems, Electron. J. Probab. 24 (2019), paper 101, 1–40.",
+      "page": "bibliography.html#CSZ19b",
+      "passages": {
+        "CSZ19b-r1": {
+          "heading": "Equations (3.15), (A.9) and (A.11)",
+          "results": [
+            "18.3",
+            "18.17"
+          ]
+        }
+      },
+      "bibtex": "@article{CSZ19b,\n  author = {Francesco Caravenna and Rongfeng Sun and Nikos Zygouras},\n  title = {{The Dickman subordinator, renewal theorems, and disordered systems}},\n  journal = {Electron. J. Probab.},\n  volume = {24},\n  pages = {1--40},\n  note = {paper 101},\n  doi = {10.1214/19-EJP353},\n  year = {2019}\n}",
+      "bibtex_key": "CSZ19b"
     },
     "70": {
       "authors": "C. J. Preston",
@@ -643,7 +3564,20 @@
       "status": "published",
       "citation": "Communications in Mathematical Physics 36(3) (1974), 233–241",
       "publication_url": "https://doi.org/10.1007/BF01645981",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Pre74",
+      "reference": "C. J. Preston, A generalization of the FKG inequalities, Comm. Math. Phys. 36 (1974), no. 3, 233–241.",
+      "page": "bibliography.html#Pre74",
+      "passages": {
+        "Pre74-r1": {
+          "heading": "Theorem 3 as cited by Lacoin",
+          "results": [
+            "17.8"
+          ]
+        }
+      },
+      "bibtex": "@article{Pre74,\n  author = {C. J. Preston},\n  title = {{A generalization of the FKG inequalities}},\n  journal = {Comm. Math. Phys.},\n  volume = {36},\n  number = {3},\n  pages = {233--241},\n  doi = {10.1007/BF01645981},\n  year = {1974}\n}",
+      "bibtex_key": "Pre74"
     },
     "71": {
       "authors": "Oliver Riordan, Lutz Warnke",
@@ -653,7 +3587,20 @@
       "publication_url": "https://doi.org/10.1002/rsa.20506",
       "url": "https://arxiv.org/pdf/1203.1024v2",
       "version": "arXiv 1203.1024v2",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "RW15",
+      "reference": "Oliver Riordan and Lutz Warnke, The Janson inequalities for general up-sets, Random Structures Algorithms 46 (2015), no. 2, 391–395.",
+      "page": "bibliography.html#RW15",
+      "passages": {
+        "RW15-r1": {
+          "heading": "Equations (1)–(2)",
+          "results": [
+            "17.8"
+          ]
+        }
+      },
+      "bibtex": "@article{RW15,\n  author = {Oliver Riordan and Lutz Warnke},\n  title = {{The Janson inequalities for general up-sets}},\n  journal = {Random Structures Algorithms},\n  volume = {46},\n  number = {2},\n  pages = {391--395},\n  doi = {10.1002/rsa.20506},\n  year = {2015}\n}",
+      "bibtex_key": "RW15"
     },
     "72": {
       "authors": "Fabio Lucio Toninelli",
@@ -661,7 +3608,21 @@
       "citation": "Electronic Journal of Probability 14 (2009), paper 20, 531–547",
       "status": "published",
       "publication_url": "https://doi.org/10.1214/EJP.v14-612",
-      "checked_on": "2026-12-26"
+      "checked_on": "2026-12-26",
+      "key": "Ton09",
+      "reference": "Fabio Lucio Toninelli, Coarse graining, fractional moments and the critical slope of random copolymers, Electron. J. Probab. 14 (2009), paper 20, 531–547.",
+      "page": "bibliography.html#Ton09",
+      "passages": {
+        "Ton09-r1": {
+          "heading": "Section 3, equations (3.8)–(3.9)",
+          "results": [
+            "7.5",
+            "7.6"
+          ]
+        }
+      },
+      "bibtex": "@article{Ton09,\n  author = {Fabio Lucio Toninelli},\n  title = {{Coarse graining, fractional moments and the critical slope of random copolymers}},\n  journal = {Electron. J. Probab.},\n  volume = {14},\n  pages = {531--547},\n  note = {paper 20},\n  doi = {10.1214/EJP.v14-612},\n  year = {2009}\n}",
+      "bibtex_key": "Ton09"
     },
     "73": {
       "authors": "Jean Ville",
@@ -670,7 +3631,20 @@
       "citation": "Thèse, Faculté des sciences de Paris, Gauthier-Villars (1939)",
       "status": "published",
       "checked_on": "2026-12-26",
-      "published_text": "https://www.numdam.org/issue/THESE_1939__218__1_0.pdf"
+      "published_text": "https://www.numdam.org/issue/THESE_1939__218__1_0.pdf",
+      "key": "Vil39",
+      "reference": "Jean Ville, Étude critique de la notion de collectif, Thèse, Faculté des sciences de Paris, Gauthier-Villars (1939).",
+      "page": "bibliography.html#Vil39",
+      "passages": {
+        "Vil39-r1": {
+          "heading": "Theorem 1, equation (15)",
+          "results": [
+            "2.20"
+          ]
+        }
+      },
+      "bibtex": "@phdthesis{Vil39,\n  author = {Jean Ville},\n  title = {{{\\'E}tude critique de la notion de collectif}},\n  school = {Facult{\\'e} des sciences de Paris},\n  note = {Gauthier-Villars},\n  url = {https://www.numdam.org/item/THESE_1939__218__1_0/},\n  year = {1939}\n}",
+      "bibtex_key": "Vil39"
     },
     "74": {
       "authors": "A. Kolmogoroff",
@@ -679,7 +3653,20 @@
       "citation": "Mathematische Annalen 99 (1928), 309–319",
       "status": "published",
       "checked_on": "2026-12-26",
-      "published_text": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0099/LOG_0019.pdf"
+      "published_text": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0099/LOG_0019.pdf",
+      "key": "Kol28",
+      "reference": "A. Kolmogoroff, Über die Summen durch den Zufall bestimmter unabhängiger Größen, Math. Ann. 99 (1928), 309–319.",
+      "page": "bibliography.html#Kol28",
+      "passages": {
+        "Kol28-r1": {
+          "heading": "Satz I",
+          "results": [
+            "2.22"
+          ]
+        }
+      },
+      "bibtex": "@article{Kol28,\n  author = {A. Kolmogoroff},\n  title = {{{\\\"U}ber die Summen durch den Zufall bestimmter unabh{\\\"a}ngiger Gr{\\\"o}{\\ss}en}},\n  journal = {Math. Ann.},\n  volume = {99},\n  pages = {309--319},\n  doi = {10.1007/BF01459098},\n  year = {1928}\n}",
+      "bibtex_key": "Kol28"
     },
     "75": {
       "authors": "Wassily Hoeffding",
@@ -688,7 +3675,20 @@
       "citation": "Journal of the American Statistical Association 58(301) (1963), 13–30",
       "status": "published",
       "checked_on": "2026-12-26",
-      "published_text": "https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf"
+      "published_text": "https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf",
+      "key": "Hoe63",
+      "reference": "Wassily Hoeffding, Probability Inequalities for Sums of Bounded Random Variables, J. Amer. Statist. Assoc. 58 (1963), no. 301, 13–30.",
+      "page": "bibliography.html#Hoe63",
+      "passages": {
+        "Hoe63-r1": {
+          "heading": "Lemma 1 and the proof of Theorem 2",
+          "results": [
+            "2.29"
+          ]
+        }
+      },
+      "bibtex": "@article{Hoe63,\n  author = {Wassily Hoeffding},\n  title = {{Probability Inequalities for Sums of Bounded Random Variables}},\n  journal = {J. Amer. Statist. Assoc.},\n  volume = {58},\n  number = {301},\n  pages = {13--30},\n  doi = {10.1080/01621459.1963.10500830},\n  year = {1963}\n}",
+      "bibtex_key": "Hoe63"
     },
     "76": {
       "authors": "Moshe Shaked, J. George Shanthikumar",
@@ -696,7 +3696,26 @@
       "status": "published",
       "citation": "Springer Series in Statistics, Springer (2007)",
       "publication_url": "https://doi.org/10.1007/978-0-387-34675-5",
-      "checked_on": "2026-12-27"
+      "checked_on": "2026-12-27",
+      "key": "SS07",
+      "reference": "Moshe Shaked and J. George Shanthikumar, Stochastic Orders, Springer Series in Statistics, Springer (2007).",
+      "page": "bibliography.html#SS07",
+      "passages": {
+        "SS07-r1": {
+          "heading": "Section 3.A.1, equations (3.A.1)–(3.A.2)",
+          "results": [
+            "11.4"
+          ]
+        },
+        "SS07-r2": {
+          "heading": "Theorem 3.A.1(a)",
+          "results": [
+            "11.1"
+          ]
+        }
+      },
+      "bibtex": "@book{SS07,\n  author = {Moshe Shaked and J. George Shanthikumar},\n  title = {{Stochastic Orders}},\n  publisher = {Springer},\n  series = {Springer Series in Statistics},\n  doi = {10.1007/978-0-387-34675-5},\n  year = {2007}\n}",
+      "bibtex_key": "SS07"
     },
     "77": {
       "authors": "Clément Cosco, Inbar Seroussi, Ofer Zeitouni",
@@ -706,7 +3725,20 @@
       "status": "published",
       "checked_on": "2026-12-27",
       "url": "https://arxiv.org/pdf/2010.09503v1",
-      "version": "arXiv 2010.09503v1"
+      "version": "arXiv 2010.09503v1",
+      "key": "CSZ21",
+      "reference": "Clément Cosco, Inbar Seroussi, and Ofer Zeitouni, Directed Polymers on Infinite Graphs, Comm. Math. Phys. 386 (2021), no. 1, 395–432.",
+      "page": "bibliography.html#CSZ21",
+      "passages": {
+        "CSZ21-r1": {
+          "heading": "Proof of Proposition 1.2, equations (25)–(27)",
+          "results": [
+            "16.8"
+          ]
+        }
+      },
+      "bibtex": "@article{CSZ21,\n  author = {Cl{\\'e}ment Cosco and Inbar Seroussi and Ofer Zeitouni},\n  title = {{Directed Polymers on Infinite Graphs}},\n  journal = {Comm. Math. Phys.},\n  volume = {386},\n  number = {1},\n  pages = {395--432},\n  doi = {10.1007/s00220-021-04034-w},\n  year = {2021}\n}",
+      "bibtex_key": "CSZ21"
     },
     "78": {
       "authors": "J. D. Esary, F. Proschan, D. W. Walkup",
@@ -715,7 +3747,20 @@
       "publication_url": "https://doi.org/10.1214/aoms/1177698701",
       "status": "published",
       "checked_on": "2026-12-27",
-      "published_text": "https://stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf"
+      "published_text": "https://stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf",
+      "key": "EPW67",
+      "reference": "J. D. Esary, F. Proschan, and D. W. Walkup, Association of Random Variables, with Applications, Ann. Math. Statist. 38 (1967), no. 5, 1466–1474.",
+      "page": "bibliography.html#EPW67",
+      "passages": {
+        "EPW67-r1": {
+          "heading": "Definition 1.1 and Theorem 2.1",
+          "results": [
+            "17.8"
+          ]
+        }
+      },
+      "bibtex": "@article{EPW67,\n  author = {J. D. Esary and F. Proschan and D. W. Walkup},\n  title = {{Association of Random Variables, with Applications}},\n  journal = {Ann. Math. Statist.},\n  volume = {38},\n  number = {5},\n  pages = {1466--1474},\n  doi = {10.1214/aoms/1177698701},\n  year = {1967}\n}",
+      "bibtex_key": "EPW67"
     },
     "79": {
       "authors": "Günter Last, Ryszard Szekli, D. Yogeshwaran",
@@ -724,7 +3769,20 @@
       "publication_url": "https://doi.org/10.30757/ALEA.v17-14",
       "status": "published",
       "checked_on": "2026-12-27",
-      "published_text": "https://alea.impa.br/articles/v17/17-14.pdf"
+      "published_text": "https://alea.impa.br/articles/v17/17-14.pdf",
+      "key": "LSY20",
+      "reference": "Günter Last, Ryszard Szekli, and D. Yogeshwaran, Some remarks on associated random fields, random measures and point processes, ALEA 17 (2020), 355–374.",
+      "page": "bibliography.html#LSY20",
+      "passages": {
+        "LSY20-r1": {
+          "heading": "Theorem 3.3",
+          "results": [
+            "17.8"
+          ]
+        }
+      },
+      "bibtex": "@article{LSY20,\n  author = {G{\\\"u}nter Last and Ryszard Szekli and D. Yogeshwaran},\n  title = {{Some remarks on associated random fields, random measures and point processes}},\n  journal = {ALEA},\n  volume = {17},\n  pages = {355--374},\n  doi = {10.30757/ALEA.v17-14},\n  year = {2020}\n}",
+      "bibtex_key": "LSY20"
     }
   },
   "results": {
@@ -751,6 +3809,7 @@
       "DirectedPolymer.normalizedPointToPointPartitionFunction_first_moment",
       "DirectedPolymer.normalizedPointToPlanePartitionFunction_martingale_property",
       "DirectedPolymer.exists_real_martingale_version_normalizedPointToPlanePartitionFunction",
+      "DirectedPolymer.stepDistributionSupportAffineDimension_simpleSymmetric",
       "DirectedPolymer.WeakDisorder",
       "DirectedPolymer.disorderPhases_iff_uniformIntegrable",
       "DirectedPolymer.weakDisorder_of_lt_criticalInverseTemperature",
@@ -809,8 +3868,11 @@
       "DirectedPolymer.l2CriticalInverseTemperature_le_criticalInverseTemperature",
       "DirectedPolymer.l2CriticalInverseTemperature_pos_iff",
       "DirectedPolymer.criticalInverseTemperatures_pos_of_three_le_supportAffineDimension",
+      "DirectedPolymer.strongDisorder_iff_not_summable_endpointOverlap",
       "DirectedPolymer.strongDisorder_of_normalizedFreeEnergy_neg",
       "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder",
+      "DirectedPolymer.criticalInverseTemperatures_eq_zero_iff_collisionGreenFunction_eq_top",
+      "DirectedPolymer.referenceWalkCollisionGreenFunction_eq_top_iff_of_memLp",
       "DirectedPolymer.weakDisorder_of_uniform_rpow_moment_bound",
       "DirectedPolymer.convexOrder_of_inverseTemperature_le",
       "DirectedPolymer.normalizedPointToPlanePartitionFunctionLaw",
@@ -1929,6 +4991,7 @@
       "DirectedPolymer.normalizedDisorderWeight_sub_one_independent_moments"
     ],
     "58": [
+      "DirectedPolymer.weakDisorder_iff_exists_uniform_moment_bound",
       "DirectedPolymer.weakDisorder_iff_exists_uniform_negative_moment_bound"
     ],
     "59": [
@@ -1999,5 +5062,457 @@
     "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc",
     "DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc",
     "DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc"
-  ]
+  ],
+  "submission": {
+    "key": "MS",
+    "reference": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang, Full-path overlap for directed polymers in strong disorder. Submission copy, 29 December 2026.",
+    "page": "bibliography.html#PathOverlap",
+    "passages": {
+      "PO-Theorem-1-2-2-": {
+        "heading": "Theorem 1.2(2)",
+        "results": [
+          "13.3",
+          "14.6"
+        ]
+      },
+      "PO-Theorem-1-3": {
+        "heading": "Theorem 1.3",
+        "results": [
+          "6.2",
+          "7.38",
+          "7.40"
+        ]
+      },
+      "PO-Lemma-3-3-and-Remark-3-4": {
+        "heading": "Lemma 3.3 and Remark 3.4",
+        "results": [
+          "14.15",
+          "14.9",
+          "14.11",
+          "14.14",
+          "6.19"
+        ]
+      },
+      "PO-Lemma-3-5": {
+        "heading": "Lemma 3.5",
+        "results": [
+          "14.13",
+          "14.12"
+        ]
+      },
+      "ms-ref-1-1": {
+        "heading": "Equations (1.2) and (1.5), p. 2",
+        "results": [
+          "1.1"
+        ]
+      },
+      "ms-ref-1-4": {
+        "heading": "Section 1.1, before (1.1), p. 2",
+        "results": [
+          "1.4",
+          "1.6"
+        ]
+      },
+      "ms-ref-1-8": {
+        "heading": "Equations (1.1) and (1.5), p. 2",
+        "results": [
+          "1.8"
+        ]
+      },
+      "ms-ref-1-9": {
+        "heading": "Equations (1.1) and (1.3), p. 2",
+        "results": [
+          "1.9"
+        ]
+      },
+      "ms-ref-1-10": {
+        "heading": "Equation (1.1), p. 2",
+        "results": [
+          "1.10"
+        ]
+      },
+      "ms-ref-1-13": {
+        "heading": "Equation (1.3), p. 2",
+        "results": [
+          "1.13"
+        ]
+      },
+      "ms-ref-1-14": {
+        "heading": "Equations (1.3), (2.5) and (3.2), pp. 2, 8 and 11",
+        "results": [
+          "1.14"
+        ]
+      },
+      "ms-ref-1-15": {
+        "heading": "Section 1.1, p. 2, and the proof of (3.15), p. 13",
+        "results": [
+          "1.15"
+        ]
+      },
+      "ms-ref-5-33": {
+        "heading": "Equations (1.5) and (1.8)–(1.9), pp. 2–3",
+        "results": [
+          "5.33"
+        ]
+      },
+      "ms-ref-7-44": {
+        "heading": "Equations (1.5) and (1.9) and the discussion before Proposition 1.1, pp. 2–3",
+        "results": [
+          "7.44"
+        ]
+      },
+      "ms-ref-19-18": {
+        "heading": "Equations (1.5) and (A.3), pp. 2 and 29",
+        "results": [
+          "19.18"
+        ]
+      },
+      "ms-ref-3-4": {
+        "heading": "Equation (1.7), p. 3",
+        "results": [
+          "3.4"
+        ]
+      },
+      "ms-ref-5-1": {
+        "heading": "Equations (1.8)–(1.9), p. 3",
+        "results": [
+          "5.1",
+          "5.28"
+        ]
+      },
+      "ms-ref-5-2": {
+        "heading": "Equations (1.7)–(1.9), p. 3, and Remark A.2, p. 30",
+        "results": [
+          "5.2"
+        ]
+      },
+      "ms-ref-5-11": {
+        "heading": "Equations (1.11) and (2.1), pp. 3 and 7",
+        "results": [
+          "5.11"
+        ]
+      },
+      "ms-ref-5-12": {
+        "heading": "Equations (1.10) and (2.2), pp. 3 and 7",
+        "results": [
+          "5.12",
+          "5.17"
+        ]
+      },
+      "ms-ref-5-13": {
+        "heading": "Equation (1.11), p. 3",
+        "results": [
+          "5.13",
+          "15.16"
+        ]
+      },
+      "ms-ref-5-19": {
+        "heading": "The display and identity in (1.11), p. 3",
+        "results": [
+          "5.19"
+        ]
+      },
+      "ms-ref-6-9": {
+        "heading": "Equations (1.11) and (2.2), pp. 3 and 7",
+        "results": [
+          "6.9",
+          "6.10"
+        ]
+      },
+      "ms-ref-13-21": {
+        "heading": "Equation (1.9), p. 3, and (3.13)–(3.16), pp. 13–14",
+        "results": [
+          "13.21"
+        ]
+      },
+      "ms-ref-13-22": {
+        "heading": "Equations (1.11) and (1.13), pp. 3 and 5",
+        "results": [
+          "13.22",
+          "13.25",
+          "13.26",
+          "14.8",
+          "15.17",
+          "15.18"
+        ]
+      },
+      "ms-ref-14-7": {
+        "heading": "Equations (1.7) and (1.13), pp. 3 and 5",
+        "results": [
+          "14.7"
+        ]
+      },
+      "ms-ref-19-2": {
+        "heading": "Proposition 1.1, p. 3, and Remark A.2, p. 30",
+        "results": [
+          "19.2"
+        ]
+      },
+      "ms-ref-19-3": {
+        "heading": "Proposition 1.1, p. 3, and Appendix A, pp. 28–30",
+        "results": [
+          "19.3"
+        ]
+      },
+      "ms-ref-19-30": {
+        "heading": "Proposition 1.1, p. 3, and its proof on pp. 29–30",
+        "results": [
+          "19.30"
+        ]
+      },
+      "ms-ref-15-15": {
+        "heading": "Discussion after (1.11), p. 4, and after Lemma 3.2, p. 11",
+        "results": [
+          "15.15"
+        ]
+      },
+      "ms-ref-5-14": {
+        "heading": "Equation (2.1), p. 7, and the calculation after (2.9), p. 9",
+        "results": [
+          "5.14"
+        ]
+      },
+      "ms-ref-5-18": {
+        "heading": "The identity immediately after (2.2), p. 7",
+        "results": [
+          "5.18"
+        ]
+      },
+      "ms-ref-1-26": {
+        "heading": "Equations (2.5)–(2.6), p. 8, and (2.9), p. 9",
+        "results": [
+          "1.26"
+        ]
+      },
+      "ms-ref-14-10": {
+        "heading": "Remark 3.4 and the proof of (3.15), p. 13",
+        "results": [
+          "14.10"
+        ]
+      },
+      "ms-ref-4-26": {
+        "heading": "Proof of Lemma 4.1, (4.5) and the calculation after (4.9), pp. 18–19",
+        "results": [
+          "4.26",
+          "15.20"
+        ]
+      },
+      "ms-ref-15-3": {
+        "heading": "Proof of Lemma 4.1, (4.8)–(4.9), p. 19",
+        "results": [
+          "15.3"
+        ]
+      },
+      "ms-ref-13-4": {
+        "heading": "Equation (A.2) and the identity after it, p. 28",
+        "results": [
+          "13.4"
+        ]
+      },
+      "ms-ref-19-22": {
+        "heading": "Equation (A.2), p. 28",
+        "results": [
+          "19.22"
+        ]
+      },
+      "ms-ref-19-23": {
+        "heading": "Equations (A.2), (A.16) and (A.19), pp. 28, 31 and 32",
+        "results": [
+          "19.23"
+        ]
+      },
+      "ms-ref-3-25": {
+        "heading": "Proof of Proposition 1.1 before (A.5), p. 29",
+        "results": [
+          "3.25"
+        ]
+      },
+      "ms-ref-7-14": {
+        "heading": "Equation (A.6), p. 29",
+        "results": [
+          "7.14"
+        ]
+      },
+      "ms-ref-9-30": {
+        "heading": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
+        "results": [
+          "9.30",
+          "9.31",
+          "10.3",
+          "10.12",
+          "10.13"
+        ]
+      },
+      "ms-ref-10-14": {
+        "heading": "Proof of Proposition 1.1, p. 29, just before (A.5)",
+        "results": [
+          "10.14"
+        ]
+      },
+      "ms-ref-19-16": {
+        "heading": "First maximum in (A.3), p. 29",
+        "results": [
+          "19.16"
+        ]
+      },
+      "ms-ref-19-17": {
+        "heading": "Second maximum in (A.3), p. 29",
+        "results": [
+          "19.17"
+        ]
+      },
+      "ms-ref-19-19": {
+        "heading": "Proof of Proposition 1.1, between (A.6) and (A.7), p. 29",
+        "results": [
+          "19.19"
+        ]
+      },
+      "ms-ref-19-20": {
+        "heading": "Equation (A.7), p. 29",
+        "results": [
+          "19.20"
+        ]
+      },
+      "ms-ref-19-21": {
+        "heading": "Proof of Proposition 1.1, (A.5)–(A.7) and the subsequent union bound, pp. 29–30",
+        "results": [
+          "19.21"
+        ]
+      },
+      "ms-ref-19-24": {
+        "heading": "Lemma A.1, (A.4), p. 29, and its proof on pp. 30–34",
+        "results": [
+          "19.24"
+        ]
+      },
+      "ms-ref-19-25": {
+        "heading": "Lemma A.1, (A.4), p. 29",
+        "results": [
+          "19.25"
+        ]
+      },
+      "ms-ref-19-26": {
+        "heading": "Proof of Proposition 1.1, paragraph before (A.5), p. 29",
+        "results": [
+          "19.26"
+        ]
+      },
+      "ms-ref-19-27": {
+        "heading": "Proof of Proposition 1.1, (A.5), p. 29",
+        "results": [
+          "19.27"
+        ]
+      },
+      "ms-ref-19-28": {
+        "heading": "Proof of Proposition 1.1, (A.5)–(A.7) and the following argument, pp. 29–30",
+        "results": [
+          "19.28"
+        ]
+      },
+      "ms-ref-2-21": {
+        "heading": "Proof of Proposition 1.1 after (A.7), p. 30",
+        "results": [
+          "2.21",
+          "7.25"
+        ]
+      },
+      "ms-ref-19-29": {
+        "heading": "Proof of Proposition 1.1, argument following (A.7), p. 30",
+        "results": [
+          "19.29"
+        ]
+      },
+      "ms-ref-19-31": {
+        "heading": "Remark A.2, p. 30",
+        "results": [
+          "19.31",
+          "19.32"
+        ]
+      }
+    },
+    "work": "ms",
+    "results": [
+      "DirectedPolymer.pointToPlanePartitionFunction",
+      "DirectedPolymer.LatticeSite",
+      "DirectedPolymer.pathPosition",
+      "DirectedPolymer.pathWeight",
+      "DirectedPolymer.unnormalizedPolymerWeight",
+      "DirectedPolymer.pointToPointPartitionFunction",
+      "DirectedPolymer.polymerMeasure",
+      "DirectedPolymer.gibbsFactor",
+      "DirectedPolymer.simpleSymmetricStepDistribution",
+      "DirectedPolymer.polymerVisitProbability_update_site_from_zero",
+      "DirectedPolymer.coarseLatticeCell",
+      "DirectedPolymer.criticalInverseTemperature",
+      "DirectedPolymer.normalizedPointToPlanePartitionFunction_strong_disorder_consequences",
+      "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le",
+      "DirectedPolymer.normalizedFreeEnergy",
+      "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_le_criticalInverseTemperature",
+      "DirectedPolymer.polymerVisitProbability",
+      "DirectedPolymer.conditionalOverlap",
+      "DirectedPolymer.expectedIntervalOverlap",
+      "DirectedPolymer.polymerVisitProbability_normalization_and_bounds",
+      "DirectedPolymer.conditionalOverlap_eq_polymer_expectation_of_path_overlap",
+      "DirectedPolymer.tsum_polymerMeasure_mul_conditionalOverlap_eq_expectedIntervalOverlap",
+      "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths",
+      "DirectedPolymer.normalizedFreeEnergy_characterization",
+      "DirectedPolymer.original_expected_log_partition_function_tendsto",
+      "DirectedPolymer.exists_mem_support_expectedIntervalOverlap_le_conditionalOverlap",
+      "DirectedPolymer.expected_overlap_bounds_for_path_law",
+      "DirectedPolymer.conditionalOverlap_sq_le_expectedIntervalOverlap",
+      "DirectedPolymer.weightWithoutTimeLayer",
+      "DirectedPolymer.HasLogarithmicShortBlockTail",
+      "DirectedPolymer.spineSites",
+      "DirectedPolymer.probability_no_success_le_pow_and_exp",
+      "DirectedPolymer.probability_some_target_missed_by_independent_samples",
+      "DirectedPolymer.normalizedFreeEnergy_eq_zero_of_weakDisorder",
+      "DirectedPolymer.sum_range_le_of_renewal_convolution_inequality",
+      "DirectedPolymer.summable_and_tsum_le_of_renewal_convolution_inequality",
+      "DirectedPolymer.simpleSymmetric_weakDisorder_of_variance_mul_green_le_one",
+      "DirectedPolymer.weakDisorder_of_uniform_rpow_moment_bound",
+      "DirectedPolymer.simpleSymmetric_uniform_partition_moment_of_variance_mul_green_le_one",
+      "DirectedPolymer.simpleSymmetric_one_lt_variance_mul_green_of_strongDisorder",
+      "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds",
+      "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+      "DirectedPolymer.neg_expected_log_normalizedPointToPlane_le_of_variance_mul_green_lt_one",
+      "DirectedPolymer.expected_full_path_overlap_two_sided_of_variance_mul_green_lt_one",
+      "DirectedPolymer.ae_tendsto_expected_collision_count_of_variance_mul_green_lt_one",
+      "DirectedPolymer.ae_iSup_expected_collision_count_lt_top_of_variance_mul_green_lt_one",
+      "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_weakDisorder",
+      "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_lt_criticalInverseTemperature",
+      "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_lt_criticalInverseTemperature",
+      "DirectedPolymer.partitionFunction_ratio_and_polymerVisitProbability_restore_time_layer",
+      "DirectedPolymer.polymerVisitProbability_without_terminal_layer_eq_predictiveEndpointProbability",
+      "DirectedPolymer.expected_log_partitionFunction_without_time_layer_ge",
+      "DirectedPolymer.expected_overlap_after_reweighting_ge",
+      "DirectedPolymer.weightedMean_neg_log_expectation_le_expected_overlap_on_Icc",
+      "DirectedPolymer.expected_log_partitionFunction_increment_le_expected_overlap_on_Icc",
+      "DirectedPolymer.neg_normalizedFiniteFreeEnergy_le_average_expected_full_path_overlap_on_Icc",
+      "DirectedPolymer.log_pointToPlanePartitionFunction_centered_exponential_moment_le_explicit",
+      "DirectedPolymer.tendsto_expected_full_path_overlap_of_differentiable_gaussian",
+      "DirectedPolymer.expected_full_path_overlap_sq_le_neg_normalizedFiniteFreeEnergy_gaussian",
+      "DirectedPolymer.tendsto_expected_full_path_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian",
+      "DirectedPolymer.tendsto_expected_max_interval_overlap_zero_of_normalizedFreeEnergy_eq_zero_gaussian",
+      "DirectedPolymer.integral_max_abs_centered_log_pointToPlanePartitionFunction_le_explicit",
+      "DirectedPolymer.normalizedFreeEnergy_neg_iff_criticalInverseTemperature_lt",
+      "DirectedPolymer.simpleSymmetric_strongDisorder_iff_normalizedFreeEnergy_neg",
+      "DirectedPolymer.normalizedPointToPlanePartitionFunctionSupremum",
+      "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum",
+      "DirectedPolymer.normalizedPartitionFunctionSuprema_first_moment_bounds",
+      "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart",
+      "DirectedPolymer.normalizedPointToPointPartitionFunctionSupremum_restart_pow",
+      "DirectedPolymer.logarithmic_short_block_tail_of_arbitrarily_large_endpoint_exceedances",
+      "DirectedPolymer.truncatedCollisionGreenFunction",
+      "DirectedPolymer.truncatedCollisionGreenFunction_identities",
+      "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison_uniform",
+      "DirectedPolymer.expected_normalizedPartitionFunctionSuprema_comparison",
+      "DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top",
+      "DirectedPolymer.arbitrarily_large_endpoint_exceedances_of_strongDisorder",
+      "DirectedPolymer.logarithmic_short_block_tail_of_strongDisorder",
+      "DirectedPolymer.normalizedFreeEnergy_neg_of_strongDisorder_of_one_lt_variance_mul_green",
+      "DirectedPolymer.strongDisorder_iff_normalizedFreeEnergy_neg_of_l2CriticalInverseTemperature_lt",
+      "DirectedPolymer.weakDisorder_at_criticalInverseTemperature_of_l2CriticalInverseTemperature_lt",
+      "DirectedPolymer.simpleSymmetric_weakDisorder_at_criticalInverseTemperature"
+    ]
+  }
 }

@@ -70,6 +70,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 1.31 in the bibliography](../bibliography.html?q=1.31)
+
+- [Francis Comets, Vincent Vargas · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 (CV06)](../bibliography.html#CV06-sa)
+- [Francis Comets, Nobuo Yoshida · § 4 · (4.1)–(4.2) (CY06)](../bibliography.html#d-kernels)
+
 Comets and Yoshida describe the forward transition through a ratio of future partition functions. Here the ratio includes the reference transition probability. Conditional statements are restricted to the indicated reachable histories.
 
 **Convention** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

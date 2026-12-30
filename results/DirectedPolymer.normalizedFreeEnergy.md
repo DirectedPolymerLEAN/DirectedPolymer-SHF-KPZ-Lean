@@ -87,6 +87,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 5.1 in the bibliography](../bibliography.html?q=5.1)
+
+- [Erik Bates · §1.1, p. 3, and §2.1, (2.1)–(2.2), p. 9 (Bat18)](../bibliography.html#Bat18-se)
+- [Francis Comets, Nobuo Yoshida · §§ 2–3 · (2.1), (3.8), (3.11) (CY06)](../bibliography.html#d-disorder)
+- [Path Overlap submission · Equations (1.8)–(1.9), p. 3 (MS)](../bibliography.html#ms-ref-5-1)
+
 Compare the free energy and monotonicity statements of Bates and of Comets and Yoshida. Subtracting the one-site log moment changes the free energy. The step law, the sign of the parameter and the integrability assumptions are specified in each statement.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (1.8)–(1.9), p. 3. The library defines normalized free energy using expected logarithms per step in a product environment. The paper also discusses convergence of the random logarithms per step.

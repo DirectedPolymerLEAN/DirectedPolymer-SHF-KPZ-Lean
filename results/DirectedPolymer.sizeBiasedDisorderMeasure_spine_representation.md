@@ -86,6 +86,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 7.32 in the bibliography](../bibliography.html?q=7.32)
+
+- [Matthias Birkner · Lemma 1 (Bir04)](../bibliography.html#Bir04-r2)
+- [Stefan Junk, Hubert Lacoin · Lemma 3.3 (JL26a)](../bibliography.html#JL26a-r4)
+
 Birkner, Lemma 1, replaces weights. Junk and Lacoin, Lemma 3.3, replace the disorder along a sampled path. The library first retains the sampled path in the joint law and then integrates it out.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)

@@ -101,6 +101,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 10.13 in the bibliography](../bibliography.html?q=10.13)
+
+- [Quentin Berger, Fabio Toninelli · Theorem 2.8 and Remark 2.11 (BT10)](../bibliography.html#BT10-r1)
+- [Matthias Birkner · Lemma 1, p. 24 (Bir04)](../bibliography.html#Bir04-sd)
+- [Matthias Birkner, Rongfeng Sun · Theorem 1.3 (BS10)](../bibliography.html#BS10-r1)
+- [Stefan Junk, Hubert Lacoin · Theorem B (JL26b)](../bibliography.html#JL26b-r1)
+- [Path Overlap submission · Proof of Proposition 1.1, p. 29, paragraph before (A.5) (MS)](../bibliography.html#ms-ref-9-30)
+
 The boundary argument combines Birkner’s size bias with Birkner and Sun in dimension at least four and Berger and Toninelli in dimension three. Obtaining both an exponent and a bound depending only on dimension takes an additional argument. The phase deductions use this bound.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked.

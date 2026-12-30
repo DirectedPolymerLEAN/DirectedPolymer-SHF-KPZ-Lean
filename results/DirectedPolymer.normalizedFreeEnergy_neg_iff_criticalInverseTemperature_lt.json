@@ -112,7 +112,7 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-        "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+        "scope": "Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
@@ -185,7 +185,7 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-        "scope": "Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.",
+        "scope": "Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
@@ -202,5 +202,19 @@
       "reading": "For general increments the library identifies negative normalized free energy with being strictly above the weak-disorder threshold. The phase at that threshold is a separate question. The step length must have a finite moment of some positive order.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2",
+      "page": "bibliography.html#JL26a-r1"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proposition 1.1, p. 3, and Remark A.2, p. 30",
+      "page": "bibliography.html#ms-ref-19-2"
+    }
+  ]
 }

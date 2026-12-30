@@ -80,6 +80,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.8 in the bibliography](../bibliography.html?q=15.8)
+
+- [Quentin Berger and coauthors · Definition 3.5 and Lemma 3.6 (BCC+26)](../bibliography.html#BCC+26-r3)
+- [Antoine Ehrhard · Theorems 3.2 and 4.1 (Ehr83)](../bibliography.html#Ehr83-r1)
+- [Maite Fernández-Unzueta, James Melbourne, Gerardo Palafox-Castillo · Lemma 3.1 (FMP25)](../bibliography.html#FMP25-r1)
+- [Ziyang Liu, Zuodi Xie · Corollary 2.2 (LX26)](../bibliography.html#LX26-r1)
+- [Joe Neeman, Grigoris Paouris · Corollary 4.2 and Lemma 4.5 (NP20)](../bibliography.html#NP20-r1)
+
 Ehrhard’s Theorem 4.1 proves convexity of the increasing Gaussian rearrangement. The distribution comparison here includes a constant image and uses strict sublevel sets.
 
 **Comparison** · Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras · [The Critical 2D KPZ Process](https://arxiv.org/pdf/2610.31614v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2610.31614v1](https://arxiv.org/pdf/2610.31614v1)

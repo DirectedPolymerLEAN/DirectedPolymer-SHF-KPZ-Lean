@@ -186,5 +186,13 @@
     "relationship": "Lacoin uses comparison by convex functions for polymer weights. These preliminary results concern general probability laws. A convex function on a half-line requires the support and integrability assumptions in the statement.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+      "page": "bibliography.html#Lac26-sb"
+    }
+  ]
 }

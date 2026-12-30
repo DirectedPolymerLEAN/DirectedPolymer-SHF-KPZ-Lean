@@ -175,5 +175,13 @@
       "reading": "The paper expresses the loss as a sum of increments. In the strict second-moment regime the library controls its total uniformly in the duration by stopping at the first drop below one half and restarting. The negative part of the logarithm of one normalized weight must be integrable.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equation (1.9), p. 3, and (3.13)–(3.16), pp. 13–14",
+      "page": "bibliography.html#ms-ref-13-21"
+    }
+  ]
 }

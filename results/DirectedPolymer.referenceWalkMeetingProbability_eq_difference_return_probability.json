@@ -218,5 +218,19 @@
     "relationship": "The return event for the difference walk records a further meeting. A common first step has positive probability for every lattice step law.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (8) and (10), pp. 314–315",
+      "page": "bibliography.html#CL17-sa"
+    },
+    {
+      "work": "7",
+      "key": "LL10",
+      "heading": "§4.2, first visit distribution, p. 90",
+      "page": "bibliography.html#LL10-sa"
+    }
+  ]
 }

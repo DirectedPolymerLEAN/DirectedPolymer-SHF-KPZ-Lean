@@ -266,5 +266,31 @@
       "reading": "If every eligible interval occupies at least a fixed positive fraction of the horizon, its overlap is at most the full overlap divided by that fraction. Take the maximum before averaging over disorder.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+      "page": "bibliography.html#CH02-sd"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "(2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709",
+      "page": "bibliography.html#CSY03-sk"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 4",
+      "page": "bibliography.html#r-overlap"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.11) and (1.13), pp. 3 and 5",
+      "page": "bibliography.html#ms-ref-13-22"
+    }
+  ]
 }

@@ -99,6 +99,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 18.3 in the bibliography](../bibliography.html?q=18.3)
+
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Proof of Theorem 3.8, equations (7.4)–(7.5) (CSZ17a)](../bibliography.html#CSZ17a-r2)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Equation (2.7) and the expansion in Section 4 (CSZ17b)](../bibliography.html#CSZ17b-r2)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Equations (3.15), (A.9) and (A.11) (CSZ19b)](../bibliography.html#CSZ19b-r1)
+
 For a free endpoint, summing squared transition probabilities over positions gives the meeting probability for each positive gap. The total of the gaps cannot exceed the duration. Orthogonality gives the exact truncation error by adding the second moments of the omitted degrees.
 
 **Second moment by degree** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Universality in marginally relevant disordered systems](https://doi.org/10.1214/17-aap1276) · [The Annals of Applied Probability 27(5) (2017), 3050–3112](https://doi.org/10.1214/17-aap1276) · Published text · [arXiv 1510.06287v3](https://arxiv.org/pdf/1510.06287v3)

@@ -75,6 +75,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.13 in the bibliography](../bibliography.html?q=2.13)
+
+- [Francis Comets, Quansheng Liu · §1.2, (4), (8), and the paragraph preceding (10), pp. 314–315 (CL17)](../bibliography.html#CL17-sb)
+- [Francis Comets, Nobuo Yoshida · Theorem 1.1 (CY06)](../bibliography.html#thm-1-1)
+- [Francis Comets, Nobuo Yoshida · Theorem 3.2 (CY06)](../bibliography.html#thm-3-2)
+- [Gregory F. Lawler, Vlada Limic · §1.1, p. 1 (LL10)](../bibliography.html#LL10-sk)
+
 The differences of opposite steps span every coordinate direction.
 
 **Support of simple random walk** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge excerpt](https://assets.cambridge.org/97805215/19182/excerpt/9780521519182_excerpt.pdf#page=1) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)
@@ -88,6 +95,12 @@ The steps are the positive and negative coordinate vectors. Their pairwise diffe
 Published version · §1.2, (4), (8), and the paragraph preceding (10), pp. 314–315 · arXiv 1605.05108v2 · pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19) · The article and the earlier copy agree on the time convention. The initial meeting is counted in both.
 
 For simple symmetric walk the meeting probability equals the even-time return probability. Estimates of this probability and summability with a time factor require further walk bounds.
+
+**Part of the low-dimensional argument** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · The Annals of Probability 34(5) (2006), 1746–1770
+
+Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755
+
+For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 2.13 identifies the affine dimension of the step support for this walk. Together with Theorems 10.8 and 10.7 this recovers the low-dimensional conclusion. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b).
 
 ## Other comparisons for the topic
 

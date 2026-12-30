@@ -101,6 +101,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 18.14 in the bibliography](../bibliography.html?q=18.14)
+
+- [Francesco Caravenna, Anna Donadini · Lemma 4.4, equations (4.13)–(4.14) (CD25)](../bibliography.html#CD25-r1)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · §2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7) (CSZ17a)](../bibliography.html#CSZ17a-sb)
+
 For a replacement probability strictly between zero and one, take the same function twice in the covariance identity of Caravenna and Donadini. Each term of positive degree contributes its second moment multiplied by the probability that all its coordinates are retained. At the endpoints the covariance is the variance for no replacement and zero for full replacement.
 
 **Comparison** · Francesco Caravenna, Anna Donadini · [Enhanced noise sensitivity, 2D directed polymers and Stochastic Heat Flow](https://arxiv.org/pdf/2507.10379v2) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2507.10379v2](https://arxiv.org/pdf/2507.10379v2)

@@ -110,6 +110,14 @@ We use the mean-square expansion for arbitrary lattice increments with a free en
 
 ## Mathematical sources
 
+[Find Theorem 18.2 in the bibliography](../bibliography.html?q=18.2)
+
+- [Tom Alberts, Konstantin Khanin, Jeremy Quastel · Equations (4)–(6) and the proof of Proposition 5.4 (AKQ14)](../bibliography.html#AKQ14-r1)
+- [Francesco Caravenna, Francesca Cottini, Maurizia Rossi · Equations (3.1)–(3.4) and Remark 3.1 (CCR25)](../bibliography.html#CCR25-r2)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Proof of Theorem 3.8, equations (7.4)–(7.5) (CSZ17a)](../bibliography.html#CSZ17a-r2)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Definition 2.1 and equations (4.1)–(4.2) (CSZ17b)](../bibliography.html#CSZ17b-r1)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Section 3.3, equations (3.15) and (3.19) (CSZ23)](../bibliography.html#CSZ23-r1)
+
 Alberts, Khanin and Quastel expand a modified product over arrival times. Their proof of Proposition 5.4 explains how to use the centered exponential weight. Section 7 of Polynomial chaos and scaling limits of disordered systems treats a conditioned endpoint. The library proves convergence in mean square. The number of degrees is finite, but the number of spatial choices at one degree may be infinite.
 
 **Free endpoint expansion** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Universality in marginally relevant disordered systems](https://doi.org/10.1214/17-aap1276) · [The Annals of Applied Probability 27(5) (2017), 3050–3112](https://doi.org/10.1214/17-aap1276) · Published text · [arXiv 1510.06287v3](https://arxiv.org/pdf/1510.06287v3)

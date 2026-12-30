@@ -76,6 +76,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 5.20 in the bibliography](../bibliography.html?q=5.20)
+
+- [Erik Bates · §1.1, p. 3, and §2.1, (2.1)–(2.2), p. 9 (Bat18)](../bibliography.html#Bat18-se)
+- [Francis Comets, Vincent Vargas · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 (CV06)](../bibliography.html#CV06-sa)
+- [Quansheng Liu, Frédérique Watbled · §6, (6.1)–(6.3), pp. 3119–3120 (LW09)](../bibliography.html#LW09-sa)
+
 Bates uses the unnormalized partition function. Liu and Watbled use the normalized one for a simple walk. The library takes the expectation of the normalized logarithm per step.
 
 **Normalization** · Erik Bates · [Localization of directed polymers with general reference walk](https://doi.org/10.1214/18-ejp158) · [Electronic Journal of Probability 23 (2018), paper 30, 1–45](https://doi.org/10.1214/18-ejp158) · Published text · [arXiv 1708.03713v4](https://arxiv.org/pdf/1708.03713v4)

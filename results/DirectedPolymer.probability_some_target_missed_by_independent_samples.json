@@ -231,5 +231,25 @@
       "reading": "The library allows a finite family of measurable targets with one sample of candidate paths. The paper uses time blocks. Bates’s subsequent joining of paths is a separate step in the companion.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "23",
+      "key": "Bat21",
+      "heading": "Theorem 3.1 and the proof of Theorem 2.1",
+      "page": "bibliography.html#Bat21-r1"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Theorem 1.3",
+      "page": "bibliography.html#PO-Theorem-1-3"
+    }
+  ]
 }

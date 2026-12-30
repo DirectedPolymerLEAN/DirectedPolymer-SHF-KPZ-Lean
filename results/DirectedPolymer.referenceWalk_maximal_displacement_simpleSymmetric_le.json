@@ -188,5 +188,13 @@
     "relationship": "For this walk the sum of the coordinate second moments equals one. The bound therefore works in all positive dimensions.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "14",
+      "key": "Dur19",
+      "heading": "Theorem 2.5.5",
+      "page": "bibliography.html#Dur19-r1"
+    }
+  ]
 }

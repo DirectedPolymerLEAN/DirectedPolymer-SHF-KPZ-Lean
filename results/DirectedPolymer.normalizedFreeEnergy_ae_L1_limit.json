@@ -288,5 +288,31 @@
     "authors": "Bates (2018)",
     "comparison": "Bates obtains convergence in every finite moment order p ≥ 1 under finite exponential moments of the disorder at β and −β. For integrable disorder with finite exponential moments at β and −δβ for some 0 < δ ≤ 1, the normalized free energy limit holds almost surely at all starts simultaneously and in mean at each fixed start.",
     "bibliography": "citations/theorem-5.30.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "Proposition 2.1",
+      "page": "bibliography.html#Bat18-r1"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Proposition 2.5",
+      "page": "bibliography.html#CSY03-r5"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Equation (3.8) and Theorem 3.2(b)",
+      "page": "bibliography.html#r-energy"
+    },
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "Theorems 1.4, 6.1 and 6.5",
+      "page": "bibliography.html#LW09-r1"
+    }
+  ]
 }

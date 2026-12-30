@@ -146,6 +146,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 1.15 in the bibliography](../bibliography.html?q=1.15)
+
+- [Erik Bates · Introduction, p. 1, and §1.1, (1.1), p. 2 (Bat18)](../bibliography.html#Bat18-sd)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · §1, p. 705 (CSY03)](../bibliography.html#CSY03-sa)
+- [Francis Comets, Nobuo Yoshida · §§ 1–2 · (1.1)–(1.3) (CY06)](../bibliography.html#d-model)
+- [Path Overlap submission · Section 1.1, p. 2, and the proof of (3.15), p. 13 (MS)](../bibliography.html#ms-ref-1-15)
+
 Comets and Yoshida give the familiar simple walk model. The exponential representation and its finite-duration bounds here should be read with the stated assumptions on the step law and the field.
 
 Li, Sun, Wei and Zhang, submission copy, Section 1.1, p. 2, and the proof of (3.15), p. 13. The simple symmetric walk gives each nearest-neighbour increment the same probability. The proof averages over these increments after removing a layer.

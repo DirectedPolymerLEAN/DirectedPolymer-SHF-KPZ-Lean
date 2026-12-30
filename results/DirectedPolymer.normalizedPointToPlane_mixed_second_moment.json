@@ -205,5 +205,13 @@
     "authors": "Comets and Liu (2017)",
     "comparison": "The simple walk comparison includes the initial weight. Here the starts may differ at one common time and the durations may be unequal. Only common positive arrival times contribute. The formula allows infinite variance with the stated convention for a zero factor.",
     "bibliography": "citations/theorem-13.1.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+      "page": "bibliography.html#CL17-se"
+    }
+  ]
 }

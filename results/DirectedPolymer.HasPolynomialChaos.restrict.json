@@ -208,5 +208,19 @@
     "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "46",
+      "key": "CC22",
+      "heading": "Section 2.1, equations (2.3)–(2.6)",
+      "page": "bibliography.html#CC22-r2"
+    },
+    {
+      "work": "45",
+      "key": "CSZ17a",
+      "heading": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+      "page": "bibliography.html#CSZ17a-sb"
+    }
+  ]
 }

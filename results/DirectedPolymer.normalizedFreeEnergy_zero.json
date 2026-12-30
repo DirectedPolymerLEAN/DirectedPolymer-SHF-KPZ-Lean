@@ -224,5 +224,19 @@
     "relationship": "Compare the free energy and monotonicity statements of Bates and of Comets and Yoshida. Subtracting the one-site log moment changes the free energy. The step law, the sign of the parameter and the integrability assumptions are specified in each statement.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§1.1, p. 3, and proof of Proposition 2.4, p. 12",
+      "page": "bibliography.html#Bat18-sj"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Equation (3.8) and Theorem 3.2(b)",
+      "page": "bibliography.html#r-energy"
+    }
+  ]
 }

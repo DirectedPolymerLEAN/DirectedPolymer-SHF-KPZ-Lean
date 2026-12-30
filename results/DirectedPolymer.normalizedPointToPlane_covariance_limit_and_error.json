@@ -179,5 +179,13 @@
     "relationship": "Compare the spatial covariance of the limits in Comets and Liu. Their convention includes an initial weight. The estimates here separate a finite-duration error from decay with the distance between starts. The latter is uniform over both durations.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "Proposition 2.1, equations (17)–(19)",
+      "page": "bibliography.html#CL17-r2"
+    }
+  ]
 }

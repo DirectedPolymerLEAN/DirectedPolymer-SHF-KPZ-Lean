@@ -91,6 +91,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 12.8 in the bibliography](../bibliography.html?q=12.8)
+
+- [Stefan Junk, Hubert Lacoin · Equations (3.12) and (3.24) (JL25)](../bibliography.html#JL25-r3)
+- [Stefan Junk, Hubert Lacoin · Lemma 4.3 and its proof, equation (23) (JL26b)](../bibliography.html#JL26b-r2)
+
 Separate the stopped value into the contribution on paths hitting by the horizon and the terminal value on all other paths.
 
 **Stopping at a finite horizon** · Stefan Junk, Hubert Lacoin · [Strong disorder and very strong disorder are equivalent for directed polymers](https://doi.org/10.24033/asens.002649) · [Annales scientifiques de l’École normale supérieure 59(4) (2026), 827–865](https://doi.org/10.24033/asens.002649) · [Passage checked in arXiv 2402.02562v3](https://arxiv.org/pdf/2402.02562v3)
@@ -101,7 +106,7 @@ The proof uses optional stopping. At any finite horizon, split the stopped value
 
 **Stopping at the first crossing** · Stefan Junk, Hubert Lacoin · [The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase](https://doi.org/10.1007/s00220-025-05246-0) · [Communications in Mathematical Physics 406(3) (2025), article 48](https://doi.org/10.1007/s00220-025-05246-0) · Published text · [arXiv 2405.04335v3](https://arxiv.org/pdf/2405.04335v3)
 
-Published version · §2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15 · arXiv 2405.04335v3 · §2.3 before (2.11), p. 4, and §3.3, (3.22)–(3.24), pp. 13–14 · The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.
+Published version · §2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24). · arXiv 2405.04335v3 · §2.3 before (2.11), p. 4, and §3.3, (3.22)–(3.24), pp. 13–14 · The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.
 
 The paper splits a higher moment according to the first crossing. For the exact mean identity here, stop the mean-one martingale at the earlier of the crossing and the fixed horizon. Retain the terminal value on paths that have yet to cross.
 

@@ -76,6 +76,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 11.1 in the bibliography](../bibliography.html?q=11.1)
+
+- [Hubert Lacoin · Section 5.2, equations (5.7)–(5.8) (Lac26)](../bibliography.html#Lac26-r1)
+- [Moshe Shaked, J. George Shanthikumar · Theorem 3.A.1(a) (SS07)](../bibliography.html#SS07-r2)
+
 For laws with finite first moments, compare the two means and the expected excesses above each real threshold. Lacoin uses this criterion for polymer weights.
 
 **Convex order by integrated upper tails** · Moshe Shaked, J. George Shanthikumar · [Stochastic Orders](https://doi.org/10.1007/978-0-387-34675-5) · [Springer Series in Statistics, Springer (2007)](https://doi.org/10.1007/978-0-387-34675-5) · Book · [Chapter 3](https://doi.org/10.1007/978-0-387-34675-5_3)

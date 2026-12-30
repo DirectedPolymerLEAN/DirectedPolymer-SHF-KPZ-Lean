@@ -202,5 +202,13 @@
     "authors": "Comets, Shiga and Yoshida (2003)",
     "comparison": "Comets, Shiga and Yoshida consider a finite family of identically distributed weights with a finite third moment and a square-integrable logarithm. Here the independent weights may have different laws and a countable index set. Common second-moment bounds on the weights and on the negative parts of their logarithms suffice for the two upper bounds.",
     "bibliography": "citations/theorem-4.31.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Lemma 3.1",
+      "page": "bibliography.html#CSY03-r6"
+    }
+  ]
 }

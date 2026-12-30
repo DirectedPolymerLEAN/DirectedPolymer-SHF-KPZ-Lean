@@ -260,5 +260,25 @@
     "authors": "Lacoin (2025)",
     "comparison": "Lacoin’s finite-volume argument gives almost sure convergence along a subsequence. Here one fixes an infinite-volume polymer law with the stated initial segment probabilities. Under the additional polynomial rate in mean, the convergence is almost sure along the full sequence.",
     "bibliography": "citations/theorem-17.35.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+      "page": "bibliography.html#CL17-sh"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem A and § 5",
+      "page": "bibliography.html#r-as"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4",
+      "page": "bibliography.html#Lac25-sb"
+    }
+  ]
 }

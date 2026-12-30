@@ -195,5 +195,19 @@
       "reading": "Select an endpoint at the first crossing and use independence of subsequent layers. The library separates the two time windows and the two thresholds, using an enumeration to choose the site.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1, between (A.6) and (A.7), p. 29",
+      "page": "bibliography.html#ms-ref-19-19"
+    }
+  ]
 }

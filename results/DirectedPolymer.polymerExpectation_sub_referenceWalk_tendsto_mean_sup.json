@@ -256,5 +256,25 @@
     "authors": "Lacoin (2025)",
     "comparison": "For simple walk, Lacoin considers events determined by later increments. He first averages the absolute error conditional on survival, then takes the supremum over events and terminal times. In weak disorder, for a uniformly bounded sequence of functions satisfying the replacement condition, the library takes the supremum over terminal times before averaging. This gives the estimate of Theorem 17.14 as a consequence.",
     "bibliography": "citations/theorem-17.31.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+      "page": "bibliography.html#CL17-sh"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 5 · (5.1)–(5.3)",
+      "page": "bibliography.html#r-scale"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
+      "page": "bibliography.html#Lac25-sh"
+    }
+  ]
 }

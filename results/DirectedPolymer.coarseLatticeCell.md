@@ -66,6 +66,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 2.21 in the bibliography](../bibliography.html?q=2.21)
+
+- [Hubert Lacoin · §3 before (3.1), p. 478, and §4 before (4.1), p. 482 (Lac10)](../bibliography.html#Lac10-sa)
+- [Path Overlap submission · Proof of Proposition 1.1 after (A.7), p. 30 (MS)](../bibliography.html#ms-ref-2-21)
+
 The half-open intervals in each coordinate assign every lattice site to exactly one cell. The width is a positive integer independent of the dimension.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1 after (A.7), p. 30. The paper refers to a separate change-of-measure argument. The half-open cells used in its formalization are an auxiliary convention of the library.

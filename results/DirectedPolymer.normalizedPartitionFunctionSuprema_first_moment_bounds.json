@@ -201,5 +201,19 @@
       "reading": "Both suprema include the value one at duration zero. The sum of the expected normalized masses over all durations gives the elementary upper bound used in the library.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.5) and (A.3), pp. 2 and 29",
+      "page": "bibliography.html#ms-ref-19-18"
+    }
+  ]
 }

@@ -1,1 +1,170 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.pathSegmentIncrements","kind":"definition","title":"Increments of a path segment","group":"Locations of high overlap","search_terms":["Locations of high overlap","Definition 6.8","[DP, Definition 6.8]","Increments of a segment","Increments of a path segment"],"recommended_import":"DirectedPolymer.LocalizationAndBridges","lookup":"import DirectedPolymer.LocalizationAndBridges\n#check DirectedPolymer.pathSegmentIncrements","statement":"The segment from time s to time u consists of the increments after s through u. The interval may have length zero.","setting":["For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.","For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."],"assumptions":"Use a sequence of increments from m to n and times m ≤ s ≤ u ≤ n.","qualifications":["No probability measure is needed to select this segment."],"declaration":"def pathSegmentIncrements {d : ℕ+} (m n s u : ℕ)\n    (hms : m ≤ s) (hsu : s ≤ u) (hun : u ≤ n)\n    (a : PathIncrements d (n - m)) : PathIncrements d (u - s) :=\n  fun j => a ⟨s - m + j.val, by omega⟩","examples":[],"proof_idea":null,"construction":null,"comparison":"Convention","literature":[{"authors":"S. Chatterjee","work":"Proof of the Path Localization Conjecture for Directed Polymers","location":"Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713","scope":"Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.","review":"Passage checked","references":[{"authors":"Sourav Chatterjee","title":"Proof of the Path Localization Conjecture for Directed Polymers","url":"https://doi.org/10.1007/s00220-019-03533-1","work_id":"5"}]}],"implementation_credit":"These definitions and proofs extend the library’s finite-volume path construction and visit identities.","verification":{"axioms":["Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"507f6217da543665fbf77c7255aff9aed90d41f104f0783cd175a6d39c37cf5d","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Source excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"e6cc6265497b9f311caa6e0e024d98a9f366d217806ea6a9322ebc4f4810b4fb"},"pages":{"md":"results/DirectedPolymer.pathSegmentIncrements.md","html":"results/DirectedPolymer.pathSegmentIncrements.html","json":"results/DirectedPolymer.pathSegmentIncrements.json"},"topic":"Visits and overlap","related":["DirectedPolymer.conditionalOverlap","DirectedPolymer.expectedIntervalOverlap","DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths","DirectedPolymer.pointToPointPolymerMeasure","DirectedPolymer.expected_overlap_bounds_for_path_law"],"available_imports":["DirectedPolymer.LocalizationAndBridges"],"defining_module":"DirectedPolymer.LocalizationAndBridges.D2","attribution":{"checked_on":"2026-12-26","source_file_sha256":"507f6217da543665fbf77c7255aff9aed90d41f104f0783cd175a6d39c37cf5d","relationship":"A bridge fixes its endpoint. The increment segment is a path on a subinterval. The up-right models supply a comparison for the conditional law, while the library retains general step probabilities.","citations":[{"work":"55","role":"Earlier argument","version":"journal","locator":"§2.2, p. 782, and Lemma 3.11, p. 788","scope":"These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.","version_note":"The journal gives the statement. See Appendix C of the preprint for the telescoping proof.","read_url":"https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11","earlier_locator":"Lemma 3.11, p. 12, proof on p. 47","earlier_version":"arXiv 1810.03580v3","earlier_url":"https://arxiv.org/pdf/1810.03580v3"},{"work":"4","role":"Convention","version":"journal","locator":"§2, (2.1)–(2.3), p. 674","scope":"The up-right paths weight each arrival, including the last. In the backward transition the weight is at the current site. The library includes the reference step probabilities explicitly.","version_note":"The published display (2.3) specifies the backward transition.","read_url":"https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3","earlier_locator":"(2.1)–(2.2) and backward Markov description, pp. 2–3","earlier_version":"arXiv 1812.08864v2","earlier_url":"https://arxiv.org/pdf/1812.08864v2"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Use a sequence of increments from m to n and times m ≤ s ≤ u ≤ n. The segment from time s to time u consists of the increments after s through u. The interval may have length zero.","dependency_map":{"html":"../maps/DirectedPolymer.pathSegmentIncrements.html","json":"../maps/DirectedPolymer.pathSegmentIncrements.json","md":"../maps/DirectedPolymer.pathSegmentIncrements.md"},"number":"6.8","reference":"Definition 6.8","topic_number":6,"ordinal":8,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.pathSegmentIncrements.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.pathSegmentIncrements","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"6.8","title":"Increments of a path segment","reference":"Definition 6.8","citation":"[DP, Definition 6.8]","citation_latex":"\\cite[Definition~6.8]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.pathSegmentIncrements",
+  "kind": "definition",
+  "title": "Increments of a path segment",
+  "group": "Locations of high overlap",
+  "search_terms": [
+    "Locations of high overlap",
+    "Definition 6.8",
+    "[DP, Definition 6.8]",
+    "Increments of a segment",
+    "Increments of a path segment"
+  ],
+  "recommended_import": "DirectedPolymer.LocalizationAndBridges",
+  "lookup": "import DirectedPolymer.LocalizationAndBridges\n#check DirectedPolymer.pathSegmentIncrements",
+  "statement": "The segment from time s to time u consists of the increments after s through u. The interval may have length zero.",
+  "setting": [
+    "For times m ≤ n, a path starting at x at time m collects the weights of its arrivals at times m + 1 through n. A free endpoint means summing over all terminal sites.",
+    "For a fixed terminal time N, the visit probability at a time j ≤ N uses the polymer law up to N. An interval from a to b includes both endpoints."
+  ],
+  "assumptions": "Use a sequence of increments from m to n and times m ≤ s ≤ u ≤ n.",
+  "qualifications": [
+    "No probability measure is needed to select this segment."
+  ],
+  "declaration": "def pathSegmentIncrements {d : ℕ+} (m n s u : ℕ)\n    (hms : m ≤ s) (hsu : s ≤ u) (hun : u ≤ n)\n    (a : PathIncrements d (n - m)) : PathIncrements d (u - s) :=\n  fun j => a ⟨s - m + j.val, by omega⟩",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "S. Chatterjee",
+      "work": "Proof of the Path Localization Conjecture for Directed Polymers",
+      "location": "Communications in Mathematical Physics 370 · Definition 1.1 and (1.1), p. 704 · Proposition 1.4, p. 705, proof pp. 707–708 · Lemmas 2.5–2.7, pp. 711–713",
+      "scope": "Chatterjee compares the overlap of two independent paths with the best fixed target for a law on finite nearest-neighbor paths. The library also handles countable path spaces and shorter observation intervals. The derivative in the proof of Lemma 2.6 concerns a visit probability. The library treats fixed bounded observables and the logarithm of the partition function separately.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Sourav Chatterjee",
+          "title": "Proof of the Path Localization Conjecture for Directed Polymers",
+          "url": "https://doi.org/10.1007/s00220-019-03533-1",
+          "work_id": "5"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "These definitions and proofs extend the library’s finite-volume path construction and visit identities.",
+  "verification": {
+    "axioms": [
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "507f6217da543665fbf77c7255aff9aed90d41f104f0783cd175a6d39c37cf5d",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "e6cc6265497b9f311caa6e0e024d98a9f366d217806ea6a9322ebc4f4810b4fb"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.pathSegmentIncrements.md",
+    "html": "results/DirectedPolymer.pathSegmentIncrements.html",
+    "json": "results/DirectedPolymer.pathSegmentIncrements.json"
+  },
+  "topic": "Visits and overlap",
+  "related": [
+    "DirectedPolymer.conditionalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap",
+    "DirectedPolymer.expectedIntervalOverlap_eq_two_independent_polymer_paths",
+    "DirectedPolymer.pointToPointPolymerMeasure",
+    "DirectedPolymer.expected_overlap_bounds_for_path_law"
+  ],
+  "available_imports": [
+    "DirectedPolymer.LocalizationAndBridges"
+  ],
+  "defining_module": "DirectedPolymer.LocalizationAndBridges.D2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "507f6217da543665fbf77c7255aff9aed90d41f104f0783cd175a6d39c37cf5d",
+    "relationship": "A bridge fixes its endpoint. The increment segment is a path on a subinterval. The up-right models supply a comparison for the conditional law, while the library retains general step probabilities.",
+    "citations": [
+      {
+        "work": "55",
+        "role": "Earlier argument",
+        "version": "journal",
+        "locator": "§2.2, p. 782, and Lemma 3.11, p. 788",
+        "scope": "These up-right paths weight the departure and omit the last site. For fixed endpoints, switching to arrivals changes every weight by the same factor. It cancels in the bridge. This does not justify the same switch for a free endpoint.",
+        "version_note": "The journal gives the statement. See Appendix C of the preprint for the telescoping proof.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11",
+        "earlier_locator": "Lemma 3.11, p. 12, proof on p. 47",
+        "earlier_version": "arXiv 1810.03580v3",
+        "earlier_url": "https://arxiv.org/pdf/1810.03580v3"
+      },
+      {
+        "work": "4",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "§2, (2.1)–(2.3), p. 674",
+        "scope": "The up-right paths weight each arrival, including the last. In the backward transition the weight is at the current site. The library includes the reference step probabilities explicitly.",
+        "version_note": "The published display (2.3) specifies the backward transition.",
+        "read_url": "https://www.math.utah.edu/~firas/Papers/UniqErgodPolymer.pdf#page=3",
+        "earlier_locator": "(2.1)–(2.2) and backward Markov description, pp. 2–3",
+        "earlier_version": "arXiv 1812.08864v2",
+        "earlier_url": "https://arxiv.org/pdf/1812.08864v2"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use a sequence of increments from m to n and times m ≤ s ≤ u ≤ n. The segment from time s to time u consists of the increments after s through u. The interval may have length zero.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.pathSegmentIncrements.html",
+    "json": "../maps/DirectedPolymer.pathSegmentIncrements.json",
+    "md": "../maps/DirectedPolymer.pathSegmentIncrements.md"
+  },
+  "number": "6.8",
+  "reference": "Definition 6.8",
+  "topic_number": 6,
+  "ordinal": 8,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.pathSegmentIncrements.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.pathSegmentIncrements",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "6.8",
+    "title": "Increments of a path segment",
+    "reference": "Definition 6.8",
+    "citation": "[DP, Definition 6.8]",
+    "citation_latex": "\\cite[Definition~6.8]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "55",
+      "key": "JR20a",
+      "heading": "§2.2, p. 782, and Lemma 3.11, p. 788",
+      "page": "bibliography.html#JR20a-sa"
+    },
+    {
+      "work": "4",
+      "key": "JR20b",
+      "heading": "§2, (2.1)–(2.3), p. 674",
+      "page": "bibliography.html#JR20b-sa"
+    }
+  ]
+}

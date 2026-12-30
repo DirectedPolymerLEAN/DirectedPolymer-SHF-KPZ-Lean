@@ -132,6 +132,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 6.2 in the bibliography](../bibliography.html?q=6.2)
+
+- [Sourav Chatterjee · Proposition 1.4 (Cha19)](../bibliography.html#Cha19-r1)
+- [Path Overlap submission · Theorem 1.3 (MS)](../bibliography.html#PO-Theorem-1-3)
+
 A path attaining at least the mean exists by averaging over the support. This does not require a path attaining the supremum.
 
 Li, Sun, Wei and Zhang, submission copy, The identity after (2.2), p. 7, and Theorem 1.3, p. 5. Averaging supplies a path for an individual interval. Its choice can depend on the interval. In Theorem 1.3 one selected favorite path must work across all eligible intervals for the sampled path.

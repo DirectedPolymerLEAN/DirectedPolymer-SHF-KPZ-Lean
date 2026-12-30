@@ -107,7 +107,7 @@
       "checked_on": "2026-12-29",
       "locator": "Lemma 3.5, (3.18) and (3.23), pp. 14–15",
       "relationship": "Direct extension",
-      "reading": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+      "reading": "Theorem 14.13 covers inverse temperatures from zero through a fixed upper endpoint b. For integrable disorder and positive error, a finite exponential moment at b suffices. For zero error the library theorem assumes a finite exponential moment at 2b.",
       "posted_version": null
     }
   },
@@ -152,7 +152,7 @@
     "categories": [
       "manuscript"
     ],
-    "summary": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+    "summary": "Theorem 14.13 covers inverse temperatures from zero through a fixed upper endpoint b. For integrable disorder and positive error, a finite exponential moment at b suffices. For zero error the library theorem assumes a finite exponential moment at 2b.",
     "status": "open",
     "questions": {
       "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
@@ -169,8 +169,16 @@
       "checked_on": "2026-12-29",
       "locator": "Lemma 3.5, (3.18) and (3.23), pp. 14–15",
       "relationship": "Direct extension",
-      "reading": "The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.",
+      "reading": "Theorem 14.13 covers inverse temperatures from zero through a fixed upper endpoint b. For integrable disorder and positive error, a finite exponential moment at b suffices. For zero error the library theorem assumes a finite exponential moment at 2b.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma 3.5",
+      "page": "bibliography.html#PO-Lemma-3-5"
+    }
+  ]
 }

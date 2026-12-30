@@ -102,9 +102,16 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 14.6 in the bibliography](../bibliography.html?q=14.6)
+
+- [Philippe Carmona, Yueyun Hu · p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 (CH02)](../bibliography.html#CH02-sd)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 (CSY03)](../bibliography.html#CSY03-sk)
+- [Francis Comets, Nobuo Yoshida · § 4 (CY06)](../bibliography.html#r-overlap)
+- [Path Overlap submission · Theorem 1.2(2) (MS)](../bibliography.html#PO-Theorem-1-2-2-)
+
 The overlap at one time is at most the largest visit probability. Average this estimate over times. For intervals of a fixed positive fraction of the horizon, divide the whole-path bound by that fraction. The below-critical applications use the phase criterion.
 
-Li, Sun, Wei and Zhang, submission copy, Theorem 1.2(2), p. 5, Section 4.1, p. 17, and (4.44), p. 26. Under weak disorder with nonconstant normalized weights, the library uses decay of maximal visit probabilities. The paper assumes zero free energy for its normalized model and uses derivatives, with a separate argument at the boundary of the moment domain.
+Li, Sun, Wei and Zhang, submission copy, Assumption (1.6), p. 3, and Theorem 1.2(2), pp. 4–5, Section 4.1, p. 17, and (4.44), p. 26. The submission considers simple symmetric walk with independent, identically distributed disorder of mean zero and variance one. The absolute value of the disorder has a finite exponential moment at some positive parameter. Fix a positive inverse temperature at which the exponential moment of the disorder is finite. If the limiting normalized free energy is zero, the expected full-path overlap tends to zero as the duration tends to infinity. Theorem 14.6 assumes weak disorder and nonconstant normalized weights at an admissible inverse temperature. It uses decay of the largest visit probability. The submission uses derivatives and treats the boundary of the moment domain separately.
 
 **Earlier overlap criterion** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)
 

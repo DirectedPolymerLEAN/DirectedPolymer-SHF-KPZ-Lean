@@ -99,6 +99,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 13.25 in the bibliography](../bibliography.html?q=13.25)
+
+- [Francis Comets, Quansheng Liu · §1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316 (CL17)](../bibliography.html#CL17-sg)
+- [Francis Comets, Nobuo Yoshida · § 4 and § 5 (CY06)](../bibliography.html#r-count)
+- [Stefan Junk · (19), p. 1094, and proof of Theorem 2.1(iv), p. 1095 (Jun22)](../bibliography.html#Jun22-sg)
+- [Path Overlap submission · Equations (1.11) and (1.13), pp. 3 and 5 (MS)](../bibliography.html#ms-ref-13-22)
+
 An almost sure positive lower bound on the normalized partition function can depend on the environment. The convergence of the conditional meeting counts requires additional estimates for two paths.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (1.13), pp. 3 and 5. The paper studies the disorder mean of a fraction. The library proves almost sure convergence of the conditional mean number of meetings in the strict second-moment regime.

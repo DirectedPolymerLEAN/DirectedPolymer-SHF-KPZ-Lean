@@ -82,6 +82,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 11.18 in the bibliography](../bibliography.html?q=11.18)
+
+- [Stefan Junk · Equation (4) (Jun25)](../bibliography.html#Jun25-r1)
+- [Hubert Lacoin · §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 (Lac26)](../bibliography.html#Lac26-sb)
+
 Compare each power by convex order and take suprema over the orders with uniformly bounded moments. The larger law in convex order has the smaller or equal exponent.
 
 **Definition of the integrability exponent** · Stefan Junk · [Fluctuations of partition functions of directed polymers in weak disorder beyond the L²-phase](https://doi.org/10.1214/24-AOP1716) · [The Annals of Probability 53(2) (2025), 557–596](https://doi.org/10.1214/24-AOP1716) · Published text · [arXiv 2202.02907v3](https://arxiv.org/pdf/2202.02907v3)

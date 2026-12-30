@@ -132,6 +132,18 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.1 in the bibliography](../bibliography.html?q=4.1)
+
+- [Matthias Birkner · Discussion following Proposition 1 (Bir04)](../bibliography.html#Bir04-r1)
+- [Erwin Bolthausen · [CL17] · §1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335 (Bol89)](../bibliography.html#Bol89-sb)
+- [Francis Comets, Quansheng Liu · Equations (7)–(11) and Remark 1.2 (CL17)](../bibliography.html#CL17-r1)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Equation (1.8) and the following discussion (CSY03)](../bibliography.html#CSY03-r1)
+- [Francis Comets, Nobuo Yoshida · Theorem A (CY06)](../bibliography.html#thm-a)
+- [Clément Cosco, Shuta Nakajima · Condition (L²) and equation (3) (CN21)](../bibliography.html#CN21-r1)
+- [Stefan Junk, Hubert Lacoin · (2)–(3), p. 89 and (4) with the following paragraph, p. 91 (JL26a)](../bibliography.html#JL26a-sc)
+- [Yakov G. Sinai · Theorems 1 and 3 (Sin95)](../bibliography.html#Sin95-r1)
+- [Renming Song, Xian Yin Zhou · Lemma 1 (SZ96)](../bibliography.html#SZ96-r1)
+
 Sinai proves convergence of the series for simple symmetric walk. Song and Zhou prove a sufficient criterion for this walk. Birkner discusses a transient walk criterion. Later statements allow more general walks.
 
 The product may be infinite. Under the strict inequality the geometric series has a finite sum. At equality or above the second moments diverge. The criterion alone makes no assertion about the phase in those cases.

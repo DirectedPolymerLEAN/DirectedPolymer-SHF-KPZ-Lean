@@ -84,6 +84,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 11.13 in the bibliography](../bibliography.html?q=11.13)
+
+- [Stefan Junk · Theorem 1 and Corollaries 1–2 (Jun20)](../bibliography.html#Jun20-r1)
+
 Junk compares partition functions when the second walk adds independent increments to the first. Averaging over the extra displacement makes the partition function less variable in convex order.
 
 **Comparison of walk laws** · Stefan Junk · [Comparison of partition functions in a space–time random environment](https://doi.org/10.1007/s10955-020-02566-4) · [Journal of Statistical Physics 181(1) (2020), 95–115](https://doi.org/10.1007/s10955-020-02566-4) · Published text · [arXiv 1811.03684v1](https://arxiv.org/pdf/1811.03684v1)

@@ -208,5 +208,19 @@
     "relationship": "Once convergence in mean square over all finite families of terms is given, an exhaustion that eventually contains each coordinate suffices. Neither orthogonality nor monotonicity of the sets is needed for this step.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "46",
+      "key": "CC22",
+      "heading": "Section 2.1, equations (2.3)–(2.6)",
+      "page": "bibliography.html#CC22-r2"
+    },
+    {
+      "work": "45",
+      "key": "CSZ17a",
+      "heading": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+      "page": "bibliography.html#CSZ17a-sb"
+    }
+  ]
 }

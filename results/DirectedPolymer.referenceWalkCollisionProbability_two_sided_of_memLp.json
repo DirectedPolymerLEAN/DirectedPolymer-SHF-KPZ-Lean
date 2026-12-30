@@ -203,5 +203,13 @@
     "relationship": "The lower bound comes from counting likely endpoints near the mean and applying Cauchy–Schwarz. The difference walk gives a comparison with the finite second moment local central limit theorem.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "7",
+      "key": "LL10",
+      "heading": "Theorem 2.3.9, equation (2.32)",
+      "page": "bibliography.html#LL10-r3"
+    }
+  ]
 }

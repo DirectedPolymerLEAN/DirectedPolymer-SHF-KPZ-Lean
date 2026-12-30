@@ -76,13 +76,17 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 10.6 in the bibliography](../bibliography.html?q=10.6)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.9 (JL26a)](../bibliography.html#JL26a-r2)
+
 Junk and Lacoin, Theorem 2.9, prove one implication under (9). The reverse follows from the order of the two thresholds. If no positive parameter is admissible, both thresholds are zero by definition. Equivalence with recurrence additionally needs nonconstant disorder and a positive admissible parameter.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
 
 Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109
 
-Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.
+For nonconstant disorder with a finite exponential moment at some positive parameter, Theorem 2.9 gives vanishing of the weak-disorder threshold when the second-moment threshold vanishes. The converse follows from the ordering of the two thresholds. The quantitative bound using a bounded statistic requires a separate argument.
 
 ## Other comparisons for the topic
 

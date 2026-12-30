@@ -40,7 +40,7 @@
     {
       "authors": "Lacoin · Berger · Comets and Yoshida",
       "work": "Transferring reference walk limits",
-      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
       "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
       "review": "Comparison from the recorded source review",
       "references": [
@@ -53,7 +53,7 @@
         {
           "authors": "Q. Berger",
           "title": "Random polymers in random environment: an introduction to disordered systems",
-          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40",
           "work_id": "16"
         },
         {
@@ -273,5 +273,43 @@
     "relationship": "First use positive association for finite independent families, then pass to countably many coordinates. For unbounded nonnegative functions, truncate both at the same positive level. As the level tends to infinity the two truncations and their product increase to their limits. Monotone convergence gives the covariance inequality under the stated integrability assumptions.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "78",
+      "key": "EPW67",
+      "heading": "Definition 1.1 and Theorem 2.1",
+      "page": "bibliography.html#EPW67-r1"
+    },
+    {
+      "work": "69",
+      "key": "Har60",
+      "heading": "Harris’s inequality as cited by Riordan and Warnke",
+      "page": "bibliography.html#Har60-r1"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Lemma 2.1",
+      "page": "bibliography.html#Lac25-r3"
+    },
+    {
+      "work": "79",
+      "key": "LSY20",
+      "heading": "Theorem 3.3",
+      "page": "bibliography.html#LSY20-r1"
+    },
+    {
+      "work": "70",
+      "key": "Pre74",
+      "heading": "Theorem 3 as cited by Lacoin",
+      "page": "bibliography.html#Pre74-r1"
+    },
+    {
+      "work": "71",
+      "key": "RW15",
+      "heading": "Equations (1)–(2)",
+      "page": "bibliography.html#RW15-r1"
+    }
+  ]
 }

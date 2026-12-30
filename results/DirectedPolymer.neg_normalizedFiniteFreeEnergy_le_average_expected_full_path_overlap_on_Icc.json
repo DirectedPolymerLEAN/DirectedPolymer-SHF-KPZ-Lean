@@ -174,5 +174,13 @@
       "reading": "Each term in the average uses its own terminal time. The library allows general increments and one constant across the full temperature interval starting at zero. Its zero-error bound uses the additional exponential moment at twice the upper endpoint.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma 3.3 and Remark 3.4",
+      "page": "bibliography.html#PO-Lemma-3-3-and-Remark-3-4"
+    }
+  ]
 }

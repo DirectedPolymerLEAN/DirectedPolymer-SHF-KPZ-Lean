@@ -204,5 +204,19 @@
     "relationship": "Berger and coauthors include a constant limit. Liu and Xie assume a nonconstant limit in Lemma 2.6. Weak closure is a distributional assertion and gives no convergence of moments.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "Definition 3.5 and Lemma 3.6",
+      "page": "bibliography.html#BCC+26-r3"
+    },
+    {
+      "work": "39",
+      "key": "LX26",
+      "heading": "Lemma 2.6",
+      "page": "bibliography.html#LX26-r3"
+    }
+  ]
 }

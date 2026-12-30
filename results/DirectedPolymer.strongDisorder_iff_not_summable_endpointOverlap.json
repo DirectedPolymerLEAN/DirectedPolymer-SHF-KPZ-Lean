@@ -162,7 +162,14 @@
         "earlier_version": "arXiv 0810.4218v3",
         "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
         "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-        "read_medium": "Published PDF"
+        "read_medium": "Corrected author copy"
+      },
+      {
+        "work": "3",
+        "role": "Predictive overlap and earlier sources",
+        "version": "journal",
+        "locator": "Theorem B, p. 1749",
+        "scope": "For simple symmetric walk, nonconstant disorder with all exponential moments finite and nonzero inverse temperature, the normalized limit vanishes exactly when the predictive overlaps have divergent sum. Comets and Yoshida cite Carmona and Hu for Gaussian disorder and Comets, Shiga and Yoshida for the general case. The latter assume nonconstant disorder on p. 705 and give the criterion in Theorem 2.1 on p. 708. Theorem 6.5 also compares predictive overlap with endpoint overlap after weighting the last step."
       }
     ],
     "review_status": "open",
@@ -257,11 +264,50 @@
         "earlier_version": "arXiv 0810.4218v3",
         "earlier_locator": "Proposition 2.1.2(a), (2.2)–(2.4), p. 9",
         "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-        "read_medium": "Published PDF"
+        "read_medium": "Corrected author copy"
+      },
+      {
+        "work": "3",
+        "role": "Predictive overlap and earlier sources",
+        "version": "journal",
+        "locator": "Theorem B, p. 1749",
+        "scope": "For simple symmetric walk, nonconstant disorder with all exponential moments finite and nonzero inverse temperature, the normalized limit vanishes exactly when the predictive overlaps have divergent sum. Comets and Yoshida cite Carmona and Hu for Gaussian disorder and Comets, Shiga and Yoshida for the general case. The latter assume nonconstant disorder on p. 705 and give the criterion in Theorem 2.1 on p. 708. Theorem 6.5 also compares predictive overlap with endpoint overlap after weighting the last step."
       }
     ],
     "relationship": "Predictive overlap concerns the next step before the new weights are used. Endpoint overlap includes those weights. The product criterion addresses one direction for predictive overlap. A separate comparison is needed for endpoint overlap.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+      "page": "bibliography.html#CH02-sd"
+    },
+    {
+      "work": "21",
+      "key": "Com07",
+      "heading": "Theorem 6.2",
+      "page": "bibliography.html#Com07-r2"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Theorem 2.1, equations (2.2)–(2.3)",
+      "page": "bibliography.html#CSY03-r2"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem B",
+      "page": "bibliography.html#thm-b"
+    },
+    {
+      "work": "54",
+      "key": "Yos10",
+      "heading": "Proposition 2.1.2(a)–(b)",
+      "page": "bibliography.html#Yos10-r1"
+    }
+  ]
 }

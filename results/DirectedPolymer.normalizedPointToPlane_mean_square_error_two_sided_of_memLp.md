@@ -104,6 +104,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.22 in the bibliography](../bibliography.html?q=4.22)
+
+- [Francis Comets, Quansheng Liu · Proposition 2.1, equations (17)–(19) (CL17)](../bibliography.html#CL17-r2)
+- [Clément Cosco, Shuta Nakajima · Theorem 2.2, equations (25)–(26), and Proposition 3.1, equation (35) (CN21)](../bibliography.html#CN21-r2)
+- [Sergey Foss, Dmitry Korshunov, Stan Zachary · Theorems 3.29(i) and 3.37 (FKZ13)](../bibliography.html#FKZ13-r1)
+
 The error decays at the simple walk rate in Comets and Liu and Cosco and Nakajima when the step support has full affine dimension. The general exponent uses the affine dimension of that support.
 
 **Rate comparison** · Francis Comets, Quansheng Liu · [Rate of convergence for polymers in a weak disorder](https://doi.org/10.1016/j.jmaa.2017.05.043) · [Journal of Mathematical Analysis and Applications 455(1) (2017), 312–335](https://doi.org/10.1016/j.jmaa.2017.05.043) · [Article text](https://www.sciencedirect.com/science/article/pii/S0022247X17305036) · [arXiv 1605.05108v2](https://arxiv.org/pdf/1605.05108v2)
@@ -114,9 +120,9 @@ Their mean square asymptotic is for simple symmetric walk under a stricter assum
 
 **Rate for simple symmetric walk** · Clément Cosco, Shuta Nakajima · [Gaussian fluctuations for the directed polymer partition function in dimension d≥3 and in the whole L2-region](https://doi.org/10.1214/20-aihp1100) · [Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 57(2) (2021), 872–889](https://doi.org/10.1214/20-aihp1100) · [Passage checked in arXiv 1903.00997v2](https://arxiv.org/pdf/1903.00997v2)
 
-pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 (25), (27), Proposition 3.1 (35) and (39) · Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked.
+pp. 2–3, 9–10, 12 and 17 · (2), (22), Theorem 2.2 and (25)–(27) on p. 10, Proposition 3.1 (35) and (39) · Use the numbering of arXiv 1903.00997v2 only. The published passage remains to be checked.
 
-Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.
+Simple symmetric walk in dimension at least three, nonconstant disorder with all exponential moments and 0 < β < β₂. Taking expectations in (25) and using (22) gives mean squared error of order n^(1−d/2). The power printed in (26) of v2 has the opposite sign. The library uses the dimension of the affine span of the step support and obtains bounds for every n ≥ 1.
 
 **Random sum comparison** · Sergey Foss, Dmitry Korshunov, Stan Zachary · [An Introduction to Heavy-Tailed and Subexponential Distributions](https://doi.org/10.1007/978-1-4614-7101-1) · [Springer, 2nd edition (2013)](https://doi.org/10.1007/978-1-4614-7101-1) · Book
 

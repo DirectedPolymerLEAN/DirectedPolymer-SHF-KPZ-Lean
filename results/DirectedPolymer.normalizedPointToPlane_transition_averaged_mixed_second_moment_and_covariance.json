@@ -200,5 +200,19 @@
     "relationship": "Suppose the first cutoff is no later than the second, interchanging the walks if necessary. Condition on the disorder after the second cutoff through the common terminal time. The normalized weights between the cutoffs have conditional mean one along each path. Averaging them out lets the first walk run freely through the second cutoff. Only times strictly after that cutoff contribute to the covariance.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "(1.3), p. 3, (2.5), p. 10, and the display before (4.2) and (4.2), p. 19",
+      "page": "bibliography.html#BCC+26-sb"
+    },
+    {
+      "work": "36",
+      "key": "CSZ19a",
+      "heading": "Equations (2.1), (2.6), (2.8), (2.12) and (3.2)–(3.3)",
+      "page": "bibliography.html#CSZ19a-r1"
+    }
+  ]
 }

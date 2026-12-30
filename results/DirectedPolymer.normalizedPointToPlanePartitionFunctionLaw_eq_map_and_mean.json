@@ -206,5 +206,19 @@
     "relationship": "Lacoin compares the distributions of finite partition functions. These entries specify the law for a general step distribution and how to realize it in an independent environment.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§§ 1–2",
+      "page": "bibliography.html#r-model"
+    },
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+      "page": "bibliography.html#Lac26-sb"
+    }
+  ]
 }

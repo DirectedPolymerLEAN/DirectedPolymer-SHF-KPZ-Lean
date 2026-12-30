@@ -241,5 +241,25 @@
     "relationship": "Hoeffding’s bounded-variable estimate gives the one-step bound. Howard and coauthors also formulate it for a process with bounded increments.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "75",
+      "key": "Hoe63",
+      "heading": "Lemma 1 and the proof of Theorem 2",
+      "page": "bibliography.html#Hoe63-r1"
+    },
+    {
+      "work": "13",
+      "key": "HRMS20",
+      "heading": "Lemma 3(c)",
+      "page": "bibliography.html#HRMS20-r2"
+    },
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "(3.14), p. 480, and (4.23), p. 486",
+      "page": "bibliography.html#Lac10-sb"
+    }
+  ]
 }

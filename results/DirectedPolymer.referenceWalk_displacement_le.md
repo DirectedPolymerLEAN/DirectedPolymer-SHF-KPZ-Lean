@@ -87,6 +87,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.24 in the bibliography](../bibliography.html?q=2.24)
+
+- [Rick Durrett · Theorem 2.5.5 (Dur19)](../bibliography.html#Dur19-r1)
+
 Restricting the maximal estimate to the final time gives this bound.
 
 **Fixed-time consequence** · Rick Durrett · [Probability: Theory and Examples](https://doi.org/10.1017/9781108591034) · [Cambridge University Press, 5th edition (2019)](https://doi.org/10.1017/9781108591034) · [Passage checked in Author copy, version 5, 11 January 2019](https://sites.math.duke.edu/~rtd/PTE/PTE5_011119.pdf)

@@ -220,5 +220,25 @@
     "relationship": "The successive positive gaps between selected meetings give a geometric series. The fixed-parameter bound requires a strict inequality. The non-strict inequality defining a supremum in the literature has a different purpose.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, and the discussion immediately after (4)",
+      "page": "bibliography.html#JL26a-sa"
+    },
+    {
+      "work": "51",
+      "key": "Sin95",
+      "heading": "Theorems 1 and 3",
+      "page": "bibliography.html#Sin95-r1"
+    },
+    {
+      "work": "48",
+      "key": "SZ96",
+      "heading": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+      "page": "bibliography.html#SZ96-sa"
+    }
+  ]
 }

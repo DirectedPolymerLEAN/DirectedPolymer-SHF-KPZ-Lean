@@ -216,5 +216,19 @@
     "relationship": "The polymer case of Junk’s martingale comparison uses conditioning on the endpoint and convexity. The lattice increment law here can have countably many possible steps.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "Theorem 2.1, condition (8) and the stopping argument",
+      "page": "bibliography.html#Jun22-r4"
+    },
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+      "page": "bibliography.html#Lac26-sb"
+    }
+  ]
 }

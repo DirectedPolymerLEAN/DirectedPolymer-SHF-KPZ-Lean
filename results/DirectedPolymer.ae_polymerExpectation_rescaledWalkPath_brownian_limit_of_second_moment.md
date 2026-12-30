@@ -111,6 +111,20 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 17.3 in the bibliography](../bibliography.html?q=17.3)
+
+- [Sergio Albeverio, Xian Yin Zhou · [CSY03] · Discussion after (1.8), p. 707, and bibliography, p. 722 (AZ96)](../bibliography.html#AZ96-sa)
+- [Erwin Bolthausen · [CY06] · p. 1748, (1.3) and Theorem A, (1.4)–(1.5), and [5], p. 1769 (Bol89)](../bibliography.html#Bol89-sd)
+- [Francis Comets, Quansheng Liu · §2.1, Proposition 2.1, (17)–(19), p. 317 (CL17)](../bibliography.html#CL17-sh)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Discussion after (1.8), p. 707, and references on p. 722 (CSY03)](../bibliography.html#CSY03-sm)
+- [Francis Comets, Nobuo Yoshida · Theorem A (CY06)](../bibliography.html#thm-a)
+- [Monroe D. Donsker · [Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6 (Don51)](../bibliography.html#Don51-sa)
+- [U. Einmahl · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6 (Ein09)](../bibliography.html#Ein09-sa)
+- [J. Z. Imbrie, T. Spencer · Theorem 1, (1.6), p. 610 (IS88)](../bibliography.html#IS88-sa)
+- [Hubert Lacoin · Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4 (Lac25)](../bibliography.html#Lac25-sb)
+- [Yakov G. Sinai · Theorem 4 (Sin95)](../bibliography.html#Sin95-r2)
+- [Renming Song, Xian Yin Zhou · Theorem 1 and Remark 2 (SZ96)](../bibliography.html#SZ96-r2)
+
 Comets and Yoshida attribute the earlier simple walk result to several authors. The original results differ in what they control.
 
 The convergence holds on a single event of probability one for every bounded continuous function on path space. For each such function convergence is uniform in the terminal time. The supremum is over terminal times for each fixed function. The walk may have drift and singular covariance.
@@ -169,7 +183,7 @@ Published version · §2.1, Proposition 2.1, (17)–(19), p. 317 · arXiv 1605.0
 
 The squared error estimate is for simple symmetric walk under a stronger restriction. This comparison concerns the partition function. The maximal estimates and the path limits use separate arguments.
 
-**Reference walk** · U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4), 311–327](https://www.mathnet.ru/eng/znsl3149) · Published text
+**Reference walk** · U. Einmahl · [A new strong invariance principle for sums of independent random vectors](https://www.mathnet.ru/eng/znsl3149) · [Zap. Nauchn. Sem. POMI 364 (2009), 5–31. Translation in Journal of Mathematical Sciences 163(4) (2010), 311–327](https://www.mathnet.ru/eng/znsl3149) · Published text
 
 §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6
 

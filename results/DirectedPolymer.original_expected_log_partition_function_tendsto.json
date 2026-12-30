@@ -254,5 +254,25 @@
       "reading": "Adding the annealed free energy recovers the limiting expected logarithm per step of the original partition function. This assertion concerns expectations.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10",
+      "page": "bibliography.html#Bat18-sh"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Equation (3.8) and the discussion below it",
+      "page": "bibliography.html#limits"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.5) and (1.8)–(1.9), pp. 2–3",
+      "page": "bibliography.html#ms-ref-5-33"
+    }
+  ]
 }

@@ -216,5 +216,19 @@
     "relationship": "Janjigian and Rassoul-Agha give a backward chain for up-right paths. Their telescoping argument is the relevant comparison. Here the transition ratios retain the reference step probabilities, and conditioning only identifies transitions on reachable histories.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "55",
+      "key": "JR20a",
+      "heading": "§2.2, p. 782, and Lemma 3.11, p. 788",
+      "page": "bibliography.html#JR20a-sa"
+    },
+    {
+      "work": "4",
+      "key": "JR20b",
+      "heading": "Equations (2.1)–(2.3)",
+      "page": "bibliography.html#JR20b-r1"
+    }
+  ]
 }

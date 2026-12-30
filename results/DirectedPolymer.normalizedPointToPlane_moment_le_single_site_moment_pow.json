@@ -108,7 +108,7 @@
         "work": "33",
         "role": "Conditional moment estimate",
         "version": "journal",
-        "locator": "(3.1), p. 12, and (3.12), p. 13",
+        "locator": "Ratio (3.1), p. 12, and conditional Jensen estimate (3.12), p. 13",
         "scope": "The paper applies conditional Jensen at order twice the chosen power before crossing. The library applies Jensen to the path average at any real order at least one and uses independence across times. The resulting upper bound can grow with the duration.",
         "version_note": "The factor involving the crossing level in (3.12) comes from the previous value of the partition function. It is absent from the library’s estimate over a fixed duration.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -169,7 +169,7 @@
         "work": "33",
         "role": "Conditional moment estimate",
         "version": "journal",
-        "locator": "(3.1), p. 12, and (3.12), p. 13",
+        "locator": "Ratio (3.1), p. 12, and conditional Jensen estimate (3.12), p. 13",
         "scope": "The paper applies conditional Jensen at order twice the chosen power before crossing. The library applies Jensen to the path average at any real order at least one and uses independence across times. The resulting upper bound can grow with the duration.",
         "version_note": "The factor involving the crossing level in (3.12) comes from the previous value of the partition function. It is absent from the library’s estimate over a fixed duration.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -181,5 +181,13 @@
     "relationship": "Jensen’s inequality under the reference path law and independence between layers give the finite-duration estimate. Compare the conditional one-step estimate in Junk and Lacoin. The bound may grow with duration.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "33",
+      "key": "JL25",
+      "heading": "Equations (3.12) and (3.24)",
+      "page": "bibliography.html#JL25-r3"
+    }
+  ]
 }

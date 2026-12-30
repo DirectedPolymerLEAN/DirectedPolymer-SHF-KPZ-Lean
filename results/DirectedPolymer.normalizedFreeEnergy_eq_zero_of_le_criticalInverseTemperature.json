@@ -269,5 +269,25 @@
       "reading": "Weak disorder gives zero normalized free energy below the critical point. Continuity gives the same equality at a finite admissible positive endpoint. Deciding weak disorder there takes a further argument.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "Proposition 2.4 and Remark 2.5",
+      "page": "bibliography.html#Bat18-r3"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 3.2",
+      "page": "bibliography.html#thm-3-2"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.7)–(1.9), p. 3, and Remark A.2, p. 30",
+      "page": "bibliography.html#ms-ref-5-2"
+    }
+  ]
 }

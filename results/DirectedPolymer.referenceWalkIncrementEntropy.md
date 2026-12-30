@@ -66,6 +66,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 10.10 in the bibliography](../bibliography.html?q=10.10)
+
+- [Francis Comets · Proposition 5.1 (Com07)](../bibliography.html#Com07-r1)
+- [Roberto Viveros · Theorem 1.2 and Proposition 3.2 (Viv23)](../bibliography.html#Viv23-r1)
+
 The step entropy uses every step with positive probability, including a possible step of length zero. Its value may be infinite.
 
 **Convention** · Roberto Viveros · [Directed polymer for very heavy tailed random walks](https://doi.org/10.1214/22-aap1821) · [The Annals of Applied Probability 33(1) (2023), 490–506](https://doi.org/10.1214/22-aap1821) · Published text · [arXiv 2003.14280v1](https://arxiv.org/pdf/2003.14280v1)

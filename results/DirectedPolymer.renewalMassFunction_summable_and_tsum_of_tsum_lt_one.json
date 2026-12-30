@@ -220,5 +220,19 @@
     "relationship": "For a normalized tilt divide by the finite positive total mass. For a defective homogeneous kernel the total weights of successive powers form a geometric series, including the zeroth power. The first-gap decomposition also treats row sums at most one.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+      "page": "bibliography.html#BS10-sc"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "page": "bibliography.html#Lal-sa"
+    }
+  ]
 }

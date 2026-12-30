@@ -195,5 +195,19 @@
       "reading": "Each successful restart multiplies the endpoint weight by at least the crossing level. The probability of success through all windows is bounded below by the corresponding power of the single-window probability.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equation (A.7), p. 29",
+      "page": "bibliography.html#ms-ref-19-20"
+    }
+  ]
 }

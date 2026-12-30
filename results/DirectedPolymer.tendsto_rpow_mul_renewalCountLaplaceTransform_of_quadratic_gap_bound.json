@@ -205,5 +205,19 @@
     "authors": "Birkner and Sun (2010)",
     "comparison": "For the discrete conclusion Birkner and Sun assume an inverse-square asymptotic for the gap probabilities. Here an upper bound by a constant times the inverse square suffices. Including time zero, as in their appendix, multiplies the transform by a factor tending to one for the penalties in this result.",
     "bibliography": "citations/theorem-9.23.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "Proposition A.1, equations (A.1)–(A.3)",
+      "page": "bibliography.html#BS10-r3"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "§1, (2), p. 1, and §4.1, (13), p. 6",
+      "page": "bibliography.html#Lal-sb"
+    }
+  ]
 }

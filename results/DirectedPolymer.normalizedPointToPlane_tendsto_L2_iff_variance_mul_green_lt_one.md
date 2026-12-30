@@ -102,6 +102,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.14 in the bibliography](../bibliography.html?q=4.14)
+
+- [Matthias Birkner · Discussion following Proposition 1 (Bir04)](../bibliography.html#Bir04-r1)
+- [Francis Comets, Quansheng Liu · Equations (7)–(11) and Remark 1.2 (CL17)](../bibliography.html#CL17-r1)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Equation (1.8) and the following discussion (CSY03)](../bibliography.html#CSY03-r1)
+- [Clément Cosco, Shuta Nakajima · Condition (L²) and equation (3) (CN21)](../bibliography.html#CN21-r1)
+- [Stefan Junk, Hubert Lacoin · (2)–(4) and the paragraph following (4), pp. 89–91 (JL26a)](../bibliography.html#JL26a-sd)
+
 The simple walk criterion appears in Comets and Liu (2017) and Cosco and Nakajima (2021).
 
 Convergence in L² forces bounded L² norms by the triangle inequality. Conversely, uniform boundedness in L² gives martingale convergence in L². This equivalence concerns a mode of convergence and does not characterize the whole weak-disorder phase.

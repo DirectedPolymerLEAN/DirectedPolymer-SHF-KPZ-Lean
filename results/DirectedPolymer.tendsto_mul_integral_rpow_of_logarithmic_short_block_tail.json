@@ -199,5 +199,19 @@
     "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Proposition 4.2, equations (25)–(26)",
+      "page": "bibliography.html#JL26a-r5"
+    }
+  ]
 }

@@ -84,6 +84,15 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 17.8 in the bibliography](../bibliography.html?q=17.8)
+
+- [J. D. Esary, F. Proschan, D. W. Walkup · Definition 1.1 and Theorem 2.1 (EPW67)](../bibliography.html#EPW67-r1)
+- [T. E. Harris · Harris’s inequality as cited by Riordan and Warnke (Har60)](../bibliography.html#Har60-r1)
+- [Hubert Lacoin · Lemma 2.1 (Lac25)](../bibliography.html#Lac25-r3)
+- [Günter Last, Ryszard Szekli, D. Yogeshwaran · Theorem 3.3 (LSY20)](../bibliography.html#LSY20-r1)
+- [C. J. Preston · Theorem 3 as cited by Lacoin (Pre74)](../bibliography.html#Pre74-r1)
+- [Oliver Riordan, Lutz Warnke · Equations (1)–(2) (RW15)](../bibliography.html#RW15-r1)
+
 First use positive association for finite independent families, then pass to countably many coordinates. For unbounded nonnegative functions, truncate both at the same positive level. As the level tends to infinity the two truncations and their product increase to their limits. Monotone convergence gives the covariance inequality under the stated integrability assumptions.
 
 **Association of finite independent families** · J. D. Esary, F. Proschan, D. W. Walkup · [Association of Random Variables, with Applications](https://doi.org/10.1214/aoms/1177698701) · [Annals of Mathematical Statistics 38(5) (1967), 1466–1474](https://doi.org/10.1214/aoms/1177698701) · [Article text](https://stat.cmu.edu/~brian/720/week02/esary-proschan-walkup-1967.pdf#page=3)
@@ -128,11 +137,11 @@ Positive association is an assumption in (1). The authors identify Harris’s le
 
 These references concern the topic. See the comparison above for this theorem.
 
-**Lacoin · Berger · Comets and Yoshida**. Transferring reference walk limits. Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759. Comparison from the recorded source review. Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.
+**Lacoin · Berger · Comets and Yoshida**. Transferring reference walk limits. Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759. Comparison from the recorded source review. Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.
 
 - Hubert Lacoin · [A short proof of diffusivity for the directed polymers in the weak disorder phase](https://doi.org/10.1214/25-ecp693) · [Electronic Communications in Probability 30 (2025), paper 42, 1–6](https://doi.org/10.1214/25-ecp693) · [arXiv 2410.07068v2](https://arxiv.org/pdf/2410.07068v2) · [Passage](https://doi.org/10.1214/25-ecp693)
 
-- Q. Berger · [Random polymers in random environment: an introduction to disordered systems](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf) · [Lecture notes of 16 April 2026](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf) · [Passage](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36)
+- Q. Berger · [Random polymers in random environment: an introduction to disordered systems](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf) · [Lecture notes of 16 April 2026](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf) · [Passage](https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40)
 
 - Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [arXiv math/0411223v2](https://arxiv.org/pdf/math/0411223v2) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf) · [Passage](https://doi.org/10.1214/009117905000000828)
 

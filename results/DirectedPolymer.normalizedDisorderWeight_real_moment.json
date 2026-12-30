@@ -180,5 +180,13 @@
     "relationship": "Compare the normalization of one weight in Caravenna, Cottini and Rossi. The limit of σ(β)² divided by β² as β decreases to zero includes infinite variance. The right derivative in Lᵖ has its own integrability assumption.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "38",
+      "key": "CCR25",
+      "heading": "Equations (1.1)–(1.2), (1.7) and (3.1)–(3.2)",
+      "page": "bibliography.html#CCR25-r1"
+    }
+  ]
 }

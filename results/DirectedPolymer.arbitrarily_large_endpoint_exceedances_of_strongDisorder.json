@@ -196,5 +196,19 @@
       "reading": "Infinite expectation gives the lower bound at arbitrarily high levels. The same levels work for every deterministic start. To obtain an estimate at every sufficiently high level one needs the restart argument.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1, (A.5), p. 29",
+      "page": "bibliography.html#ms-ref-19-27"
+    }
+  ]
 }

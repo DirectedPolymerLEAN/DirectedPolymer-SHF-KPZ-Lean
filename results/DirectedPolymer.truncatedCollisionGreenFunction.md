@@ -82,6 +82,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 19.22 in the bibliography](../bibliography.html?q=19.22)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3 (JL26a)](../bibliography.html#JL26a-sk)
+- [Path Overlap submission · Equation (A.2), p. 28 (MS)](../bibliography.html#ms-ref-19-22)
+
 The library uses a two-walk definition that also works for nonsymmetric step laws.
 
 Li, Sun, Wei and Zhang, submission copy, Equation (A.2), p. 28. The kernel sums meeting probabilities at positive times. The simple symmetric walk gives an equivalent formula using even times. The library definition works for arbitrary increments and includes a cutoff of zero.

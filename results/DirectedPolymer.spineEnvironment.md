@@ -68,6 +68,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 7.27 in the bibliography](../bibliography.html?q=7.27)
+
+- [Matthias Birkner · Lemma 1, p. 24 (Bir04)](../bibliography.html#Bir04-sd)
+- [Stefan Junk, Hubert Lacoin · Lemma 3.3 (JL26a)](../bibliography.html#JL26a-r4)
+
 Junk and Lacoin describe the field tilted along an independent reference path. The library separates the path marginal, the environmental marginal and the conditional law of the tilted coordinates.
 
 **Convention** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)

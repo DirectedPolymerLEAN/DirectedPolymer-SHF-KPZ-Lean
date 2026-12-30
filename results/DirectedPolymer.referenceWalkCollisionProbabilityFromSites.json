@@ -186,5 +186,19 @@
     "citation": "[DP, Definition 13.4]",
     "citation_latex": "\\cite[Definition~13.4]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+      "page": "bibliography.html#CL17-se"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equation (A.2) and the identity after it, p. 28",
+      "page": "bibliography.html#ms-ref-13-4"
+    }
+  ]
 }

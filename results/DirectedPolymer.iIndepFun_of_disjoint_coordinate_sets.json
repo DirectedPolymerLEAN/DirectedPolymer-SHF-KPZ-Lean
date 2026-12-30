@@ -206,5 +206,19 @@
     "relationship": "These are statements about restricting a change of law and separating groups of coordinates. The coarse-graining application uses independence outside the chosen block.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    },
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "(4.35)–(4.37), p. 488, and (4.43)–(4.45), p. 489",
+      "page": "bibliography.html#Lac10-sk"
+    }
+  ]
 }

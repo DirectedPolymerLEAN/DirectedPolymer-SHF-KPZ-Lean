@@ -186,5 +186,13 @@
     "relationship": "Expand the finite products and group by the marked subset. The common marks determine the cross term. Passing to countable weighted families uses the displayed summability assumptions.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "45",
+      "key": "CSZ17a",
+      "heading": "§2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7)",
+      "page": "bibliography.html#CSZ17a-sb"
+    }
+  ]
 }

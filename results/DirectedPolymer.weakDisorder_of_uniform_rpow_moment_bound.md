@@ -91,6 +91,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 10.12 in the bibliography](../bibliography.html?q=10.12)
+
+- [Francis Comets, Nobuo Yoshida · Proposition 3.1 and Theorem 3.2 (CY06)](../bibliography.html#r-phases)
+- [Path Overlap submission · Proof of Proposition 1.1, p. 29, paragraph before (A.5) (MS)](../bibliography.html#ms-ref-9-30)
+
 A uniform moment of order greater than one gives uniform integrability. Use the weak-disorder criterion of Comets and Yoshida in its library form. This implication does not require a pinning comparison.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). A uniform bound on moments of one fixed order above one gives the uniform integrability used in the paper. This is a sufficient condition for general walks.

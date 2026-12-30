@@ -117,7 +117,7 @@
         "work": "33",
         "role": "Stopping at the first crossing",
         "version": "journal",
-        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15",
+        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24).",
         "scope": "For the library’s limit identity, the contribution on paths that hit increases to the full crossing contribution. Before the hit the terminal value is bounded by the fixed level. Its limit on paths that never hit must be retained. The crossing probability bound uses the size of the value at a hit.",
         "version_note": "The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -191,7 +191,7 @@
         "work": "33",
         "role": "Stopping at the first crossing",
         "version": "journal",
-        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15",
+        "locator": "§2.3 before (2.11), p. 5, and §3.3, (3.22)–(3.24), p. 15. The first crossing decomposition is (3.24).",
         "scope": "For the library’s limit identity, the contribution on paths that hit increases to the full crossing contribution. Before the hit the terminal value is bounded by the fixed level. Its limit on paths that never hit must be retained. The crossing probability bound uses the size of the value at a hit.",
         "version_note": "The split in (3.24) is for an order strictly above one in both versions. The first moment identities require a separate argument.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -203,5 +203,19 @@
     "relationship": "The expected value at the first hit uses zero on paths that never hit. In the limiting identity those paths also contribute the expected limit restricted to that event.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "33",
+      "key": "JL25",
+      "heading": "Equations (3.12) and (3.24)",
+      "page": "bibliography.html#JL25-r3"
+    },
+    {
+      "work": "29",
+      "key": "JL26b",
+      "heading": "Lemma 4.3 and its proof, equation (23)",
+      "page": "bibliography.html#JL26b-r2"
+    }
+  ]
 }

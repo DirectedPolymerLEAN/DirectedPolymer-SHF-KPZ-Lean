@@ -84,6 +84,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 7.41 in the bibliography](../bibliography.html?q=7.41)
+
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
+- [Hubert Lacoin · (4.41), p. 488, and (4.42)–(4.45), p. 489 (Lac10)](../bibliography.html#Lac10-sj)
+
 These are statements about restricting a change of law and separating groups of coordinates. The coarse-graining application uses independence outside the chosen block.
 
 **Tilt along a fixed path** · Hubert Lacoin · [New Bounds for the Free Energy of Directed Polymers in Dimension 1 + 1 and 1 + 2](https://doi.org/10.1007/s00220-009-0957-3) · [Communications in Mathematical Physics 294(2) (2010), 471–503](https://doi.org/10.1007/s00220-009-0957-3) · Published text · [arXiv 0901.0699v3](https://arxiv.org/pdf/0901.0699v3)

@@ -99,6 +99,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 10.14 in the bibliography](../bibliography.html?q=10.14)
+
+- [Quentin Berger, Fabio Toninelli · Theorem 2.8 and Remark 2.11 (BT10)](../bibliography.html#BT10-r1)
+- [Matthias Birkner · Lemma 1, p. 24 (Bir04)](../bibliography.html#Bir04-sd)
+- [Matthias Birkner, Rongfeng Sun · Theorem 1.3 (BS10)](../bibliography.html#BS10-r1)
+- [Stefan Junk, Hubert Lacoin · Theorem B (JL26b)](../bibliography.html#JL26b-r1)
+- [Path Overlap submission · Proof of Proposition 1.1, p. 29, just before (A.5) (MS)](../bibliography.html#ms-ref-10-14)
+
 Strong disorder contradicts weak disorder. The boundary result therefore forces a strict product inequality. This argument does not use a negative free energy criterion.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, just before (A.5). In dimension at least three, weak disorder at and below the second-moment boundary forces the strict collision inequality under strong disorder. Equation (A.4) compares maxima.

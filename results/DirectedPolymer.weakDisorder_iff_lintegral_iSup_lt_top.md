@@ -100,6 +100,11 @@ For the equivalence with integrability of the all-time supremum we use~\cite[The
 
 ## Mathematical sources
 
+[Find Theorem 11.16 in the bibliography](../bibliography.html?q=11.16)
+
+- [Stefan Junk · Theorem 1.1(i) (Jun22)](../bibliography.html#Jun22-r1)
+- [Hubert Lacoin · §5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16 (Lac26)](../bibliography.html#Lac26-sb)
+
 Junk proves the implication from weak disorder to an integrable maximum. For the reverse direction, an integrable bound on the entire martingale gives uniform integrability.
 
 **Integrability of the maximum** · Stefan Junk · [New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments](https://doi.org/10.1007/s00220-021-04259-9) · [Communications in Mathematical Physics 389(2) (2022), 1087–1097](https://doi.org/10.1007/s00220-021-04259-9) · Published text · [arXiv 2105.03107v1](https://arxiv.org/pdf/2105.03107v1)

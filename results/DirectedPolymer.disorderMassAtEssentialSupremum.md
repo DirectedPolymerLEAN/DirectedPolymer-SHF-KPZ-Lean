@@ -65,6 +65,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 10.9 in the bibliography](../bibliography.html?q=10.9)
+
+- [Roberto Viveros · (15), p. 493, and Lemma A.1, (99)–(104), pp. 504–505 (Viv23)](../bibliography.html#Viv23-sb)
+
 Viveros uses the probability of an atom at the upper endpoint of the disorder law. The library records this quantity separately from the step entropy.
 
 **Convention** · Roberto Viveros · [Directed polymer for very heavy tailed random walks](https://doi.org/10.1214/22-aap1821) · [The Annals of Applied Probability 33(1) (2023), 490–506](https://doi.org/10.1214/22-aap1821) · Published text · [arXiv 2003.14280v1](https://arxiv.org/pdf/2003.14280v1)

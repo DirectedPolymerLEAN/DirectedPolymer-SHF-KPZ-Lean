@@ -233,5 +233,25 @@
     "relationship": "Apply the martingale convergence criterion to a uniform second-moment bound. In comparing with Comets and Liu account for the independent initial weight in their convention.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sc"
+    },
+    {
+      "work": "51",
+      "key": "Sin95",
+      "heading": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+      "page": "bibliography.html#Sin95-sc"
+    },
+    {
+      "work": "48",
+      "key": "SZ96",
+      "heading": "Return-probability identity (2), p. 281. For the sufficient condition and second-moment estimate see Lemma 1 and its proof, pp. 282–283.",
+      "page": "bibliography.html#SZ96-sa"
+    }
+  ]
 }

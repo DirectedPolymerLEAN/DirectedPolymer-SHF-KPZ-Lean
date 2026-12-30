@@ -209,5 +209,19 @@
     "relationship": "Use convexity for the unnormalized free energy. Subtract the one-site log moment only after making the convex comparison. Passing to an endpoint requires admissibility there.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§2.1, Proposition 2.1, p. 9, and proof of Proposition 2.4, p. 11",
+      "page": "bibliography.html#Bat18-sl"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Equation (3.8) and the discussion below it",
+      "page": "bibliography.html#limits"
+    }
+  ]
 }

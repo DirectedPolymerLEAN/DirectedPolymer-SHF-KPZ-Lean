@@ -217,5 +217,19 @@
     "relationship": "Compare Chatterjee’s path overlap and the intersection calculation of Caravenna, Sun and Zygouras. Keep the terminal time fixed as the observation interval varies. The mean matching probability at one time is the sum of squared visit probabilities at that time.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "6",
+      "key": "CSZ20",
+      "heading": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+      "page": "bibliography.html#CSZ20-sb"
+    },
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "§2, p. 711, before (2.2), and proof of Lemma 2.5, pp. 711–712",
+      "page": "bibliography.html#Cha19-se"
+    }
+  ]
 }

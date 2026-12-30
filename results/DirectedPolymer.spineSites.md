@@ -68,6 +68,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 7.25 in the bibliography](../bibliography.html?q=7.25)
+
+- [Matthias Birkner · Lemma 1, p. 24 (Bir04)](../bibliography.html#Bir04-sd)
+- [Stefan Junk, Hubert Lacoin · §3.3, Lemma 3.3, p. 97 (JL26a)](../bibliography.html#JL26a-sg)
+- [Path Overlap submission · Proof of Proposition 1.1 after (A.7), p. 30 (MS)](../bibliography.html#ms-ref-2-21)
+
 Junk and Lacoin describe the field tilted along an independent reference path. The library separates the path marginal, the environmental marginal and the conditional law of the tilted coordinates.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1 after (A.7), p. 30. The paper invokes Birkner’s change of measure along a path. The definition lists the arrival sites together with their times. A return to the same spatial site uses a new disorder coordinate.

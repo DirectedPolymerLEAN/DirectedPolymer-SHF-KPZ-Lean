@@ -44,7 +44,7 @@
     {
       "authors": "Carmona and Hu · Bates and Chatterjee",
       "work": "Free energy and overlap for Gaussian disorder",
-      "location": "Carmona and Hu (2002), Lemma 7.1, p. 454 · Bates and Chatterjee, journal, Corollary 3.10, (3.13), p. 2772",
+      "location": "Carmona and Hu (2002), §7, Lemma 7.1 and proof, pp. 454–455, especially (7.1) · Bates and Chatterjee, journal, Corollary 3.10, (3.13), p. 2772",
       "scope": "Carmona and Hu keep the terminal time fixed and count meetings at all positive times through that horizon. For simple symmetric walk, standard Gaussian disorder and positive inverse temperature, subtract the derivative of the annealed term from their formula to obtain the normalized derivative. The more general model, integration and the limit at differentiability points require further arguments.",
       "review": "Comparison of derivative identities for Gaussian disorder",
       "references": [
@@ -114,8 +114,8 @@
         "work": "37",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Lemma 7.1, p. 454",
-        "scope": "The disorder in this comparison is Gaussian.",
+        "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+        "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.",
         "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
       },
       {
@@ -183,8 +183,8 @@
         "work": "37",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Lemma 7.1, p. 454",
-        "scope": "The disorder in this comparison is Gaussian.",
+        "locator": "§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)",
+        "scope": "Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.",
         "read_url": "https://link.springer.com/content/pdf/10.1007/s004400200213.pdf"
       },
       {
@@ -203,5 +203,19 @@
     "relationship": "Carmona and Hu give the finite-volume derivative calculation for Gaussian disorder. Account for the variance of the Gaussian disorder and subtraction of the annealed term. Convergence of the mean overlap uses differentiability of the limit at the specified nonzero parameter.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "41",
+      "key": "BC20",
+      "heading": "Corollary 3.10, (3.13), p. 2772, proof pp. 2772–2773",
+      "page": "bibliography.html#BC20-sa"
+    },
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "Lemma 7.1 and proof, pp. 454–455",
+      "page": "bibliography.html#CH02-sf"
+    }
+  ]
 }

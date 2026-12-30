@@ -209,5 +209,19 @@
     "relationship": "Lacoin and Birkner and Sun use particular changes of law. The library computes the density for a finite collection of coordinates. Its moment cost and the estimate obtained by Hölder’s inequality are separate steps.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "(4.14), p. 430",
+      "page": "bibliography.html#BS10-sa"
+    },
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "(1.4), p. 472, (3.6)–(3.8), p. 479, and (3.19)–(3.21), p. 481",
+      "page": "bibliography.html#Lac10-sc"
+    }
+  ]
 }

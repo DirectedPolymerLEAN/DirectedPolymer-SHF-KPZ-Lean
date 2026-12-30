@@ -87,6 +87,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 6.1 in the bibliography](../bibliography.html?q=6.1)
+
+- [Philippe Carmona, Yueyun Hu · Equations (5.7)–(5.9) (CH02)](../bibliography.html#CH02-r3)
+- [Francis Comets · pp. 7 and 16 · (2.8)–(2.9) and the definition before (6.26) (Com07)](../bibliography.html#Com07-sa)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (2.1) and Theorem 2.1, (2.2)–(2.3), p. 708, Remark 2.1, p. 709, and (3.8)–(3.11), pp. 712–713 (CSY03)](../bibliography.html#CSY03-si)
+
 One more walk step convolves the endpoint law with the increment law. Jensen’s inequality bounds the predictive overlap above by the endpoint overlap. Keeping only the diagonal terms in the square gives the lower bound. Its coefficient is the probability that two independent increments agree.
 
 **Predictive overlap** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)

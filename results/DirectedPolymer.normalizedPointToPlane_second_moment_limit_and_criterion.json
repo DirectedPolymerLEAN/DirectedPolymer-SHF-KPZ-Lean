@@ -416,5 +416,61 @@
     "relationship": "The product may be infinite. Under the strict inequality the geometric series has a finite sum. At equality or above the second moments diverge. The criterion alone makes no assertion about the phase in those cases.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Discussion following Proposition 1",
+      "page": "bibliography.html#Bir04-r1"
+    },
+    {
+      "work": "49",
+      "key": "Bol89",
+      "heading": "[CL17] · §1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335",
+      "page": "bibliography.html#Bol89-sb"
+    },
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "Equations (7)–(11) and Remark 1.2",
+      "page": "bibliography.html#CL17-r1"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Equation (1.8) and the following discussion",
+      "page": "bibliography.html#CSY03-r1"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem A",
+      "page": "bibliography.html#thm-a"
+    },
+    {
+      "work": "17",
+      "key": "CN21",
+      "heading": "Condition (L²) and equation (3)",
+      "page": "bibliography.html#CN21-r1"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(3), p. 89 and (4) with the following paragraph, p. 91",
+      "page": "bibliography.html#JL26a-sc"
+    },
+    {
+      "work": "51",
+      "key": "Sin95",
+      "heading": "Theorems 1 and 3",
+      "page": "bibliography.html#Sin95-r1"
+    },
+    {
+      "work": "48",
+      "key": "SZ96",
+      "heading": "Lemma 1",
+      "page": "bibliography.html#SZ96-r1"
+    }
+  ]
 }

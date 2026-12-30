@@ -95,6 +95,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 3.2 in the bibliography](../bibliography.html?q=3.2)
+
+- [Erwin Bolthausen · [CY06] · p. 1748, text before (1.3), and [5], p. 1769 (Bol89)](../bibliography.html#Bol89-sa)
+- [Philippe Carmona, Yueyun Hu · Proposition 5.1, equations (5.1)–(5.2) and (5.5) (CH02)](../bibliography.html#CH02-r2)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · (1.6)–(1.7), p. 707 (CSY03)](../bibliography.html#CSY03-se)
+- [Francis Comets, Nobuo Yoshida · Proposition 3.1 (CY06)](../bibliography.html#prop-3-1)
+
 Carmona and Hu treat the case of Gaussian disorder. Comets and Yoshida give the uniform integrability formulation for their general disorder law.
 
 The library allows arbitrary increments, a fixed starting site and a single admissible parameter. The zero-one law also identifies the complementary phase.

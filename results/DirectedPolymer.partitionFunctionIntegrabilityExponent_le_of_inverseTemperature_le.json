@@ -113,7 +113,7 @@
         "work": "33",
         "role": "Integrability exponent",
         "version": "journal",
-        "locator": "(2.3), p. 3, and (2.6) with the following paragraph, p. 4",
+        "locator": "Moment hypothesis (2.3), p. 3. Definition (2.6) and the following paragraph, p. 4",
         "scope": "For monotonicity the paper cites Comets and Yoshida, Lemma 3.3. It assumes finite exponential moments at all nonnegative parameters. For two fixed nonnegative inverse temperatures the library only requires finiteness at the larger one, with the walk and disorder laws fixed.",
         "version_note": "The relevant equation numbers agree. Page references differ.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -194,7 +194,7 @@
         "work": "33",
         "role": "Integrability exponent",
         "version": "journal",
-        "locator": "(2.3), p. 3, and (2.6) with the following paragraph, p. 4",
+        "locator": "Moment hypothesis (2.3), p. 3. Definition (2.6) and the following paragraph, p. 4",
         "scope": "For monotonicity the paper cites Comets and Yoshida, Lemma 3.3. It assumes finite exponential moments at all nonnegative parameters. For two fixed nonnegative inverse temperatures the library only requires finiteness at the larger one, with the walk and disorder laws fixed.",
         "version_note": "The relevant equation numbers agree. Page references differ.",
         "earlier_version": "arXiv 2405.04335v3",
@@ -226,5 +226,25 @@
     "relationship": "Junk and Lacoin state monotonicity after (2.6) and credit Comets and Yoshida, Lemma 3.3. The library compares powers by convex order and then takes suprema. The infimum convention gives the same threshold.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 3.2 and Lemma 3.3",
+      "page": "bibliography.html#r-temp"
+    },
+    {
+      "work": "67",
+      "key": "Jun25",
+      "heading": "Equation (4)",
+      "page": "bibliography.html#Jun25-r1"
+    },
+    {
+      "work": "33",
+      "key": "JL25",
+      "heading": "Equation (2.6) and the following paragraph",
+      "page": "bibliography.html#JL25-r1"
+    }
+  ]
 }

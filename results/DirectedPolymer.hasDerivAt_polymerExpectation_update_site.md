@@ -90,6 +90,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 1.28 in the bibliography](../bibliography.html?q=1.28)
+
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Proof of Lemma 3.3, after (3.22) (CSZ20)](../bibliography.html#CSZ20-r1)
+- [Sourav Chatterjee · Proofs of Lemmas 2.6 and 2.7 (Cha19)](../bibliography.html#Cha19-r2)
+
 The path observable is held fixed when differentiating. Visit indicators are a special case.
 
 **Site differentiation** · Sourav Chatterjee · [Proof of the Path Localization Conjecture for Directed Polymers](https://doi.org/10.1007/s00220-019-03533-1) · [Communications in Mathematical Physics 370(2) (2019), 703–717](https://doi.org/10.1007/s00220-019-03533-1) · Published text · [arXiv 1806.04220v2](https://arxiv.org/pdf/1806.04220v2)

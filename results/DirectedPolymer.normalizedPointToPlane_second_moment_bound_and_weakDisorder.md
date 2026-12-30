@@ -125,6 +125,16 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.13 in the bibliography](../bibliography.html?q=4.13)
+
+- [Matthias Birkner · Discussion following Proposition 1 (Bir04)](../bibliography.html#Bir04-r1)
+- [Erwin Bolthausen · [CSY03] · Discussion after (1.8), p. 707, and bibliography, p. 722 (Bol89)](../bibliography.html#Bol89-sc)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Equation (1.8) and the following discussion (CSY03)](../bibliography.html#CSY03-r1)
+- [Francis Comets, Nobuo Yoshida · Theorem A (CY06)](../bibliography.html#thm-a)
+- [Stefan Junk, Hubert Lacoin · (2)–(3), p. 89 and (4) with the following paragraph, p. 91 (JL26a)](../bibliography.html#JL26a-sc)
+- [Yakov G. Sinai · Theorems 1 and 3 (Sin95)](../bibliography.html#Sin95-r1)
+- [Renming Song, Xian Yin Zhou · Lemma 1 (SZ96)](../bibliography.html#SZ96-r1)
+
 Earlier results for simple symmetric walk include Sinai (1995) and Song and Zhou (1996). Comets, Shiga and Yoshida cite earlier related work.
 
 The bound is uniform over durations. It proves weak disorder at the given start. Failure of the bound gives no conclusion about the phase.

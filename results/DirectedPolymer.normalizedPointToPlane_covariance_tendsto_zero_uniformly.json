@@ -201,5 +201,13 @@
     "authors": "Comets and Liu (2017)",
     "comparison": "Comets and Liu give the spatial formula for the limits in a simple walk model. Under the strict collision condition here one distance bound at a given accuracy works simultaneously for both finite durations and every common starting time, with the laws and inverse temperature fixed.",
     "bibliography": "citations/theorem-13.2.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "Proposition 2.1, equations (17)–(19)",
+      "page": "bibliography.html#CL17-r2"
+    }
+  ]
 }

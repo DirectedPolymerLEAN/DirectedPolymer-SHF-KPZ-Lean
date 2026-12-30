@@ -1,1 +1,176 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.referenceWalkIncrementLaw","kind":"definition","title":"Reference law on infinite sequences of increments","group":"The reference walk and functions of its increments","search_terms":["The reference walk and functions of its increments","invariance principle","ReferenceWalkIncrementLaw","Definition 17.4","[DP, Definition 17.4]","Reference law on infinite sequences of increments"],"recommended_import":"DirectedPolymer.Donsker","lookup":"import DirectedPolymer.Donsker\n#check DirectedPolymer.referenceWalkIncrementLaw","statement":"The reference law is the product law on an infinite sequence of independent increments with common lattice distribution p. The increment with index zero gives the first step.","setting":["The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step."],"assumptions":"Fix a probability mass function for one step on the integer lattice.","qualifications":["The coordinates are increments. To recover a position, add the increments to the starting site."],"declaration":"noncomputable def referenceWalkIncrementLaw {d : ℕ+} (p : PMF (LatticeSite d)) :\n    Measure (ℕ → LatticeSite d) :=\n  Measure.infinitePi (fun _ : ℕ => p.toMeasure)","examples":[],"proof_idea":null,"construction":null,"comparison":"Definition and convention","literature":[{"authors":"Lacoin · Berger · Comets and Yoshida","work":"Transferring reference walk limits","location":"Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759","scope":"Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.","review":"Comparison from the recorded source review","references":[{"authors":"Hubert Lacoin","title":"A short proof of diffusivity for the directed polymers in the weak disorder phase","url":"https://doi.org/10.1214/25-ecp693","work_id":"43"},{"authors":"Q. Berger","title":"Random polymers in random environment: an introduction to disordered systems","url":"https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=36","work_id":"16"},{"authors":"Francis Comets, Nobuo Yoshida","title":"Directed polymers in random environment are diffusive at weak disorder","url":"https://doi.org/10.1214/009117905000000828","work_id":"3"}]}],"implementation_credit":"The product correlation estimate uses the general Harris inequality retained from Critical2DKPZ, with earlier Lattice-Probability credit to Ahmed Bou-Rabee and the formal-math contributors.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.","source_file_sha256":"b97b0a303d66dc24b2da70823c27df1d3522ff4071bc70b499a107daec02e40d","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Compiled and compared with the approved declaration in stage two.","previous_modes":[],"individual_import_modes":["module"],"registered_sha256":"cfb2b769fb79e4aba9b843cdbc17d9ecd8cfa0bfbe9d901789b9f6defdcdc988"},"pages":{"md":"results/DirectedPolymer.referenceWalkIncrementLaw.md","html":"results/DirectedPolymer.referenceWalkIncrementLaw.html","json":"results/DirectedPolymer.referenceWalkIncrementLaw.json"},"topic":"Invariance principles and Brownian motion","related":["DirectedPolymer.rescaledWalkPath","DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit","DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit","DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"],"available_imports":["DirectedPolymer.Donsker","DirectedPolymer.AlmostSureInvariance"],"defining_module":"DirectedPolymer.InvariancePrinciple.ReferenceWalkIncrementLaw","attribution":{"checked_on":"2026-12-26","source_file_sha256":"b97b0a303d66dc24b2da70823c27df1d3522ff4071bc70b499a107daec02e40d","relationship":"Lacoin and Comets and Yoshida compare polymer and reference paths. These definitions describe the reference product measure, interpolation, centering and normalization used for that comparison.","citations":[{"work":"43","role":"Path convention","version":"journal","locator":"§§1.1–1.2, (1.1)–(1.3), pp. 1–2","scope":"Lacoin uses a simple symmetric walk with nonnegative, independent, identically distributed mean-one weights. The horizon determines which layers are weighted. General increments require centering when the walk has drift.","version_note":"The journal numbers equations by section. The path topology is unchanged.","read_medium":"Published PDF","earlier_version":"arXiv 2410.07068v2","earlier_url":"https://arxiv.org/pdf/2410.07068v2","earlier_locator":"§1.1 and §1.2, p. 1"},{"work":"3","role":"Convention","version":"journal","locator":"Theorem 5.1, (5.2) and Remark 5.1, p. 1759","scope":"Check the simple symmetric reference law and the moment assumptions before transferring a result.","read_url":"https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Fix a probability mass function for one step on the integer lattice. The reference law is the product law on an infinite sequence of independent increments with common lattice distribution p. The increment with index zero gives the first step.","dependency_map":{"html":"../maps/DirectedPolymer.referenceWalkIncrementLaw.html","json":"../maps/DirectedPolymer.referenceWalkIncrementLaw.json","md":"../maps/DirectedPolymer.referenceWalkIncrementLaw.md"},"number":"17.4","reference":"Definition 17.4","topic_number":17,"ordinal":4,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkIncrementLaw.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.referenceWalkIncrementLaw","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"17.4","title":"Reference law on infinite sequences of increments","reference":"Definition 17.4","citation":"[DP, Definition 17.4]","citation_latex":"\\cite[Definition~17.4]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalkIncrementLaw",
+  "kind": "definition",
+  "title": "Reference law on infinite sequences of increments",
+  "group": "The reference walk and functions of its increments",
+  "search_terms": [
+    "The reference walk and functions of its increments",
+    "invariance principle",
+    "ReferenceWalkIncrementLaw",
+    "Definition 17.4",
+    "[DP, Definition 17.4]",
+    "Reference law on infinite sequences of increments"
+  ],
+  "recommended_import": "DirectedPolymer.Donsker",
+  "lookup": "import DirectedPolymer.Donsker\n#check DirectedPolymer.referenceWalkIncrementLaw",
+  "statement": "The reference law is the product law on an infinite sequence of independent increments with common lattice distribution p. The increment with index zero gives the first step.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step."
+  ],
+  "assumptions": "Fix a probability mass function for one step on the integer lattice.",
+  "qualifications": [
+    "The coordinates are increments. To recover a position, add the increments to the starting site."
+  ],
+  "declaration": "noncomputable def referenceWalkIncrementLaw {d : ℕ+} (p : PMF (LatticeSite d)) :\n    Measure (ℕ → LatticeSite d) :=\n  Measure.infinitePi (fun _ : ℕ => p.toMeasure)",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Definition and convention",
+  "literature": [
+    {
+      "authors": "Lacoin · Berger · Comets and Yoshida",
+      "work": "Transferring reference walk limits",
+      "location": "Lacoin, journal, Theorem 1.1, Proposition 1.2 and Lemma 2.1, pp. 2–4 · Berger, Theorem 2.24 and Lemma 2.25, printed p. 36 (PDF pp. 40–41, including the proof). See Assumption 2.23 · Comets and Yoshida, Theorem 5.1, (5.2)–(5.3), p. 1759",
+      "scope": "Lacoin bounds the mean absolute discrepancy uniformly over fixed future events and terminal times. The suprema in (1.7) come after expectation. His almost sure conclusion concerns a subsequence. The general transfer uses the stated replacement hypothesis and a reference limit in the given topology.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Hubert Lacoin",
+          "title": "A short proof of diffusivity for the directed polymers in the weak disorder phase",
+          "url": "https://doi.org/10.1214/25-ecp693",
+          "work_id": "43"
+        },
+        {
+          "authors": "Q. Berger",
+          "title": "Random polymers in random environment: an introduction to disordered systems",
+          "url": "https://www.math.univ-paris13.fr/~quentin.berger/documents/Disordered-Polymers.pdf#page=40",
+          "work_id": "16"
+        },
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The product correlation estimate uses the general Harris inequality retained from Critical2DKPZ, with earlier Lattice-Probability credit to Ahmed Bou-Rabee and the formal-math contributors.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "b97b0a303d66dc24b2da70823c27df1d3522ff4071bc70b499a107daec02e40d",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage two.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "cfb2b769fb79e4aba9b843cdbc17d9ecd8cfa0bfbe9d901789b9f6defdcdc988"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalkIncrementLaw.md",
+    "html": "results/DirectedPolymer.referenceWalkIncrementLaw.html",
+    "json": "results/DirectedPolymer.referenceWalkIncrementLaw.json"
+  },
+  "topic": "Invariance principles and Brownian motion",
+  "related": [
+    "DirectedPolymer.rescaledWalkPath",
+    "DirectedPolymer.polymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.infiniteVolumePolymerExpectation_rescaledWalkPath_brownian_limit",
+    "DirectedPolymer.ae_polymerExpectation_rescaledWalkPath_brownian_limit_of_second_moment"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Donsker",
+    "DirectedPolymer.AlmostSureInvariance"
+  ],
+  "defining_module": "DirectedPolymer.InvariancePrinciple.ReferenceWalkIncrementLaw",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "b97b0a303d66dc24b2da70823c27df1d3522ff4071bc70b499a107daec02e40d",
+    "relationship": "Lacoin and Comets and Yoshida compare polymer and reference paths. These definitions describe the reference product measure, interpolation, centering and normalization used for that comparison.",
+    "citations": [
+      {
+        "work": "43",
+        "role": "Path convention",
+        "version": "journal",
+        "locator": "§§1.1–1.2, (1.1)–(1.3), pp. 1–2",
+        "scope": "Lacoin uses a simple symmetric walk with nonnegative, independent, identically distributed mean-one weights. The horizon determines which layers are weighted. General increments require centering when the walk has drift.",
+        "version_note": "The journal numbers equations by section. The path topology is unchanged.",
+        "read_medium": "Published PDF",
+        "earlier_version": "arXiv 2410.07068v2",
+        "earlier_url": "https://arxiv.org/pdf/2410.07068v2",
+        "earlier_locator": "§1.1 and §1.2, p. 1"
+      },
+      {
+        "work": "3",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Fix a probability mass function for one step on the integer lattice. The reference law is the product law on an infinite sequence of independent increments with common lattice distribution p. The increment with index zero gives the first step.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalkIncrementLaw.html",
+    "json": "../maps/DirectedPolymer.referenceWalkIncrementLaw.json",
+    "md": "../maps/DirectedPolymer.referenceWalkIncrementLaw.md"
+  },
+  "number": "17.4",
+  "reference": "Definition 17.4",
+  "topic_number": 17,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkIncrementLaw.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalkIncrementLaw",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "17.4",
+    "title": "Reference law on infinite sequences of increments",
+    "reference": "Definition 17.4",
+    "citation": "[DP, Definition 17.4]",
+    "citation_latex": "\\cite[Definition~17.4]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 5 · (5.1)",
+      "page": "bibliography.html#d-walk"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "§§1.1–1.2, (1.1)–(1.3), pp. 1–2",
+      "page": "bibliography.html#Lac25-sc"
+    }
+  ]
+}

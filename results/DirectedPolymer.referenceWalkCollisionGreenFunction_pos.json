@@ -205,5 +205,19 @@
     "relationship": "The contribution of time one is positive. No large-time estimate is needed.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "7",
+      "key": "LL10",
+      "heading": "§1.1, p. 3",
+      "page": "bibliography.html#LL10-si"
+    },
+    {
+      "work": "12",
+      "key": "Spi76",
+      "heading": "Chapter II, §7, P5 and P6, pp. 70–73, especially P6 (3)–(4) and footnote 3 on p. 72",
+      "page": "bibliography.html#Spi76-sa"
+    }
+  ]
 }

@@ -216,5 +216,19 @@
     "relationship": "The comparison with polymer localization concerns the Gibbs law. The identities for a change at one site follow by splitting the sum into paths that visit that site and paths that do not. They allow the terminal condition displayed here.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "6",
+      "key": "CSZ20",
+      "heading": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+      "page": "bibliography.html#CSZ20-sb"
+    },
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "§1.2, p. 705, and proof of Lemma 2.5, pp. 711–712",
+      "page": "bibliography.html#Cha19-sb"
+    }
+  ]
 }

@@ -94,6 +94,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 16.13 in the bibliography](../bibliography.html?q=16.13)
+
+- [Francis Comets, Nobuo Yoshida · § 4 · (4.1)–(4.3) (CY06)](../bibliography.html#r-prefix)
+
 Pass from the finite prefix law to its endpoint marginal at the fixed observation time. Taking a marginal cannot increase the total variation distance.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

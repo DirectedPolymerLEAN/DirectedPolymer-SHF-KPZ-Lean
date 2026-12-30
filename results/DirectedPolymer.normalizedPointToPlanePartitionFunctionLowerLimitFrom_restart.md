@@ -105,6 +105,12 @@ For decomposition of the limiting partition function at all finite intermediate 
 
 ## Mathematical sources
 
+[Find Theorem 16.8 in the bibliography](../bibliography.html?q=16.8)
+
+- [Philippe Carmona, Yueyun Hu · Proposition 5.1, equations (5.1)–(5.2) and (5.5) (CH02)](../bibliography.html#CH02-r2)
+- [Francis Comets, Nobuo Yoshida · § 2 · (2.3)–(2.4) (CY06)](../bibliography.html#shift)
+- [Clément Cosco, Inbar Seroussi, Ofer Zeitouni · Proof of Proposition 1.2, equations (25)–(27) (CSZ21)](../bibliography.html#CSZ21-r1)
+
 For each fixed split, Fatou’s lemma bounds the sum of the products by the limiting partition function. The means agree by translation invariance, independence across the split, Tonelli’s theorem and the mean-one property at finite times. Both means are finite, so equality holds almost surely. Intersect the countably many events for a fixed model to obtain one event for all starting times, starting sites and splitting times.
 
 **One-step recursion** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

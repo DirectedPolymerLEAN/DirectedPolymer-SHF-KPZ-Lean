@@ -242,5 +242,25 @@
     "relationship": "Compare the backward Markov description and its telescoping proof for up-right polymers. The library cuts the path at one or two times and identifies the bridge on the middle segment, with the stated restrictions on the conditioning event.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "55",
+      "key": "JR20a",
+      "heading": "§2.2, p. 782, and Lemma 3.11, p. 788",
+      "page": "bibliography.html#JR20a-sa"
+    },
+    {
+      "work": "4",
+      "key": "JR20b",
+      "heading": "§2, (2.1)–(2.3), p. 674",
+      "page": "bibliography.html#JR20b-sa"
+    }
+  ]
 }

@@ -1,1 +1,184 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites","kind":"definition","title":"Collision Green function for two starting sites","group":"Meeting probabilities and mixed second moments","search_terms":["Meeting probabilities and mixed second moments","mixed second moments and overlap","D2","Definition 13.5","[DP, Definition 13.5]","Collision Green function for two starting sites"],"recommended_import":"DirectedPolymer.AlmostSureInvariance","lookup":"import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites","statement":"G(x,y) is the expected number of meetings after the starting time. Sum q_k(x,y) over k ≥ 1, allowing infinity.","setting":["The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step.","The meeting probability at step k from x and y is written q_k(x,y). The second moment at duration k for a single start is b_k."],"assumptions":"Use two independent copies of the same walk with the starting sites specified in the formula.","qualifications":["The time-zero meeting probability is defined separately. Accumulated collision counts in the library start at positive times."],"declaration":"noncomputable def referenceWalkCollisionGreenFunctionFromSites {d : ℕ+}\n    (p : PMF (LatticeSite d)) (x y : LatticeSite d) : ℝ≥0∞ :=\n  ∑' k : ℕ+, referenceWalkCollisionProbabilityFromSites p x y (k : ℕ)","examples":[],"proof_idea":null,"construction":null,"comparison":"Definition and convention","literature":[{"authors":"Comets and Liu","work":"Two walks and spatial covariance","location":"Comets and Liu, journal, (4)–(5) and Proposition 2.1","scope":"Check the initial weight. Here meetings are counted strictly after the start. Unequal durations, spatial averaging and the tilted estimates require additional calculations.","review":"Comparison from the recorded source review","references":[{"authors":"Francis Comets, Quansheng Liu","title":"Rate of convergence for polymers in a weak disorder","url":"https://www.sciencedirect.com/science/article/pii/S0022247X17305036","work_id":"8"}]}],"implementation_credit":"The library extends its fixed-path averages, difference walk identities and renewal formulas.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.","source_file_sha256":"78e4cc2d91a25c800620d8544a2028de31e477117350f684ff20b8427bda7e8b","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Compiled and compared with the approved declaration in stage one.","previous_modes":[],"individual_import_modes":["module"],"registered_sha256":"c5615feef4980b4ba419cf18708eafda2658a40c02354efe703ef839f1dfa026"},"pages":{"md":"results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.md","html":"results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.html","json":"results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.json"},"topic":"Spatial covariance and meetings of two paths","related":["DirectedPolymer.referenceWalkCollisionProbabilityFromSites","DirectedPolymer.pathCollisionLocalTimeFromSites","DirectedPolymer.referenceWalkCollisionGreenFunction","DirectedPolymer.normalizedPointToPlane_mixed_second_moment","DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly","DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds"],"available_imports":["DirectedPolymer.MixedSecondMomentsAndOverlap.D2","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A1","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A3","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A4","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A7","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B2","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A5","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A6","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B4","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5","DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B6","DirectedPolymer.Frozen.RecurrentCollisions.A2","DirectedPolymer.Frozen.RecurrentCollisions.A3","DirectedPolymer.Frozen.RecurrentCollisions.A4","DirectedPolymer.Frozen.StrongDisorderGap.A1","DirectedPolymer.Frozen.StrongDisorderGap.A2","DirectedPolymer.Frozen.StrongDisorderGap.A3","DirectedPolymer.AlmostSureInvariance","DirectedPolymer.Frozen.StrongDisorderGap.A4","DirectedPolymer.Frozen.StrongDisorderGap.B4","DirectedPolymer.Frozen.StrongDisorderGap.B5","DirectedPolymer.Frozen.StrongDisorderGap.B6","DirectedPolymer.Frozen.StrongDisorderGap.B7","DirectedPolymer.Frozen.StrongDisorderGap.C1","DirectedPolymer.Frozen.StrongDisorderGap.C2","DirectedPolymer.Frozen.StrongDisorderGap.C3","DirectedPolymer.Frozen.StrongDisorderGap.C4","DirectedPolymer.Frozen.StrongDisorderGap.C5","DirectedPolymer.Frozen.StrongDisorderGap.C6","DirectedPolymer.Frozen.StrongDisorderGap.C7"],"defining_module":"DirectedPolymer.MixedSecondMomentsAndOverlap.D2","attribution":{"checked_on":"2026-12-26","source_file_sha256":"78e4cc2d91a25c800620d8544a2028de31e477117350f684ff20b8427bda7e8b","relationship":"Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.","citations":[{"work":"8","role":"Spatial comparison","version":"journal","locator":"§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317","scope":"Their spatial formula concerns the limiting covariance for simple symmetric walk under the assumptions of Proposition 2.1. At distinct starting sites the two independent initial weights have mean one. At the same site the common weight changes the second moment. Unequal durations and uniform error estimates require further steps.","version_note":"For covariance compare (17) in both versions. Equations (18)–(19) concern the mean squared error.","read_url":"https://www.sciencedirect.com/science/article/pii/S0022247X17305036","earlier_version":"arXiv 1605.05108v2","earlier_url":"https://arxiv.org/pdf/1605.05108v2","earlier_locator":"pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Use two independent copies of the same walk with the starting sites specified in the formula. G(x,y) is the expected number of meetings after the starting time. Sum q_k(x,y) over k ≥ 1, allowing infinity.","dependency_map":{"html":"../maps/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.html","json":"../maps/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.json","md":"../maps/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.md"},"number":"13.5","reference":"Definition 13.5","topic_number":13,"ordinal":5,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"13.5","title":"Collision Green function for two starting sites","reference":"Definition 13.5","citation":"[DP, Definition 13.5]","citation_latex":"\\cite[Definition~13.5]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+  "kind": "definition",
+  "title": "Collision Green function for two starting sites",
+  "group": "Meeting probabilities and mixed second moments",
+  "search_terms": [
+    "Meeting probabilities and mixed second moments",
+    "mixed second moments and overlap",
+    "D2",
+    "Definition 13.5",
+    "[DP, Definition 13.5]",
+    "Collision Green function for two starting sites"
+  ],
+  "recommended_import": "DirectedPolymer.AlmostSureInvariance",
+  "lookup": "import DirectedPolymer.AlmostSureInvariance\n#check DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+  "statement": "G(x,y) is the expected number of meetings after the starting time. Sum q_k(x,y) over k ≥ 1, allowing infinity.",
+  "setting": [
+    "The reference walk has independent increments with common law p on the integer lattice. Each factor is the site weight at the arrival time and position of the step.",
+    "The meeting probability at step k from x and y is written q_k(x,y). The second moment at duration k for a single start is b_k."
+  ],
+  "assumptions": "Use two independent copies of the same walk with the starting sites specified in the formula.",
+  "qualifications": [
+    "The time-zero meeting probability is defined separately. Accumulated collision counts in the library start at positive times."
+  ],
+  "declaration": "noncomputable def referenceWalkCollisionGreenFunctionFromSites {d : ℕ+}\n    (p : PMF (LatticeSite d)) (x y : LatticeSite d) : ℝ≥0∞ :=\n  ∑' k : ℕ+, referenceWalkCollisionProbabilityFromSites p x y (k : ℕ)",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Definition and convention",
+  "literature": [
+    {
+      "authors": "Comets and Liu",
+      "work": "Two walks and spatial covariance",
+      "location": "Comets and Liu, journal, (4)–(5) and Proposition 2.1",
+      "scope": "Check the initial weight. Here meetings are counted strictly after the start. Unequal durations, spatial averaging and the tilted estimates require additional calculations.",
+      "review": "Comparison from the recorded source review",
+      "references": [
+        {
+          "authors": "Francis Comets, Quansheng Liu",
+          "title": "Rate of convergence for polymers in a weak disorder",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+          "work_id": "8"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The library extends its fixed-path averages, difference walk identities and renewal formulas.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set.",
+    "source_file_sha256": "78e4cc2d91a25c800620d8544a2028de31e477117350f684ff20b8427bda7e8b",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Compiled and compared with the approved declaration in stage one.",
+    "previous_modes": [],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "c5615feef4980b4ba419cf18708eafda2658a40c02354efe703ef839f1dfa026"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.md",
+    "html": "results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.html",
+    "json": "results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.json"
+  },
+  "topic": "Spatial covariance and meetings of two paths",
+  "related": [
+    "DirectedPolymer.referenceWalkCollisionProbabilityFromSites",
+    "DirectedPolymer.pathCollisionLocalTimeFromSites",
+    "DirectedPolymer.referenceWalkCollisionGreenFunction",
+    "DirectedPolymer.normalizedPointToPlane_mixed_second_moment",
+    "DirectedPolymer.normalizedPointToPlane_covariance_tendsto_zero_uniformly",
+    "DirectedPolymer.exists_two_sided_expected_full_path_overlap_bounds"
+  ],
+  "available_imports": [
+    "DirectedPolymer.MixedSecondMomentsAndOverlap.D2",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B1",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A2",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A1",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A3",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A4",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A7",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B2",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A5",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.A6",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B3",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B4",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B5",
+    "DirectedPolymer.Frozen.MixedSecondMomentsAndOverlap.B6",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A2",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A3",
+    "DirectedPolymer.Frozen.RecurrentCollisions.A4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A3",
+    "DirectedPolymer.AlmostSureInvariance",
+    "DirectedPolymer.Frozen.StrongDisorderGap.A4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.B7",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C1",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C2",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C3",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C4",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C5",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C6",
+    "DirectedPolymer.Frozen.StrongDisorderGap.C7"
+  ],
+  "defining_module": "DirectedPolymer.MixedSecondMomentsAndOverlap.D2",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "78e4cc2d91a25c800620d8544a2028de31e477117350f684ff20b8427bda7e8b",
+    "relationship": "Comets and Liu give the two-walk calculation for simple walk. Here the walks can start at different sites at the same time and end after different durations. Count meetings only on their common positive times.",
+    "citations": [
+      {
+        "work": "8",
+        "role": "Spatial comparison",
+        "version": "journal",
+        "locator": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+        "scope": "Their spatial formula concerns the limiting covariance for simple symmetric walk under the assumptions of Proposition 2.1. At distinct starting sites the two independent initial weights have mean one. At the same site the common weight changes the second moment. Unequal durations and uniform error estimates require further steps.",
+        "version_note": "For covariance compare (17) in both versions. Equations (18)–(19) concern the mean squared error.",
+        "read_url": "https://www.sciencedirect.com/science/article/pii/S0022247X17305036",
+        "earlier_version": "arXiv 1605.05108v2",
+        "earlier_url": "https://arxiv.org/pdf/1605.05108v2",
+        "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Use two independent copies of the same walk with the starting sites specified in the formula. G(x,y) is the expected number of meetings after the starting time. Sum q_k(x,y) over k ≥ 1, allowing infinity.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.html",
+    "json": "../maps/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.json",
+    "md": "../maps/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.md"
+  },
+  "number": "13.5",
+  "reference": "Definition 13.5",
+  "topic_number": 13,
+  "ordinal": 5,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.referenceWalkCollisionGreenFunctionFromSites",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "13.5",
+    "title": "Collision Green function for two starting sites",
+    "reference": "Definition 13.5",
+    "citation": "[DP, Definition 13.5]",
+    "citation_latex": "\\cite[Definition~13.5]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, Remark 1.2, p. 316, and §2.1, Proposition 2.1, (17), p. 317",
+      "page": "bibliography.html#CL17-se"
+    }
+  ]
+}

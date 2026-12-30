@@ -151,14 +151,15 @@
         "work": "54",
         "role": "One side of the logarithmic bound",
         "version": "journal",
-        "locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), p. 607, proof pp. 610–611",
+        "locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10. Original version on p. 607, proof on pp. 610–611",
         "scope": "Part (b) bounds the product from above when the predictable quadratic variation diverges. This gives a lower bound on its negative logarithm. The two-sided comparison here uses square integrability of the weight and of the negative part of its logarithm.",
-        "version_note": "Use the corrected author copy, pp. 9–10. Part (b) replaces the third moment condition by a bound involving truncated increments and changes the allowed decay rate. Part (a) is unchanged.",
+        "version_note": "Use the corrected author copy, pp. 9–10. Part (a) is unchanged. In part (b) the journal has a third moment hypothesis and 0 < c₃ < 1/4. In corrected (2.5) the conditional second moment of an increment is bounded by c₂ times the conditional expectation of the minimum of its square and its absolute value. The decay rate in (2.6) satisfies 0 < c₃ < 1/(4c₂).",
         "read_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9",
         "earlier_version": "arXiv 0810.4218v3",
         "earlier_locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10",
         "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-        "read_medium": "Published PDF"
+        "read_medium": "Corrected author copy",
+        "comparison_edition": "Corrected author copy, pp. 9–10"
       }
     ],
     "review_status": "open",
@@ -246,18 +247,45 @@
         "work": "54",
         "role": "One side of the logarithmic bound",
         "version": "journal",
-        "locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), p. 607, proof pp. 610–611",
+        "locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10. Original version on p. 607, proof on pp. 610–611",
         "scope": "Part (b) bounds the product from above when the predictable quadratic variation diverges. This gives a lower bound on its negative logarithm. The two-sided comparison here uses square integrability of the weight and of the negative part of its logarithm.",
-        "version_note": "Use the corrected author copy, pp. 9–10. Part (b) replaces the third moment condition by a bound involving truncated increments and changes the allowed decay rate. Part (a) is unchanged.",
+        "version_note": "Use the corrected author copy, pp. 9–10. Part (a) is unchanged. In part (b) the journal has a third moment hypothesis and 0 < c₃ < 1/4. In corrected (2.5) the conditional second moment of an increment is bounded by c₂ times the conditional expectation of the minimum of its square and its absolute value. The decay rate in (2.6) satisfies 0 < c₃ < 1/(4c₂).",
         "read_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/lseloc.pdf#page=9",
         "earlier_version": "arXiv 0810.4218v3",
         "earlier_locator": "Proposition 2.1.2(a)–(b), (2.2)–(2.6), pp. 9–10",
         "earlier_url": "https://arxiv.org/pdf/0810.4218v3",
-        "read_medium": "Published PDF"
+        "read_medium": "Corrected author copy",
+        "comparison_edition": "Corrected author copy, pp. 9–10"
       }
     ],
     "relationship": "The estimate compares the negative logarithm with cumulative predictive overlap in both directions. Yoshida’s corrected product estimate gives a related one-sided bound under its own hypotheses.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+      "page": "bibliography.html#CH02-sd"
+    },
+    {
+      "work": "21",
+      "key": "Com07",
+      "heading": "Theorem 6.2",
+      "page": "bibliography.html#Com07-r2"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Theorem 2.1, equations (2.2)–(2.3)",
+      "page": "bibliography.html#CSY03-r2"
+    },
+    {
+      "work": "54",
+      "key": "Yos10",
+      "heading": "Proposition 2.1.2(a)–(b)",
+      "page": "bibliography.html#Yos10-r1"
+    }
+  ]
 }

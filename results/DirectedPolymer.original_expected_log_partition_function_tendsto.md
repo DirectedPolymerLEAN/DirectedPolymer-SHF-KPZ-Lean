@@ -98,6 +98,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 5.33 in the bibliography](../bibliography.html?q=5.33)
+
+- [Erik Bates · §2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10 (Bat18)](../bibliography.html#Bat18-sh)
+- [Francis Comets, Nobuo Yoshida · Equation (3.8) and the discussion below it (CY06)](../bibliography.html#limits)
+- [Path Overlap submission · Equations (1.5) and (1.8)–(1.9), pp. 2–3 (MS)](../bibliography.html#ms-ref-5-33)
+
 Compare the free energy and monotonicity statements of Bates and of Comets and Yoshida. Subtracting the one-site log moment changes the free energy. The step law, the sign of the parameter and the integrability assumptions are specified in each statement.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (1.5) and (1.8)–(1.9), pp. 2–3. Adding the annealed free energy recovers the limiting expected logarithm per step of the original partition function. This assertion concerns expectations.

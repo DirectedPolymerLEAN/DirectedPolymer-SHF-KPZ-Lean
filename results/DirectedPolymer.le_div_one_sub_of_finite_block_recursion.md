@@ -78,6 +78,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 7.11 in the bibliography](../bibliography.html?q=7.11)
+
+- [Matthias Birkner, Rongfeng Sun · Equations (4.8)–(4.9) (BS10)](../bibliography.html#BS10-r2)
+- [S. P. Lalley · Section 4.1, equation (13) (Lal)](../bibliography.html#Lal-r1)
+
 Compare the contraction in Birkner and Sun, (4.8)–(4.9). Bound the convolution by the running maximum times its total mass. In the delayed version first bound the initial segment. The sequence itself need not be nonnegative.
 
 **Comparison** · S. P. Lalley · [Renewal Theory](https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf) · [University of Chicago course notes, copy cited in the guide](https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf)

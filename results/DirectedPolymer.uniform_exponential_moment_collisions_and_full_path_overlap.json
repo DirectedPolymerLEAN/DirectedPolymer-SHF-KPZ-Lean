@@ -242,5 +242,25 @@
     "relationship": "The collision estimate is combined with control of a lower tail. Passing from an exponential moment at a fixed horizon to a simultaneous bound over horizons is a separate step.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sg"
+    },
+    {
+      "work": "34",
+      "key": "FJ23",
+      "heading": "(1.1), p. 1, Condition 1, (2.1), Theorem 2.1 and Remark 2.3, p. 2, and Lemma 3.1(i), p. 3",
+      "page": "bibliography.html#FJ23-sa"
+    },
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095",
+      "page": "bibliography.html#Jun22-se"
+    }
+  ]
 }

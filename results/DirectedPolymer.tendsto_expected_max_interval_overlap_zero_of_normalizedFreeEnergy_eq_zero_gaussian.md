@@ -102,19 +102,24 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.18 in the bibliography](../bibliography.html?q=15.18)
+
+- [Philippe Carmona, Yueyun Hu · Lemma 7.1 and proof, pp. 454–455 (CH02)](../bibliography.html#CH02-sf)
+- [Path Overlap submission · Equations (1.11) and (1.13), pp. 3 and 5 (MS)](../bibliography.html#ms-ref-13-22)
+
 Starting from the finite-volume derivative identity for Gaussian disorder, evaluate the tangent to the unnormalized free energy at the original parameter times one minus the mean overlap. The quadratic bound is a deduction. For positive variance and nonzero parameter it implies vanishing mean overlap at zero limiting free energy. A fixed lower bound on relative interval length transfers this estimate.
 
 **Comparison** · Philippe Carmona, Yueyun Hu · [On the partition function of a directed polymer in a Gaussian random environment](https://doi.org/10.1007/s004400200213) · [Probability Theory and Related Fields 124(3) (2002), 431–457](https://doi.org/10.1007/s004400200213) · [Article text](https://link.springer.com/content/pdf/10.1007/s004400200213.pdf)
 
-Lemma 7.1, p. 454
+§7, Lemma 7.1 and proof, pp. 454–455, especially (7.1)
 
-The disorder in this comparison is Gaussian.
+Fix a positive duration. For standard Gaussian disorder and β > 0, let r be the expected full-path overlap. Lemma 7.1 gives β(1 − r) for the derivative of the unnormalized free energy per step. The section is titled “Integration by parts”. Carmona and Hu use a Brownian representation, Itô’s formula and quadratic variation. They credit Comets and Neveu for the idea of using Itô’s formula. The finite-volume derivative identity is the point of comparison. Further arguments are needed for the present result.
 
 ## Other comparisons for the topic
 
 These references concern the topic. See the comparison above for this theorem.
 
-**Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Carmona and Hu**. Derivative identity for Gaussian disorder and the finite-volume tangent bound. Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (1.13), pp. 3 and 5 · Carmona and Hu (2002), Lemma 7.1, p. 454. Joint manuscript comparison and direct deductions. The manuscript supplies the overlap convention. Carmona and Hu, Lemma 7.1, give the derivative identity for standard Gaussian disorder, positive inverse temperature and simple symmetric walk. The library uses convexity of the unnormalized free energy to obtain the tangent bound and deduces the limiting statements.
+**Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Carmona and Hu**. Derivative identity for Gaussian disorder and the finite-volume tangent bound. Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (1.13), pp. 3 and 5 · Carmona and Hu (2002), §7, Lemma 7.1 and proof, pp. 454–455, especially (7.1). Joint manuscript comparison and direct deductions. The manuscript supplies the overlap convention. Carmona and Hu, Lemma 7.1, give the derivative identity for standard Gaussian disorder, positive inverse temperature and simple symmetric walk. The library uses convexity of the unnormalized free energy to obtain the tangent bound and deduces the limiting statements.
 
 [Source correspondence for Li, Sun, Wei and Zhang](https://github.com/DirectedPolymerLEAN/Full-Path-Overlap-Lean/blob/bb41dbbb1671d633566e24dde70b240b85026c6a/docs/PAPER.md) · Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (1.13), pp. 3 and 5. The library uses the Gaussian bound from Theorem 15.17. For a fixed positive lower bound on relative interval length it first takes the maximum over intervals, then the disorder expectation.
 

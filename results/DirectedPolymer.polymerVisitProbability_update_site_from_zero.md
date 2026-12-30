@@ -90,6 +90,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 1.26 in the bibliography](../bibliography.html?q=1.26)
+
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · (1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098 (CSZ20)](../bibliography.html#CSZ20-sb)
+- [Sourav Chatterjee · §1.2, p. 705, and proof of Lemma 2.5, pp. 711–712 (Cha19)](../bibliography.html#Cha19-sb)
+- [Path Overlap submission · Equations (2.5)–(2.6), p. 8, and (2.9), p. 9 (MS)](../bibliography.html#ms-ref-1-26)
+
 Compare Chatterjee’s site differentiation and the squared-gradient calculation of Caravenna, Sun and Zygouras. The library separates the deterministic path calculation from averaging over a particular disorder law.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (2.5)–(2.6), p. 8, and (2.9), p. 9. Restoring the one disorder value gives (2.5) even when the site is unreachable. The conditional density and the ratio in (2.9) require a positive visit probability.

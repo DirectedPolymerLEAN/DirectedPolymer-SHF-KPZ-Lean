@@ -89,6 +89,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 17.30 in the bibliography](../bibliography.html?q=17.30)
+
+- [Hubert Lacoin · Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4 (Lac25)](../bibliography.html#Lac25-sh)
+
 A maximal inequality controls centered weighted functions of the path through a fixed finite time. Weak disorder and summability of errors are used in later results.
 
 **Maximal estimate comparison** · Hubert Lacoin · [A short proof of diffusivity for the directed polymers in the weak disorder phase](https://doi.org/10.1214/25-ecp693) · [Electronic Communications in Probability 30 (2025), paper 42, 1–6](https://doi.org/10.1214/25-ecp693) · Published text · [arXiv 2410.07068v2](https://arxiv.org/pdf/2410.07068v2)

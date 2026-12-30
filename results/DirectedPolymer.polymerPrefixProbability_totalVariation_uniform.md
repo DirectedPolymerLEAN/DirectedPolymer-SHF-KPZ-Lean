@@ -113,6 +113,10 @@ For uniform convergence in mean over prefix lengths see Comets and Yoshida~\cite
 
 ## Mathematical sources
 
+[Find Theorem 16.3 in the bibliography](../bibliography.html?q=16.3)
+
+- [Francis Comets, Nobuo Yoshida · Proposition 4.3 (CY06)](../bibliography.html#prop-4-3)
+
 Comets and Yoshida already take the supremum over initial segment lengths after averaging over the environment. Their proof of (4.7) compares two mean errors. Bounding each by the mean error after the continuation gives the explicit factor two here.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

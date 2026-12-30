@@ -71,6 +71,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 1.55 in the bibliography](../bibliography.html?q=1.55)
+
+- [Erik Bates · §1.1, pp. 2–3, including (1.1) and the definitions before (1.2) (Bat18)](../bibliography.html#Bat18-sb)
+- [Francis Comets, Nobuo Yoshida · §§ 1–2 · (1.1)–(1.3) (CY06)](../bibliography.html#d-model)
+
 These are the normalization conventions used in comparing the simple walk and general walk formulations. Only the arrivals after the start carry weights.
 
 **Convention** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

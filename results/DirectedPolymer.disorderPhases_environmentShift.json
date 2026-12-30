@@ -224,5 +224,25 @@
     "relationship": "Comets and Yoshida relate positivity, convergence in mean and uniform integrability. Carmona and Hu give an earlier result for Gaussian disorder. The zero-one argument is needed to identify the complementary phase.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444",
+      "page": "bibliography.html#CH02-sd"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "(1.6)–(1.7) and the following paragraph, p. 707",
+      "page": "bibliography.html#CSY03-sd"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§§ 1–2",
+      "page": "bibliography.html#r-model"
+    }
+  ]
 }

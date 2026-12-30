@@ -1,1 +1,181 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit","kind":"definition","title":"Lower limit of the normalized partition functions","group":"The martingale limit","search_terms":["The martingale limit","Definition 3.21","[DP, Definition 3.21]","Lower limit of the normalized partition functions"],"recommended_import":"DirectedPolymer.MartingaleLimits","lookup":"import DirectedPolymer.MartingaleLimits\n#check DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit","statement":"Define W∞ pointwise as the lower limit of the normalized point-to-plane partition functions as the terminal time increases from a fixed site at time zero. The definition does not presume convergence.","setting":["In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.","Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.","Weak disorder means an almost surely positive finite limit from time zero at the indicated site. Strong disorder means the limit is zero almost surely."],"assumptions":"Take a fixed field and admissible β. No random-field hypotheses are needed for this definition.","qualifications":["Under strong disorder, the expectation of the supremum diverges even though every finite-time expectation is one."],"declaration":"noncomputable def normalizedPointToPlanePartitionFunctionLowerLimit {d : ℕ+}\n    (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n    (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n    (ω : ℕ+ × LatticeSite d → ℝ) (x : LatticeSite d) : ℝ≥0∞ :=\n  Filter.liminf (fun n : ℕ =>\n    normalizedPointToPlanePartitionFunction p ν β hExp ω 0 n (Nat.zero_le n) x)\n    Filter.atTop","examples":[],"proof_idea":null,"construction":null,"comparison":"Convention","literature":[{"authors":"F. Comets and N. Yoshida","work":"Directed Polymers in Random Environment are Diffusive at Weak Disorder","location":"Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765","scope":"The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.","review":"Pilot comparison","references":[{"authors":"Francis Comets, Nobuo Yoshida","title":"Directed polymers in random environment are diffusive at weak disorder","url":"https://doi.org/10.1214/009117905000000828","work_id":"3"}]},{"authors":"F. Comets, T. Shiga and N. Yoshida","work":"Directed polymers in a random environment: path localization and strong disorder","location":"Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713","scope":"The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).","review":"Pilot comparison","references":[{"authors":"F. Comets, T. Shiga and N. Yoshida","title":"Directed polymers in a random environment: path localization and strong disorder","url":"https://doi.org/10.3150/bj/1066223275","work_id":"11"}]}],"implementation_credit":"The martingale and phase arguments use the library’s real version and Mathlib convergence theory.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"cbbcce9205e2834f5c5683fb14eb0789bec1765150fc5758919706bda7d9461e","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Source excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"91067c3dbb6432f05fde4b0bb200f692ee98696bd489a5bb0dc9bf08955f7004"},"pages":{"md":"results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.md","html":"results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.html","json":"results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.json"},"topic":"Martingales and disorder phases","related":["DirectedPolymer.exists_real_martingale_version_normalizedPointToPlanePartitionFunction","DirectedPolymer.disorderPhases_iff_uniformIntegrable","DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2","DirectedPolymer.normalizedPointToPlanePartitionFunction_ae_tendsto_lowerLimit"],"available_imports":["DirectedPolymer.MartingaleLimits"],"defining_module":"DirectedPolymer.RandomEnvironment.NormalizedPointToPlanePartitionFunctionLowerLimit","attribution":{"checked_on":"2026-12-26","source_file_sha256":"cbbcce9205e2834f5c5683fb14eb0789bec1765150fc5758919706bda7d9461e","relationship":"These are consequences of nonnegative martingale convergence and the separate disorder dichotomy. Uniform integrability is needed to retain the first moment. Fractional powers can have better integrability than the martingale itself.","citations":[{"work":"3","role":"Convention","version":"journal","locator":"§2, pp. 1750–1751 and Proposition 3.1, p. 1751","scope":"Check the simple symmetric reference law and the moment assumptions before transferring a result.","read_url":"https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"},{"work":"11","role":"Disorder phases","version":"journal","locator":"(1.6)–(1.7) and the following paragraph, p. 707","scope":"For the normalized martingale the authors use the time tail to obtain the zero-one law and define the two phases. The shift identities, general increment law and separate limit or integrability statements here need their own arguments.","version_note":"The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.","read_medium":"Published PDF","earlier_version":"author manuscript dated 24 July 2002","earlier_url":"https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf","earlier_locator":"(1.6)–(1.7) and the paragraph following them, p. 3"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"Take a fixed field and admissible β. No random-field hypotheses are needed for this definition. Define W∞ pointwise as the lower limit of the normalized point-to-plane partition functions as the terminal time increases from a fixed site at time zero. The definition does not presume convergence.","dependency_map":{"html":"../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.html","json":"../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.json","md":"../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.md"},"number":"3.21","reference":"Definition 3.21","topic_number":3,"ordinal":21,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"3.21","title":"Lower limit of the normalized partition functions","reference":"Definition 3.21","citation":"[DP, Definition 3.21]","citation_latex":"\\cite[Definition~3.21]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit",
+  "kind": "definition",
+  "title": "Lower limit of the normalized partition functions",
+  "group": "The martingale limit",
+  "search_terms": [
+    "The martingale limit",
+    "Definition 3.21",
+    "[DP, Definition 3.21]",
+    "Lower limit of the normalized partition functions"
+  ],
+  "recommended_import": "DirectedPolymer.MartingaleLimits",
+  "lookup": "import DirectedPolymer.MartingaleLimits\n#check DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit",
+  "statement": "Define W∞ pointwise as the lower limit of the normalized point-to-plane partition functions as the terminal time increases from a fixed site at time zero. The definition does not presume convergence.",
+  "setting": [
+    "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
+    "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit.",
+    "Weak disorder means an almost surely positive finite limit from time zero at the indicated site. Strong disorder means the limit is zero almost surely."
+  ],
+  "assumptions": "Take a fixed field and admissible β. No random-field hypotheses are needed for this definition.",
+  "qualifications": [
+    "Under strong disorder, the expectation of the supremum diverges even though every finite-time expectation is one."
+  ],
+  "declaration": "noncomputable def normalizedPointToPlanePartitionFunctionLowerLimit {d : ℕ+}\n    (p : PMF (LatticeSite d)) (ν : Measure ℝ) [IsProbabilityMeasure ν] (β : ℝ)\n    (hExp : Integrable (fun r : ℝ => Real.exp (β * r)) ν)\n    (ω : ℕ+ × LatticeSite d → ℝ) (x : LatticeSite d) : ℝ≥0∞ :=\n  Filter.liminf (fun n : ℕ =>\n    normalizedPointToPlanePartitionFunction p ν β hExp ω 0 n (Nat.zero_le n) x)\n    Filter.atTop",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "F. Comets and N. Yoshida",
+      "work": "Directed Polymers in Random Environment are Diffusive at Weak Disorder",
+      "location": "Journal, (2.3)–(2.4) and Proposition 3.1, pp. 1751–1752, (3.8), Theorem 3.2 and Lemma 3.3, pp. 1753–1754, and (6.3), p. 1765",
+      "scope": "The two-path calculation in (6.3) counts the times 1 through n. Proposition 3.1 identifies uniform integrability with weak disorder in their model. The comparison is for the simple random walk and an environment with all exponential moments. The library also handles arbitrary step laws and the two-path identity with extended values. Theorem 3.2 gives the phase comparison and monotonicity with inverse temperature. Their Lyapunov exponent corresponds to −F here. Lemma 3.3 uses differentiability. For a truncated function with a corner the library uses a separate argument.",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "Francis Comets, Nobuo Yoshida",
+          "title": "Directed polymers in random environment are diffusive at weak disorder",
+          "url": "https://doi.org/10.1214/009117905000000828",
+          "work_id": "3"
+        }
+      ]
+    },
+    {
+      "authors": "F. Comets, T. Shiga and N. Yoshida",
+      "work": "Directed polymers in a random environment: path localization and strong disorder",
+      "location": "Bernoulli 9(4) · (2.1), Theorem 2.1 and Corollary 2.2, pp. 708–709 · Lemma 3.1 and (3.8)–(3.11), pp. 711–713",
+      "scope": "The lemma treats a finite family of independent identically distributed positive, nonconstant mean-one variables, with a finite third moment and square-integrable log. The proof relates the predictable log decrement to an overlap before the new layer. The countable estimates with possibly different laws, the explicit lower bound and uniform interval comparison require additional arguments. In (2.1) the weights run through the previous time. Theorem 2.1 uses this prediction in (2.2)–(2.3).",
+      "review": "Pilot comparison",
+      "references": [
+        {
+          "authors": "F. Comets, T. Shiga and N. Yoshida",
+          "title": "Directed polymers in a random environment: path localization and strong disorder",
+          "url": "https://doi.org/10.3150/bj/1066223275",
+          "work_id": "11"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "The martingale and phase arguments use the library’s real version and Mathlib convergence theory.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "cbbcce9205e2834f5c5683fb14eb0789bec1765150fc5758919706bda7d9461e",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "91067c3dbb6432f05fde4b0bb200f692ee98696bd489a5bb0dc9bf08955f7004"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.md",
+    "html": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.html",
+    "json": "results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.json"
+  },
+  "topic": "Martingales and disorder phases",
+  "related": [
+    "DirectedPolymer.exists_real_martingale_version_normalizedPointToPlanePartitionFunction",
+    "DirectedPolymer.disorderPhases_iff_uniformIntegrable",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_bounded_second_moments_iff_tendsto_L2",
+    "DirectedPolymer.normalizedPointToPlanePartitionFunction_ae_tendsto_lowerLimit"
+  ],
+  "available_imports": [
+    "DirectedPolymer.MartingaleLimits"
+  ],
+  "defining_module": "DirectedPolymer.RandomEnvironment.NormalizedPointToPlanePartitionFunctionLowerLimit",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "cbbcce9205e2834f5c5683fb14eb0789bec1765150fc5758919706bda7d9461e",
+    "relationship": "These are consequences of nonnegative martingale convergence and the separate disorder dichotomy. Uniform integrability is needed to retain the first moment. Fractional powers can have better integrability than the martingale itself.",
+    "citations": [
+      {
+        "work": "3",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "§2, pp. 1750–1751 and Proposition 3.1, p. 1751",
+        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
+      },
+      {
+        "work": "11",
+        "role": "Disorder phases",
+        "version": "journal",
+        "locator": "(1.6)–(1.7) and the following paragraph, p. 707",
+        "scope": "For the normalized martingale the authors use the time tail to obtain the zero-one law and define the two phases. The shift identities, general increment law and separate limit or integrability statements here need their own arguments.",
+        "version_note": "The cited discussion is on p. 707 in the journal and p. 3 in the author manuscript.",
+        "read_medium": "Published PDF",
+        "earlier_version": "author manuscript dated 24 July 2002",
+        "earlier_url": "https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf",
+        "earlier_locator": "(1.6)–(1.7) and the paragraph following them, p. 3"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "Take a fixed field and admissible β. No random-field hypotheses are needed for this definition. Define W∞ pointwise as the lower limit of the normalized point-to-plane partition functions as the terminal time increases from a fixed site at time zero. The definition does not presume convergence.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.html",
+    "json": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.json",
+    "md": "../maps/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.md"
+  },
+  "number": "3.21",
+  "reference": "Definition 3.21",
+  "topic_number": 3,
+  "ordinal": 21,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.normalizedPointToPlanePartitionFunctionLowerLimit",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "3.21",
+    "title": "Lower limit of the normalized partition functions",
+    "reference": "Definition 3.21",
+    "citation": "[DP, Definition 3.21]",
+    "citation_latex": "\\cite[Definition~3.21]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "(1.6)–(1.7) and the following paragraph, p. 707",
+      "page": "bibliography.html#CSY03-sd"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§§ 2–3 · (2.1), (3.8), (3.11)",
+      "page": "bibliography.html#d-disorder"
+    }
+  ]
+}

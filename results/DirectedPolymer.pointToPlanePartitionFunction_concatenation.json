@@ -218,5 +218,19 @@
     "relationship": "The decomposition used by Comets and Vargas is the starting comparison. Cutting an increment sequence leaves two pieces with independent reference probabilities. A zero-length piece carries no arrival weight.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "Equations (2.1)–(2.3)",
+      "page": "bibliography.html#CV06-r1"
+    },
+    {
+      "work": "55",
+      "key": "JR20a",
+      "heading": "§2.2, p. 782, and Lemma 3.11, p. 788",
+      "page": "bibliography.html#JR20a-sa"
+    }
+  ]
 }

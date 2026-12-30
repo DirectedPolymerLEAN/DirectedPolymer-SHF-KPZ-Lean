@@ -80,6 +80,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.10 in the bibliography](../bibliography.html?q=15.10)
+
+- [Quentin Berger and coauthors · Definition 3.5 and Lemma 3.6 (BCC+26)](../bibliography.html#BCC+26-r3)
+- [Ziyang Liu, Zuodi Xie · Lemma 2.6 (LX26)](../bibliography.html#LX26-r3)
+
 Berger and coauthors include a constant limit. Liu and Xie assume a nonconstant limit in Lemma 2.6. Weak closure is a distributional assertion and gives no convergence of moments.
 
 **Comparison** · Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras · [The Critical 2D KPZ Process](https://arxiv.org/pdf/2610.31614v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2610.31614v1](https://arxiv.org/pdf/2610.31614v1)

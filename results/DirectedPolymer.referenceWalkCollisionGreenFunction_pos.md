@@ -75,6 +75,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.10 in the bibliography](../bibliography.html?q=2.10)
+
+- [Gregory F. Lawler, Vlada Limic · §1.1, p. 3 (LL10)](../bibliography.html#LL10-si)
+- [Frank Spitzer · Chapter II, §7, P5 and P6, pp. 70–73, especially P6 (3)–(4) and footnote 3 on p. 72 (Spi76)](../bibliography.html#Spi76-sa)
+
 The contribution of time one is positive. No large-time estimate is needed.
 
 **Comparison** · Frank Spitzer · [Principles of Random Walk, Chapter II, Harmonic Analysis](https://doi.org/10.1007/978-1-4757-4229-9_2) · [Springer, 2nd edition (1976), 54–104](https://doi.org/10.1007/978-1-4757-4229-9_2) · Book

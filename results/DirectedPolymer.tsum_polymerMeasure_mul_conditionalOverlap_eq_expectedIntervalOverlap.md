@@ -89,6 +89,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 5.18 in the bibliography](../bibliography.html?q=5.18)
+
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · (1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098 (CSZ20)](../bibliography.html#CSZ20-sb)
+- [Sourav Chatterjee · Definition 1.1 and (1.1), p. 704, proof of Proposition 1.4, pp. 707–708, and §2, p. 711 (Cha19)](../bibliography.html#Cha19-sf)
+- [Path Overlap submission · The identity immediately after (2.2), p. 7 (MS)](../bibliography.html#ms-ref-5-18)
+
 Compare Chatterjee’s path overlap and the intersection calculation of Caravenna, Sun and Zygouras. Keep the terminal time fixed as the observation interval varies. The mean matching probability at one time is the sum of squared visit probabilities at that time.
 
 Li, Sun, Wei and Zhang, submission copy, The identity immediately after (2.2), p. 7. Average over the first path under the same polymer law, keeping the disorder fixed. The library also establishes summability for countably many possible paths.

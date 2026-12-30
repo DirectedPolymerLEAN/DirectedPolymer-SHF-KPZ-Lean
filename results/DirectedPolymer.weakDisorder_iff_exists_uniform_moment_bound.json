@@ -135,10 +135,20 @@
         "earlier_locator": "(2.3), p. 3, §2.7, (2.29), Proposition 2.19 and Corollary 2.20(i), p. 9, and Remark 3.3, p. 14",
         "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
         "read_medium": "Published PDF"
+      },
+      {
+        "work": "58",
+        "role": "Comparison with the positive moment statement",
+        "version": "preprint",
+        "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.1, especially the step after (2.10), pp. 4–6",
+        "scope": "For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just above one. Theorem 12.1 allows arbitrary lattice increments and assumes a finite exponential moment at twice the inverse temperature.",
+        "version_note": "After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria."
       }
     ],
-    "review_status": "checked",
-    "questions": {}
+    "review_status": "open",
+    "questions": {
+      "publication search": "Publication of the Bazaes and Mukherjee preprint was unconfirmed in the search of 28 December 2026. Its numbering refers to arXiv 2212.06029v1."
+    }
   },
   "reading_with_assumptions": "Fix the starting site of a lattice walk with independent, identically distributed increments. The disorder variables at the space-time sites are independent and have the same law. Write ω for the disorder at one site. Fix a real inverse temperature β such that E[exp(2βω)] < ∞. Let W_N be the normalized partition function of a polymer of length N with a free endpoint. Weak disorder holds if and only if there exists an exponent 1 < p < 2 such that sup over N ≥ 0 of E[W_N^p] < ∞. The expectation is over the disorder. The same exponent p and the same bound must work for every N.",
   "reader_help": {
@@ -211,8 +221,10 @@
       "weaker"
     ],
     "summary": "Junk and Lacoin assume all nonnegative exponential moments. At a fixed positive inverse temperature the implication from weak disorder uses only the moment at twice that parameter here.",
-    "status": "checked",
-    "questions": {},
+    "status": "open",
+    "questions": {
+      "publication search": "Publication of the Bazaes and Mukherjee preprint was unconfirmed in the search of 28 December 2026. Its numbering refers to arXiv 2212.06029v1."
+    },
     "citations": [
       {
         "work": "32",
@@ -237,6 +249,14 @@
         "earlier_locator": "(2.3), p. 3, §2.7, (2.29), Proposition 2.19 and Corollary 2.20(i), p. 9, and Remark 3.3, p. 14",
         "earlier_url": "https://arxiv.org/pdf/2405.04335v3",
         "read_medium": "Published PDF"
+      },
+      {
+        "work": "58",
+        "role": "Comparison with the positive moment statement",
+        "version": "preprint",
+        "locator": "(1.1)–(1.3), p. 1, Theorem 1.1, p. 2, and §2.1, especially the step after (2.10), pp. 4–6",
+        "scope": "For simple symmetric walk in dimension at least three, positive inverse temperature and disorder whose absolute value has all positive exponential moments, Bazaes and Mukherjee state that weak disorder gives moments bounded uniformly in the duration for orders in an interval just above one. Theorem 12.1 allows arbitrary lattice increments and assumes a finite exponential moment at twice the inverse temperature.",
+        "version_note": "After (2.10) and (2.13), summability at exponent one alone does not justify taking the limit in the sum as the exponent increases to one from below. This issue concerns the proof. The library gives separate proofs of the two moment criteria."
       }
     ],
     "relationship": "Junk and Lacoin treat arbitrary independent identically distributed lattice increments in Corollary 2.20(i). Their argument uses an integrable maximum and a lower bound on the crossing probability. The library controls a stopped second moment directly.",
@@ -249,5 +269,25 @@
     "authors": "Junk and Lacoin (2025)",
     "comparison": "It suffices to assume E[exp(2βω)] < ∞ at the chosen inverse temperature.",
     "bibliography": "citations/moments.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "58",
+      "key": "BM22",
+      "heading": "Theorem 1.1",
+      "page": "bibliography.html#BM22-r1"
+    },
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "Theorem 1.1(ii)",
+      "page": "bibliography.html#Jun22-r2"
+    },
+    {
+      "work": "33",
+      "key": "JL25",
+      "heading": "Proposition 2.19 and Corollary 2.20(i)",
+      "page": "bibliography.html#JL25-r2"
+    }
+  ]
 }

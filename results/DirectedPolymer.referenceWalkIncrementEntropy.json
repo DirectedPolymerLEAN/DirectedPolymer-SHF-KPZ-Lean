@@ -162,5 +162,19 @@
     "citation": "[DP, Definition 10.10]",
     "citation_latex": "\\cite[Definition~10.10]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "21",
+      "key": "Com07",
+      "heading": "Proposition 5.1",
+      "page": "bibliography.html#Com07-r1"
+    },
+    {
+      "work": "26",
+      "key": "Viv23",
+      "heading": "Theorem 1.2 and Proposition 3.2",
+      "page": "bibliography.html#Viv23-r1"
+    }
+  ]
 }

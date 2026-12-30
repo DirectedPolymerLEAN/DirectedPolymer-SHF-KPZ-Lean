@@ -174,5 +174,13 @@
       "reading": "The explicit constants come from the library. The lower bound retains the first-step meeting probability. The upper bound combines Theorem 13.21 with an exponential weight on the number of meetings. The qualitative limit alone gives no rate.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.11) and (1.13), pp. 3 and 5",
+      "page": "bibliography.html#ms-ref-13-22"
+    }
+  ]
 }

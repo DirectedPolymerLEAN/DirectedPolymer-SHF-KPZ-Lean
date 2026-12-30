@@ -247,5 +247,31 @@
     "relationship": "Chen gives the centered estimate for a square-integrable convex function of a standard Gaussian vector. Berger and coauthors give all four inequalities under their hypotheses and discuss the extension to laws of Ehrhard type. Liu and Xie give the bound on the mean and the negative moment bound. Their notation for the normalized exponential differs from ours.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "24",
+      "key": "BCC+26",
+      "heading": "Lemma 3.2 and Remark 3.7",
+      "page": "bibliography.html#BCC+26-r2"
+    },
+    {
+      "work": "25",
+      "key": "Che26",
+      "heading": "Theorem 2, part 1, equation (1)",
+      "page": "bibliography.html#Che26-r2"
+    },
+    {
+      "work": "39",
+      "key": "LX26",
+      "heading": "Theorem 2.10",
+      "page": "bibliography.html#LX26-r4"
+    },
+    {
+      "work": "60",
+      "key": "NP20",
+      "heading": "Corollary 4.2 and Lemma 4.5",
+      "page": "bibliography.html#NP20-r1"
+    }
+  ]
 }

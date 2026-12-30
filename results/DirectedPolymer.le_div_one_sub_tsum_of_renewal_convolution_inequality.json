@@ -195,5 +195,19 @@
     "relationship": "Compare the contraction in Birkner and Sun, (4.8)–(4.9). Bound the convolution by the running maximum times its total mass. In the delayed version first bound the initial segment. The sequence itself need not be nonnegative.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "Equations (4.8)–(4.9)",
+      "page": "bibliography.html#BS10-r2"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "Section 4.1, equation (13)",
+      "page": "bibliography.html#Lal-r1"
+    }
+  ]
 }

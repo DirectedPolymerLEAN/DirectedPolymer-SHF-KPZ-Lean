@@ -188,5 +188,13 @@
     "relationship": "A maximal inequality controls centered weighted functions of the path through a fixed finite time. Weak disorder and summability of errors are used in later results.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
+      "page": "bibliography.html#Lac25-sh"
+    }
+  ]
 }

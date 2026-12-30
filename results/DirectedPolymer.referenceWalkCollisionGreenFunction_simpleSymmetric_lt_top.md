@@ -77,6 +77,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.2 in the bibliography](../bibliography.html?q=2.2)
+
+- [Francis Comets, Quansheng Liu · §1.2, (4), (8), and the paragraph preceding (10), pp. 314–315 (CL17)](../bibliography.html#CL17-sb)
+- [Gregory F. Lawler, Vlada Limic · Theorem 2.1.3, equation (2.8) (LL10)](../bibliography.html#LL10-r2)
+
 The local central limit comparison is for simple symmetric walk, including its parity. The meeting probability at each time uses the even-time return probability. Weighted summability follows by summing the resulting powers.
 
 **Local bound with parity** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge chapter 2](https://doi.org/10.1017/CBO9780511750854.003) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

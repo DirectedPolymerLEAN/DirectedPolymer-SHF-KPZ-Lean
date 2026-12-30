@@ -202,5 +202,19 @@
     "relationship": "Split the gap sequence at the first or the last gap. The empty sequence contributes one at the starting time. Comparison follows by multiplying nonnegative factors or by induction over strictly earlier times.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+      "page": "bibliography.html#BS10-sc"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "page": "bibliography.html#Lal-sa"
+    }
+  ]
 }

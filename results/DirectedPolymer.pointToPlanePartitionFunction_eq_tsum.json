@@ -216,5 +216,19 @@
     "relationship": "Comets and Vargas split the polymer at an intermediate time. The countable path sum and normalization used here also cover arbitrary increment probabilities. A fixed endpoint and a free endpoint give different partition functions.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "§1.1, (1.1), p. 2, and the partition function on p. 3",
+      "page": "bibliography.html#Bat18-sa"
+    },
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    }
+  ]
 }

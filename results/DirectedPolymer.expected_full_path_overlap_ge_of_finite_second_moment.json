@@ -183,5 +183,13 @@
     "relationship": "Apply Cauchy–Schwarz to each weighted visit probability before summing. The reference collision count comes from the two-walk calculation. The lower bound concerns the expectation over the disorder of the normalized full-path overlap.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sg"
+    }
+  ]
 }

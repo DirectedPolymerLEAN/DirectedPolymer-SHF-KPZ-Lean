@@ -87,6 +87,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 18.1 in the bibliography](../bibliography.html?q=18.1)
+
+- [Francesco Caravenna, Francesca Cottini · Section 2.1, equations (2.1)–(2.5) (CC22)](../bibliography.html#CC22-r1)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Remark 2.2 and the multilinear expansion (CSZ17a)](../bibliography.html#CSZ17a-r1)
+
 Caravenna, Sun and Zygouras define the expansion by convergence in probability along increasing finite sets of coordinates. The library requires convergence in mean square over finite collections of terms, independently of order.
 
 **Convention** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Polynomial chaos and scaling limits of disordered systems](https://doi.org/10.4171/jems/660) · [Journal of the European Mathematical Society 19(1) (2017), 1–65](https://doi.org/10.4171/jems/660) · [Article text](https://ems.press/content/serial-article-files/32169)

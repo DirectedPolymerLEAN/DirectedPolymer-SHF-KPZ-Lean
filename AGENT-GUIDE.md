@@ -4,6 +4,10 @@ This edition focuses on directed polymers in random environments. We plan to add
 
 [Compare all theorems](comparisons.html) · [Structured comparisons](comparisons.json)
 
+[Search the bibliography](bibliography.html) · [Browse the reading list](bibliography.md) · [BibTeX for 74 works](bibliography.bib) · [Library BibTeX](citations/library.bib) · [Structured bibliography](bibliography.json)
+
+Resolve the links in bibliography_passages from the root of the guide. In bibliography.json use the work identifier in works, or the submission record for ms. The results list under submission includes every comparison with the submission. The manuscript_only list contains the subset with no other cited work. A result can use several passages of a single paper. In each work record, bibtex_key gives the LaTeX citation key and key gives the displayed label. Read the relevant passage and check how the library uses it before assigning credit.
+
 ## Compare a result with the literature
 
 Use the number as a string. In comparisons.json select entries by categories, topic or work in citations. Look up work identifiers in bibliography.json. The same record appears under comparison_review in each theorem JSON. For example, search for “weaker moment assumptions” or “uniformity over terminal times”. Read the exact statement, assumptions and qualifications on the linked page before using a result. Never infer novelty. Compare each direction of an equivalence separately. Keep open questions and the version actually read with the source. A comparison in a related topic is not evidence for this theorem.

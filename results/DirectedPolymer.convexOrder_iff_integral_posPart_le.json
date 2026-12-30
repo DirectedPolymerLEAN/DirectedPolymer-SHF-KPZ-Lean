@@ -202,5 +202,19 @@
     "relationship": "For laws with finite first moments, compare the two means and the expected excesses above each real threshold. Lacoin uses this criterion for polymer weights.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "Section 5.2, equations (5.7)–(5.8)",
+      "page": "bibliography.html#Lac26-r1"
+    },
+    {
+      "work": "76",
+      "key": "SS07",
+      "heading": "Theorem 3.A.1(a)",
+      "page": "bibliography.html#SS07-r2"
+    }
+  ]
 }

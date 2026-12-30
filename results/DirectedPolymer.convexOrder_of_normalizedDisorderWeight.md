@@ -85,6 +85,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 11.12 in the bibliography](../bibliography.html?q=11.12)
+
+- [Stefan Junk · Definitions 3–4, p. 98, Theorem 1 and Corollary 1, p. 99, §4.1 and Corollary 2, (4.3), pp. 100–101 (Jun20)](../bibliography.html#Jun20-sa)
+- [Hubert Lacoin · Lemmas 5.1–5.2 (Lac26)](../bibliography.html#Lac26-r2)
+
 Replace independent site weights while keeping the walk law fixed. The partition function is affine in each separate weight, so a convex function gives a convex function of that coordinate. The convolution comparison changes the walk law instead.
 
 **Comparison** · Hubert Lacoin · [The localization transition for the directed polymer in a random environment is smooth](https://doi.org/10.5802/pmihes.28) · [Publications Mathématiques de l’IHÉS, online first (2026), 1–27](https://doi.org/10.5802/pmihes.28) · [Article text](https://pmihes.centre-mersenne.org/item/10.5802/pmihes.28.pdf#page=16) · [arXiv 2505.13382v2](https://arxiv.org/pdf/2505.13382v2)

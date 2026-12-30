@@ -93,6 +93,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 11.3 in the bibliography](../bibliography.html?q=11.3)
+
+- [Stefan Junk · §1.3, p. 1089, and Theorem 2.1, (8), p. 1091 (Jun22)](../bibliography.html#Jun22-sa)
+- [Hubert Lacoin · Lemmas 5.1–5.2 (Lac26)](../bibliography.html#Lac26-r2)
+
 The comparison is between two models at each duration. Uniform integrability passes from the larger law in convex order to the smaller one.
 
 **Context for convex order** · Stefan Junk · [New Characterization of the Weak Disorder Phase of Directed Polymers in Bounded Random Environments](https://doi.org/10.1007/s00220-021-04259-9) · [Communications in Mathematical Physics 389(2) (2022), 1087–1097](https://doi.org/10.1007/s00220-021-04259-9) · Published text · [arXiv 2105.03107v1](https://arxiv.org/pdf/2105.03107v1)

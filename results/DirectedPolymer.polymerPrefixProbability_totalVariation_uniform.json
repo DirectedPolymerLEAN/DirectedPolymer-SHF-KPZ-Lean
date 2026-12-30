@@ -195,5 +195,13 @@
     "authors": "Comets and Yoshida (2006)",
     "comparison": "The supremum over prefix lengths already occurs in Comets and Yoshida, after averaging over the disorder. The explicit factor two here comes from bounding both errors in their proof by the same mean absolute error after the continuation. The variation is the sum of absolute differences.",
     "bibliography": "citations/theorem-16.3.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Proposition 4.3",
+      "page": "bibliography.html#prop-4-3"
+    }
+  ]
 }

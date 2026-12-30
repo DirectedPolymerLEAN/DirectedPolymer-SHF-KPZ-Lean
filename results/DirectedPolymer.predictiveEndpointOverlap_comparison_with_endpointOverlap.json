@@ -238,5 +238,25 @@
     "relationship": "One more walk step convolves the endpoint law with the increment law. Jensen’s inequality bounds the predictive overlap above by the endpoint overlap. Keeping only the diagonal terms in the square gives the lower bound. Its coefficient is the probability that two independent increments agree.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "Equations (5.7)–(5.9)",
+      "page": "bibliography.html#CH02-r3"
+    },
+    {
+      "work": "21",
+      "key": "Com07",
+      "heading": "pp. 7 and 16 · (2.8)–(2.9) and the definition before (6.26)",
+      "page": "bibliography.html#Com07-sa"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "(2.1) and Theorem 2.1, (2.2)–(2.3), p. 708, Remark 2.1, p. 709, and (3.8)–(3.11), pp. 712–713",
+      "page": "bibliography.html#CSY03-si"
+    }
+  ]
 }

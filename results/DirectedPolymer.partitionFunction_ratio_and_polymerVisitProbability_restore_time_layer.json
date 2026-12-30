@@ -169,5 +169,13 @@
       "reading": "Grouping paths by their position at the missing layer gives both restoration formulas. The library allows general positive weights provided both partition functions are finite.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Lemma 3.3 and Remark 3.4",
+      "page": "bibliography.html#PO-Lemma-3-3-and-Remark-3-4"
+    }
+  ]
 }

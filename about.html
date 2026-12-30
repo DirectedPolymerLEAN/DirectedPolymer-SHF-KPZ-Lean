@@ -262,6 +262,16 @@ a.release-doi{overflow-wrap:anywhere}
 @media print{.connections{display:none}}
 /* Leave room for the final equals sign beside the brace of a cases display. */
 @media(min-width:601px){.equation.cases{column-gap:1.45em}}
+</style><style>
+.connections a[aria-current]{text-decoration:underline;text-underline-offset:.24em}
+.biblinks{margin:.35rem 0 1rem;display:flex;align-items:baseline;flex-wrap:wrap;gap:.42rem 1.25rem;font-size:.96rem}
+.biblinks details{margin:0;padding:0;background:transparent;border:0}
+.biblinks summary{font-weight:500;padding:0;color:#194e7e;cursor:pointer}
+.biblinks li{margin:.41rem 0;overflow-wrap:anywhere}
+.biblinks details[open]{width:100%}
+.biblinks ul{padding-left:1.25rem}
+@media(max-width:610px){.connections>div{justify-content:space-between;gap:0 .45rem}}
+@media(max-width:390px){.connections a,.connections a:visited{font-size:13px}}
 </style></head>
 <body><a class="dp-skip" href="#main">Skip to main content</a>
 <header class="dp-head"><div class="dp-bar" role="navigation" aria-label="Main">
@@ -289,7 +299,7 @@ a.release-doi{overflow-wrap:anywhere}
 </svg><span>Directed Polymer, SHF and KPZ</span></a>
 <div class="dp-group"><a href="index.html">Home</a><a href="about.html" aria-current="page">About the library</a><a href="getting-started.html">Getting started</a><a href="index.html#topics">Topics</a><a href="numbers.html">Numbered index</a></div>
 <div class="dp-meta"><a class="dp-jump" aria-label="Search the library" href="index.html#search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></a><span class="dp-edition">v0.1.0</span></div>
-</div></header><div class="connections"><div role="navigation" aria-label="Library links"><a href="cite.html">Cite the library</a><a href="https://github.com/DirectedPolymerLEAN/DirectedPolymer-SHF-KPZ-Lean">GitHub</a></div></div><main id="main" tabindex="-1">
+</div></header><div class="connections"><div role="navigation" aria-label="Library links"><a href="bibliography.html">Bibliography</a><a href="cite.html">Cite the library</a><a href="https://github.com/DirectedPolymerLEAN/DirectedPolymer-SHF-KPZ-Lean">GitHub</a></div></div><main id="main" tabindex="-1">
     <div class="frame article">
     <div class="opening"><p class="eyebrow">Directed Polymer, SHF and KPZ &nbsp; · &nbsp; Lean&nbsp;4.35.0</p><h1>About the library</h1>
     <p class="lead">A common foundation for studying directed polymers in random environments and formalizing new results in Lean.</p></div>

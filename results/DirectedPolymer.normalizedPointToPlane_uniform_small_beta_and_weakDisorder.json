@@ -244,5 +244,19 @@
     "relationship": "Junk and Lacoin discuss the small-parameter regime after (4). One positive exponential moment gives continuity near zero here. Finite collision mass then permits a common parameter interval and a uniform second-moment bound.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Proposition 1 and following paragraph, p. 23, and (4)–(5)",
+      "page": "bibliography.html#Bir04-sa"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    }
+  ]
 }

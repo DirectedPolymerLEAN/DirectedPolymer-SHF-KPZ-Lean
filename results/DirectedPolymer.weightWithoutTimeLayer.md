@@ -64,6 +64,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 6.19 in the bibliography](../bibliography.html?q=6.19)
+
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Proposition 2.5, p. 710, and §6, pp. 720–721 (CSY03)](../bibliography.html#CSY03-sh)
+- [Quansheng Liu, Frédérique Watbled · Lemma 6.4, removal of a layer (LW09)](../bibliography.html#LW09-r3)
+- [Path Overlap submission · Lemma 3.3 and Remark 3.4 (MS)](../bibliography.html#PO-Lemma-3-3-and-Remark-3-4)
+
 The layer removal step is part of the martingale argument in Liu and Watbled. A path uses one site in the removed layer. Restoring the layer therefore amounts to taking a weighted mean.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.3, before (3.15) and in (3.17), pp. 13–14. A missing layer contributes the factor one, including removal of its normalization. The original path still takes a step at that time.

@@ -244,5 +244,25 @@
       "reading": "The fixed path is held constant while the second path is sampled. Taking the expectation of each meeting indicator gives the visit probability at the corresponding position.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "6",
+      "key": "CSZ20",
+      "heading": "(1.21)–(1.22), p. 1091, and (2.1), p. 1092 and proof of Lemma 3.3, display after (3.22), p. 1098",
+      "page": "bibliography.html#CSZ20-sb"
+    },
+    {
+      "work": "5",
+      "key": "Cha19",
+      "heading": "Definition 1.1 and (1.1), p. 704, proof of Proposition 1.4, pp. 707–708, and §2, p. 711",
+      "page": "bibliography.html#Cha19-sf"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.10) and (2.2), pp. 3 and 7",
+      "page": "bibliography.html#ms-ref-5-12"
+    }
+  ]
 }

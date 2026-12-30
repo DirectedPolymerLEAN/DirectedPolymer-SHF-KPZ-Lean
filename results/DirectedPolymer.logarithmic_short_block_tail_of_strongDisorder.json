@@ -197,5 +197,19 @@
       "reading": "For each sufficiently high level, a deterministic duration works for all starts. Junk and Lacoin give the short-time conclusion in Proposition 4.2 of their general-walk paper. The iteration follows their earlier proof of Proposition 6.1.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1, (A.5)–(A.7) and the following argument, pp. 29–30",
+      "page": "bibliography.html#ms-ref-19-28"
+    }
+  ]
 }

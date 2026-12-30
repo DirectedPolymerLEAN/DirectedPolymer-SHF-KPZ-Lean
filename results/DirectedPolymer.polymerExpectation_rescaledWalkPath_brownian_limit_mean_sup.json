@@ -132,8 +132,8 @@
         "work": "43",
         "role": "Maximal estimate comparison",
         "version": "journal",
-        "locator": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
-        "scope": "For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.",
+        "locator": "Proposition A, p. 2, Proposition 1.2, (1.7)–(1.8), p. 3, and Lemma 2.1, (2.1), p. 4",
+        "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. Theorem 17.32 fixes a bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison.",
         "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
         "read_medium": "Published PDF",
         "earlier_version": "arXiv 2410.07068v2",
@@ -203,7 +203,7 @@
     "published_url": "https://doi.org/10.1214/25-ecp693",
     "title": "Uniformity over terminal times · Stronger than Theorem 17.1",
     "comparison": "For events determined by later increments, Lacoin takes the supremum after averaging the error conditional on survival. The Brownian approximation here concerns a fixed bounded continuous function of the rescaled path. In each environment take the supremum of the absolute error over all terminal times at least as large as the observation time. The expectation of this supremum tends to zero. It bounds the supremum of the expectations in Theorem 17.1. The comparison with Lacoin involves a different class of functions. Almost sure convergence needs a separate argument.",
-    "source_scope": "For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.",
+    "source_scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. Theorem 17.32 fixes a bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison.",
     "scope": "This comparison concerns the specified passage. It establishes no priority claim."
   },
   "comparison_review": {
@@ -240,8 +240,8 @@
         "work": "43",
         "role": "Maximal estimate comparison",
         "version": "journal",
-        "locator": "Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4",
-        "scope": "For future events Lacoin takes the suprema over events and terminal times after taking the conditional mean. Theorem 17.32 fixes one bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison of the two results.",
+        "locator": "Proposition A, p. 2, Proposition 1.2, (1.7)–(1.8), p. 3, and Lemma 2.1, (2.1), p. 4",
+        "scope": "Let W∞ be the limit of the normalized partition function. Lacoin assumes that the event W∞ > 0 has positive probability and conditions on it. By Proposition A this event agrees almost surely with survival. For an event determined by increments after step m, compare its probability under the polymer law and under the reference walk. In (1.7) the conditional mean of the absolute difference tends to zero as m tends to infinity, uniformly over such events and terminal times. Both suprema are outside the expectation. In (1.8) one first averages the polymer probability and then takes the absolute difference from the reference walk probability. Theorem 17.32 fixes a bounded continuous function of the rescaled path and takes the supremum over later terminal times before averaging over disorder. The function classes differ, so the order of averaging alone does not imply a comparison.",
         "version_note": "The comparison is (1.7) in the journal and (2) in the preprint. The mean is taken before maximizing.",
         "read_medium": "Published PDF",
         "earlier_version": "arXiv 2410.07068v2",
@@ -274,5 +274,31 @@
     "authors": "Lacoin (2025)",
     "comparison": "For events determined by later increments, Lacoin takes the supremum after averaging the error conditional on survival. The Brownian approximation here concerns a fixed bounded continuous function of the rescaled path. In each environment take the supremum of the absolute error over all terminal times at least as large as the observation time. The expectation of this supremum tends to zero. It bounds the supremum of the expectations in Theorem 17.1. The comparison with Lacoin involves a different class of functions. Almost sure convergence needs a separate argument.",
     "bibliography": "citations/theorem-17.32.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 5 · (5.1)–(5.3)",
+      "page": "bibliography.html#r-scale"
+    },
+    {
+      "work": "53",
+      "key": "Don51",
+      "heading": "[Ein09] · §1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Don51-sa"
+    },
+    {
+      "work": "44",
+      "key": "Ein09",
+      "heading": "§1, Theorem (Donsker), pp. 5–6, and the uniform norm after (1.2), p. 6",
+      "page": "bibliography.html#Ein09-sa"
+    },
+    {
+      "work": "43",
+      "key": "Lac25",
+      "heading": "Proposition 1.2, equations (1.7)–(1.8)",
+      "page": "bibliography.html#Lac25-r2"
+    }
+  ]
 }

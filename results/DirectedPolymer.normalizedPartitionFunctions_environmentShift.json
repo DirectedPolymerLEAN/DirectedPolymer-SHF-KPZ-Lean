@@ -208,5 +208,19 @@
     "relationship": "The phase conventions are classical. Shifting both the field and the start identifies partition functions path by path. Invariance in distribution then uses identical independent coordinates.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "(1.6)–(1.7) and the following paragraph, p. 707",
+      "page": "bibliography.html#CSY03-sd"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 2 · (2.3)–(2.4)",
+      "page": "bibliography.html#shift"
+    }
+  ]
 }

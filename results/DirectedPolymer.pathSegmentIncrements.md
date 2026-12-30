@@ -67,6 +67,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 6.8 in the bibliography](../bibliography.html?q=6.8)
+
+- [Christopher Janjigian, Firas Rassoul-Agha · §2.2, p. 782, and Lemma 3.11, p. 788 (JR20a)](../bibliography.html#JR20a-sa)
+- [Christopher Janjigian, Firas Rassoul-Agha · §2, (2.1)–(2.3), p. 674 (JR20b)](../bibliography.html#JR20b-sa)
+
 A bridge fixes its endpoint. The increment segment is a path on a subinterval. The up-right models supply a comparison for the conditional law, while the library retains general step probabilities.
 
 **Earlier argument** · Christopher Janjigian, Firas Rassoul-Agha · [Busemann functions and Gibbs measures in directed polymer models on ℤ²](https://doi.org/10.1214/19-AOP1375) · [The Annals of Probability 48(2) (2020), 778–816](https://doi.org/10.1214/19-AOP1375) · [Article text](https://www.math.utah.edu/~firas/Papers/DLR.pdf#page=11) · [arXiv 1810.03580v3](https://arxiv.org/pdf/1810.03580v3)

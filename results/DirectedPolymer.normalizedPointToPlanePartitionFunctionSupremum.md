@@ -82,6 +82,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 19.16 in the bibliography](../bibliography.html?q=19.16)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3 (JL26a)](../bibliography.html#JL26a-sk)
+- [Path Overlap submission · First maximum in (A.3), p. 29 (MS)](../bibliography.html#ms-ref-19-16)
+
 The first maximum in the paper is taken after summing over endpoints.
 
 Li, Sun, Wei and Zhang, submission copy, First maximum in (A.3), p. 29. Sum over all endpoints before taking the maximum over durations, including zero. The library allows an arbitrary deterministic start.

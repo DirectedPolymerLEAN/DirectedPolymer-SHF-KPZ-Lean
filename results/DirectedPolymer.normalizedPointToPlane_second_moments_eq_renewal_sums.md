@@ -102,6 +102,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 13.13 in the bibliography](../bibliography.html?q=13.13)
+
+- [Francesco Caravenna, Francesca Cottini, Maurizia Rossi · Equations (3.1)–(3.4) and Remark 3.1 (CCR25)](../bibliography.html#CCR25-r2)
+- [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · Equation (2.7) and the expansion in Section 4 (CSZ17b)](../bibliography.html#CSZ17b-r2)
+- [Francis Comets, Quansheng Liu · §1.2, (4), (9)–(10), pp. 314–315, and Remark 1.2, p. 316 (CL17)](../bibliography.html#CL17-sf)
+
 The gaps between selected meetings are strictly positive. In the delayed formula the walk starts at time zero and the disorder acts only after the cutoff. Comets and Liu include a meeting at time zero in their exponential reward.
 
 **From selected visits to renewal sums** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Universality in marginally relevant disordered systems](https://doi.org/10.1214/17-aap1276) · [The Annals of Applied Probability 27(5) (2017), 3050–3112](https://doi.org/10.1214/17-aap1276) · Published text · [arXiv 1510.06287v3](https://arxiv.org/pdf/1510.06287v3)

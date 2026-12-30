@@ -66,6 +66,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 1.6 in the bibliography](../bibliography.html?q=1.6)
+
+- [Erik Bates · §1.1, (1.1), p. 2, and the partition function on p. 3 (Bat18)](../bibliography.html#Bat18-sa)
+- [Francis Comets, Vincent Vargas · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 (CV06)](../bibliography.html#CV06-sa)
+- [Path Overlap submission · Section 1.1, before (1.1), p. 2 (MS)](../bibliography.html#ms-ref-1-4)
+
 The walk and endpoint conventions can be compared with Bates and with Comets and Vargas. Here a path is a finite list of increments. The definitions allow general positive weights and put the first weight at the first arrival.
 
 Li, Sun, Wei and Zhang, submission copy, Section 1.1, before (1.1), p. 2. The library records a finite path by its increments. Adding their partial sums to the specified starting site gives the walk in the paper.

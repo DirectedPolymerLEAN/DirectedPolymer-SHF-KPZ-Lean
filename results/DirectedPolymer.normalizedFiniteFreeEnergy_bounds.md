@@ -87,6 +87,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 5.23 in the bibliography](../bibliography.html?q=5.23)
+
+- [Erik Bates · §2.1, (2.1), Lemma 2.2, (2.2), and proof, pp. 9–10 (Bat18)](../bibliography.html#Bat18-sh)
+- [Francis Comets, Vincent Vargas · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 (CV06)](../bibliography.html#CV06-sa)
+- [Quansheng Liu, Frédérique Watbled · §6, (6.1)–(6.3), pp. 3119–3120 (LW09)](../bibliography.html#LW09-sa)
+
 Jensen gives a lower bound linear in the duration for the expected logarithm. After division by the duration this yields the stated uniform lower bound. Normalization and Jensen give the upper bound zero.
 
 **Expected logarithm** · Erik Bates · [Localization of directed polymers with general reference walk](https://doi.org/10.1214/18-ejp158) · [Electronic Journal of Probability 23 (2018), paper 30, 1–45](https://doi.org/10.1214/18-ejp158) · Published text · [arXiv 1708.03713v4](https://arxiv.org/pdf/1708.03713v4)

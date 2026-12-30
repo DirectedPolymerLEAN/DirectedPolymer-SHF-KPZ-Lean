@@ -215,5 +215,19 @@
     "relationship": "Apply the order at each duration to the negative logarithm, with the required integrability, and then pass to the free energy limit.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "§1.3, p. 1089, and Theorem 2.1, (8), p. 1091",
+      "page": "bibliography.html#Jun22-sa"
+    },
+    {
+      "work": "30",
+      "key": "Lac26",
+      "heading": "§5.2, (5.7)–(5.8), p. 15, and Lemmas 5.1–5.2, p. 16",
+      "page": "bibliography.html#Lac26-sb"
+    }
+  ]
 }

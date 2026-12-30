@@ -108,6 +108,14 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 6.5 in the bibliography](../bibliography.html?q=6.5)
+
+- [Philippe Carmona, Yueyun Hu · p. 433 and Proposition 5.1, (5.1)–(5.3), p. 444 (CH02)](../bibliography.html#CH02-sd)
+- [Francis Comets · Theorem 6.2 (Com07)](../bibliography.html#Com07-r2)
+- [Francis Comets, Tokuzo Shiga, Nobuo Yoshida · Theorem 2.1, equations (2.2)–(2.3) (CSY03)](../bibliography.html#CSY03-r2)
+- [Francis Comets, Nobuo Yoshida · Theorem B (CY06)](../bibliography.html#thm-b)
+- [Nobuo Yoshida · Proposition 2.1.2(a)–(b) (Yos10)](../bibliography.html#Yos10-r1)
+
 Predictive overlap concerns the next step before the new weights are used. Endpoint overlap includes those weights. The product criterion addresses one direction for predictive overlap. A separate comparison is needed for endpoint overlap.
 
 **Predictive overlap** · Francis Comets, Tokuzo Shiga, Nobuo Yoshida · [Directed polymers in a random environment: path localization and strong disorder](https://doi.org/10.3150/bj/1066223275) · [Bernoulli 9(4) (2003), 705–723](https://doi.org/10.3150/bj/1066223275) · Published text · [author manuscript dated 24 July 2002](https://www.math.nagoya-u.ac.jp/~noby/pdf/csy.pdf)
@@ -135,6 +143,12 @@ Published version · Proposition 2.1.2(a), (2.2)–(2.4), p. 607, proof pp. 610�
 For the product martingale, survival and finite predictable quadratic variation imply a positive limit under the conditional second moment bound. With finite site variance this gives one direction for predictive overlap. The equivalence and the comparison with endpoint overlap require additional arguments.
 
 **Source status** · The preprint locations have been checked in the indicated versions. Published numbering is unconfirmed for those passages.
+
+**Predictive overlap and earlier sources** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · The Annals of Probability 34(5) (2006), 1746–1770
+
+Theorem B, p. 1749
+
+For simple symmetric walk, nonconstant disorder with all exponential moments finite and nonzero inverse temperature, the normalized limit vanishes exactly when the predictive overlaps have divergent sum. Comets and Yoshida cite Carmona and Hu for Gaussian disorder and Comets, Shiga and Yoshida for the general case. The latter assume nonconstant disorder on p. 705 and give the criterion in Theorem 2.1 on p. 708. Theorem 6.5 also compares predictive overlap with endpoint overlap after weighting the last step.
 
 ## Other comparisons for the topic
 

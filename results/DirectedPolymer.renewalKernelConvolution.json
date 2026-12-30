@@ -1,1 +1,174 @@
-{"snapshot":{"library":"Directed Polymer, SHF and KPZ","snapshot_date":"2026-12-25","status":"The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.","lean":"leanprover/lean4:v4.35.0","mathlib_revision":"56a005855ea17e0b0958f73ec801ae140b0a1679","format_version":3,"reader_mapping_sha256":"519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb","version":"0.1.0"},"lean_name":"DirectedPolymer.renewalKernelConvolution","kind":"definition","title":"Convolution with a prescribed number of gaps","group":"Weights over successive gaps","search_terms":["Weights over successive gaps","Definition 9.4","[DP, Definition 9.4]","Convolution with a prescribed number of gaps"],"recommended_import":"DirectedPolymer.Renewal","lookup":"import DirectedPolymer.Renewal\n#check DirectedPolymer.renewalKernelConvolution","statement":"Sum products of gap weights over paths from m to n with a fixed number of strictly positive gaps. With no gaps the weight is one precisely when m = n.","setting":["A positive gap r takes the starting time m to m + r. Homogeneous weights depend only on r. Renewal mass includes the empty sequence at zero elapsed time."],"assumptions":"A kernel gives a real weight for each starting time and positive integer gap. Fix m ≤ n and the number of gaps k.","qualifications":["An exponential tilt before normalization multiplies individual factors. The kernel may depend on the starting time."],"declaration":"@[expose] noncomputable def renewalKernelConvolution\n    (K : ℕ → ℕ+ → ℝ) : ℕ → (m n : ℕ) → m ≤ n → ℝ\n  | 0, m, n, _ => if m = n then 1 else 0\n  | k + 1, m, n, hmn =>\n      ∑ j : Fin (n - m),\n        K m ⟨j.val + 1, Nat.succ_pos j.val⟩ *\n          renewalKernelConvolution K k (m + (j.val + 1)) n (by omega)","examples":[],"proof_idea":null,"construction":null,"comparison":"Convention","literature":[{"authors":"S. P. Lalley","work":"Renewal Theory","location":"University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6","scope":"The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.","review":"Passage checked","references":[{"authors":"S. P. Lalley","title":"Renewal Theory","url":"https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6","work_id":"22"}]},{"authors":"M. Birkner and R. Sun","work":"Annealed vs Quenched Critical Points for a Random Walk Pinning Model","location":"Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441","scope":"Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.","review":"Passage checked","references":[{"authors":"Matthias Birkner, Rongfeng Sun","title":"Annealed vs quenched critical points for a random walk pinning model","url":"https://doi.org/10.1214/09-aihp319","work_id":"20"}]}],"implementation_credit":"Several convolution and tilt arguments adapt Google DeepMind’s formal-papers project. The source notes distinguish adaptations from later uses.","verification":{"axioms":["Classical.choice","Quot.sound","propext"],"modes":["ordinary","module"],"checked":"The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.","source_file_sha256":"7de0e3f994b78ac4ad85c41831001d94a5be35f6e8f096eaf0487915eea18f50","scope":"Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.","import_status":"Checked separately in module mode and in the combined tests in both modes.","previous_checked":"Source excerpt matched and name checked","previous_modes":["ordinary","module"],"individual_import_modes":["module"],"registered_sha256":"4451fa2f4b34464438ff6d8eab57264a9fdbeb426d9a45fd55cf0b8af8d0f4f4"},"pages":{"md":"results/DirectedPolymer.renewalKernelConvolution.md","html":"results/DirectedPolymer.renewalKernelConvolution.html","json":"results/DirectedPolymer.renewalKernelConvolution.json"},"topic":"Renewal equations and second moments","related":["DirectedPolymer.renewalMassFunction","DirectedPolymer.exponentiallyTiltedRenewalKernel","DirectedPolymer.renewalMassFunction_eq_sum_last_gap","DirectedPolymer.renewalKernelConvolution_exp_tilt"],"available_imports":["DirectedPolymer.Renewal"],"defining_module":"DirectedPolymer.Renewal.KernelConvolution","attribution":{"checked_on":"2026-12-26","source_file_sha256":"7de0e3f994b78ac4ad85c41831001d94a5be35f6e8f096eaf0487915eea18f50","relationship":"Lalley discusses the ordinary renewal equation. Here the gap weights can have total mass below one and can be tilted. The term at zero is separated from positive gaps when summing the renewal mass.","citations":[{"work":"22","role":"Convention","version":"other","locator":"§1 and §4.1, equation (13), PDF pp. 1 and 6","scope":"The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."},{"work":"20","role":"Convention","version":"journal","locator":"(4.8)–(4.9), p. 429, and Proposition A.1, p. 440","scope":"The paper uses a renewal estimate in a pinning model. The present convolution or mass identity uses its own gap weights and includes the empty sequence at the starting time.","read_url":"https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"}],"review_status":"checked","questions":{}},"reading_with_assumptions":"A kernel gives a real weight for each starting time and positive integer gap. Fix m ≤ n and the number of gaps k. Sum products of gap weights over paths from m to n with a fixed number of strictly positive gaps. With no gaps the weight is one precisely when m = n.","dependency_map":{"html":"../maps/DirectedPolymer.renewalKernelConvolution.html","json":"../maps/DirectedPolymer.renewalKernelConvolution.json","md":"../maps/DirectedPolymer.renewalKernelConvolution.md"},"number":"9.4","reference":"Definition 9.4","topic_number":9,"ordinal":4,"cite_this_result":{"software_title":"Directed Polymer, SHF and KPZ","version":"0.1.0","status":"Version 0.1.0","public_url":"https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.renewalKernelConvolution.html","release_doi":"10.5281/zenodo.25719403","lean_name":"DirectedPolymer.renewalKernelConvolution","software_bibtex":"@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}","bibliography":"citations/library.bib","number":"9.4","title":"Convolution with a prescribed number of gaps","reference":"Definition 9.4","citation":"[DP, Definition 9.4]","citation_latex":"\\cite[Definition~9.4]{DirectedPolymer010}","doi_status":null}}
+{
+  "snapshot": {
+    "library": "Directed Polymer, SHF and KPZ",
+    "snapshot_date": "2026-12-25",
+    "status": "The 25 December 2026 installation check covered all 518 library and 201 companion declarations in both import orders and both reader modes.",
+    "lean": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "format_version": 3,
+    "reader_mapping_sha256": "519080aee9588c9a937a0ad6d6ed5320f972f0a385a9e63a35d211270ec4cefb",
+    "version": "0.1.0"
+  },
+  "lean_name": "DirectedPolymer.renewalKernelConvolution",
+  "kind": "definition",
+  "title": "Convolution with a prescribed number of gaps",
+  "group": "Weights over successive gaps",
+  "search_terms": [
+    "Weights over successive gaps",
+    "Definition 9.4",
+    "[DP, Definition 9.4]",
+    "Convolution with a prescribed number of gaps"
+  ],
+  "recommended_import": "DirectedPolymer.Renewal",
+  "lookup": "import DirectedPolymer.Renewal\n#check DirectedPolymer.renewalKernelConvolution",
+  "statement": "Sum products of gap weights over paths from m to n with a fixed number of strictly positive gaps. With no gaps the weight is one precisely when m = n.",
+  "setting": [
+    "A positive gap r takes the starting time m to m + r. Homogeneous weights depend only on r. Renewal mass includes the empty sequence at zero elapsed time."
+  ],
+  "assumptions": "A kernel gives a real weight for each starting time and positive integer gap. Fix m ≤ n and the number of gaps k.",
+  "qualifications": [
+    "An exponential tilt before normalization multiplies individual factors. The kernel may depend on the starting time."
+  ],
+  "declaration": "@[expose] noncomputable def renewalKernelConvolution\n    (K : ℕ → ℕ+ → ℝ) : ℕ → (m n : ℕ) → m ≤ n → ℝ\n  | 0, m, n, _ => if m = n then 1 else 0\n  | k + 1, m, n, hmn =>\n      ∑ j : Fin (n - m),\n        K m ⟨j.val + 1, Nat.succ_pos j.val⟩ *\n          renewalKernelConvolution K k (m + (j.val + 1)) n (by omega)",
+  "examples": [],
+  "proof_idea": null,
+  "construction": null,
+  "comparison": "Convention",
+  "literature": [
+    {
+      "authors": "S. P. Lalley",
+      "work": "Renewal Theory",
+      "location": "University of Chicago notes · §1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "scope": "The scalar renewal equation convolves a forcing term and a homogeneous interarrival law on positive gaps. Compare the first-gap decomposition. The library also admits dependence on the starting time, defective kernels, comparison inequalities and an explicit finite partial-sum bound. These require additional arguments.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "S. P. Lalley",
+          "title": "Renewal Theory",
+          "url": "https://galton.uchicago.edu/~lalley/Courses/383/Renewal.pdf#page=6",
+          "work_id": "22"
+        }
+      ]
+    },
+    {
+      "authors": "M. Birkner and R. Sun",
+      "work": "Annealed vs Quenched Critical Points for a Random Walk Pinning Model",
+      "location": "Journal, (4.8)–(4.9), p. 429, (4.14), p. 430, (4.16)–(4.17), p. 431, and Proposition A.1, (A.1)–(A.3), pp. 440–441",
+      "scope": "Birkner and Sun use a change of law in (4.14). Formula (4.17) counts positive renewal times. Proposition A.1 counts the renewal at zero too. For penalty a this multiplies the transform by exp(−a). That factor tends to one for the decreasing penalties in the proposition. The library also gives explicit finite-time bounds. The paper assumes mass asymptotic to a constant times r⁻². The library also handles a quadratic upper bound. The continuous version is outside this comparison.",
+      "review": "Passage checked",
+      "references": [
+        {
+          "authors": "Matthias Birkner, Rongfeng Sun",
+          "title": "Annealed vs quenched critical points for a random walk pinning model",
+          "url": "https://doi.org/10.1214/09-aihp319",
+          "work_id": "20"
+        }
+      ]
+    }
+  ],
+  "implementation_credit": "Several convolution and tilt arguments adapt Google DeepMind’s formal-papers project. The source notes distinguish adaptations from later uses.",
+  "verification": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "modes": [
+      "ordinary",
+      "module"
+    ],
+    "checked": "The registered interface and axiom set matched the joint installation. The kernel replay covered the defining module.",
+    "source_file_sha256": "7de0e3f994b78ac4ad85c41831001d94a5be35f6e8f096eaf0487915eea18f50",
+    "scope": "Every listed import for this name passed separately in module mode. All library names passed together in both module and ordinary files. The joint checks matched the registered type, any definition body and the axiom set. Earlier application and example checks refer to the 295-entry version.",
+    "import_status": "Checked separately in module mode and in the combined tests in both modes.",
+    "previous_checked": "Source excerpt matched and name checked",
+    "previous_modes": [
+      "ordinary",
+      "module"
+    ],
+    "individual_import_modes": [
+      "module"
+    ],
+    "registered_sha256": "4451fa2f4b34464438ff6d8eab57264a9fdbeb426d9a45fd55cf0b8af8d0f4f4"
+  },
+  "pages": {
+    "md": "results/DirectedPolymer.renewalKernelConvolution.md",
+    "html": "results/DirectedPolymer.renewalKernelConvolution.html",
+    "json": "results/DirectedPolymer.renewalKernelConvolution.json"
+  },
+  "topic": "Renewal equations and second moments",
+  "related": [
+    "DirectedPolymer.renewalMassFunction",
+    "DirectedPolymer.exponentiallyTiltedRenewalKernel",
+    "DirectedPolymer.renewalMassFunction_eq_sum_last_gap",
+    "DirectedPolymer.renewalKernelConvolution_exp_tilt"
+  ],
+  "available_imports": [
+    "DirectedPolymer.Renewal"
+  ],
+  "defining_module": "DirectedPolymer.Renewal.KernelConvolution",
+  "attribution": {
+    "checked_on": "2026-12-26",
+    "source_file_sha256": "7de0e3f994b78ac4ad85c41831001d94a5be35f6e8f096eaf0487915eea18f50",
+    "relationship": "Lalley discusses the ordinary renewal equation. Here the gap weights can have total mass below one and can be tilted. The term at zero is separated from positive gaps when summing the renewal mass.",
+    "citations": [
+      {
+        "work": "22",
+        "role": "Convention",
+        "version": "other",
+        "locator": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+        "scope": "The starting comparison uses an ordinary renewal law. A kernel of total mass below one requires a separate bound."
+      },
+      {
+        "work": "20",
+        "role": "Convention",
+        "version": "journal",
+        "locator": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+        "scope": "The paper uses a renewal estimate in a pinning model. The present convolution or mass identity uses its own gap weights and includes the empty sequence at the starting time.",
+        "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
+      }
+    ],
+    "review_status": "checked",
+    "questions": {}
+  },
+  "reading_with_assumptions": "A kernel gives a real weight for each starting time and positive integer gap. Fix m ≤ n and the number of gaps k. Sum products of gap weights over paths from m to n with a fixed number of strictly positive gaps. With no gaps the weight is one precisely when m = n.",
+  "dependency_map": {
+    "html": "../maps/DirectedPolymer.renewalKernelConvolution.html",
+    "json": "../maps/DirectedPolymer.renewalKernelConvolution.json",
+    "md": "../maps/DirectedPolymer.renewalKernelConvolution.md"
+  },
+  "number": "9.4",
+  "reference": "Definition 9.4",
+  "topic_number": 9,
+  "ordinal": 4,
+  "cite_this_result": {
+    "software_title": "Directed Polymer, SHF and KPZ",
+    "version": "0.1.0",
+    "status": "Version 0.1.0",
+    "public_url": "https://directedpolymerlean.github.io/DirectedPolymer-SHF-KPZ-Lean/results/DirectedPolymer.renewalKernelConvolution.html",
+    "release_doi": "10.5281/zenodo.25719403",
+    "lean_name": "DirectedPolymer.renewalKernelConvolution",
+    "software_bibtex": "@misc{DirectedPolymer010,\n  key = {Directed Polymer, SHF and KPZ},\n  title = {{Directed Polymer, SHF and KPZ}},\n  howpublished = {Lean software, version 0.1.0},\n  doi = {10.5281/zenodo.25719403}\n}",
+    "bibliography": "citations/library.bib",
+    "number": "9.4",
+    "title": "Convolution with a prescribed number of gaps",
+    "reference": "Definition 9.4",
+    "citation": "[DP, Definition 9.4]",
+    "citation_latex": "\\cite[Definition~9.4]{DirectedPolymer010}",
+    "doi_status": null
+  },
+  "bibliography_passages": [
+    {
+      "work": "20",
+      "key": "BS10",
+      "heading": "(4.8)–(4.9), p. 429, and Proposition A.1, p. 440",
+      "page": "bibliography.html#BS10-sc"
+    },
+    {
+      "work": "22",
+      "key": "Lal",
+      "heading": "§1 and §4.1, equation (13), PDF pp. 1 and 6",
+      "page": "bibliography.html#Lal-sa"
+    }
+  ]
+}

@@ -204,5 +204,13 @@
     "authors": "Comets, Shiga and Yoshida (2003)",
     "comparison": "Comets, Shiga and Yoshida give the comparison for a weighted mean under their moment hypotheses. Here the constants in both free energy bounds work for all positive durations and the entire specified interval. The exponential moment is imposed at twice the upper endpoint and the negative part of the disorder has finite second moment.",
     "bibliography": "citations/theorem-4.34.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Lemma 3.1",
+      "page": "bibliography.html#CSY03-r6"
+    }
+  ]
 }

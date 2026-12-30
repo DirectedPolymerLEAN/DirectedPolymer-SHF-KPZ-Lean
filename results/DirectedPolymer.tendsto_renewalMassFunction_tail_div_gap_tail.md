@@ -102,6 +102,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 4.20 in the bibliography](../bibliography.html?q=4.20)
+
+- [Sergey Foss, Dmitry Korshunov, Stan Zachary · Theorems 3.29(i) and 3.37 (FKZ13)](../bibliography.html#FKZ13-r1)
+
 This is a deduction from the two cited results on heavy tails. Normalize the defective gap law and use an independent geometric number of gaps. The strict tail and the normalization factor both matter for the constant.
 
 **Random sum comparison** · Sergey Foss, Dmitry Korshunov, Stan Zachary · [An Introduction to Heavy-Tailed and Subexponential Distributions](https://doi.org/10.1007/978-1-4614-7101-1) · [Springer, 2nd edition (2013)](https://doi.org/10.1007/978-1-4614-7101-1) · Book

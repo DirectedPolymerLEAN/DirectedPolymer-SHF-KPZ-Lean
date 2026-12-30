@@ -92,6 +92,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 14.12 in the bibliography](../bibliography.html?q=14.12)
+
+- [Path Overlap submission · Lemma 3.5 (MS)](../bibliography.html#PO-Lemma-3-5)
+
 This estimate is a direct application of Hölder’s inequality to a countable probability vector after reweighting. The mean-one weights may be dependent.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 3.5, (3.23), p. 15. The manuscript has no posted identifier in this comparison. The numbered library reference identifies the formal result.

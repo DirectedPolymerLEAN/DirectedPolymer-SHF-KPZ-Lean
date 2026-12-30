@@ -89,6 +89,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 19.2 in the bibliography](../bibliography.html?q=19.2)
+
+- [Stefan Junk, Hubert Lacoin · Theorem 2.1 and Remark 2.2 (JL26a)](../bibliography.html#JL26a-r1)
+- [Path Overlap submission · Proposition 1.1, p. 3, and Remark A.2, p. 30 (MS)](../bibliography.html#ms-ref-19-2)
+
 Junk and Lacoin assume exponential moments at all real parameters in (2) and use nonnegative inverse temperatures. Theorem 2.1 and Remark 2.2 separate threshold equality from weak disorder at criticality under a strict gap. Here integrable disorder and a positive step moment suffice at each admissible nonnegative parameter, including an admissible endpoint of the moment domain.
 
 Li, Sun, Wei and Zhang, submission copy, Proposition 1.1, p. 3, and Remark A.2, p. 30.
@@ -97,7 +102,7 @@ Li, Sun, Wei and Zhang, submission copy, Proposition 1.1, p. 3, and Remark A.2, 
 
 Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3
 
-Read (2), p. 89 with Theorem 2.1. The exception to the standing exponential moment hypothesis concerns Theorem 2.9.
+Junk and Lacoin assume that the step length has a finite moment of some positive order and that the nonconstant disorder has finite exponential moments at all real parameters. Theorem 2.1 identifies the weak-disorder threshold with the threshold for negative normalized free energy. At a finite critical inverse temperature strictly above the second-moment threshold, weak disorder holds. Remark 2.2 leaves the phase at equal positive thresholds undecided.
 
 **Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper.
 

@@ -260,5 +260,25 @@
       "reading": "The library identifies the limit and supremum of the expected logarithm per step for general walks. The additional almost sure convergence of random logarithms in (1.8) has its own hypotheses.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "Lemma 2.2 and its proof",
+      "page": "bibliography.html#Bat18-r2"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Equation (3.8) and the discussion below it",
+      "page": "bibliography.html#limits"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Equations (1.8)–(1.9), p. 3",
+      "page": "bibliography.html#ms-ref-5-1"
+    }
+  ]
 }

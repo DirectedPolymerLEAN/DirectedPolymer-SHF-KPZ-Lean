@@ -95,6 +95,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 13.26 in the bibliography](../bibliography.html?q=13.26)
+
+- [Francis Comets, Quansheng Liu · §1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316 (CL17)](../bibliography.html#CL17-sg)
+- [Francis Comets, Nobuo Yoshida · § 4 and § 5 (CY06)](../bibliography.html#r-count)
+- [Stefan Junk · (19), p. 1094, and proof of Theorem 2.1(iv), p. 1095 (Jun22)](../bibliography.html#Jun22-sg)
+- [Path Overlap submission · Equations (1.11) and (1.13), pp. 3 and 5 (MS)](../bibliography.html#ms-ref-13-22)
+
 For each fixed starting site the bound may depend on the environment. It follows from the almost sure convergence of the conditional expected counts.
 
 Li, Sun, Wei and Zhang, submission copy, Equations (1.11) and (1.13), pp. 3 and 5. The library’s almost sure bound on the conditional mean meeting count is uniform in the duration and may depend on the disorder realization. The qualitative limit in (1.13) concerns a different average.

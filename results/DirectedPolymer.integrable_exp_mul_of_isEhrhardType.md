@@ -78,6 +78,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.11 in the bibliography](../bibliography.html?q=15.11)
+
+- [Quentin Berger and coauthors · Definition 3.5 and Lemma 3.6 (BCC+26)](../bibliography.html#BCC+26-r3)
+- [Ziyang Liu, Zuodi Xie · Definition 2.4 and Lemma 2.5 (LX26)](../bibliography.html#LX26-r2)
+
 A supporting affine function bounds the convex function below. Integrating the exponential of this affine bound against the Gaussian law gives all negative exponential moments. At zero the moment equals one.
 
 **Comparison** · Ziyang Liu, Zuodi Xie · [Moments Comparison Inequalities for Critical 2d Stochastic Heat Flow, Polymers and GMC](https://arxiv.org/pdf/2609.12820v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2609.12820v1](https://arxiv.org/pdf/2609.12820v1) · [Version 2](https://arxiv.org/pdf/2609.12820v2)

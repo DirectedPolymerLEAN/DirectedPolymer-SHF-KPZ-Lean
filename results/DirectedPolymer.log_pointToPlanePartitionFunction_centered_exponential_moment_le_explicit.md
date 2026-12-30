@@ -96,6 +96,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.3 in the bibliography](../bibliography.html?q=15.3)
+
+- [Quansheng Liu, Frédérique Watbled · Theorem 6.1 and Lemma 6.4 (LW09)](../bibliography.html#LW09-r2)
+- [Frédérique Watbled · Theorem 1.2, equations (1.15)–(1.16) (Wat12)](../bibliography.html#Wat12-r1)
+- [Path Overlap submission · Proof of Lemma 4.1, (4.8)–(4.9), p. 19 (MS)](../bibliography.html#ms-ref-15-3)
+
 Compare the martingale argument of Liu and Watbled and the later concentration result of Watbled. The coefficient here retains the excess of the negative moment above one. The maximum bound uses a finite collection without an independence requirement between its members.
 
 Li, Sun, Wei and Zhang, submission copy, Proof of Lemma 4.1, (4.8)–(4.9), p. 19. The paper takes twice the negative moment of the normalized weight as the coefficient. The library improves the coefficient to that moment minus one, over the full range of exponential parameters stated above.
@@ -108,9 +114,9 @@ Liu and Watbled estimate the conditional exponential moment by removing one laye
 
 **Comparison** · Frédérique Watbled · [Concentration inequalities for disordered models](https://alea.impa.br/articles/v9/09-06.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 9 (2012), 129–140](https://alea.impa.br/articles/v9/09-06.pdf) · Published text
 
-Theorem 2.1, p. 134
+Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136
 
-The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately.
+For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library obtains the explicit coefficient from a separate estimate using a negative moment of the normalized site weight.
 
 **Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper.
 
@@ -118,7 +124,7 @@ The concentration theorem supplies a comparison under its own moment assumptions
 
 These references concern the topic. See the comparison above for this theorem.
 
-**Liu and Watbled · Watbled**. Concentration of the log partition function. Liu and Watbled, Theorem 6.1 and Lemma 6.4, pp. 3120–3122 · Watbled, Theorem 2.1, p. 134. Comparison from the recorded source review. The explicit coefficient involving the negative moment minus one is an additional estimate.
+**Liu and Watbled · Watbled**. Concentration of the log partition function. Liu and Watbled, Theorem 6.1 and Lemma 6.4, pp. 3120–3122 · Watbled, Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136. Comparison from the recorded source review. The explicit coefficient involving the negative moment minus one is an additional estimate.
 
 - Quansheng Liu, Frédérique Watbled · [Exponential inequalities for martingales and asymptotic properties of the free energy of directed polymers in a random environment](https://doi.org/10.1016/j.spa.2009.05.001) · [Stochastic Processes and their Applications 119(10) (2009), 3101–3132](https://doi.org/10.1016/j.spa.2009.05.001) · [arXiv 0812.1719v1](https://arxiv.org/pdf/0812.1719v1) · [Passage](https://doi.org/10.1016/j.spa.2009.05.001)
 

@@ -109,8 +109,15 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
-        "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+        "scope": "For nonconstant disorder with a finite exponential moment at some positive parameter, Theorem 2.9 gives vanishing of the weak-disorder threshold when the second-moment threshold vanishes. The converse follows from the ordering of the two thresholds. The quantitative bound using a bounded statistic requires a separate argument.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Part of the low-dimensional argument",
+        "version": "journal",
+        "locator": "Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755",
+        "scope": "For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 10.7 relates the vanishing of both thresholds to divergence of the collision sum. Apply Theorems 2.13 and 10.8 for simple symmetric walk. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b)."
       }
     ],
     "review_status": "checked",
@@ -166,12 +173,39 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "Theorem 2.9, p. 94, condition (9), p. 93, and §6, p. 109",
-        "scope": "Theorem 2.9 uses (9). The quantitative estimate with a bounded statistic requires a separate argument.",
+        "scope": "For nonconstant disorder with a finite exponential moment at some positive parameter, Theorem 2.9 gives vanishing of the weak-disorder threshold when the second-moment threshold vanishes. The converse follows from the ordering of the two thresholds. The quantitative bound using a bounded statistic requires a separate argument.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
+      },
+      {
+        "work": "3",
+        "role": "Part of the low-dimensional argument",
+        "version": "journal",
+        "locator": "Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755",
+        "scope": "For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 10.7 relates the vanishing of both thresholds to divergence of the collision sum. Apply Theorems 2.13 and 10.8 for simple symmetric walk. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b)."
       }
     ],
     "relationship": "Junk and Lacoin, Theorem 2.9, prove one implication under (9). The reverse follows from the order of the two thresholds. If no positive parameter is admissible, both thresholds are zero by definition. Equivalence with recurrence additionally needs nonconstant disorder and a positive admissible parameter.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 1.1",
+      "page": "bibliography.html#thm-1-1"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 3.2",
+      "page": "bibliography.html#thm-3-2"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.9",
+      "page": "bibliography.html#JL26a-r2"
+    }
+  ]
 }

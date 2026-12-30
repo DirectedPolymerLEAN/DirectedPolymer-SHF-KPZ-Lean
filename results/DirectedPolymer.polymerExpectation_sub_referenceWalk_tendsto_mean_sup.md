@@ -106,6 +106,12 @@ In weak disorder, for uniformly bounded functions satisfying the initial increme
 
 ## Mathematical sources
 
+[Find Theorem 17.31 in the bibliography](../bibliography.html?q=17.31)
+
+- [Francis Comets, Quansheng Liu · §2.1, Proposition 2.1, (17)–(19), p. 317 (CL17)](../bibliography.html#CL17-sh)
+- [Francis Comets, Nobuo Yoshida · § 5 · (5.1)–(5.3) (CY06)](../bibliography.html#r-scale)
+- [Hubert Lacoin · Proposition 1.2, (1.7), p. 3, and Lemma 2.1, (2.1), p. 4 (Lac25)](../bibliography.html#Lac25-sh)
+
 The weak-disorder comparison is strengthened to a bound on the expectation of a supremum over horizons. This mode of convergence alone gives no almost sure limit along the full sequence.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

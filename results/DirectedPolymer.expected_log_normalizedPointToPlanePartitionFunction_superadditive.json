@@ -273,5 +273,37 @@
     "relationship": "Carmona and Hu give the argument in Gaussian disorder. Comets, Shiga and Yoshida treat more general disorder for a simple symmetric walk. Bates cites Carmona and Hu for the argument he extends to general increments. The library handles the countable endpoint mixture and arbitrary starting sites.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "1",
+      "key": "Bat18",
+      "heading": "Lemma 2.2 and its proof",
+      "page": "bibliography.html#Bat18-r2"
+    },
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "Lemma 3.1 and the proof of Proposition 1.4",
+      "page": "bibliography.html#CH02-r1"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Proposition 2.5",
+      "page": "bibliography.html#CSY03-r5"
+    },
+    {
+      "work": "2",
+      "key": "CV06",
+      "heading": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
+      "page": "bibliography.html#CV06-sa"
+    },
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "§6, (6.1)–(6.3), pp. 3119–3120",
+      "page": "bibliography.html#LW09-sa"
+    }
+  ]
 }

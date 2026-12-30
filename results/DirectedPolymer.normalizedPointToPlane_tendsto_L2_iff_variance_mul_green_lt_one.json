@@ -284,5 +284,37 @@
     "relationship": "Convergence in L² forces bounded L² norms by the triangle inequality. Conversely, uniform boundedness in L² gives martingale convergence in L². This equivalence concerns a mode of convergence and does not characterize the whole weak-disorder phase.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Discussion following Proposition 1",
+      "page": "bibliography.html#Bir04-r1"
+    },
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "Equations (7)–(11) and Remark 1.2",
+      "page": "bibliography.html#CL17-r1"
+    },
+    {
+      "work": "11",
+      "key": "CSY03",
+      "heading": "Equation (1.8) and the following discussion",
+      "page": "bibliography.html#CSY03-r1"
+    },
+    {
+      "work": "17",
+      "key": "CN21",
+      "heading": "Condition (L²) and equation (3)",
+      "page": "bibliography.html#CN21-r1"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4) and the paragraph following (4), pp. 89–91",
+      "page": "bibliography.html#JL26a-sd"
+    }
+  ]
 }

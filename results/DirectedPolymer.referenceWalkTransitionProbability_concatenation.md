@@ -80,6 +80,11 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.5 in the bibliography](../bibliography.html?q=2.5)
+
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
+- [Gregory F. Lawler, Vlada Limic · §1.1, p. 3, and remark at the end of §1.2, p. 7 (LL10)](../bibliography.html#LL10-sg)
+
 Condition on the intermediate position. The second part uses independent increments, so summing over the intermediate sites gives the transition rule.
 
 **Transition probabilities** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge excerpt](https://assets.cambridge.org/97805215/19182/excerpt/9780521519182_excerpt.pdf#page=3) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

@@ -163,5 +163,19 @@
     "citation": "[DP, Definition 2.21]",
     "citation_latex": "\\cite[Definition~2.21]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "15",
+      "key": "Lac10",
+      "heading": "§3 before (3.1), p. 478, and §4 before (4.1), p. 482",
+      "page": "bibliography.html#Lac10-sa"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Proposition 1.1 after (A.7), p. 30",
+      "page": "bibliography.html#ms-ref-2-21"
+    }
+  ]
 }

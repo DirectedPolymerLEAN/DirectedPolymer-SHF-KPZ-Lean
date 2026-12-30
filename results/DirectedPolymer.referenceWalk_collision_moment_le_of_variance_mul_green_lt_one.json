@@ -227,5 +227,25 @@
     "relationship": "Sum the geometric series in the number of positive meetings. Adjust the initial-time convention before comparing the result with Comets and Liu.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Proposition 1 and following paragraph, p. 23, and (4)–(5)",
+      "page": "bibliography.html#Bir04-sa"
+    },
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sc"
+    },
+    {
+      "work": "51",
+      "key": "Sin95",
+      "heading": "Assumption (1), Theorems 1 and 3, pp. 175–176",
+      "page": "bibliography.html#Sin95-sc"
+    }
+  ]
 }

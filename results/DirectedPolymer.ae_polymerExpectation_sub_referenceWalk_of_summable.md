@@ -94,6 +94,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 17.33 in the bibliography](../bibliography.html?q=17.33)
+
+- [Francis Comets, Quansheng Liu · §2.1, Proposition 2.1, (17)–(19), p. 317 (CL17)](../bibliography.html#CL17-sh)
+- [Francis Comets, Nobuo Yoshida · Theorem A and § 5 (CY06)](../bibliography.html#r-as)
+- [Hubert Lacoin · Theorem 1.1, (1.3), §1.3, (1.5)–(1.6), p. 2, and Lemma 2.1, p. 4 (Lac25)](../bibliography.html#Lac25-sb)
+
 Pass from summable errors to almost sure convergence. A rate of approximation of the partition function supplies such errors along the chosen sequence. The second-moment regime provides a separate way to obtain the rate.
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)

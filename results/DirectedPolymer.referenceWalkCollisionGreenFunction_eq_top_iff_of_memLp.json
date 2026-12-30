@@ -136,6 +136,13 @@
         "earlier_url": "https://www.math.uchicago.edu/~lawler/srwbook.pdf",
         "read_url": "https://doi.org/10.1017/CBO9780511750854.005",
         "read_medium": "Published PDF"
+      },
+      {
+        "work": "3",
+        "role": "Part of the low-dimensional argument",
+        "version": "journal",
+        "locator": "Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755",
+        "scope": "For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 10.8 gives the collision criterion in terms of affine dimension for steps of finite variance. Apply Theorems 2.13 and 10.7 to obtain the low-dimensional conclusion. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b)."
       }
     ],
     "review_status": "checked",
@@ -205,10 +212,43 @@
         "earlier_url": "https://www.math.uchicago.edu/~lawler/srwbook.pdf",
         "read_url": "https://doi.org/10.1017/CBO9780511750854.005",
         "read_medium": "Published PDF"
+      },
+      {
+        "work": "3",
+        "role": "Part of the low-dimensional argument",
+        "version": "journal",
+        "locator": "Theorem 1.1, p. 1749, Theorem 3.2(a), pp. 1753–1754, and the credit on p. 1755",
+        "scope": "For simple symmetric walk with nonconstant disorder and finite exponential moments of all real orders, the critical inverse temperature vanishes in dimensions one and two. Theorem 10.8 gives the collision criterion in terms of affine dimension for steps of finite variance. Apply Theorems 2.13 and 10.7 to obtain the low-dimensional conclusion. Comets and Yoshida credit Comets, Shiga and Yoshida, Theorem 1.3(b)."
       }
     ],
     "relationship": "The relevant dimension is the dimension of the space spanned by differences of possible increments. Apply the return estimates to the difference of two walks. The moment hypothesis is needed for the stated equivalence.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 1.1",
+      "page": "bibliography.html#thm-1-1"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 3.2",
+      "page": "bibliography.html#thm-3-2"
+    },
+    {
+      "work": "7",
+      "key": "LL10",
+      "heading": "Theorem 4.1.1, equation (4.1)",
+      "page": "bibliography.html#LL10-r5"
+    },
+    {
+      "work": "12",
+      "key": "Spi76",
+      "heading": "Chapter II, §7, P5–P6",
+      "page": "bibliography.html#Spi76-r1"
+    }
+  ]
 }

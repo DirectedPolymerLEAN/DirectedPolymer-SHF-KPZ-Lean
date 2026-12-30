@@ -75,6 +75,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Definition 3.4 in the bibliography](../bibliography.html?q=3.4)
+
+- [Francis Comets, Nobuo Yoshida · §§ 2–3 · (2.1), (3.8), (3.11) (CY06)](../bibliography.html#d-disorder)
+- [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
+- [Path Overlap submission · Equation (1.7), p. 3 (MS)](../bibliography.html#ms-ref-3-4)
+
 Comets and Yoshida study monotonicity and the phase threshold. The library treats admissibility at each parameter explicitly. The implications above and below a supremum do not, by themselves, settle the phase at that supremum.
 
 Li, Sun, Wei and Zhang, submission copy, Equation (1.7), p. 3. The supremum runs over admissible nonnegative inverse temperatures in weak disorder. The definition leaves the phase at a finite endpoint to be determined separately.

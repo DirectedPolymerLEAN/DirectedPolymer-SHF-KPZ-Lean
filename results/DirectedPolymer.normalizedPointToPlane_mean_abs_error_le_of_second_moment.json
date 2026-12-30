@@ -231,5 +231,19 @@
     "authors": "Comets and Liu (2017)",
     "comparison": "For simple symmetric walk in dimension at least three, Comets and Liu multiply the right side of the strict inequality in their (7) by two divided by the dimension. Under the ordinary strict second-moment condition and finite coordinate second moments the library bounds the mean absolute error by a constant times the inverse fourth root of the duration. Comets and Liu estimate the mean square error. The bound here concerns the mean absolute error.",
     "bibliography": "citations/theorem-17.36.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§2.1, Proposition 2.1, (17)–(19), p. 317",
+      "page": "bibliography.html#CL17-sh"
+    },
+    {
+      "work": "12",
+      "key": "Spi76",
+      "heading": "Chapter II, §7, P5 and P6, pp. 70–73, especially P6 (3)–(4) and footnote 3 on p. 72",
+      "page": "bibliography.html#Spi76-sa"
+    }
+  ]
 }

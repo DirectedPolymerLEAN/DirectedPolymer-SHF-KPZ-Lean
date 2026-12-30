@@ -74,11 +74,17 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 11.19 in the bibliography](../bibliography.html?q=11.19)
+
+- [Francis Comets, Nobuo Yoshida · Theorem 3.2 and Lemma 3.3 (CY06)](../bibliography.html#r-temp)
+- [Stefan Junk · Equation (4) (Jun25)](../bibliography.html#Jun25-r1)
+- [Stefan Junk, Hubert Lacoin · Equation (2.6) and the following paragraph (JL25)](../bibliography.html#JL25-r1)
+
 Junk and Lacoin state monotonicity after (2.6) and credit Comets and Yoshida, Lemma 3.3. The library compares powers by convex order and then takes suprema. The infimum convention gives the same threshold.
 
 **Integrability exponent** · Stefan Junk, Hubert Lacoin · [The Tail Distribution of the Partition Function for Directed Polymers in the Weak Disorder Phase](https://doi.org/10.1007/s00220-025-05246-0) · [Communications in Mathematical Physics 406(3) (2025), article 48](https://doi.org/10.1007/s00220-025-05246-0) · Published text · [arXiv 2405.04335v3](https://arxiv.org/pdf/2405.04335v3)
 
-Published version · (2.3), p. 3, and (2.6) with the following paragraph, p. 4 · arXiv 2405.04335v3 · (2.3) and (2.6) with the following paragraph, p. 3 · The relevant equation numbers agree. Page references differ.
+Published version · Moment hypothesis (2.3), p. 3. Definition (2.6) and the following paragraph, p. 4 · arXiv 2405.04335v3 · (2.3) and (2.6) with the following paragraph, p. 3 · The relevant equation numbers agree. Page references differ.
 
 For monotonicity the paper cites Comets and Yoshida, Lemma 3.3. It assumes finite exponential moments at all nonnegative parameters. For two fixed nonnegative inverse temperatures the library only requires finiteness at the larger one, with the walk and disorder laws fixed.
 

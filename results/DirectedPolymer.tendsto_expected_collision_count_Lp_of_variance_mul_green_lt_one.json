@@ -231,5 +231,25 @@
     "relationship": "Almost sure convergence is supplemented by a tail bound for the supremum. This bounds the expectation of any fixed positive power of the absolute error, including powers smaller than one.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sg"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 4 and § 5",
+      "page": "bibliography.html#r-count"
+    },
+    {
+      "work": "32",
+      "key": "Jun22",
+      "heading": "Theorem 1.1(iii), (6), p. 1090, Theorem 2.1(iv), (8), (13)–(14), pp. 1091–1092, and proof p. 1095",
+      "page": "bibliography.html#Jun22-se"
+    }
+  ]
 }

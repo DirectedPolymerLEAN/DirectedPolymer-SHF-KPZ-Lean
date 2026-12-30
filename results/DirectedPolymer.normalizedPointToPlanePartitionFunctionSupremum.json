@@ -163,5 +163,19 @@
     "citation": "[DP, Definition 19.16]",
     "citation_latex": "\\cite[Definition~19.16]{DirectedPolymer010}",
     "doi_status": null
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
+      "page": "bibliography.html#JL26a-sk"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "First maximum in (A.3), p. 29",
+      "page": "bibliography.html#ms-ref-19-16"
+    }
+  ]
 }

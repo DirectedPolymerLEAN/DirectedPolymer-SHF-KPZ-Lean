@@ -275,5 +275,37 @@
     "relationship": "The same constant applies at any fixed starting time and site. The proof needs a bound for all durations. Controlling only the limit would leave a gap.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "p. 23, paragraph following Proposition 1",
+      "page": "bibliography.html#Bir04-sc"
+    },
+    {
+      "work": "49",
+      "key": "Bol89",
+      "heading": "[CL17] · §1.2, (3)–(4) and the credit immediately before (9), p. 314, and [5], p. 335",
+      "page": "bibliography.html#Bol89-sb"
+    },
+    {
+      "work": "8",
+      "key": "CL17",
+      "heading": "§1.2, (3)–(5), (7)–(11), pp. 314–315, and Remark 1.2, p. 316",
+      "page": "bibliography.html#CL17-sc"
+    },
+    {
+      "work": "51",
+      "key": "Sin95",
+      "heading": "Theorems 1 and 3",
+      "page": "bibliography.html#Sin95-r1"
+    },
+    {
+      "work": "48",
+      "key": "SZ96",
+      "heading": "Lemma 1",
+      "page": "bibliography.html#SZ96-r1"
+    }
+  ]
 }

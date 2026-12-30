@@ -43,7 +43,7 @@
     {
       "authors": "Liu and Watbled · Watbled",
       "work": "Concentration of the log partition function",
-      "location": "Liu and Watbled, Theorem 6.1 and Lemma 6.4, pp. 3120–3122 · Watbled, Theorem 2.1, p. 134",
+      "location": "Liu and Watbled, Theorem 6.1 and Lemma 6.4, pp. 3120–3122 · Watbled, Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
       "scope": "The explicit coefficient involving the negative moment minus one is an additional estimate.",
       "review": "Comparison from the recorded source review",
       "references": [
@@ -121,8 +121,8 @@
         "work": "42",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 2.1, p. 134",
-        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+        "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+        "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library obtains the explicit coefficient from a separate estimate using a negative moment of the normalized site weight."
       }
     ],
     "review_status": "open",
@@ -205,8 +205,8 @@
         "work": "42",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 2.1, p. 134",
-        "scope": "The concentration theorem supplies a comparison under its own moment assumptions. The coefficient in the refined bound is obtained separately."
+        "locator": "Theorem 1.2, (1.15)–(1.16), p. 132. Theorem 2.1, p. 134. Proof in §4, Lemma 4.1, p. 136",
+        "scope": "For simple symmetric walk with independent, identically distributed nonconstant disorder, take a positive inverse temperature β. Write η for the disorder at one site and assume that exp(β|η|) is integrable. Theorem 1.2 bounds exponential moments of the centered logarithm and gives two tail estimates. We compare the case of terminal weight one. Theorem 2.1 is the martingale inequality of Liu and Watbled. Lemma 4.1 uses exponential moments at both β and −β. The library obtains the explicit coefficient from a separate estimate using a negative moment of the normalized site weight."
       }
     ],
     "relationship": "Compare the martingale argument of Liu and Watbled and the later concentration result of Watbled. The coefficient here retains the excess of the negative moment above one. The maximum bound uses a finite collection without an independence requirement between its members.",
@@ -222,5 +222,25 @@
       "reading": "The paper takes twice the negative moment of the normalized weight as the coefficient. The library improves the coefficient to that moment minus one, over the full range of exponential parameters stated above.",
       "posted_version": null
     }
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "18",
+      "key": "LW09",
+      "heading": "Theorem 6.1 and Lemma 6.4",
+      "page": "bibliography.html#LW09-r2"
+    },
+    {
+      "work": "42",
+      "key": "Wat12",
+      "heading": "Theorem 1.2, equations (1.15)–(1.16)",
+      "page": "bibliography.html#Wat12-r1"
+    },
+    {
+      "work": "ms",
+      "key": "MS",
+      "heading": "Proof of Lemma 4.1, (4.8)–(4.9), p. 19",
+      "page": "bibliography.html#ms-ref-15-3"
+    }
+  ]
 }

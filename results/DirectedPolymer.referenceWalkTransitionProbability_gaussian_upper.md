@@ -84,6 +84,10 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 2.19 in the bibliography](../bibliography.html?q=2.19)
+
+- [Gregory F. Lawler, Vlada Limic · Propositions 2.4.4 and 2.4.6 (LL10)](../bibliography.html#LL10-r4)
+
 Split the duration into two nearly equal parts. A long displacement forces one part to have a large displacement. Apply a tail estimate to that part and a pointwise bound to the other.
 
 **Splitting the walk to bound a transition probability** · Gregory F. Lawler, Vlada Limic · [Random Walk: A Modern Introduction](https://doi.org/10.1017/cbo9780511750854) · [Cambridge Studies in Advanced Mathematics 123, Cambridge University Press (2010)](https://doi.org/10.1017/cbo9780511750854) · Book · [Cambridge chapter 2](https://doi.org/10.1017/CBO9780511750854.003) · [Authors’ copy](https://www.math.uchicago.edu/~lawler/srwbook.pdf)

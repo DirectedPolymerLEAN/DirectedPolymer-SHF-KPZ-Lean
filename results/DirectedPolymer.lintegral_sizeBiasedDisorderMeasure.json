@@ -199,5 +199,19 @@
     "relationship": "Junk and Lacoin define the size-biased measure in Section 3.2. The calculation here uses integration against a density. The empty interval has density one. Probability normalization uses the mean-one property.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "9",
+      "key": "Bir04",
+      "heading": "Lemma 1, p. 24",
+      "page": "bibliography.html#Bir04-sd"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "§3.2, definition of the size-biased law and Lemma 3.2, p. 96",
+      "page": "bibliography.html#JL26a-sf"
+    }
+  ]
 }

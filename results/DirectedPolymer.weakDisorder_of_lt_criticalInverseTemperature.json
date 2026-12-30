@@ -210,5 +210,25 @@
     "relationship": "Comets and Yoshida, Theorem 3.2 and Lemma 3.3, treat phase monotonicity in the simple walk model. The library uses admissibility at the upper parameter and truncated expectations to pass to general step laws. A supremum alone leaves equality undecided.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 1.1",
+      "page": "bibliography.html#thm-1-1"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "Theorem 3.2",
+      "page": "bibliography.html#thm-3-2"
+    },
+    {
+      "work": "10",
+      "key": "JL26a",
+      "heading": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
+      "page": "bibliography.html#JL26a-sb"
+    }
+  ]
 }

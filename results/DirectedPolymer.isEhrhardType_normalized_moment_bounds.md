@@ -88,6 +88,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 15.12 in the bibliography](../bibliography.html?q=15.12)
+
+- [Quentin Berger and coauthors · Lemma 3.2 and Remark 3.7 (BCC+26)](../bibliography.html#BCC+26-r2)
+- [Wei-Kuo Chen · Theorem 2, part 1, equation (1) (Che26)](../bibliography.html#Che26-r2)
+- [Ziyang Liu, Zuodi Xie · Theorem 2.10 (LX26)](../bibliography.html#LX26-r4)
+- [Joe Neeman, Grigoris Paouris · Corollary 4.2 and Lemma 4.5 (NP20)](../bibliography.html#NP20-r1)
+
 Chen gives the centered estimate for a square-integrable convex function of a standard Gaussian vector. Berger and coauthors give all four inequalities under their hypotheses and discuss the extension to laws of Ehrhard type. Liu and Xie give the bound on the mean and the negative moment bound. Their notation for the normalized exponential differs from ours.
 
 **Comparison** · Quentin Berger, Francesco Caravenna, Jeremy Clark, Alexander Dunlap, Yu Gu, Ziyang Liu, Shuta Nakajima, Rongfeng Sun, Li-Cheng Tsai, Zuodi Xie, Nikos Zygouras · [The Critical 2D KPZ Process](https://arxiv.org/pdf/2610.31614v1) · Preprint · publication unconfirmed as of 2026-12-27 · [arXiv 2610.31614v1](https://arxiv.org/pdf/2610.31614v1)

@@ -87,6 +87,12 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 ## Mathematical sources
 
+[Find Theorem 10.11 in the bibliography](../bibliography.html?q=10.11)
+
+- [Stefan Junk, Hubert Lacoin · §3.3, Lemma 3.3, p. 97 (JL26a)](../bibliography.html#JL26a-sg)
+- [Hubert Lacoin · Propositions 2.3 and 4.2(i) (Lac12)](../bibliography.html#Lac12-r1)
+- [Roberto Viveros · Lemma 3.1 (Viv23)](../bibliography.html#Viv23-r2)
+
 Viveros assumes an almost sure limit in the published lemma. Without that hypothesis the tail criterion under size bias for positive mean-one variables characterizes convergence to zero in probability. Here the martingale converges almost surely. Testing every positive threshold makes strict and non-strict cutoffs equivalent.
 
 **Earlier criterion under size bias** · Roberto Viveros · [Directed polymer for very heavy tailed random walks](https://doi.org/10.1214/22-aap1821) · [The Annals of Applied Probability 33(1) (2023), 490–506](https://doi.org/10.1214/22-aap1821) · Published text · [arXiv 2003.14280v1](https://arxiv.org/pdf/2003.14280v1)

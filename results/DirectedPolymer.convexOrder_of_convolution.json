@@ -194,5 +194,13 @@
     "relationship": "Junk compares partition functions when the second walk adds independent increments to the first. Averaging over the extra displacement makes the partition function less variable in convex order.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "31",
+      "key": "Jun20",
+      "heading": "Theorem 1 and Corollaries 1–2",
+      "page": "bibliography.html#Jun20-r1"
+    }
+  ]
 }

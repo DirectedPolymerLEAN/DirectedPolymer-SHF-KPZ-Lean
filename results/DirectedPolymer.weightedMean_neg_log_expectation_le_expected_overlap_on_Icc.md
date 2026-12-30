@@ -23,7 +23,7 @@ Let Z be the weighted mean of independent copies of the normalized site weight a
 
 **Manuscript comparison**
 
-The library allows all inverse temperatures from zero through a fixed upper endpoint. For integrable disorder the exponential moment there suffices for positive error. Zero error requires the exponential moment at twice that endpoint.
+Theorem 14.13 covers inverse temperatures from zero through a fixed upper endpoint b. For integrable disorder and positive error, a finite exponential moment at b suffices. For zero error the library theorem assumes a finite exponential moment at 2b.
 
 **Outstanding reference question**
 
@@ -100,6 +100,10 @@ theorem weightedMean_neg_log_expectation_le_expected_overlap_on_Icc : (
 Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathematical sources for their contributions.
 
 ## Mathematical sources
+
+[Find Theorem 14.13 in the bibliography](../bibliography.html?q=14.13)
+
+- [Path Overlap submission · Lemma 3.5 (MS)](../bibliography.html#PO-Lemma-3-5)
 
 Compare the layer-removal argument in the Path Overlap manuscript. The estimate for the logarithm is used before averaging over layers. Overlap at a shorter horizon uses its own normalization.
 

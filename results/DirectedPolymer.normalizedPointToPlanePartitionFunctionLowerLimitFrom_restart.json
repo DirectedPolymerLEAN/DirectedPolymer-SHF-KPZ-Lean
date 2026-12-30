@@ -230,5 +230,25 @@
     "authors": "Carmona and Hu (2002)",
     "comparison": "Carmona and Hu already split at any fixed intermediate time for simple symmetric walk in standard Gaussian disorder. They assume a positive limit in this argument. Cosco, Seroussi and Zeitouni also use a finite sum on locally finite graphs. Here the sum can run over infinitely many sites. Weak disorder is unnecessary, and one event of probability one works for all starting times, sites and splitting times in a fixed model.",
     "bibliography": "citations/theorem-16.8.bib"
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "37",
+      "key": "CH02",
+      "heading": "Proposition 5.1, equations (5.1)–(5.2) and (5.5)",
+      "page": "bibliography.html#CH02-r2"
+    },
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 2 · (2.3)–(2.4)",
+      "page": "bibliography.html#shift"
+    },
+    {
+      "work": "77",
+      "key": "CSZ21",
+      "heading": "Proof of Proposition 1.2, equations (25)–(27)",
+      "page": "bibliography.html#CSZ21-r1"
+    }
+  ]
 }

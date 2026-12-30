@@ -170,5 +170,13 @@
     "relationship": "Comets and Yoshida give finite and infinite transition formulas and convergence on fixed initial segments. Here consistency follows by summing over the intervening endpoint. Countably many starts and fixed prefixes can be handled on a common event. Weak disorder permits division by the positive limiting weight.",
     "featured": false,
     "search_filters": []
-  }
+  },
+  "bibliography_passages": [
+    {
+      "work": "3",
+      "key": "CY06",
+      "heading": "§ 4 · (4.1)–(4.3)",
+      "page": "bibliography.html#r-prefix"
+    }
+  ]
 }
