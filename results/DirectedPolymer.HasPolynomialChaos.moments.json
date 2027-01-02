@@ -114,7 +114,7 @@
   "attribution": {
     "checked_on": "2026-12-26",
     "source_file_sha256": "c76798670987dc28a6f7a45c2aed009b910f3d70608e3739bd8d67c937091968",
-    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. For two expansions in the same independent, centered, square-integrable variables, equality almost surely is equivalent to agreement of their coefficients for every monomial with positive second moment. In particular, the constant terms must agree because the empty product is one. Monomials with zero second moment vanish almost surely.",
     "citations": [
       {
         "work": "45",
@@ -181,7 +181,7 @@
     "categories": [
       "setting"
     ],
-    "summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+    "summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
     "status": "checked",
     "questions": {},
     "citations": [
@@ -206,7 +206,7 @@
         "read_medium": "Published PDF"
       }
     ],
-    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.",
+    "relationship": "Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. For two expansions in the same independent, centered, square-integrable variables, equality almost surely is equivalent to agreement of their coefficients for every monomial with positive second moment. In particular, the constant terms must agree because the empty product is one. Monomials with zero second moment vanish almost surely.",
     "featured": false,
     "search_filters": []
   },

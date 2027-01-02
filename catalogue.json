@@ -20799,7 +20799,7 @@
         "setting"
       ],
       "source_status": "checked",
-      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
       "comparison_page": "results/DirectedPolymer.integral_chaosMonomial_mul.html#comparison"
     },
     {
@@ -20850,7 +20850,7 @@
         "setting"
       ],
       "source_status": "checked",
-      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
       "comparison_page": "results/DirectedPolymer.exists_hasPolynomialChaos_iff.html#comparison"
     },
     {
@@ -20899,7 +20899,7 @@
         "setting"
       ],
       "source_status": "checked",
-      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
       "comparison_page": "results/DirectedPolymer.HasPolynomialChaos.moments.html#comparison"
     },
     {
@@ -20948,7 +20948,7 @@
         "setting"
       ],
       "source_status": "checked",
-      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
       "comparison_page": "results/DirectedPolymer.HasPolynomialChaos.integral_mul.html#comparison"
     },
     {
@@ -20999,7 +20999,7 @@
         "setting"
       ],
       "source_status": "checked",
-      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
       "comparison_page": "results/DirectedPolymer.HasPolynomialChaos.ae_eq_iff.html#comparison"
     },
     {
@@ -21097,7 +21097,7 @@
         "setting"
       ],
       "source_status": "checked",
-      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
       "comparison_page": "results/DirectedPolymer.HasPolynomialChaos.restrict.html#comparison"
     },
     {
@@ -21195,7 +21195,7 @@
         "setting"
       ],
       "source_status": "checked",
-      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.",
+      "comparison_summary": "The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.",
       "comparison_page": "results/DirectedPolymer.HasPolynomialChaos.exists_homogeneous.html#comparison"
     },
     {

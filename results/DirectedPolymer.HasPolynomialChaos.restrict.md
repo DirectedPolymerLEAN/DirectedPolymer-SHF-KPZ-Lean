@@ -23,7 +23,7 @@ Retain any family of finite index sets. The retained expansion and the remainder
 
 **Different setting**
 
-The multilinear expansion allows different variances at different coordinates. A zero-variance monomial cannot determine its coefficient.
+The multilinear expansion allows different variances at different coordinates. A monomial with zero second moment vanishes almost surely, so its coefficient is undetermined. The constant monomial is one, so its coefficient is determined.
 
 [Compare by topic](../comparisons.html#n18.11)
 
@@ -93,7 +93,7 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 - [Francesco Caravenna, Francesca Cottini · Section 2.1, equations (2.3)–(2.6) (CC22)](../bibliography.html#CC22-r2)
 - [Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · §2.2, (2.5)–(2.7), Remark 2.2 and (1.5)–(1.7) (CSZ17a)](../bibliography.html#CSZ17a-sb)
 
-Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. Uniqueness of coefficients must exclude monomials of zero variance.
+Caravenna, Sun and Zygouras give the multilinear expansion and orthogonality framework. Caravenna and Cottini give a further comparison. The library allows coordinate-dependent variances. For two expansions in the same independent, centered, square-integrable variables, equality almost surely is equivalent to agreement of their coefficients for every monomial with positive second moment. In particular, the constant terms must agree because the empty product is one. Monomials with zero second moment vanish almost surely.
 
 **Comparison** · Francesco Caravenna, Rongfeng Sun, Nikos Zygouras · [Polynomial chaos and scaling limits of disordered systems](https://doi.org/10.4171/jems/660) · [Journal of the European Mathematical Society 19(1) (2017), 1–65](https://doi.org/10.4171/jems/660) · [Article text](https://ems.press/content/serial-article-files/32169)
 
