@@ -15,7 +15,7 @@ import DirectedPolymer.RandomEnvironment.HasLogarithmicShortBlockTail
 
 **Assumptions**
 
-Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field.
+Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν.
 
 For every ρ > 0 choose C > 0 and a threshold greater than one. For every level u at or above the threshold there is a deterministic positive integer s ≤ C log u for which the normalized partition function from the origin at time zero strictly exceeds u with probability at least u^(−1−ρ).
 
@@ -77,19 +77,19 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 - [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
 - [Path Overlap submission · Equation (A.6), p. 29 (MS)](../bibliography.html#ms-ref-7-14)
 
-Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.
+In Proposition 4.2 the starting time is zero and the duration may depend on the level. The hypothesis here requires a strict exceedance in a positive duration.
 
 Li, Sun, Wei and Zhang, submission copy, Equation (A.6), p. 29. For each sufficiently large target there is a deterministic time at most a constant times its logarithm. The library formulates the condition using strict exceedance and proves a sufficient criterion in Theorem 19.28.
 
 **Convention** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
 
-(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3
+Proposition 4.2, (25), p. 98
 
-Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.
+In the paper’s setting, the disorder variables are independent with a common law having finite exponential moments at all real parameters. Proposition 4.2 assumes strong disorder and β > β₂, where β₂ is the second-moment threshold. Equation (25) includes equality. For each fixed ρ > 0, apply it at level 2u with exponent loss ρ/2. For all sufficiently large u this gives strict exceedance of u with the required probability. The duration is positive since W₀ = 1 and is still bounded by a constant times log u.
 
 **Convention** · Francis Comets, Vincent Vargas · [Majorizing multiplicative cascades for directed polymers in random media](https://alea.impa.br/articles/v2/02-11.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 2 (2006), 267–277](https://alea.impa.br/articles/v2/02-11.pdf) · [Article text](https://alea.impa.br/articles/v2/02-11.pdf#page=7) · [arXiv math/0510525v1](https://arxiv.org/pdf/math/0510525v1)
 
-Published version · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 · arXiv math/0510525v1 · (2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8 · Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.
+Published version · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 · arXiv math/0510525v1 · (2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8 · The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.
 
 The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.
 

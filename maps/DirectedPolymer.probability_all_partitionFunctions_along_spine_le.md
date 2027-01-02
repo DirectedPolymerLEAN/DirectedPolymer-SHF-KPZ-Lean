@@ -9,7 +9,7 @@ import DirectedPolymer.Spine
 #check DirectedPolymer.probability_all_partitionFunctions_along_spine_le
 ```
 
-One import loads the prerequisites. Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin.
+One import loads the prerequisites. The original disorder variables are independent with common law ν. Its exponential moment at β is finite. The time blocks are deterministic, lie within the time horizon and have disjoint arrival times.
 
 For k consecutive blocks of duration s fitting between m and N, let q be the size-biased probability that the normalized partition function for one block strictly exceeds u. The probability that all k values along the spine are at most u is (1 − q)ᵏ, at most exp(−kq).
 

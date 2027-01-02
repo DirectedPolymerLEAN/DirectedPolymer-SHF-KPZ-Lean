@@ -15,15 +15,15 @@ import DirectedPolymer.Spine
 
 **Assumptions**
 
-Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin.
+The original disorder variables are independent with common law ν. Its exponential moment at β is finite. The time blocks are deterministic, lie within the time horizon and have disjoint arrival times.
 
-For deterministic blocks within the horizon whose arrival times are pairwise disjoint, the increments and translated field in each block are jointly independent across blocks. Each block has the law obtained by starting at time zero and the origin for its own duration.
+In each block record the walk increments and the disorder on the arrival layers, translating space so the block starts at the origin. With independent, identically distributed disorder, the observations on deterministic blocks with disjoint arrival times are independent under the joint size-biased law of the path and disorder. Each observation has the same distribution as in a fresh block of the same duration sampled under its own joint size-biased law, starting at time zero at the origin.
 
 ## Comparison with the literature
 
 **Deduction**
 
-Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.
+With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.
 
 [Compare by topic](../comparisons.html#n7.33)
 
@@ -96,13 +96,13 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 - [Stefan Junk, Hubert Lacoin · §3.3, Lemma 3.3, p. 97, and §4.3 (JL26a)](../bibliography.html#JL26a-sh)
 
-The size-biased representation gives the conditional field law. To obtain independence on disjoint deterministic blocks, translate each block by the position at its start and use independence of increments and disjoint layers. Equality belongs to the complement of a strict exceedance.
+Given the walk, the time layers in distinct blocks are independent. After translation, each block’s conditional law depends only on the increments in that block. Independence of the increments then gives independence under the joint size-biased law.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
 
 §3.3, Lemma 3.3, p. 97, and §4.3
 
-Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.
+Junk and Lacoin use independent partition functions on successive blocks of equal duration in §4.3, pp. 99–100. Their earlier paper (arXiv:2402.02562v3, Lemma 5.1, p. 11) gives the argument explicitly. Here the observations include the increments and all the translated disorder on the arrival layers. Block durations may differ.
 
 ## Other comparisons for the topic
 

@@ -49,7 +49,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -97,7 +97,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -145,7 +145,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -281,7 +281,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -329,7 +329,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -377,7 +377,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -425,7 +425,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -846,7 +846,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -938,7 +938,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -982,7 +982,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -1074,7 +1074,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -6285,7 +6285,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -6345,7 +6345,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -6405,7 +6405,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -6481,7 +6481,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -6558,7 +6558,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -6633,7 +6633,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -7615,7 +7615,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8023,7 +8023,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8083,7 +8083,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8143,7 +8143,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8203,7 +8203,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8263,7 +8263,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8323,7 +8323,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8383,7 +8383,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=4",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8419,7 +8419,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8511,7 +8511,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8559,7 +8559,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8614,7 +8614,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8669,7 +8669,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8717,7 +8717,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8765,7 +8765,7 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
@@ -8889,8 +8889,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Lemma 3.2, p. 96, and proof of Proposition 4.1, §4.3, pp. 99–100",
+          "scope": "Lemma 3.2 bounds a fractional moment using the original probability of an event and the size-biased probability of its complement. Section 4.3 uses independent blocks to control the latter. Junk and Lacoin’s earlier Proposition 3.1 (arXiv:2402.02562v3, p. 6) assumes the precise square-root bound displayed here. For simple symmetric walk, 7.12 deduces that bound at some positive duration from 7.14 by applying 19.14 at exponent one half and power equal to the dimension.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -8899,14 +8899,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.",
+      "relationship": "For simple symmetric walk the assumed short-duration tail gives a square-root moment bound. The proof controls the probability of no strict exceedance under size bias.",
       "featured": false,
       "search_filters": []
     },
@@ -9450,7 +9450,7 @@
       "categories": [
         "deduction"
       ],
-      "summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+      "summary": "With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -9459,11 +9459,11 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "§3.3, Lemma 3.3, p. 97, and §4.3",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "scope": "Junk and Lacoin use independent partition functions on successive blocks of equal duration in §4.3, pp. 99–100. Their earlier paper (arXiv:2402.02562v3, Lemma 5.1, p. 11) gives the argument explicitly. Here the observations include the increments and all the translated disorder on the arrival layers. Block durations may differ.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
-      "relationship": "The size-biased representation gives the conditional field law. To obtain independence on disjoint deterministic blocks, translate each block by the position at its start and use independence of increments and disjoint layers. Equality belongs to the complement of a strict exceedance.",
+      "relationship": "Given the walk, the time layers in distinct blocks are independent. After translation, each block’s conditional law depends only on the increments in that block. Independence of the increments then gives independence under the joint size-biased law.",
       "featured": false,
       "search_filters": []
     },
@@ -9482,7 +9482,7 @@
       "categories": [
         "deduction"
       ],
-      "summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+      "summary": "With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -9491,7 +9491,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "§3.3, Lemma 3.3, p. 97, and §4.3",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "scope": "In §4.3, pp. 99–100, Junk and Lacoin use independence for successive blocks of equal duration. Here deterministic blocks may have different durations. Each partition function has the size-biased distribution for its own duration.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -9514,7 +9514,7 @@
       "categories": [
         "deduction"
       ],
-      "summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+      "summary": "With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -9523,7 +9523,7 @@
           "role": "Comparison",
           "version": "journal",
           "locator": "§3.3, Lemma 3.3, p. 97, and §4.3",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "scope": "Junk and Lacoin use independent blocks of equal duration in §4.3, pp. 99–100. Here success means strict exceedance of the threshold. Equality counts as failure.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -11136,8 +11136,7 @@
       "summary": "A uniform bound of some order above one gives uniform integrability. The simple walk consequences also use the boundary moment estimate.",
       "status": "open",
       "questions": {
-        "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
-        "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+        "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829."
       },
       "citations": [
         {
@@ -11152,8 +11151,8 @@
           "work": "20",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
-          "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+          "locator": "Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420",
+          "scope": "Theorem 1.3 separates two pinning thresholds in dimension four and higher. Consider simple symmetric walk with independent, identically distributed nonconstant disorder having finite exponential moments at all nonnegative parameters. For a finite polymer second-moment threshold, the size-bias argument following (1.21) gives weak disorder at some inverse temperatures above that threshold. The library includes dimension three and proves weak disorder at each admissible parameter satisfying the stated collision inequality, including equality.",
           "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
         },
         {
@@ -11183,12 +11182,12 @@
       "submission_comparison": {
         "title": "Full-path overlap for directed polymers in strong disorder",
         "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-        "edition": "Submission copy checked on 29 December 2026",
-        "checked_on": "2026-12-29",
+        "edition": "arXiv:2612.47175v1",
+        "checked_on": "2027-01-03",
         "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
         "relationship": "Conclusion with different proof detail",
         "reading": "The paper separates the strict criterion from equality, where it uses uniform integrability. The library treats both by a uniform moment estimate of order greater than one for simple symmetric walk in dimension at least three.",
-        "posted_version": null
+        "posted_version": "https://arxiv.org/abs/2612.47175v1"
       }
     },
     {
@@ -11433,8 +11432,7 @@
       "summary": "The paper uses uniform integrability at equality. The library proves more. For simple symmetric walk in dimension at least three, both the moment order above one and the bound can be chosen using only the dimension.",
       "status": "open",
       "questions": {
-        "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
-        "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+        "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829."
       },
       "citations": [
         {
@@ -11449,8 +11447,8 @@
           "work": "20",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
-          "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+          "locator": "Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420",
+          "scope": "For simple symmetric walk in dimension at least four, assume nonconstant, independent, identically distributed disorder with finite exponential moments at all nonnegative parameters. Assume that the polymer second-moment threshold is finite. After (1.21), Birkner and Sun use (4.5), p. 428, and conditional Jensen’s inequality to bound a moment of order 1 + γ for some positive γ, uniformly in the duration at some parameter above that threshold. In 10.13, both γ and the bound can be chosen using only the dimension. They work for every admissible model satisfying the stated collision inequality, including equality. The result also holds in dimension three.",
           "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
         },
         {
@@ -11480,12 +11478,12 @@
       "submission_comparison": {
         "title": "Full-path overlap for directed polymers in strong disorder",
         "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-        "edition": "Submission copy checked on 29 December 2026",
-        "checked_on": "2026-12-29",
+        "edition": "arXiv:2612.47175v1",
+        "checked_on": "2027-01-03",
         "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
         "relationship": "Additional library estimate",
         "reading": "The paper uses uniform integrability at equality. The library proves more. For simple symmetric walk in dimension at least three, both the moment order above one and the bound can be chosen using only the dimension.",
-        "posted_version": null,
+        "posted_version": "https://arxiv.org/abs/2612.47175v1",
         "edition_note": "In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked."
       }
     },
@@ -11508,8 +11506,7 @@
       "summary": "A uniform bound of some order above one gives uniform integrability. The simple walk consequences also use the boundary moment estimate.",
       "status": "open",
       "questions": {
-        "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
-        "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+        "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829."
       },
       "citations": [
         {
@@ -11524,8 +11521,8 @@
           "work": "20",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
-          "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+          "locator": "Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420",
+          "scope": "In dimension four and higher, Birkner and Sun apply their pinning result to simple symmetric walk with independent, identically distributed nonconstant disorder having finite exponential moments at all nonnegative parameters. Their argument separates the polymer thresholds when the second-moment threshold is finite. Here strong disorder excludes weak disorder. Applying 10.3 by contraposition gives the strict collision inequality at the chosen parameter, including in dimension three.",
           "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
         },
         {
@@ -11555,12 +11552,12 @@
       "submission_comparison": {
         "title": "Full-path overlap for directed polymers in strong disorder",
         "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-        "edition": "Submission copy checked on 29 December 2026",
-        "checked_on": "2026-12-29",
+        "edition": "arXiv:2612.47175v1",
+        "checked_on": "2027-01-03",
         "locator": "Proof of Proposition 1.1, p. 29, just before (A.5)",
         "relationship": "Explicit implication",
         "reading": "In dimension at least three, weak disorder at and below the second-moment boundary forces the strict collision inequality under strong disorder. Equation (A.4) compares maxima.",
-        "posted_version": null
+        "posted_version": "https://arxiv.org/abs/2612.47175v1"
       }
     },
     {
@@ -13330,7 +13327,7 @@
       "categories": [
         "method"
       ],
-      "summary": "The two-walk formula controls a numerator. Bounds under the polymer law also require control of the random denominator, with the assumptions specified in each result.",
+      "summary": "A positive tilt gives a positive reward, so an infinite collision sum rules out the tilted inequality even when the original variance is zero.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -13347,7 +13344,7 @@
           "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
         }
       ],
-      "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
+      "relationship": "This is an algebraic criterion. A positive tilt makes the factor multiplying G strictly positive, so an infinite G rules out the tilted inequality even at zero variance. In the application, G counts expected meetings at positive times and the variance is that of one normalized site weight. The separate passage to polymer probabilities also requires control of the random denominator.",
       "featured": false,
       "search_filters": []
     },
@@ -16884,8 +16881,8 @@
           "work": "3",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
-          "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+          "locator": "Theorem 5.1, (5.3) and Remark 5.1, p. 1759",
+          "scope": "For simple symmetric walk in dimension at least three under weak disorder, with all real exponential moments of the disorder, (5.3) gives the infinite-volume Brownian limit in probability over the disorder for each fixed bounded continuous function. Theorem 5.1 also explicitly includes zero inverse temperature. Remark 5.1 gives convergence in every finite Lᵖ by boundedness. The transfer in 17.16 assumes convergence under the reference law and stability under replacement of any fixed initial segment.",
           "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
         }
       ],
@@ -16975,8 +16972,8 @@
           "work": "3",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
-          "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+          "locator": "Theorem 5.1, (5.3) and Remark 5.1, p. 1759",
+          "scope": "For simple symmetric walk in dimension at least three under weak disorder, with all real exponential moments of the disorder, (5.3) gives the infinite-volume Brownian limit in probability over the disorder for each fixed bounded continuous function. Theorem 5.1 also explicitly includes zero inverse temperature. Remark 5.1 gives convergence in every finite Lᵖ by boundedness. Here the path limit for the reference walk at the chosen diverging spatial scale is an assumption.",
           "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
         }
       ],
@@ -17711,8 +17708,8 @@
           "work": "3",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
-          "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+          "locator": "Theorem 5.1, (5.3) and Remark 5.1, p. 1759",
+          "scope": "For simple symmetric walk in dimension at least three under weak disorder, with all real exponential moments of the disorder, (5.3) gives the infinite-volume Brownian limit in probability over the disorder for each fixed bounded continuous function. Theorem 5.1 also explicitly includes zero inverse temperature. Remark 5.1 gives convergence in every finite Lᵖ by boundedness. The almost sure conclusion in 17.35 uses a polynomial bound on the mean absolute error of the normalized partition function. For each fixed polymer kernel one event of probability one works for every bounded continuous function.",
           "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
         },
         {
@@ -19294,8 +19291,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 3.2, p. 96",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "§§3.2–3.3, (19) and Lemma 3.3, pp. 96–97",
+          "scope": "Lemma 3.3 represents the size-biased environment by tilting the disorder along a sampled walk. The library first expands the weighted integral as a sum over paths. This identity for nonnegative integrands makes sense for any underlying measure with the stated measurability.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -19338,8 +19335,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 3.2, p. 96",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Equation (19) and Lemma 3.3, pp. 96–97",
+          "scope": "The random-path representation uses a tilted law on the arrivals. For a fixed path the library restricts the density to observed arrivals before integrating a nonnegative function.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -19382,8 +19379,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 3.2, p. 96",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Lemma 3.3, p. 97, and the two exceptional events in §4.3, p. 99",
+          "scope": "The paper separates paths that leave a spatial box from failure to find a large block along the path. Here one can choose any set of good paths. The bound averages the estimate on those paths and the global bound on the remaining paths with their respective walk probabilities.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -19426,8 +19423,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 3.2, p. 96",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 3.1, p. 95, and Lemma 3.2, p. 96",
+          "scope": "Junk and Lacoin combine a bound for one event with a fractional moment criterion. The library uses a positive weight with a bounded negative moment and requires the same weighted estimate for every start in one cell. The free energy bound also uses the stated control of the walk increments.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -19470,8 +19467,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "Lemma 3.2, p. 96",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Lemma 3.2, p. 96, and Proposition 4.1, p. 97",
+          "scope": "At exponent one half, Lemma 3.2 gives the sum of the square roots of two probabilities. The paper constructs an event for its model. Here one event must work for every starting site in the cell. Under the stated walk assumptions this gives the explicit negative bound on free energy.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -19494,7 +19491,7 @@
       "categories": [
         "different"
       ],
-      "summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "summary": "A lower bound on the density gives a lower bound on the weighted mass of an event.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -19502,8 +19499,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 4.2, (25)–(26), p. 98",
+          "scope": "In (26) the normalized partition function is the density. Here the event is measurable and the nonnegative density is bounded below on that event. The statement requires no separate measurability assumption on the density.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -19512,14 +19509,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+      "relationship": "In (26) the density is a normalized partition function. The inequality here holds for any nonnegative density bounded below on the event, even for measures of infinite mass.",
       "featured": false,
       "search_filters": []
     },
@@ -19538,7 +19535,7 @@
       "categories": [
         "different"
       ],
-      "summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "summary": "The change of measure also works for a strict exceedance at a fixed duration.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -19546,8 +19543,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 4.2, (25)–(26), p. 98",
+          "scope": "For a fixed start and duration s, let Wₛ be the normalized partition function and let P̃ₛ have density Wₛ under the disorder law P. For u ≥ 0, the library gives P̃ₛ(Wₛ > u) ≥ u P(Wₛ > u). Equation (26) includes equality at the threshold. To deduce its numerical tail bound for strict exceedance, one first needs a lower bound for the strict event under P.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -19556,14 +19553,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+      "relationship": "Equation (26) uses the event that the partition function is at least the threshold. The same change of measure gives the lower bound on a strict exceedance.",
       "featured": false,
       "search_filters": []
     },
@@ -19582,7 +19579,7 @@
       "categories": [
         "different"
       ],
-      "summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "summary": "The union bound counts only the specified starts in the library.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -19590,8 +19587,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 4.1, p. 97, (24), p. 98, and §4.3, pp. 99–100",
+          "scope": "Equation (24) uses a union bound over starting sites and times. Here the starting sites form a finite set and there is one start per block.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -19600,14 +19597,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+      "relationship": "Junk and Lacoin allow every starting time from zero through the last possible start in Proposition 4.1. Definition 7.13 uses equally spaced block starts and strict exceedance. The proof in §4.3 also uses equally spaced starts for the estimate under size bias.",
       "featured": false,
       "search_filters": []
     },
@@ -19626,7 +19623,7 @@
       "categories": [
         "different"
       ],
-      "summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "summary": "Under size bias the proof uses successive disjoint blocks. Equality at the threshold counts as failure here.",
       "status": "checked",
       "questions": {},
       "citations": [
@@ -19634,8 +19631,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 4.1, p. 97, (24), p. 98, and §4.3, pp. 99–100",
+          "scope": "Section 4.3 uses equally spaced blocks under size bias. The event in Proposition 4.1 allows every starting time at which the block fits.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -19644,14 +19641,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+      "relationship": "Junk and Lacoin allow every starting time from zero through the last possible start in Proposition 4.1. Definition 7.13 uses equally spaced block starts and strict exceedance. The proof in §4.3 also uses equally spaced starts for the estimate under size bias.",
       "featured": false,
       "search_filters": []
     },
@@ -19678,8 +19675,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 4.1, p. 97, (24), p. 98, and §4.3, pp. 99–100",
+          "scope": "The two probabilities for the block event enter Lemma 3.2 on p. 96. Here a strict exceedance is required, so equality counts as failure.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -19688,14 +19685,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+      "relationship": "Junk and Lacoin allow every starting time from zero through the last possible start in Proposition 4.1. Definition 7.13 uses equally spaced block starts and strict exceedance. The proof in §4.3 also uses equally spaced starts for the estimate under size bias.",
       "featured": false,
       "search_filters": []
     },
@@ -19722,8 +19719,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 4.2, (25)–(26), p. 98, and the deduction from Proposition 4.1 on that page",
+          "scope": "On p. 98 Junk and Lacoin deduce a fractional moment bound for the exponent and power chosen in (11). Equation (25) supplies the short-duration estimate under the hypotheses of Proposition 4.2. The library assumes the strict tail bound in 7.14 and a finite positive-order moment of the step length. It obtains decay faster than every fixed inverse power of the duration for each fixed moment order strictly between zero and one.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -19732,14 +19729,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+      "relationship": "In Proposition 4.2, s is a duration and the walk starts at time zero. Equation (25) uses Wₛ ≥ u and allows duration zero. Definition 7.14 uses Wₛ > u and positive duration. For u > 1, duration zero cannot witness the event because W₀ = 1.",
       "featured": false,
       "search_filters": []
     },
@@ -19766,8 +19763,8 @@
           "work": "10",
           "role": "Comparison",
           "version": "journal",
-          "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "locator": "Proposition 4.2, (25)–(26), p. 98, and the deduction from Proposition 4.1 on that page",
+          "scope": "The deduction on p. 98 uses the exponent and power chosen in (11). Starting from the strict short-duration tail and a finite positive-order moment of the step length, 19.14 gives decay for every fixed fractional order and power. Here integrable disorder and iteration of the fractional moment estimate give strictly negative normalized free energy.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         },
         {
@@ -19776,14 +19773,14 @@
           "version": "journal",
           "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
           "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-          "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+          "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
           "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
           "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
           "earlier_version": "arXiv math/0510525v1",
           "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
         }
       ],
-      "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+      "relationship": "In Proposition 4.2, s is a duration and the walk starts at time zero. Equation (25) uses Wₛ ≥ u and allows duration zero. Definition 7.14 uses Wₛ > u and positive duration. For u > 1, duration zero cannot witness the event because W₀ = 1.",
       "featured": false,
       "search_filters": []
     },
@@ -20119,17 +20116,15 @@
         "method"
       ],
       "summary": "Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.",
-      "status": "open",
-      "questions": {
-        "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
-      },
+      "status": "checked",
+      "questions": {},
       "citations": [
         {
           "work": "10",
           "role": "Comparison",
           "version": "journal",
           "locator": "Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3",
-          "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+          "scope": "Junk and Lacoin’s Theorem 4.4 on p. 99 gives a lower bound on the probability that the supremum over all durations and endpoints is at least a given level, under their hypotheses. For a fixed start, the library compares expected maxima at finite horizons and then lets the horizon tend to infinity. See also the argument before (A.5) on p. 29 of the Path Overlap paper.",
           "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
         }
       ],
@@ -20139,12 +20134,12 @@
       "submission_comparison": {
         "title": "Full-path overlap for directed polymers in strong disorder",
         "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-        "edition": "Submission copy checked on 29 December 2026",
-        "checked_on": "2026-12-29",
+        "edition": "arXiv:2612.47175v1",
+        "checked_on": "2027-01-03",
         "locator": "Proof of Proposition 1.1, paragraph before (A.5), p. 29",
         "relationship": "Direct extension",
         "reading": "Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.",
-        "posted_version": null
+        "posted_version": "https://arxiv.org/abs/2612.47175v1"
       }
     },
     {

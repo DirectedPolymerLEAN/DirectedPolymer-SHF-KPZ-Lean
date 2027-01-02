@@ -25,10 +25,6 @@ Under strong disorder with σ(β)² G > 1, the supremum of the normalized point-
 
 Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.
 
-**Outstanding reference question**
-
-- Check the numbering and pages against the posted arXiv version when it appears.
-
 [Compare by topic](../comparisons.html#n19.26)
 
 ## Setting and notation
@@ -96,29 +92,29 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 Compare the restart and short-block arguments of Junk and Lacoin and Appendix A of the accompanying manuscript. A maximum over endpoints and a maximum of the sum over endpoints are different random variables. Uniformity over walks requires the stated common bounds.
 
-Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, paragraph before (A.5), p. 29.
+Li, Sun, Wei and Zhang, arXiv:2612.47175v1, Proof of Proposition 1.1, paragraph before (A.5), p. 29.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
 
 Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3
 
-Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.
+Junk and Lacoin’s Theorem 4.4 on p. 99 gives a lower bound on the probability that the supremum over all durations and endpoints is at least a given level, under their hypotheses. For a fixed start, the library compares expected maxima at finite horizons and then lets the horizon tend to infinity. See also the argument before (A.5) on p. 29 of the Path Overlap paper.
 
-**Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper.
+**Source status** · For the proof of Proposition 1.1, see [arXiv:2612.47175v1, p. 29](https://arxiv.org/pdf/2612.47175v1#page=29), immediately before (A.5).
 
 ## Other comparisons for the topic
 
 These references concern the topic. See the comparison above for this theorem.
 
-**Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin**. Endpoint maxima and the strong-disorder threshold. Li, Sun, Wei and Zhang, submission copy, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106. Comparison from the recorded source review. For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.
+**Zi'an Li, Rongfeng Sun, Ran Wei and Hang Zhang · Junk and Lacoin**. Endpoint maxima and the strong-disorder threshold. Li, Sun, Wei and Zhang, arXiv:2612.47175v1, Appendix A, pp. 28–34, especially (A.3)–(A.7) · Junk and Lacoin, Orbita Mathematicae 3 (2026), Theorem 2.1 and Remark 2.2, p. 92, Proposition 4.2 and Theorem 4.4, pp. 98–99, and §5.3, starting on p. 106. Comparison from the recorded source review. For the short-time tail bound compare Proposition 4.2 of the general-walk paper by Junk and Lacoin. The manuscript credits the iteration to their earlier work, author version 2402.02562v3, proof of Proposition 6.1, (29), pp. 12–13. Lemma A.1 allows infinite weight variance. The general-walk critical statement in the library requires a strict gap.
 
-[Source correspondence for Li, Sun, Wei and Zhang](https://github.com/DirectedPolymerLEAN/Full-Path-Overlap-Lean/blob/bb41dbbb1671d633566e24dde70b240b85026c6a/docs/PAPER.md) · Full-Path-Overlap-Lean. The table gives the starting pages in the submission copy checked on 29 December 2026.
+[Source correspondence for Li, Sun, Wei and Zhang](https://github.com/DirectedPolymerLEAN/Full-Path-Overlap-Lean/blob/bb41dbbb1671d633566e24dde70b240b85026c6a/docs/PAPER.md) · Full-Path-Overlap-Lean. The starting pages in the companion table agree with arXiv:2612.47175v1.
 
 - Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [arXiv 2502.04113v2](https://arxiv.org/pdf/2502.04113v2) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf) · [Passage](https://doi.org/10.2140/om.2026.3.89)
 
 ## Proof idea
 
-In strong disorder the all-time supremum of the normalized free-endpoint partition functions has infinite mean. If the corresponding fixed-endpoint supremum had finite mean, the uniform comparison at finite horizons and monotone convergence would contradict this divergence.
+In strong disorder the all-time supremum of the normalized free-endpoint partition functions has infinite mean. If the corresponding supremum over all durations and all endpoints had finite mean, the uniform comparison at finite horizons and monotone convergence would contradict this divergence.
 
 ## Lean implementation
 

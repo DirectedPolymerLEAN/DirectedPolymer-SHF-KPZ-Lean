@@ -17,7 +17,7 @@ import DirectedPolymer.Frozen.ShortBlockTails.FractionalMomentBound
 
 Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.
 
-Fix u > 0 and a finite set Λ. Assume strict exceedance of u in a block from the origin has probability at least u^(−1−ρ). Fit k such blocks in the full interval. Let E be the event that the reference walk is outside Λ at some block start, with walk probability P(E). For 0 < θ < 1 the moment of order θ over the full interval is at most (k |Λ| / u)^(1−θ) + (P(E) + exp(−k u^(−ρ)))^θ.
+Fix a real number ρ, a level u > 0 and a finite set of sites Λ. Assume that the normalized partition function from the origin at time zero over s steps strictly exceeds u with probability at least u^(−1−ρ). Take k consecutive blocks of duration s starting at time m, with m + ks ≤ N for terminal time N. Let E be the event that the reference walk is outside Λ at some block start, with walk probability P(E). For 0 < θ < 1 the moment of order θ over the full interval is at most (k |Λ| / u)^(1−θ) + (P(E) + exp(−k u^(−ρ)))^θ.
 
 ## Comparison with the literature
 
@@ -98,19 +98,19 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 [Find Theorem 19.13 in the bibliography](../bibliography.html?q=19.13)
 
 - [Francis Comets, Vincent Vargas · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 (CV06)](../bibliography.html#CV06-sa)
-- [Stefan Junk, Hubert Lacoin · Proposition 4.2, equations (25)–(26) (JL26a)](../bibliography.html#JL26a-r5)
+- [Stefan Junk, Hubert Lacoin · Proposition 4.1 (block event) and Proposition 4.2 (short-duration tail) (JL26a)](../bibliography.html#JL26a-r5)
 
-Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.
+Junk and Lacoin allow every starting time from zero through the last possible start in Proposition 4.1. Definition 7.13 uses equally spaced block starts and strict exceedance. The proof in §4.3 also uses equally spaced starts for the estimate under size bias.
 
 **Comparison** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
 
-§§3–4, especially Proposition 4.2, (25)–(26), p. 98
+Proposition 4.1, p. 97, (24), p. 98, and §4.3, pp. 99–100
 
-Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.
+The two probabilities for the block event enter Lemma 3.2 on p. 96. Here a strict exceedance is required, so equality counts as failure.
 
 **Comparison** · Francis Comets, Vincent Vargas · [Majorizing multiplicative cascades for directed polymers in random media](https://alea.impa.br/articles/v2/02-11.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 2 (2006), 267–277](https://alea.impa.br/articles/v2/02-11.pdf) · [Article text](https://alea.impa.br/articles/v2/02-11.pdf#page=7) · [arXiv math/0510525v1](https://arxiv.org/pdf/math/0510525v1)
 
-Published version · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 · arXiv math/0510525v1 · (2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8 · Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.
+Published version · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 · arXiv math/0510525v1 · (2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8 · The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.
 
 The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.
 
@@ -118,7 +118,7 @@ The split sums over an intermediate site. The walk starts at the origin. Each st
 
 These references concern the topic. See the comparison above for this theorem.
 
-**Junk and Lacoin · Comets and Vargas**. Block exceedances and fractional moments. Junk and Lacoin, §§3–4, especially Lemma 3.2 on p. 96 and Proposition 4.2 on p. 98 · Comets and Vargas, proof of Theorem 3.3, (3.4), p. 273. Comparison from the recorded source review. The comparison in the paper uses a larger collection of start times and includes equality. This guide uses the strict threshold of the library.
+**Junk and Lacoin · Comets and Vargas**. Block exceedances and fractional moments. Junk and Lacoin, Lemma 3.2, p. 96, Proposition 4.1, p. 97, and Proposition 4.2, (25)–(26), p. 98 · Comets and Vargas, proof of Theorem 3.3, (3.4), p. 273. Comparison from the recorded source review. Proposition 4.1 allows all block starts that fit and includes equality. The library uses equally spaced starts and strict exceedance. Proposition 4.2 concerns a duration from time zero. Equation (26) changes the measure at that duration.
 
 - Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [arXiv 2502.04113v2](https://arxiv.org/pdf/2502.04113v2) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf) · [Passage](https://doi.org/10.2140/om.2026.3.89)
 

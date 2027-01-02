@@ -9,7 +9,7 @@ import DirectedPolymer.RandomEnvironment.HasLogarithmicShortBlockTail
 #check DirectedPolymer.HasLogarithmicShortBlockTail
 ```
 
-One import loads the prerequisites. Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field.
+One import loads the prerequisites. Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν.
 
 For every ρ > 0 choose C > 0 and a threshold greater than one. For every level u at or above the threshold there is a deterministic positive integer s ≤ C log u for which the normalized partition function from the origin at time zero strictly exceeds u with probability at least u^(−1−ρ).
 

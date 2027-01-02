@@ -27,7 +27,7 @@
     "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
     "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit."
   ],
-  "assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field.",
+  "assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν.",
   "qualifications": [
     "Strict exceedance matters. The duration may depend on the level u and the chosen loss ρ, but is fixed before sampling the environment."
   ],
@@ -112,14 +112,14 @@
   "attribution": {
     "checked_on": "2026-12-26",
     "source_file_sha256": "c3f00a2641572627b48e80891711a464848dbab391fd59a5e023c1b4b5338e07",
-    "relationship": "Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.",
+    "relationship": "In Proposition 4.2 the starting time is zero and the duration may depend on the level. The hypothesis here requires a strict exceedance in a positive duration.",
     "citations": [
       {
         "work": "10",
         "role": "Convention",
         "version": "journal",
-        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Proposition 4.2, (25), p. 98",
+        "scope": "In the paper’s setting, the disorder variables are independent with a common law having finite exponential moments at all real parameters. Proposition 4.2 assumes strong disorder and β > β₂, where β₂ is the second-moment threshold. Equation (25) includes equality. For each fixed ρ > 0, apply it at level 2u with exponent loss ρ/2. For all sufficiently large u this gives strict exceedance of u with the required probability. The duration is positive since W₀ = 1 and is still bounded by a constant times log u.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       },
       {
@@ -128,7 +128,7 @@
         "version": "journal",
         "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
         "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
         "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
         "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
         "earlier_version": "arXiv math/0510525v1",
@@ -151,7 +151,7 @@
       "posted_version": null
     }
   },
-  "reading_with_assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field. For every ρ > 0 choose C > 0 and a threshold greater than one. For every level u at or above the threshold there is a deterministic positive integer s ≤ C log u for which the normalized partition function from the origin at time zero strictly exceeds u with probability at least u^(−1−ρ).",
+  "reading_with_assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν. For every ρ > 0 choose C > 0 and a threshold greater than one. For every level u at or above the threshold there is a deterministic positive integer s ≤ C log u for which the normalized partition function from the origin at time zero strictly exceeds u with probability at least u^(−1−ρ).",
   "dependency_map": {
     "html": "../maps/DirectedPolymer.HasLogarithmicShortBlockTail.html",
     "json": "../maps/DirectedPolymer.HasLogarithmicShortBlockTail.json",

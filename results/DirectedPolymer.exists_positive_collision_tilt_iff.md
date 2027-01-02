@@ -23,7 +23,7 @@ For nonnegative σ(β)² and G, possibly infinite, there is an a > 0 with Tₐ G
 
 **Related argument**
 
-The two-walk formula controls a numerator. Bounds under the polymer law also require control of the random denominator, with the assumptions specified in each result.
+A positive tilt gives a positive reward, so an infinite collision sum rules out the tilted inequality even when the original variance is zero.
 
 [Compare by topic](../comparisons.html#n13.15)
 
@@ -80,7 +80,7 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 - [Francis Comets, Quansheng Liu · §1.2, (4)–(5), (9), p. 314, and Remark 1.2, p. 316 (CL17)](../bibliography.html#CL17-sg)
 
-The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.
+This is an algebraic criterion. A positive tilt makes the factor multiplying G strictly positive, so an infinite G rules out the tilted inequality even at zero variance. In the application, G counts expected meetings at positive times and the variance is that of one normalized site weight. The separate passage to polymer probabilities also requires control of the random denominator.
 
 **Two-walk background** · Francis Comets, Quansheng Liu · [Rate of convergence for polymers in a weak disorder](https://doi.org/10.1016/j.jmaa.2017.05.043) · [Journal of Mathematical Analysis and Applications 455(1) (2017), 312–335](https://doi.org/10.1016/j.jmaa.2017.05.043) · [Article text](https://www.sciencedirect.com/science/article/pii/S0022247X17305036) · [arXiv 1605.05108v2](https://arxiv.org/pdf/1605.05108v2)
 

@@ -15,7 +15,7 @@ import DirectedPolymer.Spine
 
 **Assumptions**
 
-Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin.
+The original disorder variables are independent with common law ν. Its exponential moment at β is finite. The time blocks are deterministic, lie within the time horizon and have disjoint arrival times.
 
 For k consecutive blocks of duration s fitting between m and N, let q be the size-biased probability that the normalized partition function for one block strictly exceeds u. The probability that all k values along the spine are at most u is (1 − q)ᵏ, at most exp(−kq).
 
@@ -23,7 +23,7 @@ For k consecutive blocks of duration s fitting between m and N, let q be the siz
 
 **Deduction**
 
-Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.
+With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.
 
 [Compare by topic](../comparisons.html#n7.35)
 
@@ -101,7 +101,7 @@ The size-biased representation gives the conditional field law. To obtain indepe
 
 §3.3, Lemma 3.3, p. 97, and §4.3
 
-Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.
+Junk and Lacoin use independent blocks of equal duration in §4.3, pp. 99–100. Here success means strict exceedance of the threshold. Equality counts as failure.
 
 ## Other comparisons for the topic
 

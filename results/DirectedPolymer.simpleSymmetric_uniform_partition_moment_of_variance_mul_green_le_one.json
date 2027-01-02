@@ -136,8 +136,8 @@
         "work": "20",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
-        "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+        "locator": "Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420",
+        "scope": "For simple symmetric walk in dimension at least four, assume nonconstant, independent, identically distributed disorder with finite exponential moments at all nonnegative parameters. Assume that the polymer second-moment threshold is finite. After (1.21), Birkner and Sun use (4.5), p. 428, and conditional Jensen’s inequality to bound a moment of order 1 + γ for some positive γ, uniformly in the duration at some parameter above that threshold. In 10.13, both γ and the bound can be chosen using only the dimension. They work for every admissible model satisfying the stated collision inequality, including equality. The result also holds in dimension three.",
         "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
       },
       {
@@ -163,20 +163,19 @@
     ],
     "review_status": "open",
     "questions": {
-      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
-      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829."
     },
-    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked.",
+    "companion_note": "Li, Sun, Wei and Zhang, arXiv:2612.47175v1, Proof of Proposition 1.1, p. 29, paragraph before (A.5). In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked.",
     "follow_up_on": "2026-12-27",
     "submission_comparison": {
       "title": "Full-path overlap for directed polymers in strong disorder",
       "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-      "edition": "Submission copy checked on 29 December 2026",
-      "checked_on": "2026-12-29",
+      "edition": "arXiv:2612.47175v1",
+      "checked_on": "2027-01-03",
       "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
       "relationship": "Additional library estimate",
       "reading": "The paper uses uniform integrability at equality. The library proves more. For simple symmetric walk in dimension at least three, both the moment order above one and the bound can be chosen using only the dimension.",
-      "posted_version": null,
+      "posted_version": "https://arxiv.org/abs/2612.47175v1",
       "edition_note": "In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked."
     }
   },
@@ -225,8 +224,7 @@
     "summary": "The paper uses uniform integrability at equality. The library proves more. For simple symmetric walk in dimension at least three, both the moment order above one and the bound can be chosen using only the dimension.",
     "status": "open",
     "questions": {
-      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
-      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829."
     },
     "citations": [
       {
@@ -241,8 +239,8 @@
         "work": "20",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
-        "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+        "locator": "Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420",
+        "scope": "For simple symmetric walk in dimension at least four, assume nonconstant, independent, identically distributed disorder with finite exponential moments at all nonnegative parameters. Assume that the polymer second-moment threshold is finite. After (1.21), Birkner and Sun use (4.5), p. 428, and conditional Jensen’s inequality to bound a moment of order 1 + γ for some positive γ, uniformly in the duration at some parameter above that threshold. In 10.13, both γ and the bound can be chosen using only the dimension. They work for every admissible model satisfying the stated collision inequality, including equality. The result also holds in dimension three.",
         "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
       },
       {
@@ -272,12 +270,12 @@
     "submission_comparison": {
       "title": "Full-path overlap for directed polymers in strong disorder",
       "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-      "edition": "Submission copy checked on 29 December 2026",
-      "checked_on": "2026-12-29",
+      "edition": "arXiv:2612.47175v1",
+      "checked_on": "2027-01-03",
       "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
       "relationship": "Additional library estimate",
       "reading": "The paper uses uniform integrability at equality. The library proves more. For simple symmetric walk in dimension at least three, both the moment order above one and the bound can be chosen using only the dimension.",
-      "posted_version": null,
+      "posted_version": "https://arxiv.org/abs/2612.47175v1",
       "edition_note": "In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked."
     }
   },

@@ -133,9 +133,9 @@ Pass from summable errors to almost sure convergence. A rate of approximation of
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)
 
-Theorem 5.1, (5.2) and Remark 5.1, p. 1759
+Theorem 5.1, (5.3) and Remark 5.1, p. 1759
 
-Check the simple symmetric reference law and the moment assumptions before transferring a result.
+For simple symmetric walk in dimension at least three under weak disorder, with all real exponential moments of the disorder, (5.3) gives the infinite-volume Brownian limit in probability over the disorder for each fixed bounded continuous function. Theorem 5.1 also explicitly includes zero inverse temperature. Remark 5.1 gives convergence in every finite Lᵖ by boundedness. The almost sure conclusion in 17.35 uses a polynomial bound on the mean absolute error of the normalized partition function. For each fixed polymer kernel one event of probability one works for every bounded continuous function.
 
 **Mode of convergence** · Hubert Lacoin · [A short proof of diffusivity for the directed polymers in the weak disorder phase](https://doi.org/10.1214/25-ecp693) · [Electronic Communications in Probability 30 (2025), paper 42, 1–6](https://doi.org/10.1214/25-ecp693) · Published text · [arXiv 2410.07068v2](https://arxiv.org/pdf/2410.07068v2)
 

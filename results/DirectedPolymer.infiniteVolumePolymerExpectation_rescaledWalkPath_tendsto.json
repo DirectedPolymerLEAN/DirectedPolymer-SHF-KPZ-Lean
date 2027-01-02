@@ -132,8 +132,8 @@
         "work": "3",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
-        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "locator": "Theorem 5.1, (5.3) and Remark 5.1, p. 1759",
+        "scope": "For simple symmetric walk in dimension at least three under weak disorder, with all real exponential moments of the disorder, (5.3) gives the infinite-volume Brownian limit in probability over the disorder for each fixed bounded continuous function. Theorem 5.1 also explicitly includes zero inverse temperature. Remark 5.1 gives convergence in every finite Lᵖ by boundedness. Here the path limit for the reference walk at the chosen diverging spatial scale is an assumption.",
         "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
       }
     ],
@@ -201,8 +201,8 @@
         "work": "3",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 5.1, (5.2) and Remark 5.1, p. 1759",
-        "scope": "Check the simple symmetric reference law and the moment assumptions before transferring a result.",
+        "locator": "Theorem 5.1, (5.3) and Remark 5.1, p. 1759",
+        "scope": "For simple symmetric walk in dimension at least three under weak disorder, with all real exponential moments of the disorder, (5.3) gives the infinite-volume Brownian limit in probability over the disorder for each fixed bounded continuous function. Theorem 5.1 also explicitly includes zero inverse temperature. Remark 5.1 gives convergence in every finite Lᵖ by boundedness. Here the path limit for the reference walk at the chosen diverging spatial scale is an assumption.",
         "read_url": "https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf"
       }
     ],

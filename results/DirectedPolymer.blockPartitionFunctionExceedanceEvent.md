@@ -15,7 +15,7 @@ import DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent
 
 **Assumptions**
 
-Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field.
+Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν.
 
 Evaluate the normalized point-to-plane partition function for k blocks of duration s, starting at times m, m + s, …, m + (k − 1)s and at each site in a finite set Λ. The event occurs if at least one value strictly exceeds u. With no blocks or no sites the event is empty.
 
@@ -77,17 +77,17 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 - [Francis Comets, Vincent Vargas · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 (CV06)](../bibliography.html#CV06-sa)
 - [Stefan Junk, Hubert Lacoin · (2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3 (JL26a)](../bibliography.html#JL26a-sb)
 
-Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.
+Junk and Lacoin allow every block start that fits in Proposition 4.1. Here the starts are equally spaced and the partition function must strictly exceed the threshold.
 
 **Convention** · Stefan Junk, Hubert Lacoin · [Coincidence of critical points for directed polymers for general environments and random walks](https://doi.org/10.2140/om.2026.3.89) · [Orbita Mathematicae 3(1) (2026), 89–125](https://doi.org/10.2140/om.2026.3.89) · [Article text](https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf)
 
-(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3
+Proposition 4.1, p. 97, and §4.3, p. 99
 
-Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.
+Proposition 4.1 allows every starting time at which the block fits and includes equality at the threshold. In the definition of Aₙ, read the pair as (m, y), with starting time m first and site y second, as in (23)–(24). Here consecutive start times differ by the block duration, the set of starting sites may be any finite set and the exceedance is strict. The definition also allows zero duration.
 
 **Convention** · Francis Comets, Vincent Vargas · [Majorizing multiplicative cascades for directed polymers in random media](https://alea.impa.br/articles/v2/02-11.pdf) · [ALEA, Latin American Journal of Probability and Mathematical Statistics 2 (2006), 267–277](https://alea.impa.br/articles/v2/02-11.pdf) · [Article text](https://alea.impa.br/articles/v2/02-11.pdf#page=7) · [arXiv math/0510525v1](https://arxiv.org/pdf/math/0510525v1)
 
-Published version · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 · arXiv math/0510525v1 · (2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8 · Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.
+Published version · (2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273 · arXiv math/0510525v1 · (2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8 · The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.
 
 The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.
 

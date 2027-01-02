@@ -136,8 +136,8 @@
         "work": "20",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
-        "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+        "locator": "Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420",
+        "scope": "Theorem 1.3 separates two pinning thresholds in dimension four and higher. Consider simple symmetric walk with independent, identically distributed nonconstant disorder having finite exponential moments at all nonnegative parameters. For a finite polymer second-moment threshold, the size-bias argument following (1.21) gives weak disorder at some inverse temperatures above that threshold. The library includes dimension three and proves weak disorder at each admissible parameter satisfying the stated collision inequality, including equality.",
         "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
       },
       {
@@ -163,20 +163,19 @@
     ],
     "review_status": "open",
     "questions": {
-      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
-      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829."
     },
-    "companion_note": "Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). The paper separates the strict criterion from equality, where it uses uniform integrability. The library treats both by a uniform moment estimate of order greater than one for simple symmetric walk in dimension at least three.",
+    "companion_note": "Li, Sun, Wei and Zhang, arXiv:2612.47175v1, Proof of Proposition 1.1, p. 29, paragraph before (A.5). The paper separates the strict criterion from equality, where it uses uniform integrability. The library treats both by a uniform moment estimate of order greater than one for simple symmetric walk in dimension at least three.",
     "follow_up_on": "2026-12-27",
     "submission_comparison": {
       "title": "Full-path overlap for directed polymers in strong disorder",
       "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-      "edition": "Submission copy checked on 29 December 2026",
-      "checked_on": "2026-12-29",
+      "edition": "arXiv:2612.47175v1",
+      "checked_on": "2027-01-03",
       "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
       "relationship": "Conclusion with different proof detail",
       "reading": "The paper separates the strict criterion from equality, where it uses uniform integrability. The library treats both by a uniform moment estimate of order greater than one for simple symmetric walk in dimension at least three.",
-      "posted_version": null
+      "posted_version": "https://arxiv.org/abs/2612.47175v1"
     }
   },
   "reading_with_assumptions": "Use simple symmetric walk in dimension at least three and independent disorder at admissible β. For simple symmetric walk in dimension at least three, if σ(β)² G ≤ 1, weak disorder holds at every fixed starting site.",
@@ -224,8 +223,7 @@
     "summary": "A uniform bound of some order above one gives uniform integrability. The simple walk consequences also use the boundary moment estimate.",
     "status": "open",
     "questions": {
-      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.",
-      "manuscript": "Check the numbering and pages against the posted arXiv version when it appears."
+      "edition comparison": "Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829."
     },
     "citations": [
       {
@@ -240,8 +238,8 @@
         "work": "20",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420",
-        "scope": "The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.",
+        "locator": "Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420",
+        "scope": "Theorem 1.3 separates two pinning thresholds in dimension four and higher. Consider simple symmetric walk with independent, identically distributed nonconstant disorder having finite exponential moments at all nonnegative parameters. For a finite polymer second-moment threshold, the size-bias argument following (1.21) gives weak disorder at some inverse temperatures above that threshold. The library includes dimension three and proves weak disorder at each admissible parameter satisfying the stated collision inequality, including equality.",
         "read_url": "https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf"
       },
       {
@@ -271,12 +269,12 @@
     "submission_comparison": {
       "title": "Full-path overlap for directed polymers in strong disorder",
       "authors": "Zi’an Li, Rongfeng Sun, Ran Wei and Hang Zhang",
-      "edition": "Submission copy checked on 29 December 2026",
-      "checked_on": "2026-12-29",
+      "edition": "arXiv:2612.47175v1",
+      "checked_on": "2027-01-03",
       "locator": "Proof of Proposition 1.1, p. 29, paragraph before (A.5)",
       "relationship": "Conclusion with different proof detail",
       "reading": "The paper separates the strict criterion from equality, where it uses uniform integrability. The library treats both by a uniform moment estimate of order greater than one for simple symmetric walk in dimension at least three.",
-      "posted_version": null
+      "posted_version": "https://arxiv.org/abs/2612.47175v1"
     }
   },
   "bibliography_passages": [

@@ -28,7 +28,6 @@ The paper uses uniform integrability at equality. The library proves more. For s
 **Outstanding reference question**
 
 - Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.
-- Check the numbering and pages against the posted arXiv version when it appears.
 
 [Compare by topic](../comparisons.html#n10.13)
 
@@ -111,7 +110,7 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 The boundary argument combines Birkner’s size bias with Birkner and Sun in dimension at least four and Berger and Toninelli in dimension three. Obtaining both an exponent and a bound depending only on dimension takes an additional argument. The phase deductions use this bound.
 
-Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked.
+Li, Sun, Wei and Zhang, arXiv:2612.47175v1, Proof of Proposition 1.1, p. 29, paragraph before (A.5). In the author version of Junk and Lacoin, p. 28, the display after (71) omits one normalization factor per collision. Each of the two weights contributes one factor. Use the log moment at twice the inverse temperature minus twice the log moment at the original inverse temperature, as on p. 6 and in the sentence recalling (12) on p. 28. The full journal text has not been checked.
 
 **Proof method** · Matthias Birkner · [A Condition for Weak Disorder for Directed Polymers in Random Environment](https://doi.org/10.1214/ecp.v9-1104) · [Electronic Communications in Probability 9 (2004), 22–25](https://doi.org/10.1214/ecp.v9-1104) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3)
 
@@ -121,9 +120,9 @@ The path replacement gives the law of the biased field. Conditional independence
 
 **Comparison** · Matthias Birkner, Rongfeng Sun · [Annealed vs quenched critical points for a random walk pinning model](https://doi.org/10.1214/09-aihp319) · [Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 46(2) (2010), 414–441](https://doi.org/10.1214/09-aihp319) · [Article text](https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf)
 
-Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420
+Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420
 
-The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.
+For simple symmetric walk in dimension at least four, assume nonconstant, independent, identically distributed disorder with finite exponential moments at all nonnegative parameters. Assume that the polymer second-moment threshold is finite. After (1.21), Birkner and Sun use (4.5), p. 428, and conditional Jensen’s inequality to bound a moment of order 1 + γ for some positive γ, uniformly in the duration at some parameter above that threshold. In 10.13, both γ and the bound can be chosen using only the dimension. They work for every admissible model satisfying the stated collision inequality, including equality. The result also holds in dimension three.
 
 **Proof method** · Quentin Berger, Fabio Toninelli · [On the Critical Point of the Random Walk Pinning Model in Dimension d=3](https://doi.org/10.1214/ejp.v15-761) · [Electronic Journal of Probability 15 (2010), paper 21, 654–683](https://doi.org/10.1214/ejp.v15-761) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf#page=5) · [arXiv 0911.1661v2](https://arxiv.org/pdf/0911.1661v2)
 
@@ -137,7 +136,7 @@ In dimension three the quenched pinning critical point strictly exceeds the anne
 
 Junk and Lacoin explain the change of measure by size bias and the pinning estimate in dimension three. They refer to Birkner and Sun in higher dimensions. The library chooses both the exponent and the bound using only the dimension. It includes equality and all admissible disorder laws satisfying the variance condition.
 
-**Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper. The preprint locations have been checked in the indicated versions. Published numbering is unconfirmed for those passages.
+**Source status** · For the proof of Proposition 1.1, see [arXiv:2612.47175v1, p. 29](https://arxiv.org/pdf/2612.47175v1#page=29), immediately before (A.5). The preprint locations have been checked in the indicated versions. Published numbering is unconfirmed for those passages.
 
 ## Other comparisons for the topic
 

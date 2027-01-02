@@ -9,7 +9,7 @@ import DirectedPolymer.Spine
 #check DirectedPolymer.iIndepFun_and_identDistrib_partitionFunction_along_spine
 ```
 
-One import loads the prerequisites. Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin.
+One import loads the prerequisites. The original disorder variables are independent with common law ν. Its exponential moment at β is finite. The time blocks are deterministic, lie within the time horizon and have disjoint arrival times.
 
 Under the joint law, normalized point-to-plane partition functions starting at the spine positions of deterministic blocks with disjoint arrival times are independent. Each has the size-biased distribution for its own duration starting at the origin.
 

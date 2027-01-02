@@ -29,7 +29,7 @@
     "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
     "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit."
   ],
-  "assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field. The bound is at a duration supplied by the conclusion, with no assertion for every duration.",
+  "assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν. The bound is at a duration supplied by the conclusion, with no assertion for every duration.",
   "qualifications": [
     "The logarithmic tail is assumed. This theorem does not prove its validity in any phase. The square-root estimate is asserted for a duration supplied by the theorem."
   ],
@@ -114,14 +114,14 @@
   "attribution": {
     "checked_on": "2026-12-26",
     "source_file_sha256": "7fb22702c04218124908fcf6adfa75f0548b34283547857c32b0debacbd4aae4",
-    "relationship": "Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.",
+    "relationship": "For simple symmetric walk the assumed short-duration tail gives a square-root moment bound. The proof controls the probability of no strict exceedance under size bias.",
     "citations": [
       {
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Lemma 3.2, p. 96, and proof of Proposition 4.1, §4.3, pp. 99–100",
+        "scope": "Lemma 3.2 bounds a fractional moment using the original probability of an event and the size-biased probability of its complement. Section 4.3 uses independent blocks to control the latter. Junk and Lacoin’s earlier Proposition 3.1 (arXiv:2402.02562v3, p. 6) assumes the precise square-root bound displayed here. For simple symmetric walk, 7.12 deduces that bound at some positive duration from 7.14 by applying 19.14 at exponent one half and power equal to the dimension.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       },
       {
@@ -130,7 +130,7 @@
         "version": "journal",
         "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
         "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
         "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
         "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
         "earlier_version": "arXiv math/0510525v1",
@@ -140,7 +140,7 @@
     "review_status": "checked",
     "questions": {}
   },
-  "reading_with_assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field. The bound is at a duration supplied by the conclusion, with no assertion for every duration. For simple symmetric walk in dimension d, the logarithmic short-block tail gives a positive duration N at which the expected square root of the normalized partition function from the origin is at most 1 / (√2 (2N + 1)^(d)).",
+  "reading_with_assumptions": "Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν. The bound is at a duration supplied by the conclusion, with no assertion for every duration. For simple symmetric walk in dimension d, the logarithmic short-block tail gives a positive duration N at which the expected square root of the normalized partition function from the origin is at most 1 / (√2 (2N + 1)^(d)).",
   "dependency_map": {
     "html": "../maps/DirectedPolymer.exists_small_sqrt_moment_simpleSymmetric_of_logarithmic_short_block_tail.html",
     "json": "../maps/DirectedPolymer.exists_small_sqrt_moment_simpleSymmetric_of_logarithmic_short_block_tail.json",
@@ -189,8 +189,8 @@
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "(2)–(4), pp. 89–91, Lemmas 3.2–3.3, pp. 96–97, and §4.3",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Lemma 3.2, p. 96, and proof of Proposition 4.1, §4.3, pp. 99–100",
+        "scope": "Lemma 3.2 bounds a fractional moment using the original probability of an event and the size-biased probability of its complement. Section 4.3 uses independent blocks to control the latter. Junk and Lacoin’s earlier Proposition 3.1 (arXiv:2402.02562v3, p. 6) assumes the precise square-root bound displayed here. For simple symmetric walk, 7.12 deduces that bound at some positive duration from 7.14 by applying 19.14 at exponent one half and power equal to the dimension.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       },
       {
@@ -199,14 +199,14 @@
         "version": "journal",
         "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
         "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
         "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
         "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
         "earlier_version": "arXiv math/0510525v1",
         "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
       }
     ],
-    "relationship": "Junk and Lacoin lower-bound the probability of a block exceedance under size bias. The estimates here convert control of the complement into a fractional moment estimate. Check the strict threshold and the allowed starting times.",
+    "relationship": "For simple symmetric walk the assumed short-duration tail gives a square-root moment bound. The proof controls the probability of no strict exceedance under size bias.",
     "featured": false,
     "search_filters": []
   },

@@ -27,7 +27,7 @@
     "In the exponential model ν is the one-site law. An admissible β has finite E[exp(βω)]. Write λ(β) = log E[exp(βω)] and Y = exp(βω − λ(β)) for a normalized weight.",
     "Wₙ is the normalized partition function over n arrivals from the specified start, with free endpoint. Expectations of Wₙ are taken over the field. W∞ denotes its limit when it exists. Lean uses a lower limit."
   ],
-  "assumptions": "Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin.",
+  "assumptions": "The original disorder variables are independent with common law ν. Its exponential moment at β is finite. The time blocks are deterministic, lie within the time horizon and have disjoint arrival times.",
   "qualifications": [
     "For different durations the block laws can differ. Equal durations give a common one-block success probability."
   ],
@@ -105,14 +105,14 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "§3.3, Lemma 3.3, p. 97, and §4.3",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "scope": "In §4.3, pp. 99–100, Junk and Lacoin use independence for successive blocks of equal duration. Here deterministic blocks may have different durations. Each partition function has the size-biased distribution for its own duration.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
     "review_status": "checked",
     "questions": {}
   },
-  "reading_with_assumptions": "Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin. Under the joint law, normalized point-to-plane partition functions starting at the spine positions of deterministic blocks with disjoint arrival times are independent. Each has the size-biased distribution for its own duration starting at the origin.",
+  "reading_with_assumptions": "The original disorder variables are independent with common law ν. Its exponential moment at β is finite. The time blocks are deterministic, lie within the time horizon and have disjoint arrival times. Under the joint law, normalized point-to-plane partition functions starting at the spine positions of deterministic blocks with disjoint arrival times are independent. Each has the size-biased distribution for its own duration starting at the origin.",
   "dependency_map": {
     "html": "../maps/DirectedPolymer.iIndepFun_and_identDistrib_partitionFunction_along_spine.html",
     "json": "../maps/DirectedPolymer.iIndepFun_and_identDistrib_partitionFunction_along_spine.json",
@@ -153,7 +153,7 @@
     "categories": [
       "deduction"
     ],
-    "summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+    "summary": "With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.",
     "status": "checked",
     "questions": {},
     "citations": [
@@ -162,7 +162,7 @@
         "role": "Comparison",
         "version": "journal",
         "locator": "§3.3, Lemma 3.3, p. 97, and §4.3",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "scope": "In §4.3, pp. 99–100, Junk and Lacoin use independence for successive blocks of equal duration. Here deterministic blocks may have different durations. Each partition function has the size-biased distribution for its own duration.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],

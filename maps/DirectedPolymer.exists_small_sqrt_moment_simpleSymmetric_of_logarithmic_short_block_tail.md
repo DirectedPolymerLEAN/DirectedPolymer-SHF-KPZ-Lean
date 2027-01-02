@@ -9,7 +9,7 @@ import DirectedPolymer.Frozen.ShortBlockTails.SimpleSymmetricSquareRoot
 #check DirectedPolymer.exists_small_sqrt_moment_simpleSymmetric_of_logarithmic_short_block_tail
 ```
 
-One import loads the prerequisites. Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field. The bound is at a duration supplied by the conclusion, with no assertion for every duration.
+One import loads the prerequisites. Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν. The bound is at a duration supplied by the conclusion, with no assertion for every duration.
 
 For simple symmetric walk in dimension d, the logarithmic short-block tail gives a positive duration N at which the expected square root of the normalized partition function from the origin is at most 1 / (√2 (2N + 1)^(d)).
 

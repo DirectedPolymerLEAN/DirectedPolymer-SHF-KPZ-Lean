@@ -9,7 +9,7 @@ import DirectedPolymer.RandomEnvironment.BlockPartitionFunctionExceedanceEvent
 #check DirectedPolymer.blockPartitionFunctionExceedanceEvent
 ```
 
-One import loads the prerequisites. Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root deduction is for simple symmetric walk in an independent field.
+One import loads the prerequisites. Use normalized partition functions at an admissible parameter. The tail is a hypothesis on their probabilities. The square-root bound in 7.12 uses simple symmetric walk and independent disorder variables with common law ν.
 
 Evaluate the normalized point-to-plane partition function for k blocks of duration s, starting at times m, m + s, …, m + (k − 1)s and at each site in a finite set Λ. The event occurs if at least one value strictly exceeds u. With no blocks or no sites the event is empty.
 

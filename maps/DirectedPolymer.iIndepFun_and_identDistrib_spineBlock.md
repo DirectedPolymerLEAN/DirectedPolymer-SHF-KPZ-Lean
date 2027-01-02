@@ -9,9 +9,9 @@ import DirectedPolymer.Spine
 #check DirectedPolymer.iIndepFun_and_identDistrib_spineBlock
 ```
 
-One import loads the prerequisites. Use deterministic time blocks within the horizon, with disjoint arrival times. Translate each block to start at the origin.
+One import loads the prerequisites. The original disorder variables are independent with common law ν. Its exponential moment at β is finite. The time blocks are deterministic, lie within the time horizon and have disjoint arrival times.
 
-For deterministic blocks within the horizon whose arrival times are pairwise disjoint, the increments and translated field in each block are jointly independent across blocks. Each block has the law obtained by starting at time zero and the origin for its own duration.
+In each block record the walk increments and the disorder on the arrival layers, translating space so the block starts at the origin. With independent, identically distributed disorder, the observations on deterministic blocks with disjoint arrival times are independent under the joint size-biased law of the path and disorder. Each observation has the same distribution as in a fresh block of the same duration sampled under its own joint size-biased law, starting at time zero at the origin.
 
 See the full entry for notation, qualifications and all hypotheses.
 

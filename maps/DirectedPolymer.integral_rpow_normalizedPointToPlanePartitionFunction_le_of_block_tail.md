@@ -11,7 +11,7 @@ import DirectedPolymer.Frozen.ShortBlockTails.FractionalMomentBound
 
 One import loads the prerequisites. Use the given walk law, an independent environment of common law ν and an admissible β. Fix the starting site unless the bound explicitly ranges over starts.
 
-Fix u > 0 and a finite set Λ. Assume strict exceedance of u in a block from the origin has probability at least u^(−1−ρ). Fit k such blocks in the full interval. Let E be the event that the reference walk is outside Λ at some block start, with walk probability P(E). For 0 < θ < 1 the moment of order θ over the full interval is at most (k |Λ| / u)^(1−θ) + (P(E) + exp(−k u^(−ρ)))^θ.
+Fix a real number ρ, a level u > 0 and a finite set of sites Λ. Assume that the normalized partition function from the origin at time zero over s steps strictly exceeds u with probability at least u^(−1−ρ). Take k consecutive blocks of duration s starting at time m, with m + ks ≤ N for terminal time N. Let E be the event that the reference walk is outside Λ at some block start, with walk probability P(E). For 0 < θ < 1 the moment of order θ over the full interval is at most (k |Λ| / u)^(1−θ) + (P(E) + exp(−k u^(−ρ)))^θ.
 
 See the full entry for notation, qualifications and all hypotheses.
 

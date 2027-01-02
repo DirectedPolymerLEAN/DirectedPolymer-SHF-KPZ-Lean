@@ -10904,7 +10904,7 @@
         "deduction"
       ],
       "source_status": "checked",
-      "comparison_summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+      "comparison_summary": "With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.",
       "comparison_page": "results/DirectedPolymer.iIndepFun_and_identDistrib_spineBlock.html#comparison"
     },
     {
@@ -10945,7 +10945,7 @@
         "deduction"
       ],
       "source_status": "checked",
-      "comparison_summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+      "comparison_summary": "With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.",
       "comparison_page": "results/DirectedPolymer.iIndepFun_and_identDistrib_partitionFunction_along_spine.html#comparison"
     },
     {
@@ -10988,7 +10988,7 @@
         "deduction"
       ],
       "source_status": "checked",
-      "comparison_summary": "Independence on disjoint deterministic blocks uses translation by the position at each block’s start and independence of the increments and layers.",
+      "comparison_summary": "With independent, identically distributed disorder, translate each block so that its starting site is the origin. For deterministic blocks with disjoint arrival times, the resulting observations are independent under the joint size-biased law.",
       "comparison_page": "results/DirectedPolymer.probability_all_partitionFunctions_along_spine_le.html#comparison"
     },
     {
@@ -15721,7 +15721,7 @@
         "method"
       ],
       "source_status": "checked",
-      "comparison_summary": "The two-walk formula controls a numerator. Bounds under the polymer law also require control of the random denominator, with the assumptions specified in each result.",
+      "comparison_summary": "A positive tilt gives a positive reward, so an infinite collision sum rules out the tilted inequality even when the original variance is zero.",
       "comparison_page": "results/DirectedPolymer.exists_positive_collision_tilt_iff.html#comparison"
     },
     {
@@ -21993,7 +21993,7 @@
         "different"
       ],
       "source_status": "checked",
-      "comparison_summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "comparison_summary": "A lower bound on the density gives a lower bound on the weighted mass of an event.",
       "comparison_page": "results/DirectedPolymer.mul_measure_le_withDensity_of_le_on.html#comparison"
     },
     {
@@ -22035,7 +22035,7 @@
         "different"
       ],
       "source_status": "checked",
-      "comparison_summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "comparison_summary": "The change of measure also works for a strict exceedance at a fixed duration.",
       "comparison_page": "results/DirectedPolymer.mul_probability_lt_normalizedPointToPlanePartitionFunction_le_sizeBiasedDisorderMeasure.html#comparison"
     },
     {
@@ -22078,7 +22078,7 @@
         "different"
       ],
       "source_status": "checked",
-      "comparison_summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "comparison_summary": "The union bound counts only the specified starts in the library.",
       "comparison_page": "results/DirectedPolymer.probability_blockPartitionFunctionExceedanceEvent_le.html#comparison"
     },
     {
@@ -22121,7 +22121,7 @@
         "different"
       ],
       "source_status": "checked",
-      "comparison_summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+      "comparison_summary": "Under size bias the proof uses successive disjoint blocks. Equality at the threshold counts as failure here.",
       "comparison_page": "results/DirectedPolymer.sizeBiasedDisorderMeasure_compl_blockPartitionFunctionExceedanceEvent_le.html#comparison"
     },
     {
@@ -22862,7 +22862,7 @@
         "manuscript",
         "method"
       ],
-      "source_status": "open",
+      "source_status": "checked",
       "comparison_summary": "Strong disorder gives infinite expectation for the all-time supremum with a free endpoint. Monotone convergence and the comparison of expected maxima transfer this to the supremum over times and endpoints.",
       "comparison_page": "results/DirectedPolymer.expected_normalizedPointToPointPartitionFunctionSupremum_eq_top.html#comparison",
       "submission_comparison": {

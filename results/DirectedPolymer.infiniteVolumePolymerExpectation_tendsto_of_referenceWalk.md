@@ -118,9 +118,9 @@ Let W∞ be the limit of the normalized partition function. Lacoin assumes that 
 
 **Comparison** · Francis Comets, Nobuo Yoshida · [Directed polymers in random environment are diffusive at weak disorder](https://doi.org/10.1214/009117905000000828) · [The Annals of Probability 34(5) (2006), 1746–1770](https://doi.org/10.1214/009117905000000828) · [Article text](https://sites.math.northwestern.edu/~auffing/papers/CometsYoshida.pdf)
 
-Theorem 5.1, (5.2) and Remark 5.1, p. 1759
+Theorem 5.1, (5.3) and Remark 5.1, p. 1759
 
-Check the simple symmetric reference law and the moment assumptions before transferring a result.
+For simple symmetric walk in dimension at least three under weak disorder, with all real exponential moments of the disorder, (5.3) gives the infinite-volume Brownian limit in probability over the disorder for each fixed bounded continuous function. Theorem 5.1 also explicitly includes zero inverse temperature. Remark 5.1 gives convergence in every finite Lᵖ by boundedness. The transfer in 17.16 assumes convergence under the reference law and stability under replacement of any fixed initial segment.
 
 ## Other comparisons for the topic
 

@@ -42,8 +42,8 @@
     {
       "authors": "Junk and Lacoin · Comets and Vargas",
       "work": "Block exceedances and fractional moments",
-      "location": "Junk and Lacoin, §§3–4, especially Lemma 3.2 on p. 96 and Proposition 4.2 on p. 98 · Comets and Vargas, proof of Theorem 3.3, (3.4), p. 273",
-      "scope": "The comparison in the paper uses a larger collection of start times and includes equality. This guide uses the strict threshold of the library.",
+      "location": "Junk and Lacoin, Lemma 3.2, p. 96, Proposition 4.1, p. 97, and Proposition 4.2, (25)–(26), p. 98 · Comets and Vargas, proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "Proposition 4.1 allows all block starts that fit and includes equality. The library uses equally spaced starts and strict exceedance. Proposition 4.2 concerns a duration from time zero. Equation (26) changes the measure at that duration.",
       "review": "Comparison from the recorded source review",
       "references": [
         {
@@ -102,14 +102,14 @@
   "attribution": {
     "checked_on": "2026-12-26",
     "source_file_sha256": "d06a9f6732efa0a193d0dc319f6d707c96b806f3a092da3919bc7b8cfa0035c6",
-    "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+    "relationship": "In (26) the density is a normalized partition function. The inequality here holds for any nonnegative density bounded below on the event, even for measures of infinite mass.",
     "citations": [
       {
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Proposition 4.2, (25)–(26), p. 98",
+        "scope": "In (26) the normalized partition function is the density. Here the event is measurable and the nonnegative density is bounded below on that event. The statement requires no separate measurability assumption on the density.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       },
       {
@@ -118,7 +118,7 @@
         "version": "journal",
         "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
         "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
         "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
         "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
         "earlier_version": "arXiv math/0510525v1",
@@ -169,7 +169,7 @@
     "categories": [
       "different"
     ],
-    "summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+    "summary": "A lower bound on the density gives a lower bound on the weighted mass of an event.",
     "status": "checked",
     "questions": {},
     "citations": [
@@ -177,8 +177,8 @@
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Proposition 4.2, (25)–(26), p. 98",
+        "scope": "In (26) the normalized partition function is the density. Here the event is measurable and the nonnegative density is bounded below on that event. The statement requires no separate measurability assumption on the density.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       },
       {
@@ -187,14 +187,14 @@
         "version": "journal",
         "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
         "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
         "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
         "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
         "earlier_version": "arXiv math/0510525v1",
         "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
       }
     ],
-    "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+    "relationship": "In (26) the density is a normalized partition function. The inequality here holds for any nonnegative density bounded below on the event, even for measures of infinite mass.",
     "featured": false,
     "search_filters": []
   },
@@ -208,7 +208,7 @@
     {
       "work": "10",
       "key": "JL26a",
-      "heading": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
+      "heading": "Proposition 4.2, (25)–(26), p. 98",
       "page": "bibliography.html#JL26a-sl"
     }
   ]

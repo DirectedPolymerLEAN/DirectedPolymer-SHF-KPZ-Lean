@@ -44,8 +44,8 @@
     {
       "authors": "Junk and Lacoin · Comets and Vargas",
       "work": "Block exceedances and fractional moments",
-      "location": "Junk and Lacoin, §§3–4, especially Lemma 3.2 on p. 96 and Proposition 4.2 on p. 98 · Comets and Vargas, proof of Theorem 3.3, (3.4), p. 273",
-      "scope": "The comparison in the paper uses a larger collection of start times and includes equality. This guide uses the strict threshold of the library.",
+      "location": "Junk and Lacoin, Lemma 3.2, p. 96, Proposition 4.1, p. 97, and Proposition 4.2, (25)–(26), p. 98 · Comets and Vargas, proof of Theorem 3.3, (3.4), p. 273",
+      "scope": "Proposition 4.1 allows all block starts that fit and includes equality. The library uses equally spaced starts and strict exceedance. Proposition 4.2 concerns a duration from time zero. Equation (26) changes the measure at that duration.",
       "review": "Comparison from the recorded source review",
       "references": [
         {
@@ -106,14 +106,14 @@
   "attribution": {
     "checked_on": "2026-12-26",
     "source_file_sha256": "756113b88733dc858aa3f1159dcdf8807a7ad0ca5097aecef0b1d223be52242e",
-    "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+    "relationship": "Junk and Lacoin allow every starting time from zero through the last possible start in Proposition 4.1. Definition 7.13 uses equally spaced block starts and strict exceedance. The proof in §4.3 also uses equally spaced starts for the estimate under size bias.",
     "citations": [
       {
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Proposition 4.1, p. 97, (24), p. 98, and §4.3, pp. 99–100",
+        "scope": "Equation (24) uses a union bound over starting sites and times. Here the starting sites form a finite set and there is one start per block.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       },
       {
@@ -122,7 +122,7 @@
         "version": "journal",
         "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
         "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
         "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
         "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
         "earlier_version": "arXiv math/0510525v1",
@@ -173,7 +173,7 @@
     "categories": [
       "different"
     ],
-    "summary": "The block comparison with Junk and Lacoin uses a different range of starting times. Here the complement of a strict exceedance includes equality.",
+    "summary": "The union bound counts only the specified starts in the library.",
     "status": "checked",
     "questions": {},
     "citations": [
@@ -181,8 +181,8 @@
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "§§3–4, especially Proposition 4.2, (25)–(26), p. 98",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Proposition 4.1, p. 97, (24), p. 98, and §4.3, pp. 99–100",
+        "scope": "Equation (24) uses a union bound over starting sites and times. Here the starting sites form a finite set and there is one start per block.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       },
       {
@@ -191,14 +191,14 @@
         "version": "journal",
         "locator": "(2.1)–(2.3), p. 270, and proof of Theorem 3.3, (3.4), p. 273",
         "scope": "The split sums over an intermediate site. The walk starts at the origin. Each step weights the arrival, including the last. For the fractional moment bound, split into independent time blocks and use subadditivity of the power between zero and one.",
-        "version_note": "Same numbered split and fractional moment inequality. The source uses simple random walk. Countable step laws require control of the sums.",
+        "version_note": "The line after (2.1) in arXiv v1, p. 3, reverses the starting site and endpoint of the walk. It gives the direction from x to 0. The journal, p. 270, defines Wₙ(x) for a walk from 0 to x, as required by (2.2) and used in the library. Both editions use (3.4) for the fractional moment inequality. The paper treats simple random walk. For a general step law, the countable sums also need justification.",
         "read_url": "https://alea.impa.br/articles/v2/02-11.pdf#page=7",
         "earlier_locator": "(2.1)–(2.2), p. 3 and proof of Theorem 3.3, (3.4), pp. 7–8",
         "earlier_version": "arXiv math/0510525v1",
         "earlier_url": "https://arxiv.org/pdf/math/0510525v1"
       }
     ],
-    "relationship": "Junk and Lacoin use a larger range of starting times and a non-strict threshold. Here equality is on the complementary side of the event. The fractional moment estimate and the negative free-energy implication have separate assumptions.",
+    "relationship": "Junk and Lacoin allow every starting time from zero through the last possible start in Proposition 4.1. Definition 7.13 uses equally spaced block starts and strict exceedance. The proof in §4.3 also uses equally spaced starts for the estimate under size bias.",
     "featured": false,
     "search_filters": []
   },
@@ -212,7 +212,7 @@
     {
       "work": "10",
       "key": "JL26a",
-      "heading": "Proposition 4.2, equations (25)–(26)",
+      "heading": "Proposition 4.1 (block event) and Proposition 4.2 (short-duration tail)",
       "page": "bibliography.html#JL26a-r5"
     }
   ]

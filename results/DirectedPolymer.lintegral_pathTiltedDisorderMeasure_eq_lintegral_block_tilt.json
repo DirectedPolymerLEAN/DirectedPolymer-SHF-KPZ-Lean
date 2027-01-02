@@ -40,7 +40,7 @@
     {
       "authors": "Lacoin · Junk and Lacoin",
       "work": "Change of measure on a starting cell",
-      "location": "Lacoin, (4.41)–(4.48), pp. 488–489 · Junk and Lacoin, Lemma 3.2, p. 96",
+      "location": "Lacoin, (4.41)–(4.48), pp. 488–489 · Junk and Lacoin, Proposition 3.1 and Lemmas 3.2–3.3, pp. 95–97, Proposition 4.1, p. 97, and §4.3, pp. 99–100",
       "scope": "The existence of one event for all starting sites in a cell is a hypothesis. No specific successful event is asserted.",
       "review": "Comparison from the recorded source review",
       "references": [
@@ -119,8 +119,8 @@
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Lemma 3.2, p. 96",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Equation (19) and Lemma 3.3, pp. 96–97",
+        "scope": "The random-path representation uses a tilted law on the arrivals. For a fixed path the library restricts the density to observed arrivals before integrating a nonnegative function.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
@@ -188,8 +188,8 @@
         "work": "10",
         "role": "Comparison",
         "version": "journal",
-        "locator": "Lemma 3.2, p. 96",
-        "scope": "Check the walk law, moment assumptions and strictness of the threshold in the indicated passage.",
+        "locator": "Equation (19) and Lemma 3.3, pp. 96–97",
+        "scope": "The random-path representation uses a tilted law on the arrivals. For a fixed path the library restricts the density to observed arrivals before integrating a nonnegative function.",
         "read_url": "https://msp.org/om/2026/3-1/om-v3-n1-p03-s.pdf"
       }
     ],
@@ -201,7 +201,7 @@
     {
       "work": "10",
       "key": "JL26a",
-      "heading": "Lemma 3.2, p. 96",
+      "heading": "Proposition 3.1, Lemmas 3.2–3.3 and Proposition 4.1, pp. 95–97, and §4.3, pp. 99–100",
       "page": "bibliography.html#JL26a-sj"
     },
     {

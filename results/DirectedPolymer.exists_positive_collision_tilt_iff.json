@@ -97,7 +97,7 @@
   "attribution": {
     "checked_on": "2026-12-26",
     "source_file_sha256": "0e5f6a1211bba5ffc9910cf63d112858ee17ea5df8ccda5e21a528c69cdf1ec5",
-    "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
+    "relationship": "This is an algebraic criterion. A positive tilt makes the factor multiplying G strictly positive, so an infinite G rules out the tilted inequality even at zero variance. In the application, G counts expected meetings at positive times and the variance is that of one normalized site weight. The separate passage to polymer probabilities also requires control of the random denominator.",
     "citations": [
       {
         "work": "8",
@@ -156,7 +156,7 @@
     "categories": [
       "method"
     ],
-    "summary": "The two-walk formula controls a numerator. Bounds under the polymer law also require control of the random denominator, with the assumptions specified in each result.",
+    "summary": "A positive tilt gives a positive reward, so an infinite collision sum rules out the tilted inequality even when the original variance is zero.",
     "status": "checked",
     "questions": {},
     "citations": [
@@ -173,7 +173,7 @@
         "earlier_locator": "pp. 2–6 · (3)–(4), (7)–(11), Remark 1.2 and Proposition 2.1, (18)–(19)"
       }
     ],
-    "relationship": "The two-walk calculation gives a comparison for the unnormalized numerator. To pass to polymer probabilities one must control the random denominator. The extra moment and tilt assumptions enter at that step.",
+    "relationship": "This is an algebraic criterion. A positive tilt makes the factor multiplying G strictly positive, so an infinite G rules out the tilted inequality even at zero variance. In the application, G counts expected meetings at positive times and the variance is that of one normalized site weight. The separate passage to polymer probabilities also requires control of the random denominator.",
     "featured": false,
     "search_filters": []
   },

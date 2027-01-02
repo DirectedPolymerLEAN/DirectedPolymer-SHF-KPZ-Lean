@@ -28,7 +28,6 @@ A uniform bound of some order above one gives uniform integrability. The simple 
 **Outstanding reference question**
 
 - Compare the relevant passage with the complete Annales de l’ENS article. The publisher’s sample covers only pp. 827–829.
-- Check the numbering and pages against the posted arXiv version when it appears.
 
 [Compare by topic](../comparisons.html#n10.3)
 
@@ -103,7 +102,7 @@ Library version 0.1.0 · DOI 10.5281/zenodo.25719403. Cite the original mathemat
 
 The uniform bound on a moment of order greater than one gives uniform integrability, including at the boundary. The mean-one limit and the disorder dichotomy give weak disorder.
 
-Li, Sun, Wei and Zhang, submission copy, Proof of Proposition 1.1, p. 29, paragraph before (A.5). The paper separates the strict criterion from equality, where it uses uniform integrability. The library treats both by a uniform moment estimate of order greater than one for simple symmetric walk in dimension at least three.
+Li, Sun, Wei and Zhang, arXiv:2612.47175v1, Proof of Proposition 1.1, p. 29, paragraph before (A.5). The paper separates the strict criterion from equality, where it uses uniform integrability. The library treats both by a uniform moment estimate of order greater than one for simple symmetric walk in dimension at least three.
 
 **Proof method** · Matthias Birkner · [A Condition for Weak Disorder for Directed Polymers in Random Environment](https://doi.org/10.1214/ecp.v9-1104) · [Electronic Communications in Probability 9 (2004), 22–25](https://doi.org/10.1214/ecp.v9-1104) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/1104/1104-3654-1-PB.pdf#page=3)
 
@@ -113,9 +112,9 @@ The path replacement gives the law of the biased field. Conditional independence
 
 **Comparison** · Matthias Birkner, Rongfeng Sun · [Annealed vs quenched critical points for a random walk pinning model](https://doi.org/10.1214/09-aihp319) · [Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 46(2) (2010), 414–441](https://doi.org/10.1214/09-aihp319) · [Article text](https://www.numdam.org/article/AIHPB_2010__46_2_414_0.pdf)
 
-Theorem 1.3 and the directed polymer application, (1.20)–(1.21), p. 420
+Theorem 1.3, p. 416, and §1.4, pp. 419–420, especially the argument following (1.21) on p. 420
 
-The strict separation in dimension four and higher concerns a pinning model. The polymer moment bound requires a further step.
+Theorem 1.3 separates two pinning thresholds in dimension four and higher. Consider simple symmetric walk with independent, identically distributed nonconstant disorder having finite exponential moments at all nonnegative parameters. For a finite polymer second-moment threshold, the size-bias argument following (1.21) gives weak disorder at some inverse temperatures above that threshold. The library includes dimension three and proves weak disorder at each admissible parameter satisfying the stated collision inequality, including equality.
 
 **Proof method** · Quentin Berger, Fabio Toninelli · [On the Critical Point of the Random Walk Pinning Model in Dimension d=3](https://doi.org/10.1214/ejp.v15-761) · [Electronic Journal of Probability 15 (2010), paper 21, 654–683](https://doi.org/10.1214/ejp.v15-761) · [Article text](https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/download/761/761-2593-1-PB.pdf#page=5) · [arXiv 0911.1661v2](https://arxiv.org/pdf/0911.1661v2)
 
@@ -129,7 +128,7 @@ In dimension three the quenched pinning critical point strictly exceeds the anne
 
 In dimension at least three, the strict second-moment bound gives weak disorder below the boundary. For a finite boundary the paper uses the strict separation of the two thresholds. The library proves weak disorder at equality by a uniform moment of order greater than one.
 
-**Source status** · The comparison uses the submission copy checked on 29 December 2026. Page numbers may change in the posted paper. The preprint locations have been checked in the indicated versions. Published numbering is unconfirmed for those passages.
+**Source status** · For the proof of Proposition 1.1, see [arXiv:2612.47175v1, p. 29](https://arxiv.org/pdf/2612.47175v1#page=29), immediately before (A.5). The preprint locations have been checked in the indicated versions. Published numbering is unconfirmed for those passages.
 
 ## Other comparisons for the topic
 
